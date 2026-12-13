@@ -3,7 +3,7 @@
 
 Rules come from .agents/protected.json (globs relative to the project root, except
 "readonly_anywhere", which matches absolute paths):
-  {"generated":            [{"glob": "...", "how": "command to regenerate"}],
+  {"generated":            [{"glob": "...", "how": "how to regenerate", "run": "the exact command"}],
    "frozen_when_released": [{"glob": "...", "why": "..."}],   # blocked once the file is on `main`
    "readonly_anywhere":    [{"glob": "...", "why": "..."}]}
 For Bash, only real write targets are checked (redirections, sed/perl in-place, tee, cp/mv/install

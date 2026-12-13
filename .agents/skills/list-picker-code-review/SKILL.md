@@ -7,8 +7,8 @@ description: The list-picker review checklist. Use when about to open any list-p
 
 Review as a reader who did not write the change. If your agent can start a subagent, start one with a
 fresh context (not a fork of this conversation) and give it this skill, the slice entry and the diff,
-without your summary of the change; tell it to remove only the files it creates. Otherwise reread
-the slice entry before the diff.
+without your summary of the change; tell it to remove only the files it creates (a slice's new files
+may be untracked). Otherwise ask for a new session to review it (SESSION §3.5).
 
 Run `git diff main...HEAD --stat` and read every changed file. Answer each item with yes/no + file
 reference. Any "no" is fixed before the pull request (or explicitly listed as a deviation in it).
@@ -45,9 +45,9 @@ reference. Any "no" is fixed before the pull request (or explicitly listed as a 
 - [ ] No secrets in the code, the demo or the logs.
 
 ## Docs
-- [ ] `docs/STATE.md` (capabilities, modules, contract, last session), `docs/PLAN.md` status
-      (`done (<date>)`), decisions if any, `README.md` if run/config changed, `docs/GOTCHAS.md` for
-      new traps.
+- [ ] `docs/STATE.md` (capabilities, modules, contract, last session), the slice's entry moved from
+      `docs/PLAN.md` to a line in `docs/HISTORY.md`, decisions if any, `README.md` if run/config
+      changed, `docs/GOTCHAS.md` for new traps.
 
 ## Tests
 - [ ] Every acceptance criterion has a test that was seen red (test-first, or the rule broken once).

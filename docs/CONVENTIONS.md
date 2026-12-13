@@ -73,6 +73,9 @@ is tested in Chrome (`e2e/`): happy-dom does not blur a moved element (GOTCHAS).
 **The demo's interactions** are tested through its UI (a click, a key), not through `window.board`:
 a control that calls the code directly hides a broken UI path (L4.10).
 
+**Elements the library adds** go outside the user's container when they can (a live region, a
+Clone): one inside it churns every DOM test that reads the container's children (#95).
+
 **DOM writes** are counted when a test claims a change touches only some elements (a reconcile that
 moves only what is out of place); checking the resulting order alone passes with extra writes.
 

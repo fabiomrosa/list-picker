@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The plan</title>
+<style>
+  /* Layout: a view chooser, the diagram on a dotted ground, the step's explanation beside it, the steps below. */
+  /* The viewer's neutral base theme: greys, one accent, system fonts. */
+  :root {
+    --bg: #f6f6f7; --panel: #ffffff; --fg: #18181b; --muted: #6b6b76; --line: #e4e4e7; --dot: #d8d8de;
+    --node: #ffffff; --node-line: #c4c4cc; --sketch: #e7e7ec; --accent: #2457d6; --new: #e6edfc;
+    --touch: #f2ebfd; --touch-line: #7a4fd1; --ok: #18794e; --ok-bg: #e5f4ec;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #111113; --panel: #18181b; --fg: #ececf0; --muted: #a0a0ab; --line: #2b2b31; --dot: #2a2a30;
+    --node: #1c1c20; --node-line: #45454e; --sketch: #2e2e35; --accent: #7aa2ff; --new: #1c2846;
+    --touch: #2a2140; --touch-line: #b79cff; --ok: #6fd0a0; --ok-bg: #16281f; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #111113; --panel: #18181b; --fg: #ececf0; --muted: #a0a0ab; --line: #2b2b31; --dot: #2a2a30;
+    --node: #1c1c20; --node-line: #45454e; --sketch: #2e2e35; --accent: #7aa2ff; --new: #1c2846;
+    --touch: #2a2140; --touch-line: #b79cff; --ok: #6fd0a0; --ok-bg: #16281f; color-scheme: dark }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .app { max-width: 1240px; margin: 0 auto; padding-block: 1.25rem; display: grid; gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) 20rem; grid-template-rows: auto minmax(0, 1fr) auto; min-height: calc(100% - 2.5rem); }
+  header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+  h1 { font: 700 1.35rem var(--mono); letter-spacing: -0.02em; margin: 0; }
+  .where { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  /* The trail: home (the project), then each level with its siblings (▾), then a way down (choose ▾). */
+  .trail { font: 0.85rem var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .trail .sep { padding: 0 0.15rem; }
+  .crumb-item { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .crumb-item button { border: none; background: none; padding: 0.35rem 0.55rem; color: var(--accent); font: 600 0.85rem var(--mono); }
+  .crumb-item.here button { color: var(--fg); cursor: default; }
+  .crumb-item select { appearance: none; -webkit-appearance: none; width: 1.9rem; padding: 0.35rem 0.4rem; border: none; border-left: 1px solid var(--line);
+    background: none; color: transparent; cursor: pointer; font: 0.85rem var(--mono);
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(50% - 2px) 55%, calc(50% + 2px) 55%; background-size: 4px 4px; background-repeat: no-repeat; }
+  .crumb-item select option, .crumb-item select optgroup { color: var(--fg); background: var(--panel); }
+  .crumb-item select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .home svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 0.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .down select { width: auto; color: var(--muted); border-left: none; padding-right: 1.6rem; background-position: calc(100% - 12px) 55%, calc(100% - 8px) 55%; }
+  .jump select { font: 0.85rem var(--mono); padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .views { display: flex; gap: 0.2rem; padding: 0.2rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .views button { border: 1px solid transparent; background: none; color: var(--muted); padding: 0.35rem 0.8rem; }
+  .views button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .stage { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: radial-gradient(var(--dot) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--panel); }
+  #diagram { display: block; width: 100%; height: 100%; min-height: 440px; }
+  .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.15rem;
+    display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+  .pane .count { font: 600 0.75rem var(--mono); color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+  .pane h2 { font: 700 1.15rem/1.3 var(--mono); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  .pane p { margin: 0; }
+  .label { font: 600 0.72rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+  .changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.9rem; }
+  .changes li { display: flex; gap: 0.5rem; }
+  .changes li::before { content: "+"; font: 700 0.9rem var(--mono); color: var(--accent); }
+  .decision { border: 1px solid var(--ok); background: var(--ok-bg); border-radius: 10px; padding: 0.6rem 0.75rem; font-size: 0.9rem; }
+  .decision .label { color: var(--ok); }
+  .nav { margin-top: auto; display: flex; gap: 0.5rem; }
+  button { font: 600 0.85rem var(--mono); border-radius: 8px; padding: 0.5rem 0.85rem; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+  button.next { flex: 1; background: var(--fg); color: var(--bg); border-color: var(--fg); text-align: left; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .steps { grid-column: 1 / -1; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; overflow-x: auto; }
+  .steps ol { display: flex; margin: 0; padding: 0; list-style: none; min-width: max-content; }
+  .steps li { flex: 1; min-width: 7rem; position: relative; text-align: center; }
+  .steps li::before { content: ""; position: absolute; z-index: 0; top: 0.85rem; left: -50%; right: 50%; height: 2px; background: var(--line); }
+  .steps li:first-child::before { display: none; }
+  .steps li.past::before, .steps li.on::before { background: var(--fg); }
+  .steps li button { position: relative; z-index: 1; border: none; background: none; padding: 0; display: grid; justify-items: center; gap: 0.3rem; width: 100%; font-weight: 500; color: var(--muted); }
+  .steps .dot { position: relative; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); display: grid; place-items: center; font: 600 0.75rem var(--mono); }
+  .steps li.past .dot { border-color: var(--fg); }
+  /* A step's status: done (a check, green), doing (a pulsing ring), next (as drawn). */
+  .steps li.st-done .dot { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .steps li.st-done .dot::after { content: "✓"; position: absolute; font-size: 0.7rem; }
+  .steps li.st-done .dot span { visibility: hidden; }
+  .steps li.st-doing .dot { box-shadow: 0 0 0 0 var(--accent); animation: pulse 1.6s ease-out infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  @media (prefers-reduced-motion: reduce) { .steps li.st-doing .dot { animation: none; box-shadow: 0 0 0 3px var(--new); } }
+  .status { align-self: flex-start; font: 600 0.72rem var(--mono); padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .status.done { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+  .status.doing { color: var(--accent); border-color: var(--accent); background: var(--new); }
+  .steps li.on .dot { border-color: var(--accent); background: var(--new); color: var(--accent); }
+  .steps li.on button { color: var(--fg); font-weight: 600; }
+  .steps .name { font: 0.72rem var(--mono); white-space: nowrap; }
+  .hint { font: 0.72rem var(--mono); color: var(--muted); text-align: center; }
+  /* The diagram's parts: each kind its shape; the state (new, touched) colours the shape. */
+  .shape { fill: var(--node); stroke: var(--node-line); stroke-width: 1.5; }
+  .sketch { fill: var(--sketch); }
+  .node text { fill: var(--fg); }
+  .node .title { font: 700 14px var(--mono); }
+  .node .caption { font: 11px var(--mono); fill: var(--muted); }
+  .node.new .shape { fill: var(--new); stroke: var(--accent); stroke-width: 2; }
+  .node.touch .shape { fill: var(--touch); stroke: var(--touch-line); stroke-width: 2; stroke-dasharray: 5 3; }
+  .external .shape { stroke-dasharray: 4 3; }
+  .edge path { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+  .edge.new path { stroke: var(--accent); stroke-width: 2.2; }
+  .edge .tag rect { fill: var(--panel); stroke: var(--line); }
+  .edge.new .tag rect { stroke: var(--accent); }
+  .edge .tag text { font: 11px var(--mono); fill: var(--fg); }
+  .group text { font: 600 11px var(--mono); letter-spacing: 0.08em; fill: var(--muted); text-transform: uppercase; }
+  .faded { opacity: 0.42; }
+  .hidden { display: none; }
+  .steps.compact li { min-width: 3.2rem; }
+  .steps.compact li:not(.on) .name { visibility: hidden; }
+  .steps.compact li:not(.on) button:hover .name { visibility: visible; }
+  .crumb { align-self: flex-start; border: none; background: none; padding: 0; color: var(--accent); font: 600 0.8rem var(--mono); }
+  .warn { font: 0.78rem/1.4 var(--mono); color: var(--accent); border: 1px dashed var(--accent); border-radius: 8px; padding: 0.4rem 0.6rem; }
+  .detail { border-color: var(--accent); color: var(--accent); text-align: left; }
+  .focus { display: flex; gap: 0.45rem; align-items: center; font: 0.8rem var(--mono); color: var(--muted); cursor: pointer; }
+  .focus input { accent-color: var(--accent); }
+  .fresh { animation: appear 0.45s ease-out both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .fresh { animation: none; } }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; } #diagram { min-height: 320px; } }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <h1>The plan</h1>
+    <nav class="trail" aria-label="Where you are" id="trail"></nav>
+  </header>
+  <div class="stage"><svg id="diagram" viewBox="0 0 1000 560" role="img" aria-labelledby="step-title"></svg></div>
+  <aside class="pane" aria-live="polite">
+    <div id="crumb"></div>
+    <div class="count" id="step-count"></div>
+    <div id="warn"></div>
+    <span class="status" id="step-status"></span>
+    <h2 id="step-title"></h2>
+    <p id="step-text"></p>
+    <div id="step-changes"></div>
+    <div id="step-decision"></div>
+    <div id="step-detail"></div>
+    <label class="focus"><input type="checkbox" id="focus"> Only this step</label>
+    <div class="nav">
+      <button type="button" id="back">← Back</button>
+      <button type="button" id="next" class="next"></button>
+    </div>
+    <div class="hint">← → to step</div>
+  </aside>
+  <nav class="steps" aria-label="Steps"><ol id="steps"></ol></nav>
+</div>
+
+
+<!-- The viewer: it draws docs/plan/plan.json (served next to it), and keeps no plan of its own. -->
+<script type="module">
+  // Served next to plan.json (`python3 -m http.server -d docs/plan`); a file opened directly can't read it.
+  const data = await fetch("plan.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`plan.json: ${r.status}`))))
+    .catch((error) => {
+      document.querySelector(".app").innerHTML =
+        `<p style="grid-column: 1 / -1">The plan could not be read (${error.message}). Serve this folder, e.g. <code>python3 -m http.server -d docs/plan 8000</code>, and open http://localhost:8000.</p>`;
+      throw error;
+    });
+  // The heading names the project: the home view's name.
+  document.title = document.querySelector("h1").textContent = `${data.views[0].name} · the plan`;
+  const svg = document.getElementById("diagram");
+  const NS = "http://www.w3.org/2000/svg";
+  // Each kind's box (what arrows reach), by kind and device.
+  const SIZE = { service: [150, 62], data: [130, 80], external: [160, 56], user: [64, 84], phone: [96, 160], browser: [180, 120] };
+  const size = (n) => SIZE[n.kind === "screen" ? (n.device ?? "browser") : n.kind] ?? SIZE.service;
+  let view = data.views[0], current = 0, shown = -1;
+
+  const el = (name, attrs, parent) => {
+    const e = document.createElementNS(NS, name);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    parent?.appendChild(e);
+    return e;
+  };
+  const text = (parent, x, y, cls, value, anchor = "start") => { el("text", { x, y, class: cls, "text-anchor": anchor }, parent).textContent = value; };
+
+  // What exists at step i, when each part came (its age fades it), and what step i itself involves.
+  function stateAt(i) {
+    const present = new Map(), since = new Map(), arrows = [];
+    view.steps.slice(0, i + 1).forEach((s, k) => {
+      for (const id of s.add ?? []) { present.set(id, k === i ? "new" : "old"); since.set(id, k); }
+      for (const a of s.arrows ?? []) arrows.push({ a, fresh: k === i, since: k });
+    });
+    const s = view.steps[i];
+    for (const id of s.touch ?? []) if (present.get(id)) present.set(id, "touch");
+    const involved = new Set([...(s.add ?? []), ...(s.touch ?? []), ...(s.arrows ?? []).flatMap(([a, b]) => [a, b])]);
+    return { present, since, involved, arrows: arrows.filter(({ a }) => present.has(a[0]) && present.has(a[1])) };
+  }
+  const FADE_AFTER = 3; // steps after which an untouched part fades
+
+  // The shapes, one function per kind; each draws inside its box at (x, y).
+  const draw = {
+    service(g, n, [w, h]) {
+      el("rect", { x: n.x, y: n.y, width: w, height: h, rx: 12, class: "shape" }, g);
+      text(g, n.x + 14, n.y + 27, "title", n.title);
+      if (n.caption) text(g, n.x + 14, n.y + 45, "caption", n.caption);
+    },
+    data(g, n, [w, h]) {
+      const rx = w / 2, ry = 10, x = n.x, y = n.y;
+      el("path", { d: `M${x},${y + ry} A${rx},${ry} 0 0 1 ${x + w},${y + ry} V${y + h - ry} A${rx},${ry} 0 0 1 ${x},${y + h - ry} Z`, class: "shape" }, g);
+      el("path", { d: `M${x},${y + ry} A${rx},${ry} 0 0 0 ${x + w},${y + ry}`, class: "shape", fill: "none" }, g);
+      text(g, x + w / 2, y + h / 2 + 8, "title", n.title, "middle");
+      if (n.caption) text(g, x + w / 2, y + h + 16, "caption", n.caption, "middle");
+    },
+    external(g, n, [w, h]) {
+      el("rect", { x: n.x, y: n.y, width: w, height: h, rx: h / 2, class: "shape" }, g);
+      // A small cloud mark: three circles.
+      for (const [dx, dy, r] of [[22, 30, 7], [31, 25, 9], [41, 30, 7]]) el("circle", { cx: n.x + dx, cy: n.y + dy, r, class: "sketch" }, g);
+      text(g, n.x + 58, n.y + 25, "title", n.title);
+      if (n.caption) text(g, n.x + 58, n.y + 41, "caption", n.caption);
+    },
+    user(g, n, [w]) {
+      const cx = n.x + w / 2;
+      el("circle", { cx, cy: n.y + 16, r: 13, class: "shape" }, g);
+      el("path", { d: `M${cx - 24},${n.y + 62} C${cx - 24},${n.y + 36} ${cx + 24},${n.y + 36} ${cx + 24},${n.y + 62} Z`, class: "shape" }, g);
+      text(g, cx, n.y + 80, "caption", n.title, "middle");
+    },
+    screen(g, n, [w, h]) {
+      const phone = n.device === "phone";
+      el("rect", { x: n.x, y: n.y, width: w, height: h, rx: phone ? 16 : 8, class: "shape" }, g);
+      let y = n.y + (phone ? 14 : 18);
+      if (!phone) for (const k of [0, 1, 2]) el("circle", { cx: n.x + 10 + k * 8, cy: n.y + 9, r: 2.5, class: "sketch" }, g);
+      const ix = n.x + 9, iw = w - 18;
+      // The low-fi sketch: blocks stacked top to bottom.
+      for (const block of n.sketch ?? []) {
+        const s = { bar: 12, space: 10, input: 14, button: 16, card: 34, image: 44, tabs: 12 }[block] ?? 12;
+        if (block === "bar") el("rect", { x: ix, y, width: iw, height: 10, rx: 3, class: "sketch" }, g);
+        if (block === "input") el("rect", { x: ix, y, width: iw, height: 11, rx: 3, class: "shape" }, g);
+        if (block === "button") el("rect", { x: ix + iw * 0.2, y, width: iw * 0.6, height: 12, rx: 6, class: "sketch" }, g);
+        if (block === "card") { el("rect", { x: ix, y, width: iw, height: 30, rx: 4, class: "sketch" }, g); }
+        if (block === "image") { el("rect", { x: ix, y, width: iw, height: 40, rx: 4, class: "sketch" }, g); el("path", { d: `M${ix + 6},${y + 34} l12,-12 l8,8 l10,-14 l12,18`, class: "shape", fill: "none" }, g); }
+        if (block === "tabs") for (const k of [0, 1, 2]) el("circle", { cx: ix + iw * (0.2 + k * 0.3), cy: n.y + h - 12, r: 4, class: "sketch" }, g);
+        y += s + 4;
+      }
+      text(g, n.x + w / 2, n.y + h + 18, "title", n.title, "middle");
+    },
+  };
+
+  function arrow({ a: [from, to, label], fresh, since }, animate, extra = "") {
+    const n1 = view.nodes[from], n2 = view.nodes[to];
+    const [w1, h1] = size(n1), [w2, h2] = size(n2);
+    const c1 = { x: n1.x + w1 / 2, y: n1.y + h1 / 2 }, c2 = { x: n2.x + w2 / 2, y: n2.y + h2 / 2 };
+    const clip = (c, o, w, h) => { const dx = o.x - c.x, dy = o.y - c.y; const s = Math.min(Math.abs((w / 2 + 6) / (dx || 1e-6)), Math.abs((h / 2 + 6) / (dy || 1e-6))); return { x: c.x + dx * s, y: c.y + dy * s }; };
+    const p1 = clip(c1, c2, w1, h1), p2 = clip(c2, c1, w2, h2);
+    const g = el("g", { class: `edge${fresh ? " new" : ""}${fresh && animate ? " fresh" : ""}${extra}` }, svg);
+    el("path", { d: `M${p1.x},${p1.y} L${p2.x},${p2.y}`, "marker-end": `url(#${fresh ? "head-new" : "head"})` }, g);
+    if (label) {
+      const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, w = label.length * 7 + 14;
+      const t = el("g", { class: "tag" }, g);
+      el("rect", { x: mx - w / 2, y: my - 10, width: w, height: 20, rx: 10 }, t);
+      text(t, mx, my + 4, "", label, "middle");
+    }
+  }
+
+  function render(animate) {
+    svg.replaceChildren();
+    const defs = el("defs", {}, svg);
+    for (const [id, color] of [["head", "var(--muted)"], ["head-new", "var(--accent)"]]) {
+      const m = el("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+      el("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+    }
+    for (const g of view.groups ?? []) text(el("g", { class: "group" }, svg), g.x, g.y, "", g.label);
+    const { present, since, involved, arrows } = stateAt(current);
+    const focus = document.getElementById("focus").checked;
+    for (const a of arrows) {
+      const extra = focus && !a.fresh ? " hidden" : !a.fresh && current - a.since >= FADE_AFTER ? " faded" : "";
+      arrow(a, animate, extra);
+    }
+    for (const [id, state] of present) {
+      const n = view.nodes[id];
+      const age = state === "old" && !involved.has(id) && current - since.get(id) >= FADE_AFTER;
+      const extra = focus && !involved.has(id) ? " hidden" : age ? " faded" : "";
+      const g = el("g", { class: `node ${n.kind} ${state}${state === "new" && animate ? " fresh" : ""}${extra}` }, svg);
+      draw[n.kind](g, n, size(n));
+    }
+  }
+
+  function show(i) {
+    current = Math.max(0, Math.min(view.steps.length - 1, i));
+    const s = view.steps[current];
+    render(current === shown + 1);
+    shown = current;
+    const done = view.steps.filter((x) => x.status === "done").length;
+    document.getElementById("step-count").textContent = `${view.name} · step ${current + 1} of ${view.steps.length} · ${done} done`;
+    document.getElementById("step-title").textContent = s.title;
+    document.getElementById("step-text").textContent = s.text;
+    const changes = document.getElementById("step-changes");
+    changes.replaceChildren();
+    if (s.changes?.length) {
+      changes.innerHTML = '<div class="label">What changes</div>';
+      const ul = document.createElement("ul"); ul.className = "changes";
+      for (const c of s.changes) { const li = document.createElement("li"); li.textContent = c; ul.append(li); }
+      changes.append(ul);
+    }
+    const decision = document.getElementById("step-decision");
+    decision.replaceChildren();
+    if (s.decision) {
+      const box = document.createElement("div"); box.className = "decision";
+      box.innerHTML = '<div class="label">Your decision</div>';
+      box.append(document.createTextNode(s.decision));
+      decision.append(box);
+    }
+    const detail = document.getElementById("step-detail");
+    detail.replaceChildren();
+    if (s.opens) {
+      const target = data.views.find((v) => v.key === s.opens);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "detail"; b.textContent = `See in detail: ${target.name} →`;
+      b.addEventListener("click", () => open(target.key, 0));
+      detail.append(b);
+    }
+    document.getElementById("back").disabled = current === 0;
+    const next = document.getElementById("next");
+    next.disabled = current === view.steps.length - 1;
+    next.textContent = next.disabled ? "The end" : `Next: ${view.steps[current + 1].name} →`;
+    document.querySelectorAll("#steps li").forEach((li, k) => {
+      li.className = `${k < current ? "past" : k === current ? "on" : ""} st-${view.steps[k].status ?? "next"}`;
+    });
+    const status = s.status ?? "next";
+    const badge = document.getElementById("step-status");
+    badge.className = `status ${status}`;
+    badge.textContent = { done: "Done", doing: "In progress", next: "Planned" }[status];
+    try { history.replaceState(null, "", `#${view.key}-${current + 1}`); } catch {}
+  }
+
+  // Opens a view; `from` (a view and a step) gives the way back from a detail.
+  const byKey = (k) => data.views.find((v) => v.key === k);
+  // A view's ancestors, from the project down; and the step of the parent that opens it.
+  const chain = (v) => (v.parent ? [...chain(byKey(v.parent)), v] : [v]);
+  const opener = (parent, child) => Math.max(0, parent.steps.findIndex((s) => s.opens === child.key));
+  function open(key, step = 0) {
+    view = byKey(key) ?? data.views[0];
+    const path = chain(view);
+    renderTrail(path);
+    document.getElementById("crumb").replaceChildren();
+    // More than ten steps: likely two levels in one view; the bar keeps only the current step's name.
+    const many = view.steps.length > 10;
+    document.getElementById("warn").innerHTML = many ? `<div class="warn">${view.steps.length} steps: over 10, consider splitting this view.</div>` : "";
+    document.querySelector(".steps").classList.toggle("compact", many);
+    const ol = document.getElementById("steps");
+    ol.replaceChildren();
+    view.steps.forEach((s, k) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<button type="button"><span class="dot"><span>${k + 1}</span></span><span class="name"></span></button>`;
+      li.querySelector(".name").textContent = s.name;
+      li.querySelector("button").title = s.name;
+      li.querySelector("button").addEventListener("click", () => show(k));
+      ol.append(li);
+    });
+    shown = step - 1;
+    show(step);
+  }
+
+  const children = (v) => data.views.filter((c) => c.parent === v.key);
+  const select = (label, options, onPick, cls = "") => {
+    const s = document.createElement("select");
+    s.setAttribute("aria-label", label);
+    if (cls) s.className = cls;
+    for (const [value, text, picked] of options) s.append(new Option(text, value, false, picked));
+    s.addEventListener("change", () => onPick(s.value));
+    return s;
+  };
+  // The trail: home is the project; each level is its name (go there) and ▾ (its siblings);
+  // the last offers its children, a way down without the diagram.
+  function renderTrail(path) {
+    const trail = document.getElementById("trail");
+    trail.replaceChildren();
+    path.forEach((v, k) => {
+      if (k) { const sep = document.createElement("span"); sep.className = "sep"; sep.textContent = "›"; trail.append(sep); }
+      const item = document.createElement("span");
+      item.className = `crumb-item${k === 0 ? " home" : ""}${v === view ? " here" : ""}`;
+      const b = document.createElement("button");
+      b.type = "button";
+      if (k === 0) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>';
+      b.append(v.name);
+      if (v === view) b.setAttribute("aria-current", "location");
+      else b.addEventListener("click", () => open(v.key, opener(v, path[k + 1])));
+      item.append(b);
+      const siblings = k === 0 ? [] : children(path[k - 1]);
+      if (siblings.length > 1)
+        item.append(select(`Other ${v.level}s`, siblings.map((s) => [s.key, s.name, s.key === v.key]), (key) => open(key)));
+      trail.append(item);
+    });
+    const kids = children(view);
+    if (kids.length) {
+      const sep = document.createElement("span"); sep.className = "sep"; sep.textContent = "›"; trail.append(sep);
+      const item = document.createElement("span"); item.className = "crumb-item down";
+      item.append(select(`Open a ${kids[0].level}`, [["", `choose ${kids[0].level}…`, true], ...kids.map((c) => [c.key, c.name, false])], (key) => key && open(key)));
+      trail.append(item);
+    }
+  }
+  document.getElementById("focus").addEventListener("change", () => render(false));
+  document.getElementById("back").addEventListener("click", () => show(current - 1));
+  document.getElementById("next").addEventListener("click", () => show(current + 1));
+  addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(current + 1);
+    if (e.key === "ArrowLeft") show(current - 1);
+  });
+  const start = /^#([a-z]+)-(\d+)$/.exec(location.hash);
+  open(start ? start[1] : data.views[0].key, start ? Number(start[2]) - 1 : 0);
+</script>
+</body>
+</html>

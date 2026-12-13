@@ -2,7 +2,7 @@
 """SessionStart: puts the current state in front of Claude (stdout is added to the context).
 
 The 'Last session' block of docs/STATE.md, the current branch, and the current slice of docs/PLAN.md
-(the first 'next' entry; otherwise the waiting slices and what blocks them).
+(the 'next' entry; otherwise the waiting and paused slices, and why).
 """
 import os
 import re
@@ -58,10 +58,19 @@ def status(block):
 
 current = next((b for b in blocks if status(b).startswith("next")), None)
 if current:
-    print("\n## Current slice\n" + current.strip())
+    short, keep = [], True  # the heading, then Status, Goal and Depends on, each with its own lines
+    for line in current.strip().splitlines():
+        if line.startswith("- **"):
+            keep = bool(re.match(r"- \*\*(Status|Goal|Depends on):\*\*", line))
+        if keep:
+            short.append(line)
+    print("\n## Current slice\n" + "\n".join(short))
+    print("The full entry is in docs/PLAN.md: read it before working (SESSION §1.2).")
 else:
-    waiting = [f"- {b.splitlines()[0][4:]} — {status(b)}" for b in blocks if status(b).startswith("waiting")]
-    print("\n## Current slice\nNone is marked next. Waiting slices (and what blocks them):")
-    print("\n".join(waiting[:6]) or "- (none)")
-    print("A waiting slice may start only when every item in its list is done (slices, on the owning repo's")
-    print("main) or accepted (decisions); check them (SESSION §1.5) and otherwise ask the owner.")
+    blocked = [f"- {b.splitlines()[0][4:]} — {status(b)}" for b in blocks
+               if status(b).startswith(("waiting", "paused"))]
+    print("\n## Current slice\nNone is marked next. Waiting and paused slices (and why):")
+    print("\n".join(blocked[:6]) or "- (none)")
+    print("A waiting slice may start only when every item in its list is done (slices, in the owning repo's")
+    print("docs/HISTORY.md) or accepted (decisions); check them (SESSION §1.5). One waiting for the owner,")
+    print("or paused, waits for the owner's word.")

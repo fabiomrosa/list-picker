@@ -1,0 +1,22 @@
+{
+ "views": [
+  {
+   "key": "project",
+   "name": "list-picker",
+   "level": "project",
+   "nodes": {
+    "foundations": {"kind": "service", "x": 60, "y": 50, "title": "foundations", "caption": "skeleton · CI"}
+   },
+   "steps": [
+    {
+     "name": "Foundations",
+     "title": "A skeleton that runs, checked",
+     "text": "M0: each repository's runnable skeleton, its gate and CI. Replace this plan with the project's milestones when the roadmap is drafted, before the first slice.",
+     "add": ["foundations"],
+     "changes": ["the gate passes locally and in CI"],
+     "status": "next"
+    }
+   ]
+  }
+ ]
+}

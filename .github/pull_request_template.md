@@ -15,7 +15,8 @@
 - **Live:** <!-- what was exercised, and how -->
 
 ## Review
-<!-- list-picker-code-review findings and how they were fixed, or "No findings". -->
+<!-- Who reviewed (a fresh subagent or a new session), then the list-picker-code-review findings and
+     how they were fixed, or "No findings". -->
 
 ## Deviations and proposals
 <!-- Anything that differs from the entry; design gaps filled; decisions proposed. "None" if none. -->

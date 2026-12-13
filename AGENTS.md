@@ -13,14 +13,19 @@ Follow YAGNI and KISS strictly, in code and in communication.
 - **TDD:** write the test first and watch it fail, then write the least code that passes (`tdd` skill).
 - **Communication:** short, direct answers. No options that won't be followed, no explanations nobody
   asked for.
+- **Replies:** every reply longer than a few lines opens with a summary of at most six lines, in
+  bullets: what was done or found, the result, and what needs the owner, marked "Your decision" (in
+  the owner's language: "Decisão sua" in Portuguese). Then a separator, then the details. The owner
+  reads the summary to choose what to read in full, so a decision never hides in the middle of a
+  long reply. Short replies need none; documents follow their own form.
 - **Language:** code, identifiers, comments and docs in English, with the terms of the ubiquitous
   language (`docs/shared/PRODUCT.md`). The library's only user-facing text is its live
   announcements (DEC-16: English defaults the `messages` option replaces); the demo's copy is
   English. Conversations with the owner may be in Portuguese.
 - **Design:** low coupling, high cohesion; the layering of `docs/CONVENTIONS.md` §1.
 - **Docs:** every document lives in `docs/`; update what is there before creating something new.
-- **Small pull requests:** at most 15 files and 400 lines (SESSION §0). Split the slice before coding
-  if it won't fit.
+- **Small pull requests:** at most 15 files and 400 lines, planned at about two-thirds (SESSION §0).
+  Split the slice before coding if it won't fit.
 
 ## Read before working
 1. `docs/STATE.md` (what exists, the last handoff) and `docs/PLAN.md` (the current slice; work only
@@ -45,6 +50,11 @@ Follow YAGNI and KISS strictly, in code and in communication.
    `tdd`, `diagnosing-bugs`, `retro`, `grilling` and `writing-for-agents` are shared and live in
    `list-picker/.agents/skills/`. A new or renamed skill updates this table in the same pull request.
 
+The previous implementation (`../../labs/list-picker`) is a **reference only**: look there
+for a bug already solved or a decision already taken before re-deciding it; never edit it, and never
+copy its code without the test-first loop of the current slice.
+The rewrite follows `docs/shared/REWRITE.md`.
+
 ## Non-negotiable
 - TypeScript strict, ES modules, no runtime dependencies in `core` or the engine.
 - `core` never touches the DOM or a framework; the engine never imports a framework (DEC-09).
@@ -64,8 +74,8 @@ Follow YAGNI and KISS strictly, in code and in communication.
 ## Commands
 - **Gate:** `npm run verify`: one command that runs everything CI runs here (format, lint, types, tests
   with the coverage floor, build, the packed packages against their READMEs, browser tests). CI runs
-  it, plus the title, review-section, size, frozen-files and secret
-  (gitleaks) checks.
+  it, plus one `checks` job: the title, size, frozen-files, review-section, changelog, docs, plan and
+  secret (gitleaks) checks.
 - **Pull requests:** push the slice branch, open the pull request with `gh`, and squash-merge it
   yourself once every check is green (SESSION §4). Nothing reaches `main` any other way (DEC-04).
 - **Install:** `npm ci`. **Test:** `npm test`. **Format and fix lint:** `npm run format`.

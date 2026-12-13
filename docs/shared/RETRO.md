@@ -1,0 +1,18 @@
+# Retro backlog
+
+The retro proposals the owner accepted that have not landed yet (SESSION §3.6, §7). A proposal
+starts in a pull request's Retro section (the `retro` skill). The moment the owner accepts it, in
+any repository, before or after the merge, it gets a line here; the pull request that applies it
+removes the line. Declined proposals never get one; `git log` keeps the ones done.
+
+- **Status:** `accepted (YYYY-MM-DD)`; `deferred (M<n>: why)` when the owner moves it to a
+  milestone, flipped back to `accepted` when that milestone starts; `upstream (keel)` when it
+  changes a file the project takes from keel (SESSION, a shared skill, a hook, a check): it is
+  applied in keel, and the line leaves when the project updates from keel.
+- **From:** the pull request that proposed it, `<repo>#<n>`.
+- **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
+
+Next id: R-01
+
+| Id | Proposal | File | Status | From |
+|---|---|---|---|---|
