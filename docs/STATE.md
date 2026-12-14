@@ -219,8 +219,8 @@ unpublished until L6.8).
 None.
 
 ## Last session
-- **2026-12-14, L6.2:** the packages cite the renumbered decisions (DEC-30: the old DEC-06 to
-  DEC-18 are DEC-31 to DEC-43): the comments and JSDoc of `core`, `vanilla` and `react`, their
+- **2026-12-14, L6.2:** the packages cite the renumbered decisions (DEC-30's map: the old number
+  plus 25): the comments and JSDoc of `core`, `vanilla` and `react`, their
   tests, and this file. Comments only; the code is unchanged. Next: L6.3 (the browser tests and the
   playground).
 - **2026-12-13, L6.1:** list-picker on keel (keel's rewrite playbook, "the code stays"): keel's
