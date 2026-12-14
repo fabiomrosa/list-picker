@@ -1,9 +1,9 @@
 # 0001 · Linked lists against arrays for the board model
 
-- **Status:** Accepted (2026-11-22). It records a measurement; DEC-06 stands.
+- **Status:** Accepted (2026-11-22). It records a measurement; DEC-31 stands.
 
 ## Context
-DEC-06 chose doubly linked lists with an id index for the Board, on the theory that a move is then a
+DEC-31 chose doubly linked lists with an id index for the Board, on the theory that a move is then a
 few pointer changes instead of index arithmetic and array shifting. PRODUCT asks that performance
 claims be measured. L1.11 measures the model only; DOM and layout cost belong to M3.
 
@@ -36,7 +36,7 @@ slower at 20 × 500. Small differences here depend on the method: read the 10 ×
 equal".
 
 ## Decision
-Keep the linked-list model (DEC-06). From 10 to 500 cards per list (50× longer), a linked-list
+Keep the linked-list model (DEC-31). From 10 to 500 cards per list (50× longer), a linked-list
 move gets about 1.8× slower (likely memory and cache effects; the work itself is O(1)), while an
 array move gets about 12× slower (`findIndex` and `splice` are O(n)). About equal on small lists,
 roughly 3× faster at 100 cards per list and 8× at 500.
@@ -45,7 +45,7 @@ roughly 3× faster at 100 cards per list and 8× at 500.
 - The theory holds for the model, but the absolute numbers are tiny: even the slowest case is
   1.5 µs per move, and a drag makes one move per drop. For a UI the cost that matters is layout and
   rendering (M2, M3), not the model; the linked list's other gains are the API (neighbours, which
-  map onto DEC-11's events) and the invariants it makes explicit.
+  map onto DEC-36's events) and the invariants it makes explicit.
 - The gap matters for long lists and bulk work (replaying many moves from a server, scripted
   reorders).
 - Not measured: memory per card, `snapshot()` (O(n) after each change; M3 measures it in real

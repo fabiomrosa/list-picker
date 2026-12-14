@@ -2,7 +2,7 @@
 
 A layered library in one npm workspace: a pure model at the bottom, a DOM drag engine on top of it,
 and thin adapters on top of both. Behaviour is written and tested once, in the lower layers;
-adapters only bind it to a UI layer (DEC-09, DEC-12).
+adapters only bind it to a UI layer (DEC-34, DEC-37).
 
 ## Stack
 Exact versions are pinned in the root `package.json`.
@@ -23,11 +23,11 @@ Exact versions are pinned in the root `package.json`.
 | Package | Owns | May depend on |
 |---|---|---|
 | `packages/core` | The doubly linked list and its Index, the Board, Move, the event emitter, the Snapshot. No DOM. | nothing |
-| `packages/vanilla` | The drag engine over the user's markup (`createDrag`, M2: pointer handling, Clone, Placeholder, hit-testing, auto-scroll; DEC-13) and the vanilla mount (`mount`, M3: containers, the user's Renderers, updates by id; DEC-14) | `core` |
+| `packages/vanilla` | The drag engine over the user's markup (`createDrag`, M2: pointer handling, Clone, Placeholder, hit-testing, auto-scroll; DEC-38) and the vanilla mount (`mount`, M3: containers, the user's Renderers, updates by id; DEC-39) | `core` |
 | `playground/` (L1.1) | A local page that draws the model and exercises it by hand; not a package, never published | `core` (source) |
 | `site/` (L4.12) | The site: home, a page per package rendered from its README at build time, a page per demo (Board and Player, in vanilla and React; L5.6–L5.12), the playground built from `playground/` into `demo/`; deployed to GitHub Pages by `.github/workflows/pages.yml` | the READMEs, `playground/` |
-| `packages/react` (M5) | Hooks over `core` and the engine (DEC-18): `useBoard` (the Snapshot as React state), `useListPicker` (L5.4) | `core`, `vanilla`'s engine; `react` as a peer |
-| `packages/angular` (M6) | Directive and components over `core` and the engine | `core`, `vanilla`'s engine |
+| `packages/react` (M5) | Hooks over `core` and the engine (DEC-43): `useBoard` (the Snapshot as React state), `useListPicker` (L5.4) | `core`, `vanilla`'s engine; `react` as a peer |
+| `packages/angular` (M8) | Directive and components over `core` and the engine | `core`, `vanilla`'s engine |
 
 Each package is created by the first slice that needs it. If the engine must be shared by the
 framework adapters without the vanilla mount, it splits into its own package then, not before.
@@ -45,7 +45,7 @@ framework adapters without the vanilla mount, it splits into its own package the
 - `snapshot()`: an immutable array view, in order, for renderers that need arrays.
 
 ## Request flow
-The flow of one drag (DEC-08):
+The flow of one drag (DEC-33):
 1. `pointerdown` on a card: remember the card and the pointer; nothing visible yet.
 2. Past the threshold: read the card's rect once, create the Clone (fixed position, moved by
    the `translate` property), put a Placeholder of the same size where the card was, and hide the card.
@@ -71,7 +71,7 @@ The user's data never goes through `innerHTML`; Renderers return elements. No ne
 None. GitHub for the code and CI; npm for publishing (from M4).
 
 ## Design references
-None: the library is headless (DEC-07). The demo's look lives in the demo only.
+None: the library is headless (DEC-32). The demo's look lives in the demo only.
 
 ## Lessons from list-picker-js (2017)
 The old library (`../list-picker-js`) was a two-way transfer list (options and picks), not a board.
@@ -85,7 +85,7 @@ What it got right and returns here:
 
 What it got wrong and this design avoids:
 - Every card positioned absolutely, with `top` and the list height recomputed in JavaScript after
-  each change, and `setTimeout(…, 1)` to wait for the DOM: here the flow does the layout (DEC-08).
+  each change, and `setTimeout(…, 1)` to wait for the DOM: here the flow does the layout (DEC-33).
 - `getBoundingClientRect` and `offset*` read on every `mousemove`: forced layout each event.
 - `mousemove`/`mouseup` added to `window` once per List and never removed: the handler ran N times
   per event, and re-creating the picker leaked every old instance. Here listeners exist only during

@@ -15,8 +15,8 @@ prerequisites and the open decisions; each repository's `docs/PLAN.md` keeps its
 - **Check it:** `scripts/check-plan.py docs/plan/plan.json` (CI runs it): parts a step names that
   its view lacks, arrows to parts not drawn yet, links between views, unknown levels, kinds or
   statuses, overlapping boxes; a warning over 10 steps.
-- **The owner's page:** a private page that mirrors this folder; the agent adds its link here when
-  it first publishes it (SESSION §4, "Levels").
+- **The owner's page:** a private page that mirrors this folder,
+  https://claude.ai/artifact/NoGrw8H161KwYTkFbskMMj (SESSION §4, "Levels").
 - **Don't edit `index.html`:** it comes from keel and is replaced when the project updates from it.
 
 ## The format

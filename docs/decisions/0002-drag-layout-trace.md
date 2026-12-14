@@ -3,7 +3,7 @@
 - **Status:** Accepted (2026-11-23). It records a measurement; the engine is unchanged.
 
 ## Context
-AGENTS forbids a layout read after a write in the same `pointermove` frame, and DEC-08 keeps the
+AGENTS forbids a layout read after a write in the same `pointermove` frame, and DEC-33 keeps the
 Clone on `transform` inside `requestAnimationFrame`. Decision 0001 found the model's cost tiny next
 to layout, so the claim that a drag forces no layout is the one that matters, and PRODUCT asks for
 it to be measured.
@@ -60,7 +60,7 @@ forced layout per frame while it runs, by design of the frame order above.
 ## Consequences
 - The claim holds and is now measured: no forced layout per pointer move.
 - One forced layout per auto-scroll frame remains; avoiding it would need scroll anchoring turned
-  off on the user's containers during a drag (an inline style DEC-07 avoids), not worth it unless a
+  off on the user's containers during a drag (an inline style DEC-32 avoids), not worth it unless a
   trace of a heavy board shows the cost.
 - Repeat it with `npm run trace` after changing the engine's frame loop; it is not part of the gate
   (a trace is slow and its counts depend on the browser).

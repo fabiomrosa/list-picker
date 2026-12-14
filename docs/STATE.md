@@ -161,7 +161,7 @@ title, review-section, size, frozen-files and secret checks.
   hooks, the keys and the announcements), the MIT `LICENSE`, and `description`, `license`,
   `repository`, `keywords`, `sideEffects: false`; `npm pack --dry-run` lists only `dist`, the
   README, the license and `package.json`. Core `1.0.0`, vanilla `1.0.1` on npm (published 2026-11-25,
-  tag `v1.0.1`) and `1.1.0` in the repository (unpublished until L5.8), public (`publishConfig.access`),
+  tag `v1.0.1`) and `1.1.0` in the repository (unpublished until L6.8), public (`publishConfig.access`),
   vanilla depending on core `^1.0.0`; `prepublishOnly` builds. **Published on npm** (2026-11-24,
   L4.26): `@list-picker/core@1.0.0` and `@list-picker/vanilla@1.0.0`, by the owner from their
   account (the `list-picker` org, 2FA: `npm publish --otp=<code>`), core first, from `main`; the
@@ -213,7 +213,7 @@ title, review-section, size, frozen-files and secret checks.
 
 ## Public API
 The packages' `src/index.ts`: core 1.0.0, vanilla 1.1.0 and react 1.0.0 (the last two
-unpublished, L5.8).
+unpublished until L6.8).
 
 ## Known issues
 None.
