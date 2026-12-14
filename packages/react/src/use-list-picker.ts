@@ -2,10 +2,10 @@ import type { Board } from "@list-picker/core";
 import { createDrag, type DragOptions, type Messages } from "@list-picker/vanilla";
 import { useEffect, useRef, useState } from "react";
 
-/** The engine's options (DEC-16, DEC-17); React draws every move, so `moveElements` is not one. */
+/** The engine's options (DEC-41, DEC-42); React draws every move, so `moveElements` is not one. */
 export type ListPickerOptions = Omit<DragOptions, "moveElements">;
 
-/** What the user's components spread on their own elements (DEC-07, DEC-13). */
+/** What the user's components spread on their own elements (DEC-32, DEC-38). */
 export interface ListPicker {
   /** On the element that holds the lists. */
   ref(element: HTMLElement | null): void;
@@ -41,7 +41,7 @@ function latestMessages(current: () => ListPickerOptions): Partial<Messages> {
 }
 
 /**
- * Pointer and keyboard moving for a board React draws (DEC-18): the engine starts when the element
+ * Pointer and keyboard moving for a board React draws (DEC-43): the engine starts when the element
  * given `ref` mounts, with `moveElements: false` (a move changes only the Board, and `useBoard`
  * draws it), and stops when that element unmounts or changes. Its options are the latest render's;
  * giving or removing `onActivate` or `canMove` restarts it, which ends a drag in progress: keep them

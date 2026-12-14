@@ -12,7 +12,7 @@ export interface Announcement {
   readonly count: number;
 }
 
-/** The text announced for each event (DEC-16); the `messages` option replaces any of them. */
+/** The text announced for each event (DEC-41); the `messages` option replaces any of them. */
 export interface Messages {
   pickUp(item: Announcement): string;
   move(item: Announcement): string;

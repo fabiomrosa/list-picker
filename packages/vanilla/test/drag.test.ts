@@ -7,7 +7,7 @@ import { createDrag } from "../src/index.ts";
 
 type Entity = { id: string };
 
-/** Two lists in the markup the engine expects (DEC-13), and the Board behind them. */
+/** Two lists in the markup the engine expects (DEC-38), and the Board behind them. */
 function setup() {
   document.body.innerHTML = `
     <div id="root">
@@ -789,7 +789,7 @@ describe("createDrag: lists", () => {
   });
 });
 
-describe("createDrag with moveElements: false (DEC-18: a renderer draws the move)", () => {
+describe("createDrag with moveElements: false (DEC-43: a renderer draws the move)", () => {
   let ctx: ReturnType<typeof setup>;
   let drag: ReturnType<typeof createDrag>;
   let under: Element | null;

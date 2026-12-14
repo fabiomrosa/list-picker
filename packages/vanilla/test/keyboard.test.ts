@@ -7,7 +7,7 @@ import { createDrag } from "../src/index.ts";
 
 type Entity = { id: string };
 
-/** Three lists in the engine's markup (DEC-13), focusable cards, and the Board behind them. */
+/** Three lists in the engine's markup (DEC-38), focusable cards, and the Board behind them. */
 function setup() {
   document.body.innerHTML = `
     <div id="root">
@@ -76,7 +76,7 @@ describe("createDrag: moving a card with the keyboard", () => {
     expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(false);
     press("a", "ArrowUp");
     expect(ctx.moves).toHaveLength(2);
-    // Enter neither picks up nor drops (it activates, DEC-15); nothing moves past the top.
+    // Enter neither picks up nor drops (it activates, DEC-40); nothing moves past the top.
     press("a", "Enter", "ArrowUp");
     expect(ctx.moves).toHaveLength(2);
     press("a", " ", "ArrowUp", "ArrowUp", "Enter", "ArrowUp", " ");
@@ -219,7 +219,7 @@ describe("createDrag: moving a list with the keyboard", () => {
 });
 
 describe.each(["sync", "microtask"] as const)(
-  "createDrag with moveElements: false, keyboard, a renderer redrawing in %s (DEC-18)",
+  "createDrag with moveElements: false, keyboard, a renderer redrawing in %s (DEC-43)",
   (when) => {
     let ctx: ReturnType<typeof setup>;
     let drag: ReturnType<typeof createDrag>;

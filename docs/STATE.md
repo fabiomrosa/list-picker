@@ -22,7 +22,7 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
   across the Lists; bad input throws and changes nothing. A property test runs random sequences of
   every Board operation from a populated Board against a nested-array model.
 - Board events: `on("move" | "change", listener)` returns an unsubscribe function. `move` carries
-  `{ kind, id, fromListId, toListId, prevId, nextId }` (DEC-11); `change` follows every change.
+  `{ kind, id, fromListId, toListId, prevId, nextId }` (DEC-36); `change` follows every change.
   Nothing is emitted for a no-op or a throw; a throwing listener does not undo the change, and the
   other listeners still run (the first error is rethrown).
 - `Board.snapshot()`: a frozen `{ lists: [{ list, cards }] }` in Board order holding the user's own
@@ -49,22 +49,22 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
   visible card whose vertical
   middle is below the pointer, or to the end; gaps between cards follow the same rule, and the DOM
   is written only when its place changes.
-  Keyboard (DEC-15, a `keydown` listener on `root`): Space on a focused card picks it up
+  Keyboard (DEC-40, a `keydown` listener on `root`): Space on a focused card picks it up
   (`data-lp-grabbed`); ↑ ↓ ← → move it (to the same position or the end of the neighbouring list),
   each a `board.moveCard`, the element following with the focus; Space drops, Esc puts it
   back, the focus leaving drops. A list moves the same way by its focused handle, with ← → only
   (`board.moveList`). It never runs with a pointer drag.
-  Activation (DEC-17): `options.onActivate({ kind, id })` (type `Activation`) runs on a click on a
+  Activation (DEC-42): `options.onActivate({ kind, id })` (type `Activation`) runs on a click on a
   card or a list's handle (not on a control inside it) that started no drag, and on Enter on a
   focused one when nothing is picked up and no press is pending. A capture-phase `click` listener
   on `root` swallows a click after a drag, until the next press (a capture-phase `pointerdown`
   clears it); Chrome and WebKit fire no such click.
-  Rules (DEC-17): `options.canMove({ kind, id, toListId, beforeId })` (type `ProposedMove`;
+  Rules (DEC-42): `options.canMove({ kind, id, toListId, beforeId })` (type `ProposedMove`;
   `toListId` `null` for a list) is asked each frame before the Placeholder goes to a place, again
   at the drop with the ids it applies (refused: the drop cancels), and before each keyboard step;
   where the item was picked up is always allowed while shown. The keyboard skips to the next allowed place in
   that direction (within a container, or the next list across), or does nothing.
-  `createDrag`'s `options.moveElements: false` (DEC-18, vanilla 1.1.0) is for a renderer that draws
+  `createDrag`'s `options.moveElements: false` (DEC-43, vanilla 1.1.0) is for a renderer that draws
   from the Snapshot: a pointer drop only changes the Board and shows the element again where it was;
   a Board change that removes the dragged item or the Placeholder's list cancels the drag. With it,
   a keyboard step and Esc change only the Board too; the pick-up is kept by id: a `MutationObserver`
@@ -72,7 +72,7 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
   `data-lp-grabbed` and the focus back on it, and a `focusout` is decided after a `setTimeout(0)`
   (a redraw's blur is not the focus leaving). `playground/redraw.html` (browser tests only, not
   built) redraws from the Snapshot in the change listener or in a microtask.
-  Announcements (DEC-16, `src/announce.ts`): a visually hidden `[data-lp-live]`
+  Announcements (DEC-41, `src/announce.ts`): a visually hidden `[data-lp-live]`
   `aria-live="assertive"` region in the document's body, not in `root` (removed by `destroy()`) says pick up, drop and cancel
   of a pointer drag, and also each keyboard step: "Picked up Design the model. To do, position 1
   of 2." The label is the item's `aria-label`, else its text (which runs block contents together:
@@ -219,6 +219,10 @@ unpublished until L6.8).
 None.
 
 ## Last session
+- **2026-12-14, L6.2:** the packages cite the renumbered decisions (DEC-30: the old DEC-06 to
+  DEC-18 are DEC-31 to DEC-43): the comments and JSDoc of `core`, `vanilla` and `react`, their
+  tests, and this file. Comments only; the code is unchanged. Next: L6.3 (the browser tests and the
+  playground).
 - **2026-12-13, L6.1:** list-picker on keel (keel's rewrite playbook, "the code stays"): keel's
   hooks, scripts, CI (`checks`, the gate as it was), shared skills, SESSION, RETRO, RUNS, REWRITE,
   HISTORY and the plan viewer, over the tree; `packages/`, `e2e/`, `bench/`, the Vite site and its
@@ -236,10 +240,3 @@ None.
   imports written for a reader in #136).
   `e2e/code.e2e.ts` compares each file shown with the repository's. Next: the M5 close, after the
   owner's publish (L5.8).
-- **2026-11-25, L5.14:** the React Board saves too. The saving logic is shared, `site/saving.ts`:
-  the starting board, one pretend server for both demos (one storage key: a move in one shows in
-  the other) and `keepSaved(board)` (`open`, `reset`, `onNotSaved`; each move saved, the server's
-  order taken back after a failure once no save is in flight). `board.ts` and `react-demo.tsx`
-  keep only their drawing and panel; the React panel is state (`onRequest` and `onNotSaved` return
-  their unsubscribe). React's README points to vanilla's "Saving the order". `e2e/saving.e2e.ts`
-  runs on both pages. Next: L5.15 (the demos' code).

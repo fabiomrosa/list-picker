@@ -29,19 +29,19 @@ export interface DragOptions {
   readonly messages?: Partial<Messages>;
   /**
    * Called on a click on a card or a list's handle that started no drag, and on Enter on a
-   * focused one (DEC-17), to open the app's own view of it; not on its controls.
+   * focused one (DEC-42), to open the app's own view of it; not on its controls.
    */
   readonly onActivate?: (item: Activation) => void;
   /**
-   * Whether an item may go to a place (DEC-17), asked in each frame of a pointer drag before the
+   * Whether an item may go to a place (DEC-42), asked in each frame of a pointer drag before the
    * Placeholder goes there, again at the drop (a refused drop cancels), and before a keyboard
    * step: a refused place is never shown or applied. Where the item was picked up is always
    * allowed while it is shown. Synchronous and cheap.
    */
   readonly canMove?: (move: ProposedMove) => boolean;
   /**
-   * Whether a drop moves the dragged element itself (DEC-13; the default, `true`). `false` is for a
-   * renderer that draws from the Snapshot (React; DEC-18): a pointer drop or a keyboard step then
+   * Whether a drop moves the dragged element itself (DEC-38; the default, `true`). `false` is for a
+   * renderer that draws from the Snapshot (React; DEC-43): a pointer drop or a keyboard step then
    * only changes the Board and the element stays where it was, for the renderer to move (a keyboard
    * pick-up and the focus follow the item's id to its new element); and a Board change that
    * removes the dragged item, or the list its Placeholder is in, cancels the drag.
@@ -109,10 +109,10 @@ interface Active {
 }
 
 /**
- * Makes the cards and lists under `root` draggable (DEC-08, DEC-10, DEC-13), in the user's own
+ * Makes the cards and lists under `root` draggable (DEC-33, DEC-35, DEC-38), in the user's own
  * markup: cards are `[data-lp-card]` elements inside `[data-lp-cards]` list containers; lists are
  * `[data-lp-list]` elements, dragged by a `[data-lp-list-handle]` inside them. Pick up, drop
- * and cancel (and each keyboard step) are announced in a live region (DEC-16), in English unless
+ * and cancel (and each keyboard step) are announced in a live region (DEC-41), in English unless
  * `options.messages` replaces a message. A click (that started no drag) or Enter on an item calls
  * `options.onActivate`; the click that ends a drag reaches neither the item nor the page.
  */
@@ -374,7 +374,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   }
 
   /**
-   * Applies the drop to the Board (DEC-13): the item goes before the Placeholder's next item, or
+   * Applies the drop to the Board (DEC-38): the item goes before the Placeholder's next item, or
    * to the end (`moveCard` into the Placeholder's list, or `moveList`), then takes the
    * Placeholder's place in the DOM. If the Board rejects the move, the item stays where it was;
    * either way an error is rethrown.

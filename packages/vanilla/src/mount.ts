@@ -6,7 +6,7 @@ export interface Mount {
   destroy(): void;
 }
 
-/** The user's Renderers (DEC-07): each returns the element of one list's header or one card. */
+/** The user's Renderers (DEC-32): each returns the element of one list's header or one card. */
 export interface Renderers<L, C> {
   renderList(list: L): HTMLElement;
   renderCard(card: C): HTMLElement;
@@ -67,7 +67,7 @@ function arrange(parent: HTMLElement, items: readonly HTMLElement[], attribute: 
 
 /**
  * Draws `board` into `root` from the user's Renderers, in the markup the drag engine reads
- * (DEC-13, DEC-14): per list a `[data-lp-list]` holding its header (`[data-lp-list-handle]`) and a
+ * (DEC-38, DEC-39): per list a `[data-lp-list]` holding its header (`[data-lp-list-handle]`) and a
  * `[data-lp-cards]` container of its cards (`[data-lp-card]`). Then it follows the Board by id: on
  * each change a Renderer runs only for a new list or card, or one whose value is another object
  * than the one it drew, so its error throws from the Board operation and writes nothing; the DOM
@@ -142,7 +142,7 @@ export function mount<L extends { id: string }, C extends { id: string }>(
         const element = cards.get(card.id) as HTMLElement;
         if (!element.hasAttribute("data-lp-card")) {
           element.setAttribute("data-lp-card", card.id);
-          // Focusable, for moving with the keyboard (DEC-15).
+          // Focusable, for moving with the keyboard (DEC-40).
           if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
         }
       }

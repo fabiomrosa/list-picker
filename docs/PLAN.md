@@ -8,24 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.2 · The packages cite the renumbered decisions
-- **Status:** next
-- **Goal:** a comment in `packages/` that cites a product decision names its number on keel.
-- **Depends on:** DEC-30.
-- **In scope:** each `DEC-06` to `DEC-18` in `packages/*/src`, `packages/*/test` and STATE becomes
-  `DEC-31` to `DEC-43` (DEC-30's map: the old number plus 25).
-- **Out of scope:** the browser tests and the playground (L6.3); any change to the code itself.
-- **Public API:** none (the JSDoc of `drag.ts` and the hooks cites the new numbers).
-- **Acceptance criteria:**
-  1. `git grep -E 'DEC-(0[6-9]|1[0-8])([^0-9]|$)' -- packages docs/STATE.md` finds nothing.
-  2. `npm run verify` passes, the build's `.d.ts` changed only in comments.
-- **Files:** 13: `core/src/board.ts`, `core/src/linked-list.ts`, `react/src/use-board.ts`,
-  `react/src/use-list-picker.ts`, `vanilla/src/announce.ts`, `drag.ts`, `keyboard.ts`,
-  `mount.ts`, `vanilla/test/drag.test.ts`, `keyboard.test.ts`; PLAN, HISTORY, STATE. About 50 lines.
-- **References:** DEC-30, REWRITE §2.
-
 ### L6.3 · The browser tests and the playground cite them too
-- **Status:** waiting (L6.2)
+- **Status:** next
 - **Goal:** no file in the repository cites a product decision by its old number.
 - **Depends on:** L6.2.
 - **In scope:** the same map in `e2e/` and `playground/`.

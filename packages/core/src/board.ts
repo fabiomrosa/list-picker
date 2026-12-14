@@ -3,7 +3,7 @@ import { LinkedList } from "./linked-list.ts";
 
 type Entity = { id: string };
 
-/** What a changing move did, in neighbours rather than indexes (DEC-11). */
+/** What a changing move did, in neighbours rather than indexes (DEC-36). */
 export interface MoveEvent {
   readonly kind: "card" | "list";
   readonly id: string;
@@ -35,7 +35,7 @@ interface ListEntry<L, C extends Entity> {
 }
 
 /**
- * Ordered Lists of ordered Cards (DEC-06): a linked list of Lists, each holding a linked list of
+ * Ordered Lists of ordered Cards (DEC-31): a linked list of Lists, each holding a linked list of
  * Cards, plus a card-to-list index so any card and its List are found in O(1).
  */
 export class Board<L extends Entity, C extends Entity> {
