@@ -219,6 +219,10 @@ unpublished until L6.8).
 None.
 
 ## Last session
+- **2026-12-14, L6.4:** AGENTS checked against a scaffold of keel's lib in an empty folder: its
+  sections were already keel's, in keel's order, since L6.1. The one rule keel words wider is taken:
+  `destroy()` removes every observer and animation frame too, not only the listeners (the engine's
+  `MutationObserver` and its `requestAnimationFrame` already are). Next: L6.5 (CONVENTIONS).
 - **2026-12-14, L6.3:** the browser tests and the playground cite the renumbered decisions too
   (DEC-30's map): an old number is left only in that map (DECISIONS, the plan) and in OWNER_PLAN,
   the record of the start. Comments only. Next: L6.4 (AGENTS in keel's sections).
@@ -226,10 +230,3 @@ None.
   plus 25): the comments and JSDoc of `core`, `vanilla` and `react`, their
   tests, and this file. Comments only; the code is unchanged. Next: L6.3 (the browser tests and the
   playground).
-- **2026-12-13, L6.1:** list-picker on keel (keel's rewrite playbook, "the code stays"): keel's
-  hooks, scripts, CI (`checks`, the gate as it was), shared skills, SESSION, RETRO, RUNS, REWRITE,
-  HISTORY and the plan viewer, over the tree; `packages/`, `e2e/`, `bench/`, the Vite site and its
-  Pages workflow untouched; keel's `check-changelog.py` and `check-pack.ts` left out (no package
-  has a CHANGELOG yet; `check-packed.ts` stays). PLAN keeps only L5.8 (paused) and Later; the 64 done slices are lines
-  of HISTORY; the full old text is in `../../labs/list-picker`, read-only. Next: the redo's plan
-  (the survey, DEC-30, the decisions renumbered; the milestone named there, beside ROADMAP's M6).

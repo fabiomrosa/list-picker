@@ -8,24 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.4 · AGENTS in keel's sections
-- **Status:** next
-- **Goal:** an agent who knows keel finds list-picker's rules where keel puts them.
-- **Depends on:** L6.3.
-- **In scope:** a scaffold of keel's lib (`--type lib`) into an empty folder is the shape; AGENTS
-  takes its sections in its order, with list-picker's own text in them (the principles, the
-  non-negotiables, the commands, the skills table); keel's lines the project lacks are added.
-- **Out of scope:** the other docs (L6.5 to L6.7); a rule changed in meaning (that is a decision).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Each heading of the scaffold's AGENTS is in list-picker's, in the same order; each rule of the
-     old text is still there (the pull request lists where each moved).
-  2. `scripts/check-docs.py` and the gate pass.
-- **Files:** 4: `AGENTS.md`; PLAN, HISTORY, STATE. About 200 lines (a moved line counts twice).
-- **References:** REWRITE §6 (3), keel's `template/repo/AGENTS.md`.
-
 ### L6.5 · CONVENTIONS in keel's sections
-- **Status:** waiting (L6.4)
+- **Status:** next
 - **Goal:** list-picker's conventions in keel's order, with keel's lib sections it lacks.
 - **Depends on:** L6.4.
 - **In scope:** L6.4's method for `docs/CONVENTIONS.md`; keel's §7 (versions and publishing:
