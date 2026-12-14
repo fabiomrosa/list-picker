@@ -8,20 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.5 · CONVENTIONS in keel's sections
-- **Status:** next
-- **Goal:** list-picker's conventions in keel's order, with keel's lib sections it lacks.
-- **Depends on:** L6.4.
-- **In scope:** L6.4's method for `docs/CONVENTIONS.md`; keel's §7 (versions and publishing:
-  the changelogs, prereleases, a release pull request) is added, which L6.8 follows.
-- **Out of scope:** the changelogs themselves (L6.8).
-- **Public API:** none.
-- **Acceptance criteria:** as L6.4's, for CONVENTIONS.
-- **Files:** 4: `docs/CONVENTIONS.md`; PLAN, HISTORY, STATE. About 220 lines.
-- **References:** REWRITE §6 (3), keel's `template/modules/lib/sections/CONVENTIONS.md`.
-
 ### L6.6 · ARCHITECTURE and PRODUCT in keel's sections
-- **Status:** waiting (L6.5)
+- **Status:** next
 - **Goal:** the project's map and its language in keel's shape.
 - **Depends on:** L6.5.
 - **In scope:** L6.4's method for `docs/ARCHITECTURE.md` and `docs/shared/PRODUCT.md`.
@@ -51,7 +39,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Depends on:** L6.7.
 - **In scope:** a `CHANGELOG.md` in each package, carried from the tags and HISTORY (REWRITE §4),
   each opening with `## Unreleased`: core `1.0.0`; vanilla `1.0.0`, `1.0.1`, `1.1.0`; react
-  `1.0.0`; `CHANGELOG.md` in vanilla's and react's `files` (core's ships with its next release);
+  `1.0.0`; `CHANGELOG.md` in each package's `files` (core's ships with its next release);
   keel's `scripts/check-changelog.py` back (its CI step is already there); a check in the real
   Safari and Firefox before the publish (M5's retro, #113). After the merge the owner publishes
   vanilla, then react (`--otp`, about two minutes apart); the agent tags `vanilla-v1.1.0` and
@@ -60,12 +48,12 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   in CI.
 - **Public API:** none (the versions are already set).
 - **Acceptance criteria:**
-  1. `npm pack --dry-run` in vanilla and react lists `CHANGELOG.md`; `npm run verify` passes.
+  1. `npm pack --dry-run` in each package lists `CHANGELOG.md`; `npm run verify` passes.
   2. `npm install @list-picker/react` in an empty folder installs it with core 1.0.0 and vanilla
      1.1.0, and the README example runs against them.
   3. The tags point at the published commit.
-- **Files:** 9: three CHANGELOGs, two `package.json`, `scripts/check-changelog.py`; PLAN,
-  HISTORY, STATE. About 200 lines.
+- **Files:** 10: three CHANGELOGs, three `package.json`, `scripts/check-changelog.py`; PLAN,
+  HISTORY, STATE. About 200 lines. The `no-changelog` label is created first (the owner's ok).
 - **References:** L5.8 (now L6.8 and L6.9), DEC-30, CONVENTIONS §7 (L6.5), GOTCHAS (Publishing).
 - **Review:** owner (the publish is outward and irreversible).
 

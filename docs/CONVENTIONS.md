@@ -13,14 +13,35 @@ needed (DEC-03).
 - Layering: `core` ← engine ← adapters. A lower layer never imports a higher one.
 
 ## 2. Layout
+One npm workspace.
 ```
+package.json           private; type module; engines.node; workspaces: the packages;
+                       scripts verify (the gate: lint, typecheck, test:coverage, build, packed,
+                       e2e), format, lint, typecheck, test, test:coverage, build, packed, e2e,
+                       dev (the playground), site, site:build, bench, trace
+biome.json             the formatter (100 columns) and the recommended lint rules; .claude,
+                       **/*.md and docs/plan (keel's viewer) excluded
+tsconfig.json          strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
+                       verbatimModuleSyntax, module nodenext, rewriteRelativeImportExtensions;
+                       noEmit; paths map each package to its src
+vitest.config.ts       aliases each package to its src: tests never need a build (L5.3)
+playwright.config.ts   the browser tests, against the site's and the playground's dev servers
+scripts/check-packed.ts  the packages as npm ships them, against their READMEs' examples
 packages/<name>/
-  package.json
+  package.json         name @list-picker/<name>; type module; exports "." (types, default) to
+                       dist/; files [dist, CHANGELOG.md] (from L6.8)
+  CHANGELOG.md         `## Unreleased`, then the releases (§7; from L6.8)
+  tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration
+  README.md            npm's page, and the site's (its examples checked by `packed`)
   src/
     index.ts           public API
     <thing>.ts
   test/
     <thing>.test.ts     (.test.tsx when it holds JSX: the React package's)
+e2e/<flow>.e2e.ts      Playwright
+playground/            the developer page (`npm run dev`), and the redraw page of the e2e tests
+bench/                 the benchmark against arrays and the drag's layout trace (decisions/)
+site/                  the documentation site, Vite, until M7 brings keel's (docs/SITE.md)
 ```
 
 ## 3. Naming
@@ -87,3 +108,26 @@ they came first: the "Seen red" line of the pull request does that.
 ## 6. Formatting and style
 Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown
 and `.claude/` are outside Biome. No `any` without a comment saying why.
+
+## 7. Versions and publishing
+- **Changelog:** each package keeps a `CHANGELOG.md`, in the Keep a Changelog format
+  (https://keepachangelog.com/en/1.1.0/), with plain headings: `## Unreleased`, then
+  `## <version> - <date>` (no brackets or link references). A pull request that changes a package
+  (outside its `test/`) adds what users will see under its `## Unreleased` **[ci]**
+  (`scripts/check-changelog.py`, from L6.8); one that changes nothing they see (a refactor, a
+  comment) gets the `no-changelog` label, which the agent may add.
+- **Versions:** SemVer, continuing what is published (DEC-30): `core` and `vanilla` are past
+  `1.0.0`, `react` starts at `1.0.0`; a new package starts at `0.1.0`. A breaking change to what
+  users call is a major version. A version is published once: npm never takes it again, even
+  after an unpublish (GOTCHAS).
+- **Tags:** one per package and version, `<package>-v<version>` (`vanilla-v1.1.0`, DEC-43), on
+  the published commit.
+- **Prereleases:** `<version>-next.<n>`, published with `--tag next`, so `latest` doesn't move.
+- **A release:** a pull request sets the versions and moves each `## Unreleased` under
+  `## <version> - <date>`; after its merge the owner publishes (the agent stops before it: it is
+  outward and irreversible), each package after the ones it depends on, a few minutes apart (the
+  registry answers 404 meanwhile, GOTCHAS). A published version that is wrong is deprecated
+  (`npm deprecate`) and fixed by the next one, never unpublished.
+- **What npm shows:** each package's `package.json` also has description, license, repository (with
+  its directory), homepage (its page on the site) and keywords; `sideEffects: false`;
+  `prepublishOnly` builds; `publishConfig.access: public`.
