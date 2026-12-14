@@ -3,7 +3,8 @@
 
 Lockfiles, the `generated` globs and the `size_excluded` globs of .agents/protected.json don't count.
 A glob without a "/" matches the file name in any folder; one with a "/" matches the path from the
-repository root, and its "*" also crosses folders.
+repository root, and its "*" also crosses folders. A renamed file counts once, with the lines it
+changed (git's rename detection), not as a whole file removed and another added.
 """
 import fnmatch
 import json
@@ -28,6 +29,19 @@ def matches(path, glob):
     return fnmatch.fnmatch(path if "/" in glob else os.path.basename(path), glob)
 
 
+def changes(base):
+    """(added, removed, path) per changed file; a rename gives its new path."""
+    fields = git("diff", "--numstat", "-M", "-z", base, "HEAD").stdout.split("\0")
+    i = 0
+    while i < len(fields) and fields[i]:
+        added, removed, path = fields[i].split("\t", 2)
+        if path:
+            i += 1
+        else:  # a rename: the old and the new path follow as fields of their own
+            path, i = fields[i + 2], i + 3
+        yield added, removed, path
+
+
 with open(".agents/protected.json") as f:
     rules = json.load(f)
 globs = LOCKFILES + [r["glob"] for r in rules.get("generated", []) + rules.get("size_excluded", [])]
@@ -40,10 +54,7 @@ if base.returncode != 0:
     sys.exit(f"no merge base with {base_ref}")
 
 files = lines = 0
-for entry in git("diff", "--numstat", "--no-renames", "-z", base.stdout.strip(), "HEAD").stdout.split("\0"):
-    if not entry:
-        continue
-    added, removed, path = entry.split("\t", 2)
+for added, removed, path in changes(base.stdout.strip()):
     if any(matches(path, g) for g in globs):
         continue
     files += 1

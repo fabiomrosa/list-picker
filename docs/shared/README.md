@@ -20,9 +20,15 @@ there is no `CONTRACT.md`: the packages inside it talk through their TypeScript 
 | `PRODUCT.md` | What the product is, the launch scope, the ubiquitous language |
 | `DECISIONS.md` | Product and cross-project decisions |
 | `ROADMAP.md` | Milestones and the order of slices |
+| `RETRO.md` | The retro proposals the owner accepted, until they land |
+| `RUNS.md` | One line per run of the agent: the level asked, how far it went, why it stopped |
+| `REWRITE.md` | How the project is redone: the survey, what carries over, the versions |
+| `../plan/` | The plan, drawn step by step: the milestones, then each one's features (its README) |
 
 ## Rules everywhere
 - One slice per session, one small pull request (SESSION §0), squash-merged by the agent when CI is
   green (SESSION §4). Nothing reaches `main` any other way (DEC-04).
-- Decisions are written down: product and cross-package ones in `DECISIONS.md` (the owner decides,
-  the agent proposes); technical ones that touch only how the code is built in `docs/decisions/`.
+- Decisions are written down: product and cross-package ones in `DECISIONS.md` (the owner decides
+  or delegates, the agent proposes; on keel, DEC-01 to DEC-29 become keel's and the project's run
+  from DEC-30, by the renumbering DEC-30 makes);
+  technical ones that touch only how the code is built in `docs/decisions/`.

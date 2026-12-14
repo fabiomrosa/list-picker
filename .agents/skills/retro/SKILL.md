@@ -12,7 +12,9 @@ You propose; the owner decides. Nothing here is applied without the owner.
    style guide.
 
 2. Read the primary sources for the session: by default the current one (the conversation, the slice
-   branch's commits and the pull request), unless the owner names another.
+   branch's commits and the pull request), unless the owner names another. Read the hub's
+   `docs/shared/RETRO.md` too: a candidate already there is not proposed again; say "repeats R-nn"
+   instead, which raises its rank at the milestone's close.
 
 3. Look for candidates for improvement in these categories.
 
@@ -44,7 +46,11 @@ You propose; the owner decides. Nothing here is applied without the owner.
 - **Information access**: a crucial piece of information the agent could not reach (logs, a running
   service, another repository). _Use when_ the agent had to guess.
 
-4. Put the candidates in the pull request's **Retro** section, most severe first, each with the
+4. In the last slice of a level (SESSION §4 "Levels"), also say which of the run's slices could have
+   run in parallel (no shared files, no dependency between them), for the last column of the hub's
+   `docs/shared/RUNS.md`.
+
+5. Put the candidates in the pull request's **Retro** section, most severe first, each with the
    file it would change. Apply none of them.
 
 ## Reference

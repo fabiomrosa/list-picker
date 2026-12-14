@@ -29,12 +29,20 @@ jobs:
       - run: npm ci
       - run: npm run verify
 
-  title:
-    if: github.event_name == 'pull_request'
+  checks:
+    # One job for every check, since Actions bills each job by the started minute; each step runs
+    # even when one before it fails, so a pull request shows every red at once.
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Pull request title (SESSION §4)
+        if: github.event_name == 'pull_request'
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
@@ -43,40 +51,34 @@ jobs:
             echo "Title must be '<type>(<slice id or topic>): <short name>', e.g. 'feat(L1.2): sign in'; the short name starts in lowercase, with no final period."
             exit 1
           fi
-
-  review:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-      - name: The Review section records the review (list-picker-code-review)
+      - name: Pull request size (SESSION §0; the owner's oversized-ok waives it)
+        if: "!cancelled() && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'oversized-ok')"
+        run: scripts/check-pr-size.py "${{ github.base_ref }}"
+      - name: Frozen files are unchanged (.agents/protected.json)
+        if: "!cancelled() && github.event_name == 'pull_request'"
+        run: scripts/check-frozen.py "${{ github.base_ref }}"
+      - name: The Review section records the review (SESSION §3.5)
+        if: "!cancelled() && github.event_name == 'pull_request'"
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
         run: scripts/check-pr-review.py
-
-  size:
-    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'oversized-ok')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Pull request size (SESSION §0)
-        run: scripts/check-pr-size.py "${{ github.base_ref }}"
-
-  frozen:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Frozen files are unchanged (.agents/protected.json)
-        run: scripts/check-frozen.py "${{ github.base_ref }}"
+      - name: Each changed package has its changelog line (the lib module; no-changelog waives it)
+        if: "!cancelled() && github.event_name == 'pull_request' && hashFiles('scripts/check-changelog.py') != '' && !contains(github.event.pull_request.labels.*.name, 'no-changelog')"
+        run: scripts/check-changelog.py "${{ github.base_ref }}"
+      - name: The handoff docs stay short (SESSION §0, §3.7; on main too)
+        if: "!cancelled()"
+        run: scripts/check-docs.py
+      - name: The plan (docs/plan/plan.json, in the hub; on main too)
+        if: "!cancelled() && hashFiles('docs/plan/plan.json') != ''"
+        run: scripts/check-plan.py docs/plan/plan.json
+      - name: Secret scan (every commit; pull requests and pushes to main)
+        if: "!cancelled()"
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner .
 
   main-via-pr:
     # Detection, not prevention: on GitHub Free with a private repository main cannot be protected,
@@ -97,20 +99,3 @@ jobs:
             echo "${{ github.sha }} reached main without a merged pull request (DEC-04). Revert it through a pull request."
             exit 1
           fi
-
-  secrets:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      GITLEAKS_VERSION: 8.30.1
-      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Secret scan (every commit)
-        run: |
-          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
-          tar -xzf gitleaks.tar.gz gitleaks
-          ./gitleaks git --redact --no-banner .
