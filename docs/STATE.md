@@ -219,6 +219,12 @@ unpublished until L6.8).
 None.
 
 ## Last session
+- **2026-12-14, L6.5:** CONVENTIONS in keel's shape: §2 lays out the whole workspace (the root's
+  configs, `check-packed.ts`, `e2e/`, `playground/`, `bench/`, the Vite `site/` until M7), as
+  keel's lib does; §7 is keel's versions and publishing, with list-picker's own: the versions
+  continue (DEC-30), a tag per package (DEC-43), a package published after the ones it depends
+  on. Its changelog rule and `files` take effect in L6.8. keel's §8 (the Astro site) waits for M7.
+  Next: L6.6 (ARCHITECTURE and PRODUCT).
 - **2026-12-14, L6.4:** AGENTS checked against a scaffold of keel's lib in an empty folder: its
   sections were already keel's, in keel's order, since L6.1. The one rule keel words wider is taken:
   `destroy()` removes every observer and animation frame too, not only the listeners (the engine's
@@ -226,7 +232,3 @@ None.
 - **2026-12-14, L6.3:** the browser tests and the playground cite the renumbered decisions too
   (DEC-30's map): an old number is left only in that map (DECISIONS, the plan) and in OWNER_PLAN,
   the record of the start. Comments only. Next: L6.4 (AGENTS in keel's sections).
-- **2026-12-14, L6.2:** the packages cite the renumbered decisions (DEC-30's map: the old number
-  plus 25): the comments and JSDoc of `core`, `vanilla` and `react`, their
-  tests, and this file. Comments only; the code is unchanged. Next: L6.3 (the browser tests and the
-  playground).
