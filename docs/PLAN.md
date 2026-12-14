@@ -9,7 +9,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 ## M6 · On keel
 
 ### L6.2 · The packages cite the renumbered decisions
-- **Status:** waiting (DEC-30)
+- **Status:** next
 - **Goal:** a comment in `packages/` that cites a product decision names its number on keel.
 - **Depends on:** DEC-30.
 - **In scope:** each `DEC-06` to `DEC-18` in `packages/*/src`, `packages/*/test` and STATE becomes

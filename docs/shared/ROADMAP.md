@@ -110,4 +110,4 @@ L6.2 to L6.9 in order; the owner publishes after L6.8's merge, before L6.9. Then
 ## Open decisions (see DECISIONS.md)
 | Id | Question | Status | Needed by |
 |---|---|---|---|
-| DEC-30 | What carries over from list-picker before keel | Proposed | this plan's merge |
+| – | None open | – | – |

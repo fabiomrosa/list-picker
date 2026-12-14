@@ -69,6 +69,46 @@ only for a web version of an app).
 
 ## This project's decisions (from DEC-30)
 
+## DEC-30 · What carries over from list-picker before keel — Accepted (owner, 2026-12-14)
+list-picker is redone on keel in its own repository, with its code where it is (REWRITE §6, "The
+code stays"; owner, 2026-12-13): L6.1 (#138) brought keel's process over the tree, and the clone
+in `labs/list-picker` is the reference. What it had settled, in three lists:
+- **Stand:**
+  - its product decisions, renumbered: DEC-06 to DEC-18 are DEC-31 to DEC-43, in the same order and
+    words (each heading ends "(from DEC-nn)"; the milestones they name are the old ones: Angular,
+    their M6, is M8). The docs cite the new numbers from the M6 plan, STATE and the code from L6.2
+    and L6.3;
+  - the code as it is: `core` 1.0.0, `vanilla` 1.1.0 and `react` 1.0.0, with their tests, the
+    benchmark and the trace (`bench/`) and the playground; it is not ported (REWRITE §6);
+  - PRODUCT's language and invariants, the decision records `docs/decisions/0001` and `0002`, and
+    every trap in GOTCHAS (each is about code or tools still used);
+  - the stack: Node 26, one npm workspace, TypeScript 7, Biome, Vitest with happy-dom, Playwright;
+  - npm: the `@list-picker` org on the owner's account, MIT, a tag per package (DEC-43), the
+    versions continuing (REWRITE §4);
+  - PLAN's "Later" list, as ideas for a later milestone's planning.
+- **Overridden:**
+  - its process decisions: DEC-01 to DEC-04 are keel's (the same words), and DEC-05 too (the same
+    rule, now keel's DEC-05);
+  - SESSION, PLAN, STATE and the CI jobs `title`, `review`, `size`, `frozen` and `secrets`: keel's
+    (L6.1), its `checks` job required on `main` with `gate` (owner, 2026-12-14);
+  - L5.8, the held publish: L6.8 releases vanilla 1.1.0 and react 1.0.0 with a changelog per
+    package (REWRITE §4), L6.9 shows React's install once it works, and it closes #120;
+  - the Vite site: keel's Astro site (`docs/SITE.md`) in M7, with list-picker's current look as its
+    design (no Claude Design brief; owner, 2026-12-13);
+  - the milestones: M6 is the redo on keel, M7 the Astro site, M8 the Angular adapter (ROADMAP's old
+    M6).
+- **Dropped:**
+  - the full text of the done slices: HISTORY keeps a line each, and `labs/list-picker` the rest;
+  - keel's `scripts/check-pack.ts`: the project's `check-packed.ts` already checks the packed
+    packages against their READMEs;
+  - the local branch `wip/site-adjustments`, once M7's site has what it holds (the owner deletes
+    it with `labs/list-picker`).
+- **Why:** a published library whose code works keeps its code, its address and its versions; what
+  the redo changes is the process and the site, and the old numbers would collide with keel's
+  DEC-01 to DEC-29.
+- **Consequences:** keel's rule that an existing project keeps its numbers gives way here: the redo
+  starts the register as a new project would. A slice relying on a "Stand" line cites DEC-30.
+
 ## DEC-31 · The model is doubly linked lists with an id index — Accepted (owner, 2026-11-22) (from DEC-06)
 The Board is a doubly linked list of Lists and each List a doubly linked list of Cards. Each linked
 list keeps a `Map<id, Node>` next to it, so find, insert before/after, remove and move are all O(1).
@@ -213,43 +253,4 @@ The engine gains a framework-neutral option, `createDrag(root, board, { moveElem
 ---
 
 ## Proposed (waiting for the owner)
-
-## DEC-30 · What carries over from list-picker before keel — Proposed
-list-picker is redone on keel in its own repository, with its code where it is (REWRITE §6, "The
-code stays"; owner, 2026-12-13): L6.1 (#138) brought keel's process over the tree, and the clone
-in `labs/list-picker` is the reference. What it had settled, in three lists:
-- **Stand:**
-  - its product decisions, renumbered: DEC-06 to DEC-18 are DEC-31 to DEC-43, in the same order and
-    words (each heading ends "(from DEC-nn)"; the milestones they name are the old ones: Angular,
-    their M6, is M8). The docs cite the new numbers from the M6 plan, STATE and the code from L6.2
-    and L6.3;
-  - the code as it is: `core` 1.0.0, `vanilla` 1.1.0 and `react` 1.0.0, with their tests, the
-    benchmark and the trace (`bench/`) and the playground; it is not ported (REWRITE §6);
-  - PRODUCT's language and invariants, the decision records `docs/decisions/0001` and `0002`, and
-    every trap in GOTCHAS (each is about code or tools still used);
-  - the stack: Node 26, one npm workspace, TypeScript 7, Biome, Vitest with happy-dom, Playwright;
-  - npm: the `@list-picker` org on the owner's account, MIT, a tag per package (DEC-43), the
-    versions continuing (REWRITE §4);
-  - PLAN's "Later" list, as ideas for a later milestone's planning.
-- **Overridden:**
-  - its process decisions: DEC-01 to DEC-04 are keel's (the same words), and DEC-05 too (the same
-    rule, now keel's DEC-05);
-  - SESSION, PLAN, STATE and the CI jobs `title`, `review`, `size`, `frozen` and `secrets`: keel's
-    (L6.1), its `checks` job required on `main` with `gate` (owner, 2026-12-14);
-  - L5.8, the held publish: L6.8 releases vanilla 1.1.0 and react 1.0.0 with a changelog per
-    package (REWRITE §4), L6.9 shows React's install once it works, and it closes #120;
-  - the Vite site: keel's Astro site (`docs/SITE.md`) in M7, with list-picker's current look as its
-    design (no Claude Design brief; owner, 2026-12-13);
-  - the milestones: M6 is the redo on keel, M7 the Astro site, M8 the Angular adapter (ROADMAP's old
-    M6).
-- **Dropped:**
-  - the full text of the done slices: HISTORY keeps a line each, and `labs/list-picker` the rest;
-  - keel's `scripts/check-pack.ts`: the project's `check-packed.ts` already checks the packed
-    packages against their READMEs;
-  - the local branch `wip/site-adjustments`, once M7's site has what it holds (the owner deletes
-    it with `labs/list-picker`).
-- **Why:** a published library whose code works keeps its code, its address and its versions; what
-  the redo changes is the process and the site, and the old numbers would collide with keel's
-  DEC-01 to DEC-29.
-- **Consequences:** keel's rule that an existing project keeps its numbers gives way here: the redo
-  starts the register as a new project would. A slice relying on a "Stand" line cites DEC-30.
+None.
