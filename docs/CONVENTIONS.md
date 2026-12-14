@@ -31,7 +31,8 @@ packages/<name>/
   package.json         name @list-picker/<name>; type module; exports "." (types, default) to
                        dist/; files [dist, CHANGELOG.md] (from L6.8)
   CHANGELOG.md         `## Unreleased`, then the releases (§7; from L6.8)
-  tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration
+  tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration;
+                       paths {} where it imports another package (vanilla, react)
   README.md            npm's page, and the site's (its examples checked by `packed`)
   src/
     index.ts           public API
@@ -116,12 +117,13 @@ and `.claude/` are outside Biome. No `any` without a comment saying why.
   (outside its `test/`) adds what users will see under its `## Unreleased` **[ci]**
   (`scripts/check-changelog.py`, from L6.8); one that changes nothing they see (a refactor, a
   comment) gets the `no-changelog` label, which the agent may add.
-- **Versions:** SemVer, continuing what is published (DEC-30): `core` and `vanilla` are past
-  `1.0.0`, `react` starts at `1.0.0`; a new package starts at `0.1.0`. A breaking change to what
-  users call is a major version. A version is published once: npm never takes it again, even
-  after an unpublish (GOTCHAS).
+- **Versions:** SemVer, each package continuing its published line (DEC-30, REWRITE §4). A new
+  package starts at `0.1.0` and stays at `0.x` until its API settles (a breaking change bumps the
+  minor); `1.0.0` is the owner's call. From `1.0.0`, a breaking change to what users call is a
+  major version. A version is published once: npm never takes it again, even after an unpublish
+  (GOTCHAS).
 - **Tags:** one per package and version, `<package>-v<version>` (`vanilla-v1.1.0`, DEC-43), on
-  the published commit.
+  the published commit; the first releases' `v1.0.0` and `v1.0.1` keep their names.
 - **Prereleases:** `<version>-next.<n>`, published with `--tag next`, so `latest` doesn't move.
 - **A release:** a pull request sets the versions and moves each `## Unreleased` under
   `## <version> - <date>`; after its merge the owner publishes (the agent stops before it: it is

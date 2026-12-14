@@ -101,7 +101,8 @@ the held publish, with a changelog per package.
 - **M7 · The Astro site.** keel's site (`docs/SITE.md`) with list-picker's current look: the Vite
   site moves to `site-vite/` and keeps deploying, then the package pages, the home with the live
   board, about, the demos (board and player, vanilla and React, with saving), the playground, and
-  the swap. Planned when M6 closes; the owner tests each page before it merges.
+  the swap, and keel's CONVENTIONS §8 (the site), left out of L6.5 until then. Planned when M6
+  closes; the owner tests each page before it merges.
 - **M8 · Angular adapter.**
 
 ## Recommended order (one session at a time)
