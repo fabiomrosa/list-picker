@@ -219,6 +219,11 @@ unpublished until L6.8).
 None.
 
 ## Last session
+- **2026-12-14, L6.7:** GOTCHAS and the README checked against a scaffold of keel's lib, the last
+  of REWRITE §6 (3). GOTCHAS takes keel's traps that apply here (TypeScript 6+ and `@types`, a
+  package resolving another's stale `dist/`, a hung Vitest, the 24-hour block on an unpublished
+  name) and L6.2's (macOS's automatic scroll bars); its Astro traps wait for M7. The README's docs
+  table names HISTORY, the drawn plan and SITE.md. Next: L6.8 (the release).
 - **2026-12-14, L6.6:** ARCHITECTURE and PRODUCT checked against a scaffold of keel's lib: both
   already had keel's sections in keel's order. PRODUCT is unchanged (the owner's). ARCHITECTURE
   catches up: the browser tests' two servers and WebKit by hand, the Vite site until M7, GitHub
@@ -230,7 +235,3 @@ None.
   continue (DEC-30), a tag per package (DEC-43), a package published after the ones it depends
   on. Its changelog rule and `files` take effect in L6.8. keel's §8 (the Astro site) waits for M7.
   Next: L6.6 (ARCHITECTURE and PRODUCT).
-- **2026-12-14, L6.4:** AGENTS checked against a scaffold of keel's lib in an empty folder: its
-  sections were already keel's, in keel's order, since L6.1. The one rule keel words wider is taken:
-  `destroy()` removes every observer and animation frame too, not only the listeners (the engine's
-  `MutationObserver` and its `requestAnimationFrame` already are). Next: L6.5 (CONVENTIONS).

@@ -8,22 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.7 · GOTCHAS and the README in keel's sections
-- **Status:** next
-- **Goal:** the last of REWRITE §6 (3): the traps and the root README in keel's shape.
-- **Depends on:** L6.6.
-- **In scope:** L6.4's method for `docs/GOTCHAS.md` and the root `README.md` (keel's "Online
-  versions" added; the lab write-up stays whole).
-- **Out of scope:** the package READMEs (npm's pages; M7 builds the site's from them).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. As L6.4's, for these two files.
-  2. The README's code blocks are unchanged.
-- **Files:** 5: the two docs; PLAN, HISTORY, STATE. About 150 lines.
-- **References:** REWRITE §6 (3).
-
 ### L6.8 · The release: vanilla 1.1.0 and react 1.0.0
-- **Status:** waiting (L6.7)
+- **Status:** next
 - **Goal:** `@list-picker/react` is on npm, with `@list-picker/vanilla` 1.1.0 under it.
 - **Depends on:** L6.7.
 - **In scope:** a `CHANGELOG.md` in each package, carried from the tags and HISTORY (REWRITE §4),
