@@ -11,12 +11,13 @@ Exact versions are pinned in the root `package.json`.
 - **Workspace:** npm workspaces, packages under `packages/`. The root `tsconfig.json` type-checks
   every package's `src` and `test`; each package's `tsconfig.json` extends it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage; `fast-check` 4 for property tests of the model invariants
-  against a plain array model; `happy-dom` for engine unit tests; Playwright (`@playwright/test`)
+  against a plain array model; `happy-dom` for the DOM tests of `vanilla` and `react` (with Testing
+  Library for React's); Playwright (`@playwright/test`)
   for real drags in the installed Chrome (`channel: "chrome"`, nothing downloaded; WebKit by hand,
   `E2E_BROWSER=webkit`), against the playground (port 5180) and the site (5181).
 - **Format and lint:** Biome 2.
 - **Build:** `tsc` per package, to ESM plus type declarations in `dist/`.
-- **Playground:** Vite (dev server only), from L1.1.
+- **Playground:** Vite, from L1.1; the site's build includes it under `demo/`.
 - **Site:** Vite, built to `dist-site/` with the playground under `demo/`, until M7 brings keel's
   Astro site (`docs/SITE.md`).
 
@@ -26,8 +27,8 @@ Exact versions are pinned in the root `package.json`.
 |---|---|---|
 | `packages/core` | The doubly linked list and its Index, the Board, Move, the event emitter, the Snapshot. No DOM. | nothing |
 | `packages/vanilla` | The drag engine over the user's markup (`createDrag`, M2: pointer handling, Clone, Placeholder, hit-testing, auto-scroll; DEC-38) and the vanilla mount (`mount`, M3: containers, the user's Renderers, updates by id; DEC-39) | `core` |
-| `playground/` (L1.1) | A local page that draws the model and exercises it by hand; not a package, never published | `core` (source) |
-| `site/` (L4.12) | The site: home, a page per package rendered from its README at build time, a page per demo (Board and Player, in vanilla and React; L5.6–L5.12), the playground built from `playground/` into `demo/`; deployed to GitHub Pages by `.github/workflows/pages.yml` | the READMEs, `playground/` |
+| `playground/` (L1.1) | A local page that draws the model and exercises it by hand; not a package, never published | `core` and `vanilla` (source); the site's CSS, theme and nav |
+| `site/` (L4.12) | The site: home, a page per package rendered from its README at build time, a page per demo (Board and Player, in vanilla and React; L5.6–L5.12), the playground built from `playground/` into `demo/`; deployed to GitHub Pages by `.github/workflows/pages.yml` | the READMEs, `playground/`; the packages (source, aliased) |
 | `packages/react` (M5) | Hooks over `core` and the engine (DEC-43): `useBoard` (the Snapshot as React state), `useListPicker` (L5.4) | `core`, `vanilla`'s engine; `react` as a peer |
 | `packages/angular` (M8) | Directive and components over `core` and the engine | `core`, `vanilla`'s engine |
 
@@ -74,7 +75,8 @@ None paid. GitHub for the code, CI and the site (GitHub Pages, deployed from `ma
 `.github/workflows/pages.yml`); npm for publishing (the `@list-picker` org, the owner's account).
 
 ## Design references
-None for the library: it is headless (DEC-32). The site's look, its own, lives in `site/*.css`;
+None for the library: it is headless (DEC-32). The site's look, its own, lives in `site/*.css`
+(online: https://fabiomrosa.github.io/list-picker/); with the owner's local `wip/site-adjustments`,
 it is the design M7's Astro site takes over (DEC-30: no Claude Design brief).
 
 ## Lessons from list-picker-js (2017)
