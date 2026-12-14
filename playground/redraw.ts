@@ -1,5 +1,5 @@
 // A board drawn from the Snapshot with new elements on every change, as a framework may draw it
-// (DEC-18), for the browser tests of `moveElements: false` (L5.2). `?redraw=microtask` draws after
+// (DEC-43), for the browser tests of `moveElements: false` (L5.2). `?redraw=microtask` draws after
 // the change, as React does; otherwise in the change listener itself.
 import { Board } from "../packages/core/src/index.ts";
 import { createDrag } from "../packages/vanilla/src/index.ts";

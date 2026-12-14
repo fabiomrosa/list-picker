@@ -116,7 +116,7 @@ function cardAt(id: string) {
 
 function renderList(list: Entity): HTMLElement {
   const head = el("header", "list-head", "");
-  // The name announced to screen readers (DEC-16), instead of the header's whole text.
+  // The name announced to screen readers (DEC-41), instead of the header's whole text.
   head.setAttribute("aria-label", list.name ?? list.id);
   const name = list.name ?? list.id; // a rename redraws the header, so the labels follow
   const tools = el("div", "list-tools", "");
