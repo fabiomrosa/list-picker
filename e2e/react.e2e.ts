@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 // The Board demo, the same tests for each page that draws it: in vanilla (L5.12), drawn by `mount`;
 // in React (L5.6), drawn from the Snapshot under StrictMode, the engine attached by
-// `useListPicker` (DEC-18).
+// `useListPicker` (DEC-43).
 const PAGES = [
   ["vanilla", "http://localhost:5181/list-picker/board.html"],
   ["react", "http://localhost:5181/list-picker/react-demo.html"],

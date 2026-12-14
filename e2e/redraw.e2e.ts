@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-// `moveElements: false` (DEC-18, L5.2): a renderer redraws the board from the Snapshot with new
+// `moveElements: false` (DEC-43, L5.2): a renderer redraws the board from the Snapshot with new
 // elements on each change. In Chrome, a redraw blurs the focused card; the pick-up must survive it.
 const order = (page: Page) =>
   page.evaluate(() => {

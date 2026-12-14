@@ -8,23 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.3 · The browser tests and the playground cite them too
-- **Status:** next
-- **Goal:** no file in the repository cites a product decision by its old number.
-- **Depends on:** L6.2.
-- **In scope:** the same map in `e2e/` and `playground/`.
-- **Out of scope:** `OWNER_PLAN.md` and HISTORY, which record what was (their numbers are the old
-  ones); the Vite site (it cites none).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. `git grep -E 'DEC-(0[6-9]|1[0-8])([^0-9]|$)' -- packages e2e playground site` finds nothing.
-  2. `npm run verify` passes.
-- **Files:** 8: `e2e/home.e2e.ts`, `react.e2e.ts`, `redraw.e2e.ts`, `playground/main.ts`,
-  `redraw.ts`; PLAN, HISTORY, STATE. About 20 lines.
-- **References:** DEC-30.
-
 ### L6.4 · AGENTS in keel's sections
-- **Status:** waiting (L6.3)
+- **Status:** next
 - **Goal:** an agent who knows keel finds list-picker's rules where keel puts them.
 - **Depends on:** L6.3.
 - **In scope:** a scaffold of keel's lib (`--type lib`) into an empty folder is the shape; AGENTS

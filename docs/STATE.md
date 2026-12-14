@@ -219,6 +219,9 @@ unpublished until L6.8).
 None.
 
 ## Last session
+- **2026-12-14, L6.3:** the browser tests and the playground cite the renumbered decisions too
+  (DEC-30's map): an old number is left only in that map (DECISIONS, the plan) and in OWNER_PLAN,
+  the record of the start. Comments only. Next: L6.4 (AGENTS in keel's sections).
 - **2026-12-14, L6.2:** the packages cite the renumbered decisions (DEC-30's map: the old number
   plus 25): the comments and JSDoc of `core`, `vanilla` and `react`, their
   tests, and this file. Comments only; the code is unchanged. Next: L6.3 (the browser tests and the
@@ -230,13 +233,3 @@ None.
   has a CHANGELOG yet; `check-packed.ts` stays). PLAN keeps only L5.8 (paused) and Later; the 64 done slices are lines
   of HISTORY; the full old text is in `../../labs/list-picker`, read-only. Next: the redo's plan
   (the survey, DEC-30, the decisions renumbered; the milestone named there, beside ROADMAP's M6).
-- **2026-11-25, L5.15:** the demos' code. `<!-- code <file>… -->` (the site build's `code()`) puts
-  "The code" under each demo: its files from `site/`, highlighted at build time by Shiki (a dev
-  dependency; `github-dark-default` on the terminal's background), one at a time by a radio per
-  file, each in a `.code-block` with its copy button in the corner (`copy.ts` runs every `.copy`; a
-  file is copied whole, the install command trimmed). Scripts only: the markup and style are the
-  site's skins. Board: `board.ts` or `react-demo.tsx`,
-  `saving.ts`, `fake-server.ts`; Player: `player.ts` or `player-react.tsx` (their comments and
-  imports written for a reader in #136).
-  `e2e/code.e2e.ts` compares each file shown with the repository's. Next: the M5 close, after the
-  owner's publish (L5.8).

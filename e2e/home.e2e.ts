@@ -44,7 +44,7 @@ test.beforeEach(async ({ page }) => {
 
 test("moves a card by pointer and by keyboard, in the skin's look", async ({ page }) => {
   const release = await dragTo(page, card(page, "a"), cardsOf(page, "done"));
-  // The engine's Clone and Placeholder take the skin's styles (DEC-07).
+  // The engine's Clone and Placeholder take the skin's styles (DEC-32).
   const placeholder = page.locator("#hero-board [data-lp-placeholder]");
   await expect(placeholder).toHaveCSS("background-color", "rgb(212, 219, 227)");
   const clone = page.locator("#hero-board [data-lp-clone]");
