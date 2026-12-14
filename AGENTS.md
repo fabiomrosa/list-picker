@@ -2,7 +2,7 @@
 
 A headless TypeScript library for lists people reorder (a kanban board, a playlist): `core` (the
 doubly linked list model, no DOM), the drag engine and the adapters (vanilla first, then React and
-Angular), as packages of one npm workspace. It owns behaviour and containers; it never ships a card's look (DEC-07).
+Angular), as packages of one npm workspace. It owns behaviour and containers; it never ships a card's look (DEC-32).
 The shared docs live in `docs/shared` (start with its `README.md`); `docs/shared/SESSION.md` applies
 to every session here. Slice ids in this repository start with `L`.
 
@@ -20,7 +20,7 @@ Follow YAGNI and KISS strictly, in code and in communication.
   long reply. Short replies need none; documents follow their own form.
 - **Language:** code, identifiers, comments and docs in English, with the terms of the ubiquitous
   language (`docs/shared/PRODUCT.md`). The library's only user-facing text is its live
-  announcements (DEC-16: English defaults the `messages` option replaces); the demo's copy is
+  announcements (DEC-41: English defaults the `messages` option replaces); the demo's copy is
   English. Conversations with the owner may be in Portuguese.
 - **Design:** low coupling, high cohesion; the layering of `docs/CONVENTIONS.md` §1.
 - **Docs:** every document lives in `docs/`; update what is there before creating something new.
@@ -57,11 +57,11 @@ The rewrite follows `docs/shared/REWRITE.md`.
 
 ## Non-negotiable
 - TypeScript strict, ES modules, no runtime dependencies in `core` or the engine.
-- `core` never touches the DOM or a framework; the engine never imports a framework (DEC-09).
-- The model is the doubly linked list plus its Index; no array is the source of truth (DEC-06). Every
+- `core` never touches the DOM or a framework; the engine never imports a framework (DEC-34).
+- The model is the doubly linked list plus its Index; no array is the source of truth (DEC-31). Every
   operation keeps the PRODUCT invariants, and each invariant has a test.
 - Cards stay in the document flow: no absolute positioning of cards, no computed `top`/`height`
-  (DEC-08). The Clone moves only with a transform (the `translate` property), inside
+  (DEC-33). The Clone moves only with a transform (the `translate` property), inside
   `requestAnimationFrame`.
 - No layout read (`getBoundingClientRect`, `offset*`) in a `pointermove` handler after a write in the
   same frame. Batch reads, then writes.
