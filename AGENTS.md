@@ -66,8 +66,8 @@ The rewrite follows `docs/shared/REWRITE.md`.
 - No layout read (`getBoundingClientRect`, `offset*`) in a `pointermove` handler after a write in the
   same frame. Batch reads, then writes.
 - Never `innerHTML` with user values; the user's Renderer returns an element (or a component).
-- Every listener the library adds is removed by `destroy()`; no listener on `window` or `document`
-  outside an active Drag.
+- Every listener, observer and animation frame the library adds is removed by `destroy()`; no
+  listener on `window` or `document` outside an active Drag.
 - A performance claim in a pull request comes with a benchmark or a trace.
 - Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit them.
 
