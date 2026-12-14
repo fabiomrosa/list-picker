@@ -8,32 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.8 · The release: vanilla 1.1.0 and react 1.0.0
-- **Status:** next
-- **Goal:** `@list-picker/react` is on npm, with `@list-picker/vanilla` 1.1.0 under it.
-- **Depends on:** L6.7.
-- **In scope:** a `CHANGELOG.md` in each package, carried from the tags and HISTORY (REWRITE §4),
-  each opening with `## Unreleased`: core `1.0.0`; vanilla `1.0.0`, `1.0.1`, `1.1.0`; react
-  `1.0.0`; `CHANGELOG.md` in each package's `files` (core's ships with its next release);
-  keel's `scripts/check-changelog.py` back (its CI step is already there); a check in the real
-  Safari and Firefox before the publish (M5's retro, #113). After the merge the owner publishes
-  vanilla, then react (`--otp`, about two minutes apart); the agent tags `vanilla-v1.1.0` and
-  `react-v1.0.0` and installs from the registry.
-- **Out of scope:** anything users see before the packages are on npm (L6.9); a release workflow
-  in CI.
-- **Public API:** none (the versions are already set).
-- **Acceptance criteria:**
-  1. `npm pack --dry-run` in each package lists `CHANGELOG.md`; `npm run verify` passes.
-  2. `npm install @list-picker/react` in an empty folder installs it with core 1.0.0 and vanilla
-     1.1.0, and the README example runs against them.
-  3. The tags point at the published commit.
-- **Files:** 10: three CHANGELOGs, three `package.json`, `scripts/check-changelog.py`; PLAN,
-  HISTORY, STATE. About 200 lines. The `no-changelog` label is created first (the owner's ok).
-- **References:** L5.8 (now L6.8 and L6.9), DEC-30, CONVENTIONS §7 (L6.5), GOTCHAS (Publishing).
-- **Review:** owner (the publish is outward and irreversible).
-
 ### L6.9 · React on the home, once it installs
-- **Status:** waiting (L6.8)
+- **Status:** waiting: owner (the publish of vanilla 1.1.0 and react 1.0.0)
 - **Goal:** the site and the README offer the React install, now that it works.
 - **Depends on:** L6.8, published.
 - **In scope:** the Vite home's Install chooser shows the React command (and its browser test);

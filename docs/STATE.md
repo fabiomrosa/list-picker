@@ -159,9 +159,11 @@ title, review-section, size, frozen-files and secret checks.
 ## Packaging
 - Each package has a README (install, a complete example, the API; vanilla's also the `data-lp-*`
   hooks, the keys and the announcements), the MIT `LICENSE`, and `description`, `license`,
-  `repository`, `keywords`, `sideEffects: false`; `npm pack --dry-run` lists only `dist`, the
-  README, the license and `package.json`. Core `1.0.0`, vanilla `1.0.1` on npm (published 2026-11-25,
-  tag `v1.0.1`) and `1.1.0` in the repository (unpublished until L6.8), public (`publishConfig.access`),
+  `repository`, `keywords`, `sideEffects: false`, and a `CHANGELOG.md` (CONVENTIONS §7, checked by
+  `scripts/check-changelog.py`); `npm pack --dry-run` lists only `dist`, the README, the changelog,
+  the license and `package.json`. Core `1.0.0`, vanilla `1.0.1` on npm (published 2026-11-25, tag
+  `v1.0.1`); vanilla `1.1.0` and react `1.0.0` released by L6.8, on npm once the owner publishes
+  them; public (`publishConfig.access`),
   vanilla depending on core `^1.0.0`; `prepublishOnly` builds. **Published on npm** (2026-11-24,
   L4.26): `@list-picker/core@1.0.0` and `@list-picker/vanilla@1.0.0`, by the owner from their
   account (the `list-picker` org, 2FA: `npm publish --otp=<code>`), core first, from `main`; the
@@ -213,12 +215,20 @@ title, review-section, size, frozen-files and secret checks.
 
 ## Public API
 The packages' `src/index.ts`: core 1.0.0, vanilla 1.1.0 and react 1.0.0 (the last two
-unpublished until L6.8).
+released by L6.8, waiting for the owner's publish).
 
 ## Known issues
-None.
+- CI: `home.e2e.ts`'s sweep of every page from 320 to 1400px sometimes passes its 120 s timeout
+  (twice in M6, on docs-only pull requests; a rerun passes; about 30 s locally). The Vite site
+  and its test go in M7.
 
 ## Last session
+- **2026-12-14, L6.8:** the release of vanilla 1.1.0 and react 1.0.0. Each package has a
+  `CHANGELOG.md` carried from the tags and HISTORY (core 1.0.0; vanilla 1.0.0, 1.0.1, 1.1.0;
+  react 1.0.0), in its `files`; keel's `scripts/check-changelog.py` is back (its CI step was
+  already there). Core's `## Unreleased` says it ships its changelog from its next release. Next:
+  the owner publishes vanilla, then react; the agent tags `vanilla-v1.1.0` and `react-v1.0.0`
+  and installs from npm; then L6.9.
 - **2026-12-14, L6.7:** GOTCHAS and the README checked against a scaffold of keel's lib, the last
   of REWRITE §6 (3). GOTCHAS takes keel's traps that apply here (TypeScript 6+ and `@types`, a
   package resolving another's stale `dist/`, a hung Vitest, the 24-hour block on an unpublished
@@ -229,9 +239,3 @@ None.
   catches up: the browser tests' two servers and WebKit by hand, the Vite site until M7, GitHub
   Pages among the providers, and the site's CSS as the design M7 takes over. Next: L6.7 (GOTCHAS
   and the README).
-- **2026-12-14, L6.5:** CONVENTIONS in keel's shape: §2 lays out the whole workspace (the root's
-  configs, `check-packed.ts`, `e2e/`, `playground/`, `bench/`, the Vite `site/` until M7), as
-  keel's lib does; §7 is keel's versions and publishing, with list-picker's own: the versions
-  continue (DEC-30), a tag per package (DEC-43), a package published after the ones it depends
-  on. Its changelog rule and `files` take effect in L6.8. keel's §8 (the Astro site) waits for M7.
-  Next: L6.6 (ARCHITECTURE and PRODUCT).
