@@ -112,11 +112,13 @@ None: the library takes its options in code (`docs/ARCHITECTURE.md` "Configurati
 | File | Purpose |
 | --- | --- |
 | `AGENTS.md` (`CLAUDE.md`) | Standing instructions: principles, non-negotiables, commands |
-| `docs/STATE.md`, `docs/PLAN.md` | What exists and the last handoff; the slices |
+| `docs/STATE.md`, `docs/PLAN.md`, `docs/HISTORY.md` | What exists and the last handoff; the slices to do; the slices done |
+| `docs/plan/` | The plan, drawn (`python3 -m http.server -d docs/plan`) |
+| `docs/SITE.md` | keel's spec of the site (M7) |
 | `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md` | The shape of the code and its rules |
 | `docs/GOTCHAS.md` | Traps of this stack and machine |
 | `docs/decisions/` | Technical decisions of this repository |
-| `docs/shared/` | Session flow, product, decisions, roadmap |
+| `docs/shared/` | Session flow, product, decisions, roadmap, the rewrite on keel |
 | `OWNER_PLAN.md` | The owner's runbook |
 
 ## Standards

@@ -11,6 +11,17 @@ Node 26 and npm 11 locally (pnpm is installed too, but the workspace uses npm).
   extension (`rewriteRelativeImportExtensions` turns them into `.js` in `dist/`).
 - A scripted edit that replaces everything between a start and an end marker silently deletes
   whatever sits between them (L2.3 lost two functions that way); exact, unique snippets do not.
+- Since TypeScript 6 a tsconfig loads no `@types/*` by itself: `process` or `node:fs` fails with
+  TS2591 even with `@types/node` installed. Here the root program never shows it: Vite's and
+  Playwright's types, which the configs import, bring Node's to every file in it. A package's own
+  build (`src` alone) has no Node types, so `process` in a package's source fails there (from
+  keel).
+- A package that imports another by name resolves it to that package's `dist/`, which a clean clone
+  (CI) lacks, though it passes locally over a stale one: the tests and the type check point at the
+  source (`vitest.config.ts` aliases, the root tsconfig's `paths`; the build of a package that
+  imports another, vanilla's and react's, resets `paths: {}`) (from keel; L5.3).
+- A synchronous loop that never ends hangs Vitest: its timeout cannot interrupt the thread (from
+  keel).
 
 ## DOM and drag
 - Browser tests are `e2e/*.e2e.ts`: Vitest's default include also matches `*.spec.ts`, so a
@@ -92,6 +103,10 @@ Node 26 and npm 11 locally (pnpm is installed too, but the workspace uses npm).
   through `geckodriver` (WebDriver, no setting to turn on; it uses a temporary profile).
 - WebKit on macOS shows overlay scrollbars, which take no room, whatever Playwright's launch flags:
   a test about a scrollbar's width has nothing to measure there.
+- Chrome on macOS does the same when System Settings → Appearance → "Show scroll bars" is
+  "Automatically" and no mouse is connected: `drag.e2e.ts`'s "the Placeholder takes the width of the
+  list it is in" then fails locally (201 against 201), on `main` too, while CI (Linux) passes.
+  "Always" restores the local run (L6.2).
 - Playwright's `toHaveText` reads `textContent`, hidden (`display: none`) text included; what a
   copy takes, and what a person sees, is `innerText`.
 - Chrome reads a `<wbr>` as a space in the accessible name ("@list-picker/ vanilla"), and
@@ -115,4 +130,5 @@ Node 26 and npm 11 locally (pnpm is installed too, but the workspace uses npm).
 - npm's browser 2FA cannot complete from a `!` command (it does not wait): `npm publish
   --otp=<code>` with the authenticator's current code, a new code for each package.
 - A newly published package answers 404 on the registry for about two minutes.
-- A version number is published once: npm never reuses it, even after an unpublish.
+- A version number is published once: npm never reuses it, even after an unpublish (and a fully
+  unpublished name is blocked for 24 hours).
