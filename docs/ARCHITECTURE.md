@@ -12,11 +12,13 @@ Exact versions are pinned in the root `package.json`.
   every package's `src` and `test`; each package's `tsconfig.json` extends it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage; `fast-check` 4 for property tests of the model invariants
   against a plain array model; `happy-dom` for engine unit tests; Playwright (`@playwright/test`)
-  for real drags in the installed Chrome (`channel: "chrome"`, nothing downloaded), against the
-  playground on port 5180.
+  for real drags in the installed Chrome (`channel: "chrome"`, nothing downloaded; WebKit by hand,
+  `E2E_BROWSER=webkit`), against the playground (port 5180) and the site (5181).
 - **Format and lint:** Biome 2.
 - **Build:** `tsc` per package, to ESM plus type declarations in `dist/`.
 - **Playground:** Vite (dev server only), from L1.1.
+- **Site:** Vite, built to `dist-site/` with the playground under `demo/`, until M7 brings keel's
+  Astro site (`docs/SITE.md`).
 
 ## Modules
 
@@ -68,10 +70,12 @@ container, a duplicate `id`) throws an `Error` with a plain message at mount, ne
 The user's data never goes through `innerHTML`; Renderers return elements. No network access.
 
 ## External providers
-None. GitHub for the code and CI; npm for publishing (from M4).
+None paid. GitHub for the code, CI and the site (GitHub Pages, deployed from `main` by
+`.github/workflows/pages.yml`); npm for publishing (the `@list-picker` org, the owner's account).
 
 ## Design references
-None: the library is headless (DEC-32). The demo's look lives in the demo only.
+None for the library: it is headless (DEC-32). The site's look, its own, lives in `site/*.css`;
+it is the design M7's Astro site takes over (DEC-30: no Claude Design brief).
 
 ## Lessons from list-picker-js (2017)
 The old library (`../list-picker-js`) was a two-way transfer list (options and picks), not a board.

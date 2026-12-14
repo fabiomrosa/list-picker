@@ -8,19 +8,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M6 · On keel
 
-### L6.6 · ARCHITECTURE and PRODUCT in keel's sections
-- **Status:** next
-- **Goal:** the project's map and its language in keel's shape.
-- **Depends on:** L6.5.
-- **In scope:** L6.4's method for `docs/ARCHITECTURE.md` and `docs/shared/PRODUCT.md`.
-- **Out of scope:** a change in meaning (as L6.4).
-- **Public API:** none.
-- **Acceptance criteria:** as L6.4's, for these two files.
-- **Files:** 5: the two docs; PLAN, HISTORY, STATE. About 250 lines.
-- **References:** REWRITE §6 (3).
-
 ### L6.7 · GOTCHAS and the README in keel's sections
-- **Status:** waiting (L6.6)
+- **Status:** next
 - **Goal:** the last of REWRITE §6 (3): the traps and the root README in keel's shape.
 - **Depends on:** L6.6.
 - **In scope:** L6.4's method for `docs/GOTCHAS.md` and the root `README.md` (keel's "Online

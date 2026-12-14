@@ -219,6 +219,11 @@ unpublished until L6.8).
 None.
 
 ## Last session
+- **2026-12-14, L6.6:** ARCHITECTURE and PRODUCT checked against a scaffold of keel's lib: both
+  already had keel's sections in keel's order. PRODUCT is unchanged (the owner's). ARCHITECTURE
+  catches up: the browser tests' two servers and WebKit by hand, the Vite site until M7, GitHub
+  Pages among the providers, and the site's CSS as the design M7 takes over. Next: L6.7 (GOTCHAS
+  and the README).
 - **2026-12-14, L6.5:** CONVENTIONS in keel's shape: §2 lays out the whole workspace (the root's
   configs, `check-packed.ts`, `e2e/`, `playground/`, `bench/`, the Vite `site/` until M7), as
   keel's lib does; §7 is keel's versions and publishing, with list-picker's own: the versions
@@ -229,6 +234,3 @@ None.
   sections were already keel's, in keel's order, since L6.1. The one rule keel words wider is taken:
   `destroy()` removes every observer and animation frame too, not only the listeners (the engine's
   `MutationObserver` and its `requestAnimationFrame` already are). Next: L6.5 (CONVENTIONS).
-- **2026-12-14, L6.3:** the browser tests and the playground cite the renumbered decisions too
-  (DEC-30's map): an old number is left only in that map (DECISIONS, the plan) and in OWNER_PLAN,
-  the record of the start. Comments only. Next: L6.4 (AGENTS in keel's sections).
