@@ -97,5 +97,8 @@ Ideas not planned yet; a milestone's planning picks from here.
   returning it; additive, for prototypes without a backend (owner, 2026-11-23).
 - `mount` keeps the focus and keyboard grab of a card its writes move (Chrome blurs it; L4.2). Seen
   again in L5.13: a Board change from outside (a failed save put back) ends a keyboard pick-up.
+- `destroy()` leaves the keyboard's two `setTimeout(…, 0)` running (`keyboard.ts`): after Esc
+  with `moveElements: false`, a `destroy()` in the same tick can still move the focus to the
+  redrawn item (L6.4 review). Harmless for the `focusout` one, which finds no grab.
 - Esc during a drag also reaches the page's other Esc handlers (a dialog around the board would
   close too); stopping it needs a capture-phase listener (L2.5 review).
