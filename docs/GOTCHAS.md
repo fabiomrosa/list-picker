@@ -12,13 +12,14 @@ Node 26 and npm 11 locally (pnpm is installed too, but the workspace uses npm).
 - A scripted edit that replaces everything between a start and an end marker silently deletes
   whatever sits between them (L2.3 lost two functions that way); exact, unique snippets do not.
 - Since TypeScript 6 a tsconfig loads no `@types/*` by itself: `process` or `node:fs` fails with
-  TS2591 even with `@types/node` installed. Here Vite's and Playwright's types reference Node's, and
-  the configs and scripts import them, so it never showed; a script that imports neither would
-  (from keel).
+  TS2591 even with `@types/node` installed. Here the root program never shows it: Vite's and
+  Playwright's types, which the configs import, bring Node's to every file in it. A package's own
+  build (`src` alone) has no Node types, so `process` in a package's source fails there (from
+  keel).
 - A package that imports another by name resolves it to that package's `dist/`, which a clean clone
   (CI) lacks, though it passes locally over a stale one: the tests and the type check point at the
-  source (`vitest.config.ts` aliases, the root tsconfig's `paths`; each package's build keeps
-  `paths: {}`) (from keel; L5.3).
+  source (`vitest.config.ts` aliases, the root tsconfig's `paths`; the build of a package that
+  imports another, vanilla's and react's, resets `paths: {}`) (from keel; L5.3).
 - A synchronous loop that never ends hangs Vitest: its timeout cannot interrupt the thread (from
   keel).
 
