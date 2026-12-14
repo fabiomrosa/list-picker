@@ -5,6 +5,7 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest.
 
 | Slice | Name | Done | Pull request |
 |---|---|---|---|
+| L6.6 | ARCHITECTURE and PRODUCT in keel's sections | 2026-12-14 | #144 |
 | L6.5 | CONVENTIONS in keel's sections | 2026-12-14 | #143 |
 | L6.4 | AGENTS in keel's sections | 2026-12-14 | #142 |
 | L6.3 | The browser tests and the playground cite them too | 2026-12-14 | #141 |
