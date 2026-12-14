@@ -43,13 +43,13 @@ function itemsIn(container: Element, kind: Kind): HTMLElement[] {
 }
 
 /**
- * Moves cards and lists with the keyboard (DEC-15), in the drag engine's markup (DEC-13): on a
+ * Moves cards and lists with the keyboard (DEC-40), in the drag engine's markup (DEC-38): on a
  * focused card, or a list's focused `[data-lp-list-handle]`, Space picks it up; a card's ↑ ↓ move
  * it one place in its list and ← → to the same position (or the end) in the neighbouring list; a
  * list's ← → move it one place; Space drops it; Esc moves it back to where it was picked up; the
  * focus leaving drops it. Each step is one Board move, then the element moves and the focus stays
  * (with `moveElements: false`, the renderer draws the move and the pick-up follows the item's id).
- * Enter, when nothing is picked up, calls `activate` instead (DEC-17). Nothing is picked up or
+ * Enter, when nothing is picked up, calls `activate` instead (DEC-42). Nothing is picked up or
  * activated while `pointerBusy()`.
  */
 export function createKeyboard<L extends { id: string }, C extends { id: string }>(
@@ -63,7 +63,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
 ): Keyboard {
   let grab: Grab | undefined;
   /**
-   * `moveElements: false` (DEC-18): a step only moves the Board and the renderer draws it, maybe
+   * `moveElements: false` (DEC-43): a step only moves the Board and the renderer draws it, maybe
    * with new elements; while an item is picked up, this finds its element again by id after each
    * redraw and puts the pick-up and the focus back on it.
    */
@@ -97,7 +97,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     if (!grab?.item.isConnected) release(); // its item removed by other code
     const held = grab;
     if (event.key === "Enter") {
-      // Enter activates (DEC-17); it never picks up or drops (DEC-15, amended).
+      // Enter activates (DEC-42); it never picks up or drops (DEC-40, amended).
       const what = held ? undefined : movable(focus);
       if (!what || !activate || pointerBusy()) return;
       activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "");

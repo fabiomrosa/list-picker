@@ -11,7 +11,7 @@ interface MutableNode<T> {
   next: MutableNode<T> | null;
 }
 
-/** A doubly linked list of values with unique string ids, with an Index for O(1) lookup (DEC-06). */
+/** A doubly linked list of values with unique string ids, with an Index for O(1) lookup (DEC-31). */
 export class LinkedList<T extends { id: string }> {
   #first: MutableNode<T> | null = null;
   #last: MutableNode<T> | null = null;
