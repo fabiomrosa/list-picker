@@ -12,7 +12,9 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Status:** waiting: owner (the publish of vanilla 1.1.0 and react 1.0.0)
 - **Goal:** the site and the README offer the React install, now that it works.
 - **Depends on:** L6.8, published.
-- **In scope:** the Vite home's Install chooser shows the React command (and its browser test);
+- **In scope:** first, L6.8's last steps: the tags `vanilla-v1.1.0` and `react-v1.0.0` on the
+  published commit, and an install from npm in an empty folder (L6.8's AC2, AC3); then the Vite
+  home's Install chooser shows the React command (and its browser test);
   the root README lists react as published; #120 closed, pointing here and to L6.8.
 - **Out of scope:** the Astro site (M7).
 - **Public API:** none.

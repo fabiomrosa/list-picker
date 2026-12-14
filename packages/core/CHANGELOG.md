@@ -14,5 +14,6 @@ All notable changes to `@list-picker/core`, in the
 ### Added
 - The first release: `Board`, ordered lists of ordered cards on doubly linked lists with an id
   index (O(1) find, insert, remove and move); `addList`, `addCard`, `moveCard`, `moveList`,
-  `removeCard`, `removeList`, `updateList`, `updateCard`, `swapCards`, `neighbours`, `listOf`;
+  `removeCard`, `removeList`, `updateList`, `updateCard`, `swapCards`, `getList`, `getCard`,
+  `lists`, `cards`, `neighbours`, `listOf`; the `LinkedList` underneath;
   the `move` and `change` events, the move naming its neighbours; `snapshot()` for renderers.

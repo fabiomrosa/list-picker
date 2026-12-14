@@ -12,7 +12,8 @@ All notable changes to `@list-picker/vanilla`, in the
 - `createDrag(root, board, { moveElements: false })`, for a renderer that draws the board from
   its Snapshot (React, `@list-picker/react`): a drop or a keyboard step changes only the Board,
   and the engine moves no element; a keyboard pick-up follows the item through the redraw, and
-  Esc puts the focus back on it.
+  Esc puts the focus back on it; a Board change that removes the dragged item, or the list its
+  Placeholder is in, cancels the drag.
 - The README's "Saving the order": persisting each move, and putting the server's order back after
   a failed save.
 - The package ships this changelog.
