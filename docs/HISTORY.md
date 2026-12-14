@@ -5,6 +5,7 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest.
 
 | Slice | Name | Done | Pull request |
 |---|---|---|---|
+| L6.2 | The packages cite the renumbered decisions | 2026-12-14 | #140 |
 | L6.1 | keel's process over the tree | 2026-12-13 | #138 |
 | L5.15 | The demos' code | 2026-11-25 | #137 |
 | L5.14 | Saving the order: the React Board | 2026-11-25 | #135 |
