@@ -61,6 +61,19 @@ describe("Board", () => {
     expect(board.listOf("nope")).toBeUndefined();
   });
 
+  it("takes a card whose id a list has, and a list whose id a card has", () => {
+    const board = sample();
+    board.addCard("todo", { id: "done" }, null);
+    board.addList({ id: "c1" }, null);
+    expect(board.getCard("done")).toEqual({ id: "done" });
+    expect(board.getList("c1")).toEqual({ id: "c1" });
+    expect(layout(board)).toEqual([
+      ["todo", ["c1", "c2", "done"]],
+      ["done", ["c3"]],
+      ["c1", []],
+    ]);
+  });
+
   it("throws before any iteration when the cards of an unknown list are asked for", () => {
     expect(() => sample().cards("nope")).toThrow('list-picker: unknown list "nope"');
   });
@@ -83,7 +96,7 @@ describe("Board", () => {
     ],
     [
       "the card's list is unknown",
-      (b: Board<List, Card>) => b.addCard("nope", { id: "c9" }, null),
+      (b: Board<List, Card>) => b.addCard("nope", { id: "c1" }, null),
       'list-picker: unknown list "nope"',
     ],
     [
@@ -121,7 +134,7 @@ describe("Board removal", () => {
     expect(cardIds(board, "done")).toEqual(["c3", "c1"]);
   });
 
-  it("removes a list's cards with it, and takes their ids again", () => {
+  it("removes a list's cards and takes their ids again when the list is removed", () => {
     const board = sample();
     expect(board.removeList("todo")).toEqual({ id: "todo" });
     expect(listIds(board)).toEqual(["done"]);
