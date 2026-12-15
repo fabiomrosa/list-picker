@@ -148,7 +148,8 @@ function applyToBoard(board: Board<Entity, Entity>, o: Op): [Result, string?] {
 
 /**
  * PRODUCT's Board invariants: every id unique within its level, every card in exactly one List,
- * the card-to-list lookups agreeing with the lists, and no card lost or duplicated by a Move.
+ * the card-to-list lookups agreeing with the lists, no card lost or duplicated by a Move, and a
+ * Snapshot's order equal to the traversal order.
  */
 function expectInvariants(board: Board<Entity, Entity>, model: Model): void {
   const actual = [...board.lists()].map((l): [string, string[]] => [
@@ -156,6 +157,8 @@ function expectInvariants(board: Board<Entity, Entity>, model: Model): void {
     [...board.cards(l.id)].map((c) => c.id),
   ]);
   expect(actual).toEqual(model);
+  const snapshot = board.snapshot();
+  expect(snapshot.lists.map(({ list, cards }) => [list.id, cards.map((c) => c.id)])).toEqual(model);
   for (const id of CARDS) {
     const owner = model.find(([, cards]) => cards.includes(id));
     expect(board.listOf(id)?.id).toBe(owner?.[0]);
@@ -193,8 +196,12 @@ describe("Board invariants", () => {
         const model: Model = [];
         const step = (o: Op): Result => {
           const expected = applyToModel(model, o);
+          const previous = board.snapshot();
           const [actual, removed] = applyToBoard(board, o);
           expect(actual).toBe(expected);
+          // A new Snapshot exactly when the Board changed; the cached one otherwise.
+          if (expected === "changed") expect(board.snapshot()).not.toBe(previous);
+          else expect(board.snapshot()).toBe(previous);
           if (removed !== undefined) expect(removed).toBe(o.id);
           expectInvariants(board, model);
           return expected;

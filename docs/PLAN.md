@@ -6,20 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.10 · The Snapshot
-- **Status:** next
-- **Goal:** a Board's whole state, read at once, for saving and drawing.
-- **Depends on:** L7.9.
-- **In scope:** `snapshot()` and `Snapshot`.
-- **Out of scope:** persistence helpers (PLAN's Later).
-- **Public API:** `Board.snapshot`, `Snapshot`.
-- **Acceptance criteria:** 1. The Snapshot matches the Board after any sequence (in the property
-  test).
-- **Files:** ~6: `board.ts`, its tests, `index.ts`, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.10 (#14).
-
 ### L7.11 · Changing a value
-- **Status:** waiting (L7.10)
+- **Status:** next
 - **Goal:** a list's or a card's value changes in place, keeping its position.
 - **Depends on:** L7.10.
 - **In scope:** `updateList`, `updateCard`, `LinkedList.replace`, and their change event.
