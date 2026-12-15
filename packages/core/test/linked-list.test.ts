@@ -19,7 +19,7 @@ const listOf = (...values: string[]) => {
 };
 
 describe("LinkedList", () => {
-  it("is empty when created", () => {
+  it("is empty when just created", () => {
     const list = new LinkedList<Item>();
     expect(list.size).toBe(0);
     expect(list.first).toBeNull();
@@ -27,7 +27,7 @@ describe("LinkedList", () => {
     expect(ids(list)).toEqual([]);
   });
 
-  it("iterates appended values in insertion order", () => {
+  it("iterates values in order when they are appended", () => {
     const list = listOf("a", "b", "c");
     expect(ids(list)).toEqual(["a", "b", "c"]);
     expect(list.size).toBe(3);
@@ -36,7 +36,7 @@ describe("LinkedList", () => {
     expect(links(list)).toEqual(["-<a>b", "a<b>c", "b<c>-"]);
   });
 
-  it("finds a node by id, linked to its neighbours", () => {
+  it("gives the node linked to its neighbours when the id is known", () => {
     const list = listOf("a", "b", "c");
     const b = list.get("b");
     expect(b?.value).toEqual({ id: "b" });
@@ -45,16 +45,18 @@ describe("LinkedList", () => {
     expect(list.has("b")).toBe(true);
   });
 
-  it("gives undefined for an unknown id", () => {
+  it("gives undefined when the id is unknown", () => {
     const list = listOf("a");
     expect(list.get("x")).toBeUndefined();
     expect(list.has("x")).toBe(false);
   });
 
-  it("throws on a duplicate id and stays unchanged", () => {
+  it("throws and stays unchanged when the id is already there", () => {
     const list = listOf("a", "b");
     expect(() => list.insertBefore({ id: "a" }, null)).toThrow('list-picker: duplicate id "a"');
     expect(() => list.insertBefore({ id: "b" }, "a")).toThrow('list-picker: duplicate id "b"');
+    expect(() => list.insertBefore({ id: "a" }, "nope")).toThrow('list-picker: duplicate id "a"');
+    expect(() => list.insertBefore({ id: "a" }, "a")).toThrow('list-picker: duplicate id "a"');
     expect(links(list)).toEqual(["-<a>b", "a<b>-"]);
     expect(list.size).toBe(2);
   });
@@ -68,7 +70,7 @@ describe("LinkedList.insertBefore an existing node", () => {
     expect(links(list)).toEqual(["-<x>a", "x<a>b", "a<b>c", "b<c>-"]);
   });
 
-  it("links the value between its neighbours before a middle or the last node", () => {
+  it("links the value between its neighbours when inserted before a middle or the last node", () => {
     const list = listOf("a", "b", "c");
     list.insertBefore({ id: "x" }, "b");
     list.insertBefore({ id: "y" }, "c");
@@ -77,14 +79,14 @@ describe("LinkedList.insertBefore an existing node", () => {
     expect(list.last?.value.id).toBe("c");
   });
 
-  it("throws on an unknown beforeId and stays unchanged", () => {
+  it("throws and stays unchanged when beforeId is unknown", () => {
     const list = listOf("a", "b", "c");
     expect(() => list.insertBefore({ id: "x" }, "nope")).toThrow('list-picker: unknown id "nope"');
     expect(links(list)).toEqual(["-<a>b", "a<b>c", "b<c>-"]);
     expect(list.has("x")).toBe(false);
   });
 
-  it("throws on any beforeId in an empty list", () => {
+  it("throws when the list is empty and beforeId is given", () => {
     const list = new LinkedList<Item>();
     expect(() => list.insertBefore({ id: "x" }, "a")).toThrow('list-picker: unknown id "a"');
     expect(list.size).toBe(0);
@@ -92,7 +94,7 @@ describe("LinkedList.insertBefore an existing node", () => {
 });
 
 describe("LinkedList.remove", () => {
-  it("leaves an empty list after removing the only node", () => {
+  it("leaves an empty list when the only node is removed", () => {
     const list = listOf("a");
     expect(list.remove("a")).toEqual({ id: "a" });
     expect(list.size).toBe(0);
@@ -104,7 +106,7 @@ describe("LinkedList.remove", () => {
     ["a", ["-<b>c", "b<c>-"], "b", "c"],
     ["b", ["-<a>c", "a<c>-"], "a", "c"],
     ["c", ["-<a>b", "a<b>-"], "a", "b"],
-  ])("relinks the neighbours after removing %s", (id, expected, first, last) => {
+  ])("relinks the neighbours when %s is removed", (id, expected, first, last) => {
     const list = listOf("a", "b", "c");
     const node = list.get(id);
     expect(list.remove(id)).toEqual({ id });
@@ -117,13 +119,13 @@ describe("LinkedList.remove", () => {
     expect(node?.next).toBeNull();
   });
 
-  it("throws on an unknown id and stays unchanged", () => {
+  it("throws and stays unchanged when the id is unknown", () => {
     const list = listOf("a", "b", "c");
     expect(() => list.remove("x")).toThrow('list-picker: unknown id "x"');
     expect(links(list)).toEqual(["-<a>b", "a<b>c", "b<c>-"]);
   });
 
-  it("accepts a removed id again", () => {
+  it("accepts an id again when it was removed", () => {
     const list = listOf("a", "b", "c");
     list.remove("b");
     list.insertBefore({ id: "b" }, "a");

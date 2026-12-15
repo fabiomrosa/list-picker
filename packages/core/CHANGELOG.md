@@ -5,8 +5,8 @@ All notable changes to `@list-picker/core` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
-- `LinkedList` and `Node` rewritten from zero, test-first, with 1.0.0's API and errors (`replace`
-  comes back later).
+- `LinkedList` and `Node` rewritten from zero, test-first, with 1.0.0's API and errors, except
+  `LinkedList.replace`, missing until it comes back before the next release.
 
 ## 1.0.0 - 2026-11-24
 - The first release, from the code before the rewrite (`list-picker-legacy`, tag `v1.0.0`):

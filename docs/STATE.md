@@ -6,9 +6,9 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core`: the linked list and its Index so far. It builds, and `npm run verify` (Biome, `tsc`,
-Vitest with the 80% line floor, the build) is CI's `gate` job; lint and types run before each
-commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the Astro
+An npm workspace with `packages/core`: the linked list and its Index so far. It builds, and
+`npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the build) is CI's `gate` job; lint
+and types run before each commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the Astro
 site template in `site/`, outside the workspace until M12. The published packages
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4).
