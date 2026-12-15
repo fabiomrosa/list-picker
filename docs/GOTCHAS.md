@@ -29,6 +29,13 @@ Playwright):
   `tsconfig.json`; each package's build keeps `paths: {}`), as CONVENTIONS §2 does; tilespace
   builds first. The site's `astro.config.mjs` aliases each package to its `src` too.
 - A synchronous loop that never ends hangs Vitest: its timeout cannot interrupt the thread.
+- The clipboard's promise (`navigator.clipboard.writeText`) doesn't settle under Playwright's fake
+  clock (`page.clock`), so a browser test of a copy button passed against the bug; real time (about
+  2.6 s) showed it (from `list-picker-legacy` #123). Test what awaits a browser promise in real time.
+- `npm run verify` failed twice without a visible cause, then passed (from `list-picker-legacy`
+  #116): when it fails and the cause isn't on screen, rerun it as `set -o pipefail; npm run verify
+  2>&1 | tee verify.log` (without `pipefail` the pipe exits with `tee`'s 0), read the cause in
+  full, and delete the log.
 - Vitest's default timeout is 5 s per test, and CI's runner with coverage on is several times
   slower than an M4 Pro: the Board's property test, about 1.4 s here, timed out in CI (#162). A
   property test sets its own timeout (30 s).
@@ -42,6 +49,10 @@ Playwright):
   Playwright then sees its server "exit early": `site/playwright.config.ts` starts it with
   `--ignore-lock`, which keeps it in the foreground, on port 4322 (`astro dev` keeps 4321). A server
   left on it (`astro preview status`, `astro preview stop`) is never reused: it may be another site.
+- A hook that blocks a Bash call (`.claude/hooks/guard-git.py`, `guard-edits.py`) blocks all of
+  it: nothing in the call runs, edits included, so a chained `git checkout -b … && edit && commit`
+  run on `main` leaves no trace. PLAN and STATE went missing that way (#133), and the M7 close hit
+  it again. After a block, fix the cause and rerun the whole call.
 
 ## Publishing
 From list-picker's first releases:
