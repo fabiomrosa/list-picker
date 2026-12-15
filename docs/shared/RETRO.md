@@ -22,7 +22,6 @@ Next id: R-25
 | R-04 | Commit only when `verify` exits 0: the fast gate runs only lint and types | SESSION §4.1 | upstream (keel) | list-picker#136 |
 | R-05 | Lines of at most 100 characters in Markdown, as a written rule and a check (after a cleanup) | CONVENTIONS; check-docs.py (keel) | accepted (2026-12-15); the check upstream (keel) | list-picker#155 |
 | R-06 | A rewrite's plan pull request fits the size limit: a compact plan.json, or the plan out of the size check | docs/plan/README.md, check-pr-size.py | upstream (keel) | list-picker#148 |
-| R-07 | After adding an operation to a property test, measure the rarest outcome over a few runs | docs/CONVENTIONS.md §5 | accepted (2026-12-15) | list-picker#160 |
 | R-08 | GOTCHAS: macOS's automatic scroll bars hide the scrollbar test's difference | docs/GOTCHAS.md | deferred (M8: the engine's first browser test) | list-picker#140 |
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
 | R-10 | GOTCHAS: the clipboard's promise doesn't settle under fake timers | docs/GOTCHAS.md | accepted (2026-12-15) | list-picker#123 |
