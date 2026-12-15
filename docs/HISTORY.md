@@ -7,3 +7,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | Slice | Name | Done | Pull request |
 |---|---|---|---|
 | L7.1 | The restart, keel's lib scaffold from zero | 2026-12-15 | #147 |
+| L7.2 | The product and its decisions | 2026-12-15 | #150 |

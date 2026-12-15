@@ -18,8 +18,8 @@ concurrency:
 
 jobs:
   gate:
-    # Until L7.2, the skeleton, the tree has nothing to build: main requires this job, so the docs and
-    # plan checks stand in (REWRITE.md §6). L7.2 replaces it with the job below.
+    # Until L7.3, the skeleton, the tree has nothing to build: main requires this job, so the docs and
+    # plan checks stand in (REWRITE.md §6). L7.3 replaces it with the job below.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

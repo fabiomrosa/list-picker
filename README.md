@@ -31,7 +31,7 @@ Agents: start with `AGENTS.md`.
 
 ## Running locally
 
-Nothing runs yet: slice L7.2 in `docs/PLAN.md` adds the skeleton, and with it this section:
+Nothing runs yet: slice L7.3 in `docs/PLAN.md` adds the skeleton, and with it this section:
 clone, install, configure, start the dependencies, run.
 
 Check everything CI checks:

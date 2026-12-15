@@ -1,6 +1,10 @@
 # list-picker
 
-<!-- One paragraph: what this repository is, what it owns, what it never does. -->
+A headless TypeScript library for lists people reorder (a kanban board, a playlist): `core` (the
+doubly linked list model, no DOM), the drag engine and the adapters (vanilla first, then React and
+Angular), as packages of one npm workspace. It owns behaviour and containers; it never ships a
+card's look (DEC-32).
+
 The shared docs live in `docs/shared` (start with its `README.md`); `docs/shared/SESSION.md` applies
 to every session here. Slice ids in this repository start with `L`.
 
@@ -16,9 +20,9 @@ Follow YAGNI and KISS strictly, in code and in communication.
   the owner's language: "Decisão sua" in Portuguese). Then a separator, then the details. The owner
   reads the summary to choose what to read in full, so a decision never hides in the middle of a
   long reply. Short replies need none; documents follow their own form.
-- **Language:** code, identifiers, comments and docs in English (agents read the docs most);
-  user-facing text only through i18n, <!-- default locale --> first, with the terms of the
-  ubiquitous language (`docs/shared/PRODUCT.md`). <!-- Delete the i18n part if there is no UI. -->
+- **Language:** code, identifiers, comments and docs in English (agents read the docs most), with
+  the terms of the ubiquitous language (`docs/shared/PRODUCT.md`). The library's only user-facing
+  text is its live announcements: English defaults the `messages` option replaces (DEC-41).
 - **Design:** low coupling, high cohesion; the layering of `docs/CONVENTIONS.md` §1.
 - **Docs:** every document lives in `docs/`; update what is there before creating something new.
 - **Small pull requests:** at most 15 files and 400 lines, planned at about two-thirds (SESSION §0).
@@ -54,13 +58,18 @@ The rewrite follows `docs/shared/REWRITE.md`.
 
 ## Non-negotiable
 - TypeScript strict, ES modules, no runtime dependencies in `core` or the engine.
-- `core` never touches the DOM or a framework; the engine never imports a framework.
-- No layout read after a style write in the same frame.
-- Never `innerHTML` with user values.
-- Every listener, observer and animation the library adds is removed by `destroy()`.
+- `core` never touches the DOM or a framework; the engine never imports a framework (DEC-34).
+- The model is the doubly linked list plus its Index; no array is the source of truth (DEC-31). Every
+  operation keeps the PRODUCT invariants, and each invariant has a test.
+- Cards stay in the document flow: no absolute positioning of cards, no computed `top`/`height`
+  (DEC-33). The Clone moves only with a transform (the `translate` property), inside
+  `requestAnimationFrame`.
+- No layout read (`getBoundingClientRect`, `offset*`) after a style write in the same frame, in a
+  `pointermove` handler above all. Batch reads, then writes.
+- Never `innerHTML` with user values; the user's Renderer returns an element (or a component).
+- Every listener, observer and animation the library adds is removed by `destroy()`; no listener on
+  `window` or `document` outside an active Drag.
 - A performance claim in a pull request comes with a benchmark or a trace.
-<!-- The library's own: what it may write on the user's elements and restores on `destroy()`, how
-     things move, what runs per frame. Rules with a check go in CONVENTIONS, traps in GOTCHAS. -->
 - Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit them.
 
 ## Commands

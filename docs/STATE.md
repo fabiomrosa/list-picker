@@ -24,9 +24,12 @@ None yet.
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-15, L7.2, the product and its decisions:** PRODUCT is back word for word, the old
+  DEC-06 to DEC-18 are DEC-31 to DEC-43 (each heading ends "(from `list-picker-legacy` DEC-nn)"),
+  and AGENTS has the project's paragraph and the library's non-negotiables. No code yet: until L7.3,
+  the skeleton, the `gate` job runs the docs and plan checks.
 - **2026-12-15, L7.1, the restart:** list-picker is redone from zero on keel (REWRITE.md). The old
   tree was removed (`git rm -r`) and keel's lib scaffold written; the old code is a reference in
-  `labs/list-picker-legacy`, ported test-first. Until L7.2 the `gate` job runs the docs and plan
-  checks, and the Pages workflow is left out, so the live site stays as last deployed. Milestones
-  and slices go on from M7 and L7.1.
-- **Next:** M7 is planned (DEC-30 accepted, L7.2 to L7.14); L7.2 is next.
+  `labs/list-picker-legacy`, ported test-first. The Pages workflow is left out, so the live site
+  stays as last deployed. Milestones and slices go on from M7 and L7.1.
+- **Next:** L7.3, the runnable skeleton.
