@@ -6,34 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.3 · Runnable skeleton
-- **Status:** next
-- **Goal:** an empty workspace that builds, formats, tests and runs, with its gate in CI.
-- **Depends on:** L7.2.
-- **In scope:**
-  - The npm workspace with `packages/core` empty, at ARCHITECTURE's versions (its Stack and Modules
-    filled), and `.gitignore` (`node_modules/`, `dist/`, `coverage/`, the browser tests' output).
-  - Biome, strict TypeScript, Vitest with coverage failing below CONVENTIONS §5's floor (80% of
-    lines), one smoke test.
-  - `npm run verify` as the gate, in CI's `gate` job (replacing L7.1's stand-in) and its fast part
-    in `.agents/gate.json`.
-  - core's `CHANGELOG.md`: `## Unreleased`, then `## 1.0.0 - 2026-11-24` (published from the old
-    code); every later core slice adds its line (`check-changelog.py`).
-  - GOTCHAS' toolchain traps "(from `list-picker-legacy`)", once checked; README's Requirements and
-    Running.
-- **Out of scope:** any feature; `site/` joins the workspace in M12.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. `npm run verify` passes from a clean clone.
-  2. A badly formatted file, a broken smoke test and coverage below the floor each fail the gate
-     (seen once).
-  3. CI is green.
-- **Files:** ~12: the build files, the smoke test, `ci.yml`, `gate.json`, ARCHITECTURE, GOTCHAS,
-  README, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L0.1 (#1); CONVENTIONS §1 to §7.
-
 ### L7.4 · The linked list
-- **Status:** waiting (L7.3)
+- **Status:** next
 - **Goal:** a doubly linked list with its Index: append, insert before, remove, read in order and by
   id.
 - **Depends on:** L7.3.
@@ -170,6 +144,9 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
+- When a package first imports another by name (M8): `vitest.config.ts`'s aliases and the root
+  tsconfig's `paths` to each package's `src`, with `paths: {}` in each package's tsconfig
+  (CONVENTIONS §2, GOTCHAS), left out of L7.3 while nothing imports by name.
 - Click to select several cards, then click a target list to move them all (from list-picker-js).
 - A "keep original order" mode: a card returning to a list goes back to its original position.
 - A grab-side state attribute, so the user can tilt the Clone.

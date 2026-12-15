@@ -1,4 +1,4 @@
 {
   "_doc": "The fast part of the gate (SESSION §3.1), run by .claude/hooks/guard-git.py before every commit in Claude Code: shell commands from the repository root, each a few seconds at most (lint, types; not the tests or the build, which the full gate and CI run). It runs before the whole Bash call, so `npm run format && git commit` is checked before the format: format first, then commit. Slice 0.1 fills it, e.g. [\"npm run --silent lint\", \"npm run --silent typecheck\"].",
-  "fast": []
+  "fast": ["npm run --silent lint", "npm run --silent typecheck"]
 }
