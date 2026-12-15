@@ -76,7 +76,7 @@
     {
      "name": "Workspace", "title": "A skeleton that runs, checked",
      "text": "L7.3: the npm workspace with packages/core empty, the gate as npm run verify in CI, ARCHITECTURE's stack and the toolchain's traps.",
-     "add": ["ws"], "arrows": [["docs", "ws", ""]], "status": "next"
+     "add": ["ws"], "arrows": [["docs", "ws", ""]], "status": "done"
     },
     {
      "name": "List", "title": "The linked list and its Index",

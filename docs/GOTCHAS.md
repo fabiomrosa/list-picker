@@ -6,6 +6,13 @@ before you start; it saves hours. Add new ones as you learn them (SESSION §3.7)
 ## Toolchain
 Learned in list-picker, tilespace and curvesel (npm workspaces, TypeScript 7, Vitest, Biome,
 Playwright):
+- Node 26 and npm 11 locally (pnpm is installed too, but the workspace uses npm) (from
+  `list-picker-legacy`).
+- A scripted edit that replaces everything between a start and an end marker silently deletes
+  whatever sits between them (L2.3 lost two functions that way); exact, unique snippets do not (from
+  `list-picker-legacy`).
+- `biome check --write .` formats every JSON file it reaches, keel's included: `biome.json` leaves
+  out `.agents` (like `.claude`), so keel's updates stay clean diffs.
 - Biome formats Markdown too: exclude `**/*.md` in `biome.json`, or it rewraps every doc.
 - TypeScript 7 is the native (Go) compiler; the binary is still `tsc`. Source imports use the `.ts`
   extension (`rewriteRelativeImportExtensions` turns them into `.js` in `dist/`).

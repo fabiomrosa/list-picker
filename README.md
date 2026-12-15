@@ -27,14 +27,21 @@ Agents: start with `AGENTS.md`.
 
 ## Requirements
 
-<!-- Each tool with its pinned version and a link: runtime, package manager, Docker… -->
+- [Node](https://nodejs.org/en/download) 26 or later, with npm 11.
 
 ## Running locally
 
-Nothing runs yet: slice L7.3 in `docs/PLAN.md` adds the skeleton, and with it this section:
-clone, install, configure, start the dependencies, run.
+The packages build and test; nothing else runs yet.
 
-Check everything CI checks:
+```sh
+git clone git@github.com:fabiomrosa/list-picker.git
+cd list-picker
+npm ci
+npm test            # the tests once
+npm run format      # format and apply safe lint fixes
+```
+
+Check everything CI checks (lint and format, types, tests with the coverage floor, build):
 
 ```sh
 npm run verify
