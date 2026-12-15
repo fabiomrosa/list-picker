@@ -91,7 +91,7 @@
     {
      "name": "Bench", "title": "The lab's question",
      "text": "L7.13: the Board against an array board on the same moves, and the record 0001 with the new numbers.", "add": ["bench"],
-     "arrows": [["board", "bench", ""]], "status": "next"
+     "arrows": [["board", "bench", ""]], "status": "done"
     },
     {
      "name": "Package", "title": "core, ready again",

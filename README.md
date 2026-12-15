@@ -21,6 +21,43 @@ before L7.1.
 
 Agents: start with `AGENTS.md`.
 
+## The lab's question
+
+Do doubly linked lists (with an id Index) make a board simpler and faster than arrays?
+
+**Faster: on long lists, for the model, and it hardly matters for the page.** On the same 2000
+seeded card moves ([decision 0001](docs/decisions/0001-linked-lists-vs-arrays.md), Apple M4 Pro,
+Node 26, three runs):
+
+| Board (lists × cards per list) | Linked list (µs/move) | Arrays (µs/move) | Arrays / linked |
+| --- | --- | --- | --- |
+| 10 × 10 | 0.141 – 0.155 | 0.119 – 0.122 | 0.8 – 0.9× |
+| 10 × 100 | 0.192 – 0.197 | 0.386 – 0.401 | 2.0 – 2.1× |
+| 20 × 500 | 0.217 – 0.223 | 1.447 – 1.487 | 6.5 – 6.9× |
+
+Arrays are slightly faster on lists of 10 cards; the linked list is about 2× faster at 100 cards per
+list and 6.5× at 500. But even the slowest case is 1.5 µs per move, and a drag makes one move per
+drop: what a drag costs is layout, and that comes from the engine, not the model (the drag's trace,
+record 0002, comes back with the engine).
+
+**Simpler: partly.**
+- Simpler: in the Board's API a position is "before this item" (or the end), never an index. That
+  is what the DOM's `insertBefore` takes and what the `move` event reports (`prevId`, `nextId`), so
+  no index arithmetic sits between them, and a move is checked in full before anything is unlinked.
+- Not simpler: a page still needs arrays to draw from, so `snapshot()` builds at most one per
+  change (O(n)); and removing a list visits its cards to clear the index.
+
+The engine (M8) and the adapters answer the rest again: what the drag and the page cost.
+
+To repeat the measurement (Node 26):
+
+```sh
+npm ci
+npm run bench   # decision 0001: linked lists against arrays, 2000 moves per board shape
+```
+
+The record explains its method and what it does not cover; numbers vary by machine.
+
 ## Tech references
 
 <!-- One badge per technology: [![node][NODE__BADGE]][NODE__URL] -->

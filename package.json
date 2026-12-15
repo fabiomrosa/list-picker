@@ -10,6 +10,7 @@
   },
   "scripts": {
     "verify": "npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "bench": "node bench/run.ts",
     "format": "biome check --write .",
     "lint": "biome ci .",
     "typecheck": "tsc -p tsconfig.json",

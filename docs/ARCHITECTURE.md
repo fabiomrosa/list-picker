@@ -9,7 +9,8 @@ Exact versions are pinned in the root `package.json`.
 - **Language:** TypeScript 7, `strict` plus `noUncheckedIndexedAccess` and
   `exactOptionalPropertyTypes`, ES modules (`nodenext`), target ES2024. Node 26 (npm 11).
 - **Workspace:** npm workspaces, packages under `packages/`. The root `tsconfig.json` type-checks
-  every package's `src` and `test`, and `scripts/`; each package's `tsconfig.json` extends it to build its `src`.
+  every package's `src` and `test`, `scripts/` and `bench/`; each package's `tsconfig.json` extends
+  it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage. `fast-check` for the model's property tests (L7.5),
   `happy-dom` and Playwright for the engine (M8) join with their first test.
 - **Format and lint:** Biome 2.
