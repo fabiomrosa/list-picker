@@ -6,23 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.14 · core's package
-- **Status:** next
-- **Goal:** `@list-picker/core` is ready to publish again.
-- **Depends on:** L7.13.
-- **In scope:**
-  - `package.json` at version 1.0.0 with CONVENTIONS §7's fields (`repository`, `homepage`,
-    `sideEffects`, `publishConfig`, `prepublishOnly`); M11 sets the next version.
-  - Its `LICENSE` and README, the README's examples checked by `scripts/check-pack.ts`, wired into
-    `npm run verify`.
-- **Out of scope:** the publish (M11).
-- **Public API:** none.
-- **Acceptance criteria:** 1. The packed package passes `check-pack.ts`; nothing is published.
-- **Files:** ~7: core's `package.json`, README, LICENSE, the root `package.json`; PLAN, HISTORY,
-  STATE.
-- **References:** `list-picker-legacy` L4.5, L4.7 and L4.22 (#49, #51, #84), core's part;
-  CONVENTIONS §7.
-
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
