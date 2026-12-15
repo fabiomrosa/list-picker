@@ -8,12 +8,11 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 ## Capabilities
 An npm workspace with `packages/core`, with core 1.0.0's whole API rewritten: the linked list and
 its Index, the Board's lists and cards (added, changed, moved, swapped and removed), its events and
-the Snapshot. It builds, and
-`npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the build) is CI's `gate` job;
-lint and types run before each commit (`.agents/gate.json`). Besides it, keel's docs, skills,
-hooks and CI checks, and the Astro site template in `site/`, outside the workspace until M12. The
-published packages (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old
-code; the rewrite continues their versions (REWRITE.md §4).
+the Snapshot. It builds, and `npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the
+build) is CI's `gate` job; lint and types run before each commit (`.agents/gate.json`). Besides
+it, keel's docs, skills, hooks and CI checks, and the Astro site template in `site/`, outside the
+workspace until M12. The published packages (`@list-picker/core` 1.0.0, `@list-picker/vanilla`
+1.0.1) come from the old code; the rewrite continues their versions (REWRITE.md §4).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
