@@ -132,3 +132,24 @@ describe("LinkedList.remove", () => {
     expect(links(list)).toEqual(["-<b>a", "b<a>c", "a<c>-"]);
   });
 });
+
+describe("LinkedList.replace", () => {
+  it("puts the value in the node with the same id and returns the old one when the id is known", () => {
+    const list = new LinkedList<Item & { v?: number }>();
+    for (const id of ["a", "b", "c"]) list.insertBefore({ id }, null);
+    const node = list.get("b");
+    const next = { id: "b", v: 2 };
+    expect(list.replace(next)).toEqual({ id: "b" });
+    expect(list.get("b")).toBe(node);
+    expect(node?.value).toBe(next);
+    expect(list.get("a")?.next?.value).toBe(next);
+    expect([...list]).toEqual([{ id: "a" }, next, { id: "c" }]);
+  });
+
+  it("throws and stays unchanged when the id is unknown", () => {
+    const list = listOf("a");
+    expect(() => list.replace({ id: "x" })).toThrow('list-picker: unknown id "x"');
+    expect(ids(list)).toEqual(["a"]);
+    expect(list.has("x")).toBe(false);
+  });
+});
