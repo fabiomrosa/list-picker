@@ -29,6 +29,9 @@ Playwright):
   `tsconfig.json`; each package's build keeps `paths: {}`), as CONVENTIONS §2 does; tilespace
   builds first. The site's `astro.config.mjs` aliases each package to its `src` too.
 - A synchronous loop that never ends hangs Vitest: its timeout cannot interrupt the thread.
+- The clipboard's promise (`navigator.clipboard.writeText`) doesn't settle under Vitest's fake
+  timers, so a fake-clock test of a copy button passed against the bug; real time showed it (from
+  `list-picker-legacy` #123). Test what awaits a browser promise with real timers.
 - Vitest's default timeout is 5 s per test, and CI's runner with coverage on is several times
   slower than an M4 Pro: the Board's property test, about 1.4 s here, timed out in CI (#162). A
   property test sets its own timeout (30 s).
