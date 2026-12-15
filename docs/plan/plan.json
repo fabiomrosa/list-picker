@@ -29,28 +29,27 @@
     },
     {
      "name": "Vanilla", "title": "The vanilla adapter",
-     "text": "M9: mount, keyboard moving, live announcements, saving the order, the old bugs, the drag's trace.",
-     "add": ["vanilla"], "arrows": [["engine", "vanilla", ""]], "status": "next"
+     "text": "M9: mount, keyboard moving, live announcements, saving the order, the old bugs, the drag's trace.", "add": ["vanilla"],
+     "arrows": [["engine", "vanilla", ""]], "status": "next"
     },
     {
-     "name": "React", "title": "The React adapter",
-     "text": "M10: @list-picker/react, hooks over core and the engine.", "add": ["react"],
+     "name": "React", "title": "The React adapter", "text": "M10: @list-picker/react, hooks over core and the engine.", "add": ["react"],
      "arrows": [["engine", "react", ""]], "status": "next"
     },
     {
      "name": "Release", "title": "The release",
      "text": "M11: each package's changelog, a check in real Safari and Firefox, and the owner's publish, continuing core 1.0.0 and vanilla 1.0.1.",
-     "add": ["npm"], "arrows": [["core", "npm", ""], ["vanilla", "npm", ""], ["react", "npm", ""]],
-     "decision": "The publish is yours.", "status": "next"
+     "add": ["npm"], "arrows": [["core", "npm", ""], ["vanilla", "npm", ""], ["react", "npm", ""]], "decision": "The publish is yours.",
+     "status": "next"
     },
     {
      "name": "Site", "title": "The site",
-     "text": "M12: keel's Astro template with the look of wip/site-adjustments, the demos, and the Pages workflow back.",
-     "add": ["site"], "arrows": [["npm", "site", "documents what npm has"]], "status": "next"
+     "text": "M12: keel's Astro template with the look of wip/site-adjustments, the demos, and the Pages workflow back.", "add": ["site"],
+     "arrows": [["npm", "site", "documents what npm has"]], "status": "next"
     },
     {
-     "name": "Angular", "title": "The Angular adapter", "text": "M13.", "add": ["angular"],
-     "arrows": [["engine", "angular", ""]], "status": "next"
+     "name": "Angular", "title": "The Angular adapter", "text": "M13.", "add": ["angular"], "arrows": [["engine", "angular", ""]],
+     "status": "next"
     }
    ]
   },
@@ -60,26 +59,19 @@
    "level": "milestone",
    "parent": "project",
    "nodes": {
-    "legacy": {
-     "kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy",
-     "caption": "PRODUCT · DEC · L1.x"
-    },
+    "legacy": {"kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy", "caption": "PRODUCT · DEC · L1.x"},
     "docs": {"kind": "service", "x": 280, "y": 40, "title": "product + decisions", "caption": "L7.2"},
     "ws": {"kind": "service", "x": 280, "y": 160, "title": "the workspace", "caption": "L7.3 · the gate"},
     "list": {"kind": "service", "x": 520, "y": 40, "title": "LinkedList", "caption": "L7.4–L7.5"},
     "board": {"kind": "service", "x": 520, "y": 160, "title": "Board", "caption": "L7.6–L7.12"},
     "bench": {"kind": "service", "x": 760, "y": 40, "title": "benchmark", "caption": "L7.13 · record 0001"},
-    "pkg": {
-     "kind": "external", "x": 760, "y": 160, "title": "the package",
-     "caption": "L7.14 · not published"
-    }
+    "pkg": {"kind": "external", "x": 760, "y": 160, "title": "the package", "caption": "L7.14 · not published"}
    },
    "steps": [
     {
      "name": "Decisions", "title": "The product and its decisions",
      "text": "L7.2: PRODUCT as the owner wrote it, and the old DEC-06 to DEC-18 as DEC-31 to DEC-43, \"(from list-picker DEC-nn)\".",
-     "add": ["legacy", "docs"], "arrows": [["legacy", "docs", "DEC-30"]], "review": "owner",
-     "status": "next"
+     "add": ["legacy", "docs"], "arrows": [["legacy", "docs", "DEC-30"]], "review": "owner", "status": "next"
     },
     {
      "name": "Workspace", "title": "A skeleton that runs, checked",
@@ -88,25 +80,23 @@
     },
     {
      "name": "List", "title": "The linked list and its Index",
-     "text": "L7.4 and L7.5: append, insert before, remove, read; every invariant against an array model.",
-     "add": ["list"], "arrows": [["ws", "list", ""], ["legacy", "list", "L1.1–L1.4"]],
-     "status": "next"
+     "text": "L7.4 and L7.5: append, insert before, remove, read; every invariant against an array model.", "add": ["list"],
+     "arrows": [["ws", "list", ""], ["legacy", "list", "L1.1–L1.4"]], "status": "next"
     },
     {
      "name": "Board", "title": "The Board",
      "text": "L7.6 to L7.12: lists and cards, moves, events, the Snapshot, values, neighbours and swaps, with the Board's invariants.",
-     "add": ["board"], "arrows": [["list", "board", ""], ["legacy", "board", "L1.5–L1.10, L4.x"]],
-     "status": "next"
+     "add": ["board"], "arrows": [["list", "board", ""], ["legacy", "board", "L1.5–L1.10, L4.x"]], "status": "next"
     },
     {
      "name": "Bench", "title": "The lab's question",
-     "text": "L7.13: the Board against an array board on the same moves, and the record 0001 with the new numbers.",
-     "add": ["bench"], "arrows": [["board", "bench", ""]], "status": "next"
+     "text": "L7.13: the Board against an array board on the same moves, and the record 0001 with the new numbers.", "add": ["bench"],
+     "arrows": [["board", "bench", ""]], "status": "next"
     },
     {
      "name": "Package", "title": "core, ready again",
-     "text": "L7.14: package.json, README and CHANGELOG, checked packed; nothing is published until M11.",
-     "add": ["pkg"], "arrows": [["board", "pkg", ""]], "status": "next"
+     "text": "L7.14: package.json, README and LICENSE, checked packed; nothing is published until M11.", "add": ["pkg"],
+     "arrows": [["board", "pkg", ""]], "status": "next"
     }
    ]
   }
