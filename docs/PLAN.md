@@ -144,6 +144,9 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
+- When a package first imports another by name (M8): `vitest.config.ts`'s aliases and the root
+  tsconfig's `paths` to each package's `src`, with `paths: {}` in each package's tsconfig
+  (CONVENTIONS §2, GOTCHAS), left out of L7.3 while nothing imports by name.
 - Click to select several cards, then click a target list to move them all (from list-picker-js).
 - A "keep original order" mode: a card returning to a list goes back to its original position.
 - A grab-side state attribute, so the user can tilt the Clone.

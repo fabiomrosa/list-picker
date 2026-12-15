@@ -1,4 +1,4 @@
-# The gate of every pull request (SESSION §3). The first slice adds the `gate` job. The checks run in
+# The gate of every pull request (SESSION §3). The `gate` job runs `npm run verify`. The checks run in
 # CI, not in an agent's hooks, so they hold for any agent (DEC-02). The agent merges only when every
 # job is green (SESSION §4).
 name: CI

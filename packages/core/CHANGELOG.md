@@ -11,5 +11,5 @@ All notable changes to `@list-picker/core` are documented here, in the
   - `LinkedList` (`size`, `first`, `last`, `get`, `has`, `insertBefore`, `replace`, `remove`,
     iteration) and `Node`;
   - `Board`: `addList`, `addCard`, `updateList`, `updateCard`, `removeList`, `removeCard`,
-    `moveCard`, `moveList`, `swapCards`, `getList`, `getCard`, `listOf`, `cards`, `neighbours`;
+    `moveCard`, `moveList`, `swapCards`, `getList`, `getCard`, `lists`, `listOf`, `cards`, `neighbours`;
   - `on` with `MoveEvent` and `BoardEvents`, and `snapshot()` with `Snapshot`.

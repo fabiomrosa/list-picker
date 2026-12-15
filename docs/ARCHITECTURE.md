@@ -9,7 +9,7 @@ Exact versions are pinned in the root `package.json`.
 - **Language:** TypeScript 7, `strict` plus `noUncheckedIndexedAccess` and
   `exactOptionalPropertyTypes`, ES modules (`nodenext`), target ES2024. Node 26 (npm 11).
 - **Workspace:** npm workspaces, packages under `packages/`. The root `tsconfig.json` type-checks
-  every package's `src` and `test`; each package's `tsconfig.json` extends it to build its `src`.
+  every package's `src` and `test`, and `scripts/`; each package's `tsconfig.json` extends it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage. `fast-check` for the model's property tests (L7.5),
   `happy-dom` and Playwright for the engine (M8) join with their first test.
 - **Format and lint:** Biome 2.
@@ -29,7 +29,8 @@ Each package is created by the first slice that needs it. If the engine must be 
 framework adapters without the vanilla mount, it splits into its own package then, not before.
 
 ## Request flow
-<!-- How a request or a screen goes through the layers. -->
+A call on the Board (L7.6 to L7.12) changes the linked lists and their Indexes, then emits its event
+(L7.9); a renderer reads the Snapshot. The drag's flow comes with the engine (M8).
 
 ## Persistence
 None. The library holds the order in memory and reports changes through events; the user persists.
