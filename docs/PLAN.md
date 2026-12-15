@@ -6,26 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.2 · The product and its decisions
-- **Status:** next
-- **Goal:** PRODUCT, the product decisions and AGENTS' library rules are back, for core's slices.
-- **Depends on:** DEC-30.
-- **In scope:**
-  - PRODUCT as the owner wrote it, in keel's sections.
-  - DEC-31 to DEC-43 under "This project's decisions", each ending "(from `list-picker-legacy`
-    DEC-nn)", their references renumbered.
-  - AGENTS: the project's paragraph and the library's non-negotiables (DEC-31 to DEC-33).
-- **Out of scope:** the records 0001 (L7.13) and 0002 (M9); any code.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. PRODUCT's language and invariants are the old ones; a change is listed in the pull request.
-  2. No old number (DEC-06 to DEC-18) is cited outside a "(from `list-picker-legacy` DEC-nn)".
-- **Files:** ~6: PRODUCT, DECISIONS, AGENTS; PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy`'s PRODUCT, DECISIONS and AGENTS; DEC-30.
-- **Review:** owner (PRODUCT is the owner's).
-
 ### L7.3 · Runnable skeleton
-- **Status:** waiting (L7.2)
+- **Status:** next
 - **Goal:** an empty workspace that builds, formats, tests and runs, with its gate in CI.
 - **Depends on:** L7.2.
 - **In scope:**
