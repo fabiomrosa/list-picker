@@ -7,7 +7,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 ---
 
 ### L7.2 · The product and its decisions
-- **Status:** waiting (DEC-30)
+- **Status:** next
 - **Goal:** PRODUCT, the product decisions and AGENTS' library rules are back, for core's slices.
 - **Depends on:** DEC-30.
 - **In scope:**

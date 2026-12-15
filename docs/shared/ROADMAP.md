@@ -55,6 +55,4 @@ and the benchmark against arrays. keel's K6 comes after it.
 L7.2 to L7.14 in order, then keel's K6, then M8 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
-| Id | Question | Status | Needed by |
-|---|---|---|---|
-| DEC-30 | What carries over from list-picker before keel | Proposed | L7.2 |
+None: DEC-30, what carries over, is accepted (owner, 2026-12-15).

@@ -69,11 +69,7 @@ only for a web version of an app).
 
 ## This project's decisions (from DEC-30)
 
----
-
-## Proposed (waiting for the owner)
-
-## DEC-30 · What carries over from `list-picker-legacy` — Proposed
+## DEC-30 · What carries over from `list-picker-legacy` — Accepted (owner, 2026-12-15)
 list-picker is redone from zero on keel (owner, 2026-12-14; `docs/shared/REWRITE.md`). Its
 previous version, `list-picker-legacy` (this repository at L5.15, `6d83cbe`, with the uncommitted
 `wip/site-adjustments`), is a reference: read before re-deciding what it settled, its code ported
@@ -115,3 +111,7 @@ test-first.
 - **Why:** the owner's decision to redo the project from zero, with the old one as a reference only.
 - **Consequences:** every port names the old slice it reads (REWRITE §3); M7 is the first milestone,
   and keel's K6 comes between M7 and M8.
+
+---
+
+## Proposed (waiting for the owner)
