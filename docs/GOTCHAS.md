@@ -42,6 +42,10 @@ Playwright):
   Playwright then sees its server "exit early": `site/playwright.config.ts` starts it with
   `--ignore-lock`, which keeps it in the foreground, on port 4322 (`astro dev` keeps 4321). A server
   left on it (`astro preview status`, `astro preview stop`) is never reused: it may be another site.
+- A hook that blocks a Bash call (`.claude/hooks/guard-git.py`, `guard-edits.py`) blocks all of
+  it: nothing in the call runs, edits included, so a chained `git checkout -b … && edit && commit`
+  run on `main` leaves no trace. PLAN and STATE went missing that way (#133), and the M7 close hit
+  it again. After a block, fix the cause and rerun the whole call.
 
 ## Publishing
 From list-picker's first releases:
