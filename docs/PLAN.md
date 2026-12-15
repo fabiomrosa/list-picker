@@ -6,20 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.6 · Lists and cards on a Board
-- **Status:** next
-- **Goal:** a Board holds lists of cards, added, read and removed by id.
-- **Depends on:** L7.5.
-- **In scope:** `Board` with `addList`, `addCard`, `removeList`, `removeCard`, `getList`, `getCard`,
-  `listOf`, `cards`.
-- **Out of scope:** moves (L7.7, L7.8), events (L7.9).
-- **Public API:** `Board` (those methods, as in 1.0.0).
-- **Acceptance criteria:** 1. Each method's cases, the errors included, tested.
-- **Files:** ~6: `board.ts`, its test, `index.ts`, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.5 and L1.6 (#9, #10); DEC-31.
-
 ### L7.7 · Moving a card
-- **Status:** waiting (L7.6)
+- **Status:** next
 - **Goal:** a card moves within its list and across lists.
 - **Depends on:** L7.6.
 - **In scope:** `moveCard(id, toListId, beforeCardId)` and what it returns.
