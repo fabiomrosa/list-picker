@@ -1,0 +1,152 @@
+import { describe, expect, it } from "vitest";
+import { Board } from "../src/index.ts";
+
+type List = { id: string; title?: string };
+type Card = { id: string; text?: string };
+
+const listIds = (board: Board<List, Card>) => [...board.lists()].map((list) => list.id);
+const cardIds = (board: Board<List, Card>, listId: string) =>
+  [...board.cards(listId)].map((card) => card.id);
+/** Every list with its cards' ids, in order. */
+const layout = (board: Board<List, Card>) => listIds(board).map((id) => [id, cardIds(board, id)]);
+
+/** Two lists: `todo` with c1 and c2, `done` with c3. */
+const sample = () => {
+  const board = new Board<List, Card>();
+  board.addList({ id: "todo" }, null);
+  board.addList({ id: "done" }, null);
+  board.addCard("todo", { id: "c1" }, null);
+  board.addCard("todo", { id: "c2" }, null);
+  board.addCard("done", { id: "c3" }, null);
+  return board;
+};
+
+describe("Board", () => {
+  it("has no lists when just created", () => {
+    expect(listIds(new Board<List, Card>())).toEqual([]);
+  });
+
+  it("keeps lists and cards in order when they are added at the end or before another", () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo" }, null);
+    board.addList({ id: "done" }, null);
+    board.addList({ id: "doing" }, "done");
+    board.addCard("todo", { id: "c1" }, null);
+    board.addCard("todo", { id: "c3" }, null);
+    board.addCard("todo", { id: "c2" }, "c3");
+    board.addCard("done", { id: "c4" }, null);
+    expect(layout(board)).toEqual([
+      ["todo", ["c1", "c2", "c3"]],
+      ["doing", []],
+      ["done", ["c4"]],
+    ]);
+  });
+
+  it("finds a list, a card and the card's list when the ids are known", () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo", title: "To do" }, null);
+    board.addList({ id: "done" }, null);
+    board.addCard("todo", { id: "c1", text: "write tests" }, null);
+    board.addCard("done", { id: "c2" }, null);
+    expect(board.getList("todo")).toEqual({ id: "todo", title: "To do" });
+    expect(board.getCard("c1")).toEqual({ id: "c1", text: "write tests" });
+    expect(board.listOf("c1")?.id).toBe("todo");
+    expect(board.listOf("c2")?.id).toBe("done");
+  });
+
+  it("gives undefined when the ids are unknown", () => {
+    const board = sample();
+    expect(board.getList("nope")).toBeUndefined();
+    expect(board.getCard("nope")).toBeUndefined();
+    expect(board.listOf("nope")).toBeUndefined();
+  });
+
+  it("throws before any iteration when the cards of an unknown list are asked for", () => {
+    expect(() => sample().cards("nope")).toThrow('list-picker: unknown list "nope"');
+  });
+
+  it.each([
+    [
+      "a card id is already in another list",
+      (b: Board<List, Card>) => b.addCard("todo", { id: "c3" }, null),
+      'list-picker: duplicate id "c3"',
+    ],
+    [
+      "a card id is already in the same list",
+      (b: Board<List, Card>) => b.addCard("todo", { id: "c1" }, null),
+      'list-picker: duplicate id "c1"',
+    ],
+    [
+      "a list id is already there",
+      (b: Board<List, Card>) => b.addList({ id: "done" }, null),
+      'list-picker: duplicate id "done"',
+    ],
+    [
+      "the card's list is unknown",
+      (b: Board<List, Card>) => b.addCard("nope", { id: "c9" }, null),
+      'list-picker: unknown list "nope"',
+    ],
+    [
+      "the before card is unknown",
+      (b: Board<List, Card>) => b.addCard("todo", { id: "c9" }, "nope"),
+      'list-picker: unknown id "nope"',
+    ],
+    [
+      "the before card is in another list",
+      (b: Board<List, Card>) => b.addCard("todo", { id: "c9" }, "c3"),
+      'list-picker: unknown id "c3"',
+    ],
+    [
+      "the before list is unknown",
+      (b: Board<List, Card>) => b.addList({ id: "x" }, "nope"),
+      'list-picker: unknown id "nope"',
+    ],
+  ])("throws and changes nothing when %s", (_case, act, message) => {
+    const board = sample();
+    const before = layout(board);
+    expect(() => act(board)).toThrow(message);
+    expect(layout(board)).toEqual(before);
+    expect(board.listOf("c9")).toBeUndefined();
+  });
+});
+
+describe("Board removal", () => {
+  it("forgets a card when it is removed, and takes its id again", () => {
+    const board = sample();
+    expect(board.removeCard("c1")).toEqual({ id: "c1" });
+    expect(cardIds(board, "todo")).toEqual(["c2"]);
+    expect(board.getCard("c1")).toBeUndefined();
+    expect(board.listOf("c1")).toBeUndefined();
+    board.addCard("done", { id: "c1" }, null);
+    expect(cardIds(board, "done")).toEqual(["c3", "c1"]);
+  });
+
+  it("removes a list's cards with it, and takes their ids again", () => {
+    const board = sample();
+    expect(board.removeList("todo")).toEqual({ id: "todo" });
+    expect(listIds(board)).toEqual(["done"]);
+    expect(board.getList("todo")).toBeUndefined();
+    for (const id of ["c1", "c2"]) {
+      expect(board.getCard(id)).toBeUndefined();
+      expect(board.listOf(id)).toBeUndefined();
+    }
+    board.addCard("done", { id: "c1" }, null);
+    board.addList({ id: "todo" }, null);
+    expect(layout(board)).toEqual([
+      ["done", ["c3", "c1"]],
+      ["todo", []],
+    ]);
+  });
+
+  it.each([
+    ["card", (b: Board<List, Card>) => b.removeCard("nope")],
+    ["list", (b: Board<List, Card>) => b.removeList("nope")],
+  ])("throws and changes nothing when the %s is unknown", (_kind, act) => {
+    const board = sample();
+    expect(() => act(board)).toThrow('list-picker: unknown id "nope"');
+    expect(layout(board)).toEqual([
+      ["todo", ["c1", "c2"]],
+      ["done", ["c3"]],
+    ]);
+  });
+});

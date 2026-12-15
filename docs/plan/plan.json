@@ -86,7 +86,7 @@
     {
      "name": "Board", "title": "The Board",
      "text": "L7.6 to L7.12: lists and cards, moves, events, the Snapshot, values, neighbours and swaps, with the Board's invariants.",
-     "add": ["board"], "arrows": [["list", "board", ""], ["legacy", "board", "L1.5–L1.10, L4.x"]], "status": "next"
+     "add": ["board"], "arrows": [["list", "board", ""], ["legacy", "board", "L1.5–L1.10, L4.x"]], "status": "doing"
     },
     {
      "name": "Bench", "title": "The lab's question",
