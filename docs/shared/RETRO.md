@@ -16,7 +16,7 @@ Next id: R-25
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
-| R-01 | When the hook blocks a command, nothing in it runs; the block message says so, and GOTCHAS records it | the hooks (keel); docs/GOTCHAS.md | accepted (2026-12-15); the hooks' part upstream (keel) | list-picker#133 |
+| R-01 | When the hook blocks a command, nothing in it runs: the block message says so (GOTCHAS has it since #164) | the hooks (keel) | upstream (keel) | list-picker#133 |
 | R-02 | The code-review skill tells the fresh reviewer to remove only the files it creates | the code-review skill | upstream (keel) | list-picker#138 |
 | R-03 | `check-pr-review.py` refuses "(pending)" as a review | scripts/check-pr-review.py | upstream (keel) | list-picker#147 |
 | R-04 | Commit only when `verify` exits 0: the fast gate runs only lint and types | SESSION §4.1 | upstream (keel) | list-picker#136 |
@@ -25,7 +25,6 @@ Next id: R-25
 | R-07 | After adding an operation to a property test, measure the rarest outcome over a few runs | docs/CONVENTIONS.md §5 | accepted (2026-12-15) | list-picker#160 |
 | R-08 | GOTCHAS: macOS's automatic scroll bars hide the scrollbar test's difference | docs/GOTCHAS.md | deferred (M8: the engine's first browser test) | list-picker#140 |
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
-| R-10 | GOTCHAS: the clipboard's promise doesn't settle under fake timers | docs/GOTCHAS.md | accepted (2026-12-15) | list-picker#123 |
 | R-11 | CONVENTIONS §5 says when an internal helper is tested directly | docs/CONVENTIONS.md §5 | accepted (2026-12-15) | list-picker#157 |
 | R-12 | A decision that amends DEC-36: the move event's `kind`, and the `null` lists of a List move | docs/shared/DECISIONS.md | accepted (2026-12-15) | list-picker#157 |
 | R-13 | Test what can break, not what the framework already guarantees | the tdd skill or CONVENTIONS §5 | deferred (M10: React) | list-picker#117 |
