@@ -19,3 +19,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L7.11 | Changing a value | 2026-12-15 | #159 |
 | L7.12 | Neighbours and swaps | 2026-12-15 | #160 |
 | L7.13 | The benchmark against arrays | 2026-12-15 | #161 |
+| L7.14 | core's package | 2026-12-15 | #162 |
