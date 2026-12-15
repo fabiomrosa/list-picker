@@ -20,7 +20,7 @@
      "text": "M7: the product and its decisions back (DEC-30), the npm workspace, and @list-picker/core ported test-first from list-picker-legacy: the linked list and its Index, the Board, moves, events, the Snapshot, the rest of the v1 API and the benchmark against arrays. keel's K6 follows.",
      "add": ["legacy", "core"], "arrows": [["legacy", "core", "read, not copied"]],
      "changes": ["PRODUCT and DEC-31 to DEC-43", "packages/core, test-first", "the benchmark against arrays"],
-     "status": "doing", "opens": "core"
+     "status": "done", "opens": "core"
     },
     {
      "name": "Engine", "title": "The drag engine",

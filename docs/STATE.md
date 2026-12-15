@@ -41,4 +41,4 @@ continues their versions (REWRITE.md §4).
 - **2026-12-15, L7.12, neighbours and swaps:** `Board.neighbours` and `Board.swapCards` from legacy
   L4.23 and L4.24 test-first. A swap emits a `move` per moved card, replayable with `moveCard`, then
   one `change`. The property test runs swaps too, at 1000 runs. Core has 1.0.0's whole API again.
-- **Next:** M7's close (SESSION §7): its retro, the old retros, the plan page.
+- **Next:** M7 is closed; the accepted proposals, then keel's K6, then M8's plan.
