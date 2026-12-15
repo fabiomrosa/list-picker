@@ -6,20 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.8 · Moving a list, and the Board's invariants
-- **Status:** next
-- **Goal:** lists reorder, and every Board invariant holds after any sequence.
-- **Depends on:** L7.7.
-- **In scope:** `moveList`; the Board's property test against an array model.
-- **Out of scope:** its event (L7.9).
-- **Public API:** `Board.moveList`.
-- **Acceptance criteria:** 1. Every PRODUCT invariant of the Board is in the property test, seen
-  failing once.
-- **Files:** ~6: `board.ts`, its tests, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.8 (#12); PRODUCT's invariants.
-
 ### L7.9 · Events
-- **Status:** waiting (L7.8)
+- **Status:** next
 - **Goal:** a Board says what changed: moves name their neighbours.
 - **Depends on:** L7.8.
 - **In scope:** the emitter, `Board.on`, `MoveEvent` and `BoardEvents`.

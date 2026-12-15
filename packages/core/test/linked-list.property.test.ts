@@ -18,7 +18,7 @@ const REFUSED: readonly Outcome[] = ["duplicate", "unknownBefore", "unknownRemov
 // A small id pool makes duplicates, unknown ids and removals of present ids all frequent.
 const ID_POOL = ["a", "b", "c", "d", "e", "f"];
 const id = fc.constantFrom(...ID_POOL);
-// Inserts outweigh removals and append a third of the time, so lists grow long enough for inserts
+// Inserts outweigh removals and append half the time, so lists grow long enough for inserts
 // before a node to succeed.
 const op: fc.Arbitrary<Op> = fc.oneof(
   {
