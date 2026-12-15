@@ -278,11 +278,11 @@ describe("Board.moveList", () => {
   });
 
   it.each([
-    ["the list is unknown, before the before list is checked", "nope", "nope"],
-    ["the before list is unknown", "a", "nope"],
-  ])("throws and changes nothing when %s", (_case, id, before) => {
+    ["the list is unknown, before the before list is checked", "nope", "gone", "nope"],
+    ["the before list is unknown", "a", "gone", "gone"],
+  ])("throws and changes nothing when %s", (_case, id, before, unknown) => {
     const board = sample();
-    expect(() => board.moveList(id, before)).toThrow('list-picker: unknown id "nope"');
+    expect(() => board.moveList(id, before)).toThrow(`list-picker: unknown id "${unknown}"`);
     expect(listIds(board).join("")).toBe("abcd");
   });
 });

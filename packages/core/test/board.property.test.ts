@@ -13,10 +13,11 @@ type Op =
 type Result = "changed" | "same" | "error";
 
 const LISTS = ["L1", "L2", "L3"];
-const CARDS = ["a", "b", "c", "d", "e"];
+// One card shares a List's id: ids are unique within their level only (PRODUCT).
+const CARDS = ["a", "b", "c", "d", "L1"];
 const list = fc.constantFrom(...LISTS);
 const card = fc.constantFrom(...CARDS);
-// `null` (the end) a third of the time, so moves to the end are frequent.
+// `null` (the end) half the time (fast-check's `freq: 2`), so moves to the end are frequent.
 const beforeList = fc.option(list, { nil: null, freq: 2 });
 const beforeCard = fc.option(card, { nil: null, freq: 2 });
 const op: fc.Arbitrary<Op> = fc.oneof(
@@ -61,7 +62,7 @@ const setup: fc.Arbitrary<Op[]> = fc
     }),
   ]);
 
-/** The reference: an ordered array of [listId, cardIds[]], with the Board's rules written plainly. */
+/** The reference: an ordered array of [listId, cardIds[]], the Board's rules written plainly. */
 type Model = [string, string[]][];
 
 function applyToModel(model: Model, o: Op): Result {
@@ -190,13 +191,18 @@ describe("Board invariants", () => {
       fc.property(setup, fc.array(op, { maxLength: 60, size: "max" }), (start, ops) => {
         const board = new Board<Entity, Entity>();
         const model: Model = [];
-        for (const o of [...start, ...ops]) {
+        const step = (o: Op): Result => {
           const expected = applyToModel(model, o);
           const [actual, removed] = applyToBoard(board, o);
           expect(actual).toBe(expected);
-          if (removed !== undefined) expect(removed).toBe("id" in o ? o.id : undefined);
+          if (removed !== undefined) expect(removed).toBe(o.id);
           expectInvariants(board, model);
-          const key = `${o.kind}:${expected}`;
+          return expected;
+        };
+        for (const o of start) step(o);
+        // Only the random operations count toward the floors: the setup's always succeed.
+        for (const o of ops) {
+          const key = `${o.kind}:${step(o)}`;
           seen.set(key, (seen.get(key) ?? 0) + 1);
         }
       }),
