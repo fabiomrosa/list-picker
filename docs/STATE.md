@@ -28,7 +28,8 @@ None yet.
 - **2026-12-15, L7.3, the runnable skeleton:** the workspace builds, formats and tests, and CI's
   `gate` runs `npm run verify` instead of L7.1's stand-in. The tests' aliases to `src`
   (`vitest.config.ts`, `paths`) wait for the first import of a package by name (M8). README's
-  Running and GOTCHAS follow in a docs pull request, to keep this one within 15 files.
+  Running, GOTCHAS and the plan view follow in a docs pull request, to keep this one within 15
+  files.
 - **2026-12-15, L7.2, the product and its decisions:** PRODUCT is back word for word, the old
   DEC-06 to DEC-18 are DEC-31 to DEC-43 (each heading ends "(from `list-picker-legacy` DEC-nn)"),
   and AGENTS has the project's paragraph and the library's non-negotiables.
