@@ -17,3 +17,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L7.9 | Events | 2026-12-15 | #157 |
 | L7.10 | The Snapshot | 2026-12-15 | #158 |
 | L7.11 | Changing a value | 2026-12-15 | #159 |
+| L7.12 | Neighbours and swaps | 2026-12-15 | #160 |
