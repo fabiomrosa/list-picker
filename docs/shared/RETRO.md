@@ -27,7 +27,6 @@ Next id: R-25
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
 | R-10 | GOTCHAS: the clipboard's promise doesn't settle under fake timers | docs/GOTCHAS.md | accepted (2026-12-15) | list-picker#123 |
 | R-11 | CONVENTIONS §5 says when an internal helper is tested directly | docs/CONVENTIONS.md §5 | accepted (2026-12-15) | list-picker#157 |
-| R-12 | A decision that amends DEC-36: the move event's `kind`, and the `null` lists of a List move | docs/shared/DECISIONS.md | accepted (2026-12-15) | list-picker#157 |
 | R-13 | Test what can break, not what the framework already guarantees | the tdd skill or CONVENTIONS §5 | deferred (M10: React) | list-picker#117 |
 | R-14 | GOTCHAS: a timer moved into a React effect runs on every render; guard the effect | docs/GOTCHAS.md | deferred (M10: React) | list-picker#129 |
 | R-15 | GOTCHAS: when `verify` fails with no visible cause, keep its log (`tee`) | docs/GOTCHAS.md | accepted (2026-12-15) | list-picker#116 |
