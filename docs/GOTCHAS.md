@@ -29,6 +29,9 @@ Playwright):
   `tsconfig.json`; each package's build keeps `paths: {}`), as CONVENTIONS §2 does; tilespace
   builds first. The site's `astro.config.mjs` aliases each package to its `src` too.
 - A synchronous loop that never ends hangs Vitest: its timeout cannot interrupt the thread.
+- Vitest's default timeout is 5 s per test, and CI's runner with coverage on is several times
+  slower than an M4 Pro: the Board's property test, about 1.4 s here, timed out in CI (#162). A
+  property test sets its own timeout (30 s).
 - Biome reads only an `.astro` file's frontmatter, so what its markup uses looks unused: turn
   `noUnusedVariables` and `noUnusedImports` off for `site/**/*.astro` (CONVENTIONS §2).
 - Astro's own parts float under it (`^` ranges): on 2026-12-10 a fresh install of Astro 7.4.13

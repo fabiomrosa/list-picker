@@ -116,5 +116,5 @@ describe("LinkedList invariants", () => {
     for (const outcome of OUTCOMES) {
       expect(seen.get(outcome) ?? 0, outcome).toBeGreaterThan(500);
     }
-  });
+  }, 30_000); // About 1 s here; CI's runner with coverage passed Vitest's default 5 s (GOTCHAS).
 });
