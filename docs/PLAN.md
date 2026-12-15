@@ -6,21 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.13 · The benchmark against arrays
-- **Status:** next
-- **Goal:** the lab's question answered again, with numbers from this code.
-- **Depends on:** L7.12.
-- **In scope:**
-  - `bench/`: the Board against an array board on the same moves, `npm run bench`.
-  - The record 0001 and README's "The lab's question", with the new numbers.
-- **Out of scope:** the drag's trace and the record 0002 (M9).
-- **Public API:** none.
-- **Acceptance criteria:** 1. `npm run bench` prints both; the array board passes the same tests.
-- **Files:** ~8: `bench/`, the record, README, the root `package.json`; PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.11 (#15) and L4.6 (#50).
-
 ### L7.14 · core's package
-- **Status:** waiting (L7.13)
+- **Status:** next
 - **Goal:** `@list-picker/core` is ready to publish again.
 - **Depends on:** L7.13.
 - **In scope:**
@@ -38,6 +25,9 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
+- A single move emitted without `#emitMoves`' arrays and closure: since legacy's L4.24 they cost
+  about 0.05 µs per move, a third of a small board's move (`docs/decisions/0001`); `npm run bench`
+  measures the fix.
 - When a package first imports another by name (M8): `vitest.config.ts`'s aliases and the root
   tsconfig's `paths` to each package's `src`, with `paths: {}` in each package's tsconfig
   (CONVENTIONS §2, GOTCHAS), left out of L7.3 while nothing imports by name.

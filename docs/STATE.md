@@ -16,7 +16,8 @@ workspace until M12. The published packages (`@list-picker/core` 1.0.0, `@list-p
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
-(`emitter.ts`); the benchmark comes in L7.13.
+(`emitter.ts`); `bench/` times the Board against an array board (`npm run bench`, record 0001); the
+package comes in L7.14.
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
@@ -30,13 +31,13 @@ workspace until M12. The published packages (`@list-picker/core` 1.0.0, `@list-p
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-15, L7.13, the benchmark against arrays:** `bench/` from legacy L1.11, record 0001 and
+  README's "The lab's question" with today's numbers. Arrays now win at 10 cards per list (0.8×):
+  legacy's L4.24 made every move pay for `#emitMoves`, measured at legacy's commits (PLAN Later).
 - **2026-12-15, L7.12, neighbours and swaps:** `Board.neighbours` and `Board.swapCards` from legacy
   L4.23 and L4.24 test-first. A swap emits a `move` per moved card, replayable with `moveCard`, then
   one `change`. The property test runs swaps too, at 1000 runs. Core has 1.0.0's whole API again.
 - **2026-12-15, L7.11, changing a value:** `LinkedList.replace`, `Board.updateList` and
   `Board.updateCard` from legacy L4.8 test-first: the value changes in place, the position and the
   cards stay, one `change` and no `move`; an unknown id at its level throws.
-- **2026-12-15, L7.10, the Snapshot:** `Board.snapshot()` from legacy L1.10 test-first: frozen at
-  every level the library creates, cached until the Board changes, dropped before any listener
-  runs. The Board's property test checks it after every step.
-- **Next:** L7.13, the benchmark against arrays.
+- **Next:** L7.14, core's package.
