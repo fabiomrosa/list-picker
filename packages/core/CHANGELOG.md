@@ -10,6 +10,9 @@ All notable changes to `@list-picker/core` are documented here, in the
 - `Board` rewritten from zero with 1.0.0's `addList`, `addCard`, `removeList`, `removeCard`,
   `moveCard`, `moveList`, `getList`, `getCard`, `listOf`, `lists` and `cards`, and their errors;
   its other methods come back before the next release.
+- `Board.on` with 1.0.0's `move` and `change` events (`MoveEvent`, `BoardEvents`): one `change`
+  per add or remove, one `move` then one `change` per changing move, none for a move to the same
+  place or a call that throws.
 
 ## 1.0.0 - 2026-11-24
 - The first release, from the code before the rewrite (`list-picker-legacy`, tag `v1.0.0`):

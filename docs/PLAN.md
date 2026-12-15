@@ -6,21 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.9 · Events
-- **Status:** next
-- **Goal:** a Board says what changed: moves name their neighbours.
-- **Depends on:** L7.8.
-- **In scope:** the emitter, `Board.on`, `MoveEvent` and `BoardEvents`.
-- **Out of scope:** the Snapshot (L7.10).
-- **Public API:** `Board.on`, `MoveEvent`, `BoardEvents`.
-- **Acceptance criteria:** 1. Each operation emits its event once, tested; an unsubscribed listener
-  hears nothing.
-- **Files:** ~7: `emitter.ts`, its test, `board.ts`, its test, `index.ts`, core's CHANGELOG, PLAN,
-  HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.9 (#13); DEC-36.
-
 ### L7.10 · The Snapshot
-- **Status:** waiting (L7.9)
+- **Status:** next
 - **Goal:** a Board's whole state, read at once, for saving and drawing.
 - **Depends on:** L7.9.
 - **In scope:** `snapshot()` and `Snapshot`.
