@@ -4,20 +4,29 @@ import { LinkedList } from "../src/index.ts";
 
 type Item = { id: string };
 type Op = { kind: "insert"; id: string; before: string | null } | { kind: "remove"; id: string };
-type Outcome =
-  "append" | "insertBefore" | "remove" | "duplicate" | "unknownBefore" | "unknownRemove";
+const OUTCOMES = [
+  "append",
+  "insertBefore",
+  "remove",
+  "duplicate",
+  "unknownBefore",
+  "unknownRemove",
+] as const;
+type Outcome = (typeof OUTCOMES)[number];
+const REFUSED: readonly Outcome[] = ["duplicate", "unknownBefore", "unknownRemove"];
 
 // A small id pool makes duplicates, unknown ids and removals of present ids all frequent.
 const ID_POOL = ["a", "b", "c", "d", "e", "f"];
 const id = fc.constantFrom(...ID_POOL);
-// Inserts outweigh removals, so lists grow long enough for inserts before a node to succeed.
+// Inserts outweigh removals and append a third of the time, so lists grow long enough for inserts
+// before a node to succeed.
 const op: fc.Arbitrary<Op> = fc.oneof(
   {
     weight: 3,
     arbitrary: fc.record({
       kind: fc.constant("insert" as const),
       id,
-      before: fc.option(id, { nil: null }),
+      before: fc.option(id, { nil: null, freq: 2 }),
     }),
   },
   { weight: 1, arbitrary: fc.record({ kind: fc.constant("remove" as const), id }) },
@@ -70,6 +79,10 @@ function expectInvariants(list: LinkedList<Item>, model: string[]): void {
   expect(list.last?.value.id ?? null).toBe(model.at(-1) ?? null);
   expect(list.first?.prev ?? null).toBeNull();
   expect(list.last?.next ?? null).toBeNull();
+  // The Index holds exactly the nodes reachable from `first`, the same objects.
+  for (let node = list.first; node; node = node.next) {
+    expect(list.get(node.value.id)).toBe(node);
+  }
   for (const known of ID_POOL) {
     expect(list.has(known)).toBe(model.includes(known));
   }
@@ -87,28 +100,20 @@ describe("LinkedList invariants", () => {
   it("match an array model when any sequence of operations runs", () => {
     const seen = new Map<Outcome, number>();
     fc.assert(
-      fc.property(fc.array(op, { minLength: 10, maxLength: 40 }), (ops) => {
+      fc.property(fc.array(op, { maxLength: 40, size: "max" }), (ops) => {
         const list = new LinkedList<Item>();
         const model: string[] = [];
         for (const o of ops) {
           const outcome = applyToArray(model, o);
           seen.set(outcome, (seen.get(outcome) ?? 0) + 1);
-          const succeeded = !["duplicate", "unknownBefore", "unknownRemove"].includes(outcome);
-          expect(applyToList(list, o)).toBe(succeeded);
+          expect(applyToList(list, o)).toBe(!REFUSED.includes(outcome));
           expectInvariants(list, model);
         }
       }),
       { numRuns: 1000 },
     );
     // A weak generator fails here instead of passing blind (CONVENTIONS §5).
-    for (const outcome of [
-      "append",
-      "insertBefore",
-      "remove",
-      "duplicate",
-      "unknownBefore",
-      "unknownRemove",
-    ] as const) {
+    for (const outcome of OUTCOMES) {
       expect(seen.get(outcome) ?? 0, outcome).toBeGreaterThan(500);
     }
   });

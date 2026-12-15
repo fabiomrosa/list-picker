@@ -28,8 +28,8 @@ continues their versions (REWRITE.md §4).
 ## Last session
 - **2026-12-15, L7.5, the list's invariants:** a fast-check property test runs random inserts
   and removes on a `LinkedList` and an array model side by side, and checks PRODUCT's list
-  invariants after each. It counts each outcome (append, insert before, remove, and the three
-  errors), and fails below 500 of any in 1000 runs.
+  invariants after each, the Index's nodes by identity. It counts each outcome (append, insert
+  before, remove, and the three errors), and fails below 500 of any in 1000 runs.
 - **2026-12-15, L7.4, the linked list:** `LinkedList` and `Node` ported from legacy L1.1 to L1.3
   test-first: append, insert before, remove, read in order and by id, the errors on a duplicate or
   unknown id. `replace` waits for L7.11. The smoke test is gone.
