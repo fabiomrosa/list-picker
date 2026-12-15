@@ -6,20 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.4 · The linked list
-- **Status:** next
-- **Goal:** a doubly linked list with its Index: append, insert before, remove, read in order and by
-  id.
-- **Depends on:** L7.3.
-- **In scope:** `LinkedList` and `Node`, as core 1.0.0 has them (DEC-31).
-- **Out of scope:** `replace` (L7.11).
-- **Public API:** `LinkedList`, `Node`.
-- **Acceptance criteria:** 1. Each operation keeps the order and the Index, tested.
-- **Files:** ~6: `linked-list.ts`, its test, `index.ts`, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.1 to L1.3 (#5 to #7); DEC-31.
-
 ### L7.5 · The list's invariants against an array model
-- **Status:** waiting (L7.4)
+- **Status:** next
 - **Goal:** every PRODUCT invariant of a list holds after any sequence of operations.
 - **Depends on:** L7.4.
 - **In scope:** a fast-check property test of the list against an array model.
