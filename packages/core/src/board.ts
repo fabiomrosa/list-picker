@@ -15,6 +15,11 @@ export interface MoveEvent {
   readonly nextId: string | null;
 }
 
+/** An immutable array view of the Board, in order, for renderers that need arrays. */
+export interface Snapshot<L, C> {
+  readonly lists: readonly { readonly list: L; readonly cards: readonly C[] }[];
+}
+
 /** `move` for persistence; `change`, with no payload, after every change, for renderers. */
 export interface BoardEvents extends Record<string, unknown> {
   move: MoveEvent;
@@ -36,6 +41,7 @@ export class Board<L extends Entity, C extends Entity> {
   #lists = new LinkedList<ListEntry<L, C>>();
   #listOfCard = new Map<string, ListEntry<L, C>>();
   #events = new Emitter<BoardEvents>();
+  #snapshot: Snapshot<L, C> | undefined;
 
   /**
    * Subscribes to `move` or `change`; the returned function unsubscribes. Listeners run
@@ -124,6 +130,18 @@ export class Board<L extends Entity, C extends Entity> {
     return true;
   }
 
+  /** The Board as one frozen value; the same object until the Board changes. */
+  snapshot(): Snapshot<L, C> {
+    this.#snapshot ??= Object.freeze({
+      lists: Object.freeze(
+        [...this.#lists].map((entry) =>
+          Object.freeze({ list: entry.list, cards: Object.freeze([...entry.cards]) }),
+        ),
+      ),
+    });
+    return this.#snapshot;
+  }
+
   getList(id: string): L | undefined {
     return this.#lists.get(id)?.value.list;
   }
@@ -145,13 +163,15 @@ export class Board<L extends Entity, C extends Entity> {
     return this.#entry(listId).cards;
   }
 
+  /** Drops the cached Snapshot and emits `change`. */
   #changed(): void {
+    this.#snapshot = undefined;
     this.#events.emit("change", undefined);
   }
 
   /**
-   * Emits `move` with the node's new neighbours in `list`, then `change`. Both run even if a
-   * listener of the first throws; the first error is rethrown after.
+   * Drops the cached Snapshot, then emits `move` with the node's new neighbours in `list`, then
+   * `change`. Both run even if a listener of the first throws; the first error is rethrown after.
    */
   #emitMove(
     kind: MoveEvent["kind"],
@@ -160,6 +180,7 @@ export class Board<L extends Entity, C extends Entity> {
     toListId: string | null,
     list: LinkedList<Entity>,
   ): void {
+    this.#snapshot = undefined;
     const node = list.get(id);
     const prevId = node?.prev?.value.id ?? null;
     const nextId = node?.next?.value.id ?? null;

@@ -403,3 +403,88 @@ describe("Board events", () => {
     expect(() => board.moveCard("a", "done", null)).toThrow("move listener failed");
   });
 });
+
+describe("Board.snapshot", () => {
+  /** Lists todo ("To do": a b) and done. */
+  const sample = () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo", title: "To do" }, null);
+    board.addList({ id: "done" }, null);
+    board.addCard("todo", { id: "a" }, null);
+    board.addCard("todo", { id: "b" }, null);
+    return board;
+  };
+
+  it("reads the Board in order with the user's own values when it is taken", () => {
+    const board = sample();
+    expect(board.snapshot()).toEqual({
+      lists: [
+        { list: { id: "todo", title: "To do" }, cards: [{ id: "a" }, { id: "b" }] },
+        { list: { id: "done" }, cards: [] },
+      ],
+    });
+    expect(board.snapshot().lists[0]?.list).toBe(board.getList("todo"));
+    expect(board.snapshot().lists[0]?.cards[0]).toBe(board.getCard("a"));
+  });
+
+  it("is frozen at every level the library creates when it is taken", () => {
+    const snapshot = sample().snapshot();
+    expect(Object.isFrozen(snapshot)).toBe(true);
+    expect(Object.isFrozen(snapshot.lists)).toBe(true);
+    expect(Object.isFrozen(snapshot.lists[0])).toBe(true);
+    expect(Object.isFrozen(snapshot.lists[0]?.cards)).toBe(true);
+    expect(() => (snapshot.lists as unknown[]).push(1)).toThrow(TypeError);
+  });
+
+  it("is the same object until the Board changes, then a new one when it does", () => {
+    const board = sample();
+    const first = board.snapshot();
+    expect(board.snapshot()).toBe(first);
+    board.moveCard("a", "todo", "a");
+    expect(board.snapshot()).toBe(first);
+    board.moveCard("a", "done", null);
+    const second = board.snapshot();
+    expect(second).not.toBe(first);
+    expect(second.lists[1]?.cards).toEqual([{ id: "a" }]);
+    expect(first.lists[1]?.cards).toEqual([]);
+  });
+
+  it("stays the same object when a call throws", () => {
+    const board = sample();
+    const first = board.snapshot();
+    expect(() => board.addCard("todo", { id: "a" }, null)).toThrow();
+    expect(() => board.moveList("nope", null)).toThrow();
+    expect(board.snapshot()).toBe(first);
+  });
+
+  it("is already fresh inside a move listener when a card moves", () => {
+    const board = sample();
+    board.snapshot();
+    let seen: string[] = [];
+    board.on("move", () => {
+      seen = (board.snapshot().lists[1]?.cards ?? []).map((card) => card.id);
+    });
+    board.moveCard("b", "done", null);
+    expect(seen).toEqual(["b"]);
+  });
+
+  it("gives the move and change listeners of one move the same object when they read it", () => {
+    const board = sample();
+    const seen: unknown[] = [];
+    board.on("move", () => seen.push(board.snapshot()));
+    board.on("change", () => seen.push(board.snapshot()));
+    board.moveCard("b", "done", null);
+    expect(seen).toHaveLength(2);
+    expect(seen[0]).toBe(seen[1]);
+  });
+
+  it("is fresh inside a change listener when a list is added or removed", () => {
+    const board = sample();
+    board.snapshot();
+    const seen: number[] = [];
+    board.on("change", () => seen.push(board.snapshot().lists.length));
+    board.addList({ id: "later" }, null);
+    board.removeList("later");
+    expect(seen).toEqual([3, 2]);
+  });
+});
