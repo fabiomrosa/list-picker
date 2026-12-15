@@ -1,0 +1,119 @@
+---
+// Every page: the header, the page's own content, the footer (docs/SITE.md §1). A link to the page
+// being shown is marked (aria-current); the theme is auto, light or dark, saved in this browser.
+import "../styles/site.css";
+import { own } from "../own.ts";
+import { license, packages, scope } from "../packages.ts";
+import { site } from "../site.config.ts";
+
+type Props = { title: string };
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const here = (href: string) => (Astro.url.pathname === href ? "page" : undefined);
+const key = `${site.name}-theme`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <!-- The saved theme, before the page paints. -->
+    <script is:inline define:vars={{ key }}>
+      try {
+        const theme = localStorage.getItem(key);
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body data-theme-key={key}>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="site-header">
+      <nav>
+        <a class="brand" href={base} aria-current={here(base)}>{site.name}</a>
+        <ul class="nav-group" aria-label="Docs">
+          {packages.map((p) => (
+            <li><a href={`${base}${p.folder}/`} aria-current={here(`${base}${p.folder}/`)}>{p.folder}</a></li>
+          ))}
+        </ul>
+        {own.length > 0 && (
+          <ul class="nav-group" aria-label="Site">
+            {own.map((p) => (
+              <li><a href={p.href} aria-current={p.section && Astro.url.pathname.startsWith(p.section) ? "true" : here(p.href)}>{p.name}</a></li>
+            ))}
+          </ul>
+        )}
+        <button type="button" class="theme" aria-label="Theme: automatic (switch to light)">
+          <svg class="icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor" /></svg>
+          <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+        </button>
+        <a class="github" href={site.repository} title="GitHub">
+          <!-- Octicons mark-github, (c) GitHub Inc., MIT; used to link to GitHub (GitHub logo policy). -->
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+          <span class="sr-only">GitHub</span>
+        </a>
+      </nav>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div>
+        <a class="footer-name" href={base}>{site.name}</a>
+        <p>{site.line}</p>
+        <p><a href={`${site.repository}/blob/main/LICENSE`}>{license} licensed</a></p>
+      </div>
+      <div>
+        <h2>Packages</h2>
+        <ul>
+          {packages.map((p) => (
+            <li><a href={`${base}${p.folder}/`}><code>{p.name}</code></a> {p.description}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Links</h2>
+        <ul>
+          {own.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+          <li><a href={site.repository}>GitHub</a></li>
+          <li><a href={`https://www.npmjs.com/org/${scope}`}>npm</a></li>
+        </ul>
+      </div>
+    </footer>
+    <span class="sr-only" role="status" id="copied"></span>
+    <script>
+      // The theme button: auto (the system's), then light, then dark; the choice saved in this
+      // browser (the inline script above applies it before the page paints).
+      type Mode = "auto" | "light" | "dark";
+      const NEXT: Record<Mode, Mode> = { auto: "light", light: "dark", dark: "auto" };
+      const NAME: Record<Mode, string> = {
+        auto: "Theme: automatic (switch to light)",
+        light: "Theme: light (switch to dark)",
+        dark: "Theme: dark (switch to automatic)",
+      };
+      const key = document.body.dataset.themeKey ?? "theme";
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>(".theme");
+      let mode: Mode = root.dataset.theme === "light" || root.dataset.theme === "dark" ? root.dataset.theme : "auto";
+      const show = () => {
+        if (mode === "auto") delete root.dataset.theme;
+        else root.dataset.theme = mode;
+        button?.setAttribute("aria-label", NAME[mode]);
+        if (button) button.title = NAME[mode];
+      };
+      button?.addEventListener("click", () => {
+        mode = NEXT[mode];
+        try {
+          if (mode === "auto") localStorage.removeItem(key);
+          else localStorage.setItem(key, mode);
+        } catch {
+          // storage blocked: the choice lasts this page only
+        }
+        show();
+      });
+      show();
+    </script>
+  </body>
+</html>

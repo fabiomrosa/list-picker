@@ -6,62 +6,32 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-## M6 · On keel
-
-### L6.8 · The release: vanilla 1.1.0 and react 1.0.0
+### L7.2 · Runnable skeleton
 - **Status:** next
-- **Goal:** `@list-picker/react` is on npm, with `@list-picker/vanilla` 1.1.0 under it.
-- **Depends on:** L6.7.
-- **In scope:** a `CHANGELOG.md` in each package, carried from the tags and HISTORY (REWRITE §4),
-  each opening with `## Unreleased`: core `1.0.0`; vanilla `1.0.0`, `1.0.1`, `1.1.0`; react
-  `1.0.0`; `CHANGELOG.md` in each package's `files` (core's ships with its next release);
-  keel's `scripts/check-changelog.py` back (its CI step is already there); a check in the real
-  Safari and Firefox before the publish (M5's retro, #113). After the merge the owner publishes
-  vanilla, then react (`--otp`, about two minutes apart); the agent tags `vanilla-v1.1.0` and
-  `react-v1.0.0` and installs from the registry.
-- **Out of scope:** anything users see before the packages are on npm (L6.9); a release workflow
-  in CI.
-- **Public API:** none (the versions are already set).
-- **Acceptance criteria:**
-  1. `npm pack --dry-run` in each package lists `CHANGELOG.md`; `npm run verify` passes.
-  2. `npm install @list-picker/react` in an empty folder installs it with core 1.0.0 and vanilla
-     1.1.0, and the README example runs against them.
-  3. The tags point at the published commit.
-- **Files:** 10: three CHANGELOGs, three `package.json`, `scripts/check-changelog.py`; PLAN,
-  HISTORY, STATE. About 200 lines. The `no-changelog` label is created first (the owner's ok).
-- **References:** L5.8 (now L6.8 and L6.9), DEC-30, CONVENTIONS §7 (L6.5), GOTCHAS (Publishing).
-- **Review:** owner (the publish is outward and irreversible).
-
-### L6.9 · React on the home, once it installs
-- **Status:** waiting (L6.8)
-- **Goal:** the site and the README offer the React install, now that it works.
-- **Depends on:** L6.8, published.
-- **In scope:** the Vite home's Install chooser shows the React command (and its browser test);
-  the root README lists react as published; #120 closed, pointing here and to L6.8.
-- **Out of scope:** the Astro site (M7).
+- **Goal:** an empty project that builds, formats, tests and runs, with its gate in CI.
+- **Depends on:** the M7 plan (the survey and DEC-30, REWRITE.md §1–§2).
+- **In scope:**
+  - The build tool and the toolchain at the ARCHITECTURE versions.
+  - The formatter and linter, wired into the gate.
+  - One smoke test.
+  - Coverage in the gate, failing below the floor of `docs/CONVENTIONS.md` §5 (fill it in: start
+    at 80% of lines, or what the skeleton reaches if higher).
+  - CI: the `gate` job in `.github/workflows/ci.yml` running `npm run verify`, replacing L7.1's
+    stand-in.
+  - `README.md`: Tech references, Requirements, Running locally, Config (as far as the skeleton
+    goes).
+  - The gate as one command (`npm run verify`), the same one CI runs, and its fast part (lint, types) in
+    `.agents/gate.json`, which the commit hook runs.
+- **Out of scope:** any feature.
 - **Public API:** none.
 - **Acceptance criteria:**
-  1. On the home, React shows its install command for npm, yarn and pnpm, and it installs.
-  2. `npm run verify` passes.
-- **Files:** 6: `site/index.html`, `e2e/home.e2e.ts`, `README.md`; PLAN, HISTORY, STATE. About 60
-  lines.
-- **References:** #120, SITE.md §2 (the site never documents what npm doesn't have).
-- **Review:** owner (a site change: tested locally before the merge).
+  1. `npm run verify` passes from a clean clone.
+  2. A badly formatted file fails the gate (seen once).
+  3. The smoke test passes, and fails when broken (seen once).
+  4. Coverage below the floor fails the gate (seen once).
+  5. CI is green on the pull request.
+- **Files:** ~10: the build files, the entry point, the smoke test, `ci.yml`, `README.md`; then PLAN,
+  HISTORY, STATE and CONVENTIONS.
+- **References:** ARCHITECTURE "Stack", GOTCHAS.
 
 ## Later
-Ideas not planned yet; a milestone's planning picks from here.
-- Click to select several cards, then click a target List to move them all (from list-picker-js).
-- A "keep original order" mode: a card returning to a List goes back to its original position
-  (list-picker-js `order`).
-- A grab-side state attribute so the user can tilt the Clone (list-picker-js).
-- Fractional ranks (LexoRank-like) computed from a move event, as a helper for persistence.
-- Virtualised Lists for very long boards.
-- `addList` and `addCard` generating the id when the value has none (`crypto.randomUUID()`), and
-  returning it; additive, for prototypes without a backend (owner, 2026-11-23).
-- `mount` keeps the focus and keyboard grab of a card its writes move (Chrome blurs it; L4.2). Seen
-  again in L5.13: a Board change from outside (a failed save put back) ends a keyboard pick-up.
-- `destroy()` leaves the keyboard's two `setTimeout(…, 0)` running (`keyboard.ts`): after Esc
-  with `moveElements: false`, a `destroy()` in the same tick can still move the focus to the
-  redrawn item (L6.4 review). Harmless for the `focusout` one, which finds no grab.
-- Esc during a drag also reaches the page's other Esc handlers (a dialog around the board would
-  close too); stopping it needs a capture-phase listener (L2.5 review).

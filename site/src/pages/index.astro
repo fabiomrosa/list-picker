@@ -1,0 +1,48 @@
+---
+// The home (docs/SITE.md §1.3): the hero, Install, the idea in three cards. Its words, the library
+// running in the hero and each card's picture are the library's own: slice 0.1 and the design fill
+// the <…>.
+import Install from "../components/Install.astro";
+import Page from "../layouts/Page.astro";
+import { own } from "../own.ts";
+import { license } from "../packages.ts";
+import { site } from "../site.config.ts";
+
+const about = own.find((p) => p.name === "about");
+const demos = own.find((p) => p.name === "demos");
+const IDEA = [
+  { title: "<first idea>", text: "<one sentence>" },
+  { title: "<second idea>", text: "<one sentence>" },
+  { title: "<third idea>", text: "<one sentence>" },
+];
+---
+
+<Page title={site.name}>
+  <header class="hero">
+    <p class="badges"><span>Open source</span> <span>TypeScript</span> <span>{license}</span></p>
+    <h1>{"<the promise, in a few words>"}</h1>
+    <p class="lede">{"<the pitch: what the library is and does, in one sentence>"}</p>
+    <p class="actions">
+      <a class="button" href="#install">Install</a>
+      {demos && <a class="button ghost" href={demos.href}>Demos</a>}
+    </p>
+  </header>
+  <section class="showcase" aria-label="The library running">
+    <!-- The library running, the library's own demo. -->
+  </section>
+
+  <h2 id="install">Install</h2>
+  <Install />
+
+  <h2 id="idea">The idea</h2>
+  <div class="ideas">
+    {IDEA.map((card) => (
+      <article class="idea">
+        <div class="idea-picture" aria-hidden="true"></div>
+        <h3>{card.title}</h3>
+        <p>{card.text}</p>
+      </article>
+    ))}
+  </div>
+  {about && <p class="ideas-more"><a href={about.href}>Read more about it</a></p>}
+</Page>

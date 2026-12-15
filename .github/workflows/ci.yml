@@ -1,4 +1,4 @@
-# The gate of every pull request (SESSION §3). The checks run in
+# The gate of every pull request (SESSION §3). The first slice adds the `gate` job. The checks run in
 # CI, not in an agent's hooks, so they hold for any agent (DEC-02). The agent merges only when every
 # job is green (SESSION §4).
 name: CI
@@ -18,16 +18,27 @@ concurrency:
 
 jobs:
   gate:
+    # Until L7.2, the skeleton, the tree has nothing to build: main requires this job, so the docs and
+    # plan checks stand in (REWRITE.md §6). L7.2 replaces it with the job below.
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: npm
-      - run: npm ci
-      - run: npm run verify
+      - run: scripts/check-docs.py
+      - run: scripts/check-plan.py docs/plan/plan.json
+
+  # gate:
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 20
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions/setup-node@v7
+  #       with:
+  #         node-version: <major>  # the Node of docs/ARCHITECTURE.md
+  #         cache: npm
+  #     - run: npm ci
+  #     - run: npx playwright install --with-deps chromium
+  #     - run: npm run verify
 
   checks:
     # One job for every check, since Actions bills each job by the started minute; each step runs

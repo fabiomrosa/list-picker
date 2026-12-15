@@ -3,14 +3,8 @@
   "generated": [],
   "frozen_when_released": [],
   "readonly_anywhere": [
-    {
-      "glob": "*/labs/list-picker",
-      "why": "the previous implementation, a reference only (AGENTS.md)"
-    },
-    {
-      "glob": "*/labs/list-picker/*",
-      "why": "the previous implementation, a reference only (AGENTS.md)"
-    }
+    {"glob": "*/labs/list-picker-legacy", "why": "the previous implementation, a reference only (AGENTS.md)"},
+    {"glob": "*/labs/list-picker-legacy/*", "why": "the previous implementation, a reference only (AGENTS.md)"}
   ],
   "size_excluded": []
 }

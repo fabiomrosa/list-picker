@@ -7,8 +7,7 @@ description: The list-picker review checklist. Use when about to open any list-p
 
 Review as a reader who did not write the change. If your agent can start a subagent, start one with a
 fresh context (not a fork of this conversation) and give it this skill, the slice entry and the diff,
-without your summary of the change; tell it to remove only the files it creates (a slice's new files
-may be untracked). Otherwise ask for a new session to review it (SESSION §3.5).
+without your summary of the change. Otherwise ask for a new session to review it (SESSION §3.5).
 
 Run `git diff main...HEAD --stat` and read every changed file. Answer each item with yes/no + file
 reference. Any "no" is fixed before the pull request (or explicitly listed as a deviation in it).
@@ -23,26 +22,15 @@ reference. Any "no" is fixed before the pull request (or explicitly listed as a 
 ## Layout and naming (CONVENTIONS)
 - [ ] Each file has one role, named by its suffix, in the place CONVENTIONS gives it.
 - [ ] No module reaches into another module's internals.
-- [ ] `core` imports nothing from the DOM, the engine or a framework; the engine imports no framework.
-- [ ] No array is kept as a second source of truth beside the linked list; a Snapshot is derived.
-
-## Model (PRODUCT invariants)
-- [ ] Every operation that changes links also changes the Index, and the reverse; `head`, `tail` and
-      `size` are updated, including the one-node and empty cases.
-- [ ] A Move to the same place, and a Move of a node next to itself, are tested and change nothing.
-- [ ] Events: one per completed change, none on a no-op or a cancel.
-
-## DOM and performance
-- [ ] No absolute positioning or computed size of cards; only the Clone moves, with a transform (the `translate` property).
-- [ ] No layout read after a write in the same `pointermove` frame; reads are batched.
-- [ ] Every listener added is removed on drop, cancel and `destroy()`.
-- [ ] Nothing changes the inside of the user's card; no `innerHTML` with user values.
+<!-- Add the repository's own items: domain purity, transactions, SQL, UI tokens, i18n… -->
 
 ## Public API
 - [ ] Changes to a package's `src/index.ts` are listed in the pull request, additive or breaking.
 
 ## Security and privacy
-- [ ] No secrets in the code, the demo or the logs.
+- [ ] The right principal; ownership enforced; no personal data or secrets in logs or errors.
+<!-- Add the repository's own items. A project that handles sensitive data (health, money, minors)
+     adds them here, or in a `list-picker-security` skill, before its first feature slice. -->
 
 ## Docs
 - [ ] `docs/STATE.md` (capabilities, modules, contract, last session), the slice's entry moved from

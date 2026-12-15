@@ -1,0 +1,92 @@
+---
+// A demo in one framework (docs/SITE.md §1.5): its lede, the demo × framework switcher, the demo,
+// then its code, one file at a time, highlighted at build time, each with a copy button.
+import { codeToHtml } from "shiki";
+import { type Demo, demos, frameworks } from "../../../demos.ts";
+import Page from "../../../layouts/Page.astro";
+import { site } from "../../../site.config.ts";
+
+export function getStaticPaths() {
+  return demos.map((d) => ({
+    params: { demo: d.demo, framework: d.framework.toLowerCase() },
+    props: { current: d },
+  }));
+}
+const { current } = Astro.props as { current: Demo };
+const { title, lede } = site.demos[current.demo] as { title: string; lede: string };
+const names = [...new Set(demos.map((d) => d.demo))];
+const find = (demo: string, framework: string) =>
+  demos.find((d) => d.demo === demo && d.framework === framework);
+// A demo's link keeps the framework when the demo has it; a framework's keeps the demo, or is "soon".
+const demoLinks = names.map((name) => ({
+  name: site.demos[name]?.title,
+  href: (find(name, current.framework) ?? demos.find((d) => d.demo === name))?.href,
+  here: name === current.demo,
+}));
+const frameworkLinks = frameworks.map((f) => ({
+  name: f,
+  href: find(current.demo, f)?.href,
+  here: f === current.framework,
+}));
+const blocks = await Promise.all(
+  current.files.map(async (f) => ({
+    name: f.name,
+    html: await codeToHtml(f.code, {
+      lang: f.name.split(".").at(-1) ?? "ts",
+      theme: "github-dark-default",
+    }),
+  })),
+);
+const C = (await current.load()).default;
+---
+
+<Page title={`${title} · ${site.name}`}>
+  <h1>{title}</h1>
+  <p class="lede">{lede}</p>
+  <div class="demos-switch" role="navigation" aria-label="Demos">
+    <ul aria-label="Demo">
+      {demoLinks.map((l) => <li><a href={l.href} aria-current={l.here ? "page" : undefined}>{l.name}</a></li>)}
+    </ul>
+    {frameworks.length > 1 && (
+      <ul aria-label="Framework">
+        {frameworkLinks.map((l) =>
+          l.href ? (
+            <li><a href={l.href} aria-current={l.here ? "page" : undefined}>{l.name}</a></li>
+          ) : (
+            <li><span class="soon">{l.name} <small>soon</small></span></li>
+          ),
+        )}
+      </ul>
+    )}
+  </div>
+  <section class="demo"><C /></section>
+  {blocks.length > 0 && (
+    <section class="code" id="code" aria-labelledby="code-title">
+      <h2 id="code-title">The code</h2>
+      <div class="chooser" role="radiogroup" aria-label="Files">
+        {blocks.map((b, i) => (
+          <label><input type="radio" name="code-file" value={b.name} checked={i === 0} />{b.name}</label>
+        ))}
+      </div>
+      {blocks.map((b, i) => (
+        <div class="code-block" data-file={b.name} hidden={i > 0}>
+          <Fragment set:html={b.html} />
+          <button type="button" class="copy" aria-label={`Copy ${b.name}`}>Copy</button>
+        </div>
+      ))}
+    </section>
+  )}
+</Page>
+
+<script>
+  // The chosen file's code; on load too, as a browser may restore the radio.
+  import "../../../scripts/copy.ts";
+  const code = document.getElementById("code");
+  function show(): void {
+    const file = code?.querySelector<HTMLInputElement>("input:checked")?.value;
+    for (const block of code?.querySelectorAll<HTMLElement>(".code-block") ?? [])
+      block.hidden = block.dataset.file !== file;
+  }
+  code?.addEventListener("change", show);
+  show();
+</script>

@@ -1,8 +1,6 @@
 # list-picker
 
-A headless TypeScript library for lists people reorder (a kanban board, a playlist): `core` (the
-doubly linked list model, no DOM), the drag engine and the adapters (vanilla first, then React and
-Angular), as packages of one npm workspace. It owns behaviour and containers; it never ships a card's look (DEC-32).
+<!-- One paragraph: what this repository is, what it owns, what it never does. -->
 The shared docs live in `docs/shared` (start with its `README.md`); `docs/shared/SESSION.md` applies
 to every session here. Slice ids in this repository start with `L`.
 
@@ -18,10 +16,9 @@ Follow YAGNI and KISS strictly, in code and in communication.
   the owner's language: "Decisão sua" in Portuguese). Then a separator, then the details. The owner
   reads the summary to choose what to read in full, so a decision never hides in the middle of a
   long reply. Short replies need none; documents follow their own form.
-- **Language:** code, identifiers, comments and docs in English, with the terms of the ubiquitous
-  language (`docs/shared/PRODUCT.md`). The library's only user-facing text is its live
-  announcements (DEC-41: English defaults the `messages` option replaces); the demo's copy is
-  English. Conversations with the owner may be in Portuguese.
+- **Language:** code, identifiers, comments and docs in English (agents read the docs most);
+  user-facing text only through i18n, <!-- default locale --> first, with the terms of the
+  ubiquitous language (`docs/shared/PRODUCT.md`). <!-- Delete the i18n part if there is no UI. -->
 - **Design:** low coupling, high cohesion; the layering of `docs/CONVENTIONS.md` §1.
 - **Docs:** every document lives in `docs/`; update what is there before creating something new.
 - **Small pull requests:** at most 15 files and 400 lines, planned at about two-thirds (SESSION §0).
@@ -50,34 +47,27 @@ Follow YAGNI and KISS strictly, in code and in communication.
    `tdd`, `diagnosing-bugs`, `retro`, `grilling` and `writing-for-agents` are shared and live in
    `list-picker/.agents/skills/`. A new or renamed skill updates this table in the same pull request.
 
-The previous implementation (`../../labs/list-picker`) is a **reference only**: look there
+The previous implementation (`../list-picker-legacy`) is a **reference only**: look there
 for a bug already solved or a decision already taken before re-deciding it; never edit it, and never
 copy its code without the test-first loop of the current slice.
 The rewrite follows `docs/shared/REWRITE.md`.
 
 ## Non-negotiable
 - TypeScript strict, ES modules, no runtime dependencies in `core` or the engine.
-- `core` never touches the DOM or a framework; the engine never imports a framework (DEC-34).
-- The model is the doubly linked list plus its Index; no array is the source of truth (DEC-31). Every
-  operation keeps the PRODUCT invariants, and each invariant has a test.
-- Cards stay in the document flow: no absolute positioning of cards, no computed `top`/`height`
-  (DEC-33). The Clone moves only with a transform (the `translate` property), inside
-  `requestAnimationFrame`.
-- No layout read (`getBoundingClientRect`, `offset*`) in a `pointermove` handler after a write in the
-  same frame. Batch reads, then writes.
-- Never `innerHTML` with user values; the user's Renderer returns an element (or a component).
-- Every listener, observer and animation frame the library adds is removed by `destroy()`; no
-  listener on `window` or `document` outside an active Drag.
+- `core` never touches the DOM or a framework; the engine never imports a framework.
+- No layout read after a style write in the same frame.
+- Never `innerHTML` with user values.
+- Every listener, observer and animation the library adds is removed by `destroy()`.
 - A performance claim in a pull request comes with a benchmark or a trace.
+<!-- The library's own: what it may write on the user's elements and restores on `destroy()`, how
+     things move, what runs per frame. Rules with a check go in CONVENTIONS, traps in GOTCHAS. -->
 - Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit them.
 
 ## Commands
 - **Gate:** `npm run verify`: one command that runs everything CI runs here (format, lint, types, tests
-  with the coverage floor, build, the packed packages against their READMEs, browser tests). CI runs
-  it, plus one `checks` job: the title, size, frozen-files, review-section, changelog, docs, plan and
-  secret (gitleaks) checks.
+  with the coverage floor, build, and `scripts/check-generated.py` once a generated file has its
+  `run` in `.agents/protected.json`). CI runs it, plus one `checks` job: the title, size, frozen-files,
+  review-section, docs and secret (gitleaks) checks.
 - **Pull requests:** push the slice branch, open the pull request with `gh`, and squash-merge it
   yourself once every check is green (SESSION §4). Nothing reaches `main` any other way (DEC-04).
-- **Install:** `npm ci`. **Test:** `npm test`. **Format and fix lint:** `npm run format`.
-- **Playground:** `npm run dev` (Vite, `playground/`); every M1 slice shows its behaviour there.
-- Packages live in `packages/<name>`; root scripts run over all of them.
+<!-- Run, format, regenerate-contract commands. -->
