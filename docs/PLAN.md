@@ -6,19 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.7 · Moving a card
-- **Status:** next
-- **Goal:** a card moves within its list and across lists.
-- **Depends on:** L7.6.
-- **In scope:** `moveCard(id, toListId, beforeCardId)` and what it returns.
-- **Out of scope:** its event (L7.9).
-- **Public API:** `Board.moveCard`.
-- **Acceptance criteria:** 1. Moves within and across lists, to the end, and refused moves, tested.
-- **Files:** ~5: `board.ts`, its test, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.7 (#11).
-
 ### L7.8 · Moving a list, and the Board's invariants
-- **Status:** waiting (L7.7)
+- **Status:** next
 - **Goal:** lists reorder, and every Board invariant holds after any sequence.
 - **Depends on:** L7.7.
 - **In scope:** `moveList`; the Board's property test against an array model.
