@@ -307,12 +307,14 @@ describe("Board events", () => {
     board.on("change", () => order.push("change"));
     board.moveCard("c", "todo", "a");
     board.moveCard("a", "done", null);
+    board.moveCard("b", "done", null);
     expect(moves).toEqual([
       { kind: "card", id: "c", fromListId: "todo", toListId: "todo", prevId: null, nextId: "a" },
       { kind: "card", id: "a", fromListId: "todo", toListId: "done", prevId: null, nextId: null },
+      { kind: "card", id: "b", fromListId: "todo", toListId: "done", prevId: "a", nextId: null },
     ]);
-    expect(changes()).toBe(2);
-    expect(order).toEqual(["move", "change", "move", "change"]);
+    expect(changes()).toBe(3);
+    expect(order).toEqual(["move", "change", "move", "change", "move", "change"]);
   });
 
   it("names both neighbours when a card lands between two cards", () => {
@@ -376,6 +378,18 @@ describe("Board events", () => {
     expect(() => board.moveCard("a", "done", null)).toThrow("listener failed");
     expect(board.listOf("a")?.id).toBe("done");
     expect(changes()).toBe(1);
+  });
+
+  it("keeps an add or a remove when a change listener throws", () => {
+    const { board } = sample();
+    board.on("change", () => {
+      throw new Error("listener failed");
+    });
+    expect(() => board.addCard("todo", { id: "d" }, null)).toThrow("listener failed");
+    expect(board.listOf("d")?.id).toBe("todo");
+    expect(() => board.removeList("todo")).toThrow("listener failed");
+    expect(board.listOf("a")).toBeUndefined();
+    expect(board.getList("todo")).toBeUndefined();
   });
 
   it("rethrows the move listener's error when a change listener throws too", () => {

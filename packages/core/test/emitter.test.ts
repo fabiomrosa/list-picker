@@ -58,10 +58,10 @@ describe("Emitter", () => {
       throw new Error("boom");
     });
     emitter.on("ping", () => {
-      throw new Error("second boom");
+      throw new Error("bang");
     });
     emitter.on("ping", () => seen.push("after"));
-    expect(() => emitter.emit("ping", 1)).toThrow("boom");
+    expect(() => emitter.emit("ping", 1)).toThrow(/^boom$/);
     expect(seen).toEqual(["after"]);
   });
 });
