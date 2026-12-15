@@ -28,7 +28,8 @@ workspace until M12. The published packages (`@list-picker/core` 1.0.0, `@list-p
 ## Last session
 - **2026-12-15, L7.6, lists and cards on a Board:** `Board` ported from legacy L1.5 and L1.6
   test-first: add, remove and read lists and cards, a card-to-list map for O(1) lookups, and
-  1.0.0's errors (an unknown list in `cards` or `addCard` is "unknown list"). No moves or events yet.
+  1.0.0's errors (an unknown list in `cards` or `addCard` is "unknown list"). No moves or events
+  yet.
 - **2026-12-15, L7.5, the list's invariants:** a fast-check property test runs random inserts
   and removes on a `LinkedList` and an array model side by side, and checks PRODUCT's list
   invariants after each, the Index's nodes by identity. It counts each outcome (append, insert
