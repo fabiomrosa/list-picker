@@ -1,0 +1,90 @@
+// Every page of the site, found from the home by its links: each link inside the site answers, no
+// page scrolls sideways from 320 to 1400px, the skip link, and the theme button.
+import { expect, type Page, test } from "@playwright/test";
+import config from "../astro.config.mjs";
+
+const start = config.base ?? "/"; // where GitHub Pages serves the site
+/** Every 40px, and each side of the layout's breakpoints (448px, 49rem). */
+const STEPS = Array.from({ length: 28 }, (_, i) => 320 + i * 40);
+const WIDTHS = [...STEPS, 375, 448, 449, 783, 784, 785];
+
+/** The site's pages, from the home through every link that stays in the site. */
+async function pages(page: Page): Promise<string[]> {
+  const found = [start];
+  for (let i = 0; i < found.length; i++) {
+    await page.goto(found[i] as string);
+    const origin = new URL(page.url()).origin;
+    const hrefs = await page.$$eval("a[href]", (links) =>
+      links.map((a) => (a as HTMLAnchorElement).href),
+    );
+    for (const href of hrefs) {
+      const url = new URL(href);
+      if (url.origin === origin && url.pathname.startsWith(start) && !found.includes(url.pathname))
+        found.push(url.pathname);
+    }
+  }
+  return found;
+}
+
+test("every link inside the site answers", async ({ page, request }) => {
+  for (const path of await pages(page)) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+  }
+});
+
+test("no page scrolls sideways from 320 to 1400px", async ({ page }) => {
+  for (const path of await pages(page)) {
+    await page.goto(path);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      const wider = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(wider, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test("the header is one sticky row from 49rem, static below", async ({ page }) => {
+  await page.goto(start);
+  const header = page.locator(".site-header");
+  await page.setViewportSize({ width: 783, height: 800 });
+  await expect(header).toHaveCSS("position", "static");
+  await page.setViewportSize({ width: 784, height: 800 });
+  await expect(header).toHaveCSS("position", "sticky");
+  expect((await header.boundingBox())?.height ?? 0, "one row at 784px").toBeLessThan(80);
+});
+
+test("the first Tab reaches the skip link, which leads to the content", async ({ page }) => {
+  await page.goto(start);
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to the content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await skip.press("Enter");
+  await expect(page).toHaveURL(/#content$/);
+});
+
+test("the theme button cycles auto, light, dark, and is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto(start);
+  const button = page.locator("button.theme");
+  const root = page.locator("html");
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = await background();
+  await expect(button).toHaveAccessibleName("Theme: automatic (switch to light)");
+  await button.click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await button.click();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  expect(await background(), "the dark tokens apply").not.toBe(light);
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(button).toHaveAccessibleName("Theme: dark (switch to automatic)");
+  await button.click();
+  await page.reload();
+  await expect(root).not.toHaveAttribute("data-theme", /./);
+  await expect(button).toHaveAccessibleName("Theme: automatic (switch to light)");
+  expect(await background(), "automatic follows the system").toBe(light);
+});

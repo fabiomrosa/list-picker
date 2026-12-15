@@ -13,93 +13,63 @@ needed (DEC-03).
 - Layering: `core` ← engine ← adapters. A lower layer never imports a higher one.
 
 ## 2. Layout
-One npm workspace.
+One npm workspace. Slice 0.1 builds this skeleton with the tools' current versions; keel ships none.
 ```
-package.json           private; type module; engines.node; workspaces: the packages;
-                       scripts verify (the gate: lint, typecheck, test:coverage, build, packed,
-                       e2e), format, lint, typecheck, test, test:coverage, build, packed, e2e,
-                       dev (the playground), site, site:build, bench, trace
-biome.json             the formatter (100 columns) and the recommended lint rules; .claude,
-                       **/*.md and docs/plan (keel's viewer) excluded
+package.json           private; type module; engines.node; workspaces packages/* and site;
+                       scripts verify (the gate: lint, typecheck, test:coverage, build,
+                       node scripts/check-pack.ts, then the browser tests and the site's
+                       tests (`npm run e2e -w site`)), format, lint,
+                       typecheck, test, test:coverage, build, e2e
+biome.json             recommended rules; **/*.md and .claude excluded; for site/**/*.astro,
+                       noUnusedVariables and noUnusedImports off (GOTCHAS)
+scripts/check-pack.ts  the packages as npm ships them, from keel
 tsconfig.json          strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
                        verbatimModuleSyntax, module nodenext, rewriteRelativeImportExtensions;
-                       noEmit; paths map each package to its src
-vitest.config.ts       aliases each package to its src: tests never need a build (L5.3)
-playwright.config.ts   the browser tests, against the site's and the playground's dev servers
-scripts/check-packed.ts  the packages as npm ships them, against their READMEs' examples
+                       types ["node"] (@types/node in the root's devDependencies); noEmit;
+                       paths map each package to its src (GOTCHAS)
 packages/<name>/
-  package.json         name @list-picker/<name>; type module; exports "." (types, default) to
-                       dist/; files [dist, CHANGELOG.md] (from L6.8)
-  CHANGELOG.md         `## Unreleased`, then the releases (§7; from L6.8)
+  package.json         name @<scope>/<name>; type module; exports "." (types, default) to dist/;
+                       files [dist]
+  CHANGELOG.md         `## Unreleased`, then the releases (§7)
   tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration;
-                       paths {} where it imports another package (vanilla, react)
-  README.md            npm's page, and the site's (its examples checked by `packed`)
+                       paths {}; types [] (a browser package's build sees no Node: GOTCHAS)
   src/
     index.ts           public API
     <thing>.ts
   test/
-    <thing>.test.ts     (.test.tsx when it holds JSX: the React package's)
-e2e/<flow>.e2e.ts      Playwright
-playground/            the developer page (`npm run dev`), and the redraw page of the e2e tests
-bench/                 the benchmark against arrays and the drag's layout trace (decisions/)
-site/                  the documentation site, Vite, until M7 brings keel's (docs/SITE.md)
+    <thing>.test.ts
+vitest.config.ts       aliases each package to its src (GOTCHAS)
+e2e/<flow>.e2e.ts      Playwright, against the demo page
+site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
+                       with its own tsconfig (the root tsconfig excludes site)
+  src/site.config.ts   its name, line, repository and packages; the rest reads it
 ```
 
 ## 3. Naming
-- Files in kebab-case (`linked-list.ts`); types and classes in PascalCase; functions and variables in
-  camelCase.
-- Domain names are exactly the Terms of `docs/shared/PRODUCT.md` (Board, List, Card, Node, Index,
-  Move, Snapshot, Clone, Placeholder, Drop target, Renderer).
-- Events are past-tense nouns of what happened: `move`, `change`.
-- State attributes the user may style start with `data-lp-` (e.g. `data-lp-dragging`).
+- Files in kebab-case; types and classes in PascalCase; functions and variables in camelCase.
+- Domain names are exactly the Terms of `docs/shared/PRODUCT.md`.
+- Events are nouns of what happened (`change`).
+- State the user may style: attributes start with `data-<prefix>-`, CSS variables with
+  `--<prefix>-`. <!-- the library's prefix -->
 
 ## 4. Errors
-- Bad input at mount or in a public call (unknown `id`, duplicate `id`, missing container) throws an
-  `Error` whose message starts with `list-picker:` and names the value.
-- A call that takes the user's elements checks all of them before it writes any (attributes, moves),
-  so an error leaves the user's markup as it was.
+- Bad input at mount or in a public call throws an `Error` whose message starts with `list-picker:`
+  and names the value.
 - Nothing is logged with `console` in library code.
-- Code that runs a user callback (a Renderer, a message, `canMove`, `onActivate`) finishes its own
-  setup first, so a throw from the callback leaves a working state (L4.1, L4.4).
 
 ## 5. Tests
 | Behaviour | Seam | Test |
 |---|---|---|
-| A model operation | the `core` public API | `packages/core/test/<thing>.test.ts`, `it('<does what> when <case>')` |
-| A model invariant | the `core` public API, random operation sequences | property test beside the unit tests |
-| An engine behaviour | the engine with `happy-dom` and synthetic pointer events | `packages/vanilla/test/<thing>.test.ts` |
-| A real drag | the demo page in Playwright | `e2e/<flow>.e2e.ts` (from M2) |
-
-**Browser tests** run with the browser's user-facing defaults (scrollbars, viewport, motion); a
-test that changes one says why in a comment.
-A behaviour with a direction (auto-scroll, a drop before or after) is tested in each direction.
+| A model behaviour | the `core` public API | `packages/core/test/<thing>.test.ts`, `it('<does what> when <case>')` |
+| A PRODUCT invariant | the `core` public API, random inputs | property test beside the unit tests |
+| An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
+| A real interaction | the demo page in Playwright | `e2e/<flow>.e2e.ts` |
 
 **Property tests** assert that they reached their interesting outcomes (a minimum count of each),
 so a weak generator fails instead of passing blind.
-They set an explicit Vitest timeout (60 s) and fast-check's `interruptAfterTimeLimit` (50 s, with
-`markInterruptAsFailure`), so a loaded machine does not flake them and a failure stops shrinking in
-time to be reported.
 
 **Benchmarks** build their fixtures outside the timing, warm up each side, alternate which side runs
 first, and report a median; a decision record states the method next to the numbers.
-A measurement script fails when what it counts over is empty (no events found, no samples),
-instead of reporting zero.
-
-**A mounted DOM that lags the Board** (during a drag, or until `mount`'s microtask): a change that
-allows it lists every reader of the mounted DOM (the drop target, the drop, the demo) and tests
-each one (L4.1).
-
-**Focus kept across a move** (a keyboard grab, a card `mount` moves for a Board change made by code)
-is tested in Chrome (`e2e/`): happy-dom does not blur a moved element (GOTCHAS).
-
-**The demo's interactions** are tested through its UI (a click, a key), not through `window.board`:
-a control that calls the code directly hides a broken UI path (L4.10).
-
-**Elements the library adds** go outside the user's container when they can (a live region, a
-Clone): one inside it churns every DOM test that reads the container's children (#95).
-
-**DOM writes** are counted when a test claims a change touches only some elements (a reconcile that
-moves only what is out of place); checking the resulting order alone passes with extra writes.
 
 **Coverage floor:** 80% of lines (`--coverage.thresholds.lines` in the root `test:coverage` script),
 measured by the gate over `packages/*/src` (tests and configuration excluded). It is raised when
@@ -115,21 +85,43 @@ and `.claude/` are outside Biome. No `any` without a comment saying why.
   (https://keepachangelog.com/en/1.1.0/), with plain headings: `## Unreleased`, then
   `## <version> - <date>` (no brackets or link references). A pull request that changes a package
   (outside its `test/`) adds what users will see under its `## Unreleased` **[ci]**
-  (`scripts/check-changelog.py`, from L6.8); one that changes nothing they see (a refactor, a
-  comment) gets the `no-changelog` label, which the agent may add.
-- **Versions:** SemVer, each package continuing its published line (DEC-30, REWRITE §4). A new
-  package starts at `0.1.0` and stays at `0.x` until its API settles (a breaking change bumps the
-  minor); `1.0.0` is the owner's call. From `1.0.0`, a breaking change to what users call is a
-  major version. A version is published once: npm never takes it again, even after an unpublish
-  (GOTCHAS).
-- **Tags:** one per package and version, `<package>-v<version>` (`vanilla-v1.1.0`, DEC-43), on
-  the published commit; the first releases' `v1.0.0` and `v1.0.1` keep their names.
+  (`scripts/check-changelog.py`); one that changes nothing they see (a refactor, a comment) gets
+  the `no-changelog` label, which the agent may add.
+- **Versions:** SemVer. A new package starts at `0.1.0` and stays at `0.x` until its API settles (a
+  breaking change bumps the minor); `1.0.0` is the owner's call. A version is published once:
+  npm never takes it again, even after an unpublish (GOTCHAS).
 - **Prereleases:** `<version>-next.<n>`, published with `--tag next`, so `latest` doesn't move.
 - **A release:** a pull request sets the versions and moves each `## Unreleased` under
   `## <version> - <date>`; after its merge the owner publishes (the agent stops before it: it is
-  outward and irreversible), each package after the ones it depends on, a few minutes apart (the
-  registry answers 404 meanwhile, GOTCHAS). A published version that is wrong is deprecated
-  (`npm deprecate`) and fixed by the next one, never unpublished.
+  outward and irreversible). A published version that is wrong is deprecated (`npm deprecate`) and
+  fixed by the next one, never unpublished.
 - **What npm shows:** each package's `package.json` also has description, license, repository (with
-  its directory), homepage (its page on the site) and keywords; `sideEffects: false`;
-  `prepublishOnly` builds; `publishConfig.access: public`.
+  its directory), homepage and keywords; `sideEffects: false` when importing it runs nothing;
+  `prepublishOnly` builds; `publishConfig.access: public` for a scoped name.
+
+## 8. The site
+The documentation site follows `docs/SITE.md`: its pages, its rules and the design brief that comes
+before it. It is `site/`, an npm workspace (Astro): `npm run dev -w site` serves it and `npm run
+build -w site` writes `site/dist/`. `npm run e2e -w site` builds it and runs the structure's tests
+(`site/e2e/`, Playwright, on port 4322: every link inside the site answers, no sideways scroll from
+320 to 1400px, the header's breakpoint, the skip link, the theme button); a new page joins them by
+being linked. The pages read `src/site.config.ts` (slice 0.1 fills its `<…>`) and each package's
+`package.json` (name, description, license), so a package's description is written once.
+`.github/workflows/pages.yml` deploys it from `main` (SITE.md §2, §4); slice 0.1 fills its Node
+major, as the gate job's.
+
+A package's page is its README: it opens with a paragraph, the page's lede (the build fails
+otherwise); a link to another package (`../<name>`, or its GitHub folder) goes to that package's
+page, other relative links and images to the file on GitHub; the version shown is npm's, none before
+the first publish. A phone gets no section index.
+
+The home (`src/pages/index.astro`) is the library's to fill: its words, the library running in the
+hero, each idea's picture; `site.config.ts`'s `install` names each framework's packages (a framework
+not all on npm shows "Coming soon"). The about page, when there is a long text, is
+`src/pages/about.md` with `layout: ../layouts/Prose.astro`, a `title` and a `lede`; the header and
+footer link it then.
+
+A demo is `src/demos/<demo>/<framework>/Demo.astro` (the framework one of `install`'s, in lower
+case) with the scripts it runs beside it, which its page shows as its code (each page loads only its
+own demo); its title and lede are in `site.config.ts`'s `demos`. The playground, the library's own,
+is `src/pages/playground.astro`.

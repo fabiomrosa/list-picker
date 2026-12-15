@@ -1,0 +1,513 @@
+/* The template's neutral look (docs/SITE.md §4): system fonts and a few colour tokens, the same for
+   every library until its design replaces them. The structure's rules below stay. */
+:root {
+  /* Light, dark, or the system's: the theme button sets data-theme, light-dark() picks the colour. */
+  color-scheme: light dark;
+  --bg: light-dark(#fafafa, #131316);
+  --text: light-dark(#18181b, #ececf0);
+  --muted: light-dark(#5f5f6b, #a1a1ad); /* 6.0:1 and 7.3:1 on --bg (AA) */
+  --line: light-dark(#e4e4e7, #2c2c33);
+  --accent: light-dark(#2b59c3, #8fb0ff); /* 6.1:1 and 8.7:1 on --bg (AA) */
+  --sans: system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --width: 64rem;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font: 100% / 1.65 var(--sans); /* the reader's size */
+  color: var(--text);
+  background: var(--bg);
+}
+h1,
+h2,
+h3,
+.site-header nav {
+  font-family: var(--mono);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+main {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+/* Every page's first paragraph: one style, 47rem wide (docs/SITE.md §1, Ledes). */
+.lede {
+  max-width: 47rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+/* The first stop of the keyboard: hidden until focused. */
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.4rem 0.8rem;
+  background: var(--bg);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+/* What a script hides stays hidden, whatever display its class sets. */
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: it must beat any class's display */
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The header: the bar spans the window, its contents at the pages' width. */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  padding: 1rem max(1.5rem, (100% - var(--width)) / 2);
+  font-size: 0.9rem;
+}
+.site-header nav .brand {
+  margin-right: auto;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The site's pages apart from the docs by a line. */
+.nav-group + .nav-group {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+.nav-group a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.nav-group a:hover {
+  color: var(--accent);
+}
+/* The page you are on: underlined, not by colour alone. */
+.nav-group a[aria-current] {
+  color: var(--text);
+  text-decoration: underline 2px var(--accent);
+}
+.site-header nav .theme,
+.site-header nav .github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.site-header nav .theme:hover,
+.site-header nav .github:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.site-header nav svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.site-header nav .theme svg {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-header nav .github svg {
+  fill: currentColor;
+}
+/* The icon from the theme set before the page paints. */
+:root:not([data-theme]) .theme .icon-auto,
+:root[data-theme="light"] .theme .icon-light,
+:root[data-theme="dark"] .theme .icon-dark {
+  display: block;
+}
+/* Phones: the brand and the buttons, then the links on a row of their own. */
+@media (width < 49rem) {
+  .site-header nav .theme,
+  .site-header nav .github {
+    order: 1;
+  }
+  .site-header nav::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+  }
+  .nav-group {
+    order: 3;
+  }
+}
+/* 448px and under: the docs, then the site's pages, a row each, no line between. */
+@media (max-width: 28rem) {
+  .nav-group:first-of-type {
+    flex-basis: 100%;
+  }
+  .nav-group + .nav-group {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+/* From 49rem the header stays on top: one row. */
+@media (min-width: 49rem) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  :target,
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* A package's page: the index of its sections beside the README from 52rem; none on a phone,
+   where it would come before the title. */
+.toc {
+  display: none;
+}
+@media (min-width: 52rem) {
+  .doc:has(.toc) {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .toc {
+    display: block;
+    position: sticky;
+    top: 5rem; /* below the sticky header */
+    align-self: start;
+    padding-top: 1.5rem;
+  }
+}
+.toc {
+  font-size: 0.85rem;
+}
+.toc strong {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.toc ul {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.toc li {
+  margin: 0.35rem 0;
+}
+.toc a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.toc a:hover {
+  color: var(--accent);
+}
+/* The section being read: in the text's colour, with a bar (not by colour alone). */
+.toc a[aria-current] {
+  margin-left: -0.75rem;
+  padding-left: calc(0.75rem - 2px);
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+}
+/* A name wraps after its scope ("@scope/" then "name"), not at a hyphen. */
+.doc h1 {
+  font-size: clamp(1.75rem, 8vw, 2.4rem);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.doc h1 .scope {
+  white-space: nowrap;
+}
+.version {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.version a {
+  color: var(--muted);
+}
+code {
+  font-family: var(--mono);
+}
+:not(pre) > code {
+  font-size: 0.9em;
+}
+/* Code blocks are dark in both themes and wrap rather than scroll sideways. */
+pre {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line); /* apart from a dark page too */
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th,
+td {
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* The home (docs/SITE.md §1.3) and the pages of reading. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.hero h1 {
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  line-height: 1.1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+}
+/* Choosers are segmented controls (§1): the radio hidden, its label the segment. */
+.chooser {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.chooser label {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid transparent; /* the chosen one's shows, in forced colours too */
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chooser input {
+  position: absolute;
+  opacity: 0;
+}
+.chooser label:hover {
+  color: var(--text);
+}
+.chooser label:has(:checked) {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+.chooser label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+.code-block {
+  position: relative;
+}
+.code-block pre {
+  margin: 0 0 0.75rem;
+  padding-right: 5rem; /* the copy button never covers the code */
+  background: #0d1117;
+  color: #e6edf3;
+}
+.copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #3d444d;
+  border-radius: 6px;
+  background: none;
+  color: #e6edf3;
+  font: 0.8rem var(--mono);
+  cursor: pointer;
+}
+.copy:focus-visible {
+  outline-color: #e6edf3; /* on the code's dark, in both themes */
+}
+.install pre {
+  overflow-wrap: normal; /* a package's name wraps whole */
+}
+.soon {
+  color: var(--muted);
+}
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+.idea {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.idea h3 {
+  margin: 0.75rem 0 0.25rem;
+}
+.idea p {
+  margin: 0;
+  color: var(--muted);
+}
+.button.ghost {
+  border: 1px solid var(--accent);
+  background: none;
+  color: var(--accent);
+}
+/* A demo's page: the demo × framework switcher, the demo, its code (§1.5). */
+.demos-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+/* Each row a segmented control of its own: the demos, then the frameworks. */
+.demos-switch ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  list-style: none;
+}
+.demos-switch a,
+.demos-switch .soon {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.demos-switch a:hover {
+  color: var(--text);
+}
+.demos-switch .soon {
+  cursor: default;
+}
+.demos-switch a[aria-current] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+.demos-switch small {
+  color: var(--accent);
+}
+.demo {
+  margin: 1.5rem 0 2.5rem;
+}
+.prose {
+  max-width: 47rem;
+}
+
+/* The footer: three columns from 49rem, each as wide as its content, the links narrowest. */
+.site-footer {
+  display: grid;
+  gap: 1.75rem 3rem;
+  padding: 2.5rem max(1.5rem, (100% - var(--width)) / 2) 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (min-width: 49rem) {
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  }
+}
+.site-footer h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.site-footer p {
+  margin: 0 0 0.5rem;
+}
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer li + li {
+  margin-top: 0.35rem;
+}
+.site-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--accent);
+}
+/* Links inside the footer's text: the accent and an underline (not by colour alone). */
+.site-footer li a code,
+.site-footer p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.site-footer .footer-name {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-weight: 700;
+}

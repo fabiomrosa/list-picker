@@ -1,0 +1,58 @@
+---
+// A package's page (docs/SITE.md §1.4): its README, its npm version under its name, and the index
+// of its sections beside it, marking the one being read.
+import Page from "../layouts/Page.astro";
+import { type Package, packages } from "../packages.ts";
+import { readme } from "../readme.ts";
+import { published } from "../versions.ts";
+
+export function getStaticPaths() {
+  return packages.map((p) => ({ params: { package: p.folder }, props: { pkg: p } }));
+}
+const { pkg } = Astro.props as { pkg: Package };
+const doc = await readme(pkg.folder);
+const version = await published(pkg.name);
+const [, scope = "", name = pkg.name] = /^(@[\w-]+\/)?(.*)$/.exec(pkg.name) ?? [];
+---
+
+<Page title={pkg.name}>
+  <div class="doc">
+    {doc.sections.length > 0 && (
+      <nav class="toc" aria-label="On this page">
+        <strong aria-hidden="true">On this page</strong>
+        <ul>
+          {doc.sections.map((s) => <li><a href={`#${s.id}`}>{s.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <article>
+      <h1><span class="scope">{scope}</span>{name}</h1>
+      {version && (
+        <p class="version"><a href={`https://www.npmjs.com/package/${pkg.name}`}>v{version}</a></p>
+      )}
+      {doc.lede && <p class="lede" set:html={doc.lede} />}
+      <Fragment set:html={doc.html} />
+    </article>
+  </div>
+</Page>
+
+<script>
+  // The section being read: the last whose heading has passed the top third of the window, or the
+  // last one at the page's end. Looked at again when a heading crosses that line.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [a.hash.slice(1), a]),
+  );
+  const headings = [...document.querySelectorAll<HTMLElement>("article h2[id]")];
+  function mark(): void {
+    let current = headings[0];
+    for (const h of headings) if (h.getBoundingClientRect().top <= innerHeight / 3) current = h;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = headings.at(-1);
+    for (const [id, link] of links)
+      if (id === current?.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+  }
+  const observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66% 0px" });
+  for (const h of headings) observer.observe(h);
+  addEventListener("scrollend", mark);
+  mark();
+</script>

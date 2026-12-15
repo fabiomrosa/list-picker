@@ -1,34 +1,35 @@
 # list-picker
 
-A headless library for lists people reorder (a kanban board, a playlist): a doubly linked list of
-lists, each a doubly linked list of cards, with a drag engine that uses a clone and a placeholder and lets the browser do the layout.
-An open-source lab rewriting `list-picker-js` (2017); no business model.
+<!-- One paragraph: what the product is, who it serves, how it makes money, the first market. -->
 
-These docs are shared by the whole project. It is a single repository (`list-picker`, the hub), so
-there is no `CONTRACT.md`: the packages inside it talk through their TypeScript public APIs.
+These docs are shared by every repository of the project. They live in `list-picker` because it owns the
+business rules and the contract.
 
 ## Repositories
+Cloned side by side so the docs can use sibling paths (`../list-picker/docs/shared/…`).
 
 | Repository | What | Stack |
 |---|---|---|
-| `list-picker` | `core`, the drag engine and the adapters, as packages of one npm workspace | TypeScript |
+| `list-picker` | <!-- what --> | <!-- stack --> |
 
 ## Shared docs
 | File | What |
 |---|---|
 | `SESSION.md` | How every session runs. **Follow it exactly.** |
-| `PRODUCT.md` | What the product is, the launch scope, the ubiquitous language |
+| `PRODUCT.md` | What the product is, the business model, the launch scope, the ubiquitous language |
 | `DECISIONS.md` | Product and cross-project decisions |
 | `ROADMAP.md` | Milestones and the order of slices |
 | `RETRO.md` | The retro proposals the owner accepted, until they land |
 | `RUNS.md` | One line per run of the agent: the level asked, how far it went, why it stopped |
 | `REWRITE.md` | How the project is redone: the survey, what carries over, the versions |
+| `CONTRACT.md` | The contract rules between repositories (delete it if there is only one) |
 | `../plan/` | The plan, drawn step by step: the milestones, then each one's features (its README) |
 
 ## Rules everywhere
 - One slice per session, one small pull request (SESSION §0), squash-merged by the agent when CI is
   green (SESSION §4). Nothing reaches `main` any other way (DEC-04).
-- Decisions are written down: product and cross-package ones in `DECISIONS.md` (the owner decides
-  or delegates, the agent proposes; on keel, DEC-01 to DEC-29 become keel's and the project's run
-  from DEC-30, by the renumbering DEC-30 makes);
-  technical ones that touch only how the code is built in `docs/decisions/`.
+- `list-picker` owns every business rule. Other repositories talk to it only through the generated
+  contract.
+- Decisions are written down: product and cross-project ones in `DECISIONS.md` (the owner decides
+  or delegates, the agent proposes; keel's are DEC-01 to DEC-29, the project's from DEC-30);
+  repository-only technical ones in that repository's `docs/decisions/`.

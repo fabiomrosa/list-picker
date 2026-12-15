@@ -5,40 +5,27 @@
    "name": "list-picker",
    "level": "project",
    "nodes": {
-    "core": {"kind": "service", "x": 40, "y": 40, "title": "core", "caption": "the linked-list Board"},
-    "vanilla": {"kind": "service", "x": 240, "y": 40, "title": "vanilla", "caption": "engine · mount"},
-    "react": {"kind": "service", "x": 440, "y": 40, "title": "react", "caption": "hooks"},
-    "keel": {"kind": "service", "x": 640, "y": 40, "title": "keel", "caption": "process · docs · release"},
-    "site": {"kind": "screen", "x": 240, "y": 160, "title": "site", "caption": "Astro"},
-    "angular": {"kind": "service", "x": 480, "y": 190, "title": "angular", "caption": "adapter"}
+    "foundations": {
+     "kind": "service",
+     "x": 60,
+     "y": 50,
+     "title": "foundations",
+     "caption": "skeleton · CI"
+    }
    },
    "steps": [
-    {"name": "M0–M1", "title": "Foundations and the core model", "text": "The npm workspace and its gate; the doubly linked list with its Index, the Board, moves, events and the Snapshot, with property tests and a benchmark against arrays.", "add": ["core"], "changes": ["@list-picker/core"], "status": "done"},
-    {"name": "M2–M3", "title": "The drag engine and the vanilla adapter", "text": "Pointer drags with a Clone and a Placeholder in the normal flow, auto-scroll, lists; mount draws a Board from the user's Renderers and follows it by id.", "add": ["vanilla"], "arrows": [["vanilla", "core", "moves"]], "changes": ["@list-picker/vanilla"], "status": "done"},
-    {"name": "M4", "title": "v1 release", "text": "Keyboard moving, live announcements, the rest of the v1 API, the READMEs, the lab write-up, the site, and the first publish (core and vanilla 1.0.0).", "touch": ["core", "vanilla"], "changes": ["1.0.0 on npm"], "status": "done"},
-    {"name": "M5", "title": "React adapter", "text": "The engine leaves the DOM to a renderer; useBoard and useListPicker; the React demos. Its publish moved to M6 (DEC-30); M5 closes with M6.", "add": ["react"], "arrows": [["react", "vanilla", "the engine"]], "changes": ["@list-picker/react 1.0.0, not published yet"], "status": "doing"},
-    {"name": "M6", "title": "On keel", "text": "keel's process over the tree, the code where it is; the decisions renumbered, the docs in keel's sections, and the held publish.", "add": ["keel"], "changes": ["DEC-30: what carries over", "vanilla 1.1.0 and react 1.0.0 on npm"], "decision": "The redo on keel in this repository, the code staying (owner, 2026-12-13); DEC-30 accepted (owner, 2026-12-14).", "status": "doing", "opens": "keel"},
-    {"name": "M7", "title": "The Astro site", "text": "keel's site with list-picker's current look: package pages, the home with the live board, about, the demos, the playground. Planned when M6 closes.", "add": ["site"], "arrows": [["site", "vanilla", "demos"]], "changes": ["the Vite site replaced"], "decision": "The current look is the design: no Claude Design brief (owner, 2026-12-13).", "status": "next"},
-    {"name": "M8", "title": "Angular adapter", "text": "A thin layer over core and the engine, as React's (DEC-34). Split into slices when it starts.", "add": ["angular"], "arrows": [["angular", "vanilla", "the engine"]], "changes": ["@list-picker/angular"], "status": "next"}
-   ]
-  },
-  {
-   "key": "keel",
-   "name": "M6 · On keel",
-   "level": "milestone",
-   "parent": "project",
-   "nodes": {
-    "old": {"kind": "external", "x": 40, "y": 40, "title": "labs/list-picker", "caption": "read-only"},
-    "process": {"kind": "service", "x": 260, "y": 40, "title": "process", "caption": "hooks · CI · plan"},
-    "code": {"kind": "service", "x": 470, "y": 40, "title": "code", "caption": "packages · e2e"},
-    "docs": {"kind": "service", "x": 470, "y": 170, "title": "docs", "caption": "keel's sections"},
-    "release": {"kind": "data", "x": 680, "y": 160, "title": "npm", "caption": "vanilla · react"}
-   },
-   "steps": [
-    {"name": "Process", "title": "keel's process over the tree", "text": "L6.1 (#138): keel's hooks, scripts, CI, shared docs and this viewer over the code, which stays; the old repository a read-only clone.", "add": ["old", "process"], "arrows": [["old", "process", "the same repository"]], "changes": ["CI: gate + checks, required on main"], "decision": "Your oversized-ok on #138, and gate + checks as main's required checks (owner, 2026-12-14).", "status": "done"},
-    {"name": "Decisions", "title": "What carries over", "text": "This plan: DEC-30 lists what stands, what is overridden and what is dropped; DEC-06 to DEC-18 become DEC-31 to DEC-43. L6.2 (#140) and L6.3 (#141) bring the code's comments to the new numbers.", "add": ["code"], "arrows": [["process", "code", "L6.2, L6.3"]], "changes": ["DEC-30", "DEC-31 to DEC-43"], "decision": "DEC-30 and the names M6, M7 and M8 (owner, 2026-12-14).", "status": "done"},
-    {"name": "Docs", "title": "The docs in keel's sections", "text": "L6.4 to L6.7 (#142 to #145): AGENTS, CONVENTIONS, ARCHITECTURE and PRODUCT, GOTCHAS and the README, each against a scaffold of keel's lib, the project's text kept.", "add": ["docs"], "arrows": [["code", "docs", "L6.4 to L6.7"]], "changes": ["the docs in keel's order", "CONVENTIONS §7: the release"], "status": "done"},
-    {"name": "Release", "title": "The held publish", "text": "L6.8: a changelog per package, keel's changelog check, Safari and Firefox checked; you publish vanilla 1.1.0 and react 1.0.0; the agent tags them. L6.9: React's install on the home; #120 closed.", "add": ["release"], "arrows": [["docs", "release", "L6.8"]], "changes": ["vanilla 1.1.0, react 1.0.0 on npm"], "decision": "The publish is yours (outward).", "status": "next"}
+    {
+     "name": "Foundations",
+     "title": "A skeleton that runs, checked",
+     "text": "M7: the rewrite's runnable skeleton (L7.2), its gate and CI, after L7.1 replaced the old tree with keel's scaffold. The M7 plan replaces this with the rewrite's milestones, before L7.2.",
+     "add": [
+      "foundations"
+     ],
+     "changes": [
+      "the gate passes locally and in CI"
+     ],
+     "status": "next"
+    }
    ]
   }
  ]
