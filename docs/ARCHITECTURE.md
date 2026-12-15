@@ -1,28 +1,48 @@
 # list-picker architecture
 
-<!-- One paragraph: the shape (e.g. a modular monolith, a feature-sliced app) and why. -->
+A layered library in one npm workspace: a pure model at the bottom, a DOM drag engine on top of it,
+and thin adapters on top of both. Behaviour is written and tested once, in the lower layers;
+adapters only bind it to a UI layer (DEC-34, DEC-37).
 
 ## Stack
-<!-- Language, framework, database, test tools, with the versions the first slice pins. -->
+Exact versions are pinned in the root `package.json`.
+- **Language:** TypeScript 7, `strict` plus `noUncheckedIndexedAccess` and
+  `exactOptionalPropertyTypes`, ES modules (`nodenext`), target ES2024. Node 26 (npm 11).
+- **Workspace:** npm workspaces, packages under `packages/`. The root `tsconfig.json` type-checks
+  every package's `src` and `test`; each package's `tsconfig.json` extends it to build its `src`.
+- **Tests:** Vitest 5 with V8 coverage. `fast-check` for the model's property tests (L7.5),
+  `happy-dom` and Playwright for the engine (M8) join with their first test.
+- **Format and lint:** Biome 2.
+- **Build:** `tsc` per package, to ESM plus type declarations in `dist/`.
+- **Site:** keel's Astro template in `site/`, outside the workspace until M12.
 
 ## Modules
-<!-- The modules or features, what each owns, and which may depend on which. -->
+| Package | Owns | May depend on |
+|---|---|---|
+| `packages/core` | The doubly linked list and its Index, the Board, Move, the event emitter, the Snapshot (L7.4 to L7.12). No DOM. | nothing |
+| `packages/vanilla` (M8, M9) | The drag engine over the user's markup (DEC-38) and the vanilla mount (DEC-39) | `core` |
+| `packages/react` (M10) | Hooks over `core` and the engine (DEC-43) | `core`, `vanilla`'s engine; `react` as a peer |
+| `site/` (M12) | The documentation site (docs/SITE.md) | the packages' READMEs |
+| `packages/angular` (M13) | Directive and components over `core` and the engine | `core`, `vanilla`'s engine |
+
+Each package is created by the first slice that needs it. If the engine must be shared by the
+framework adapters without the vanilla mount, it splits into its own package then, not before.
 
 ## Request flow
 <!-- How a request or a screen goes through the layers. -->
 
 ## Persistence
+None. The library holds the order in memory and reports changes through events; the user persists.
 
 ## Configuration
-<!-- Where configuration comes from (environment, files, secrets). A required value that is missing
-     or malformed stops startup with a plain message; README "Config" lists every value. -->
+Options passed to the constructor or the adapter; no environment. An invalid option (a missing
+container, a duplicate `id`) throws an `Error` with a plain message, never fails silently.
 
 ## Security
+The user's data never goes through `innerHTML`; Renderers return elements. No network access.
 
 ## External providers
-<!-- Each provider: what it is used for, its credentials, what happens without them locally, and, for
-     a paid one, the hard spending cap set in its console. -->
+None. GitHub for the code and CI; npm for publishing (M11).
 
 ## Design references
-<!-- Where the screens, tokens and copy live (`docs/design/`, and the online versions listed in the
-     README), and which one wins when they disagree. Delete the section if the repository has no UI. -->
+None: the library is headless (DEC-32). The site's look is in `site/` (M12).

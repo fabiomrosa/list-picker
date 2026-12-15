@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to `@list-picker/core` are documented here, in the
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format; versions follow
+[Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+## 1.0.0 - 2026-11-24
+- The first release, from the code before the rewrite (`list-picker-legacy`, tag `v1.0.0`):
+  - `LinkedList` (`size`, `first`, `last`, `get`, `has`, `insertBefore`, `replace`, `remove`,
+    iteration) and `Node`;
+  - `Board`: `addList`, `addCard`, `updateList`, `updateCard`, `removeList`, `removeCard`,
+    `moveCard`, `moveList`, `swapCards`, `getList`, `getCard`, `listOf`, `cards`, `neighbours`;
+  - `on` with `MoveEvent` and `BoardEvents`, and `snapshot()` with `Snapshot`.
