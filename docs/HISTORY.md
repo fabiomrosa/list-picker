@@ -12,3 +12,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L7.4 | The linked list | 2026-12-15 | #152 |
 | L7.5 | The list's invariants against an array model | 2026-12-15 | #153 |
 | L7.6 | Lists and cards on a Board | 2026-12-15 | #154 |
+| L7.7 | Moving a card | 2026-12-15 | #155 |
