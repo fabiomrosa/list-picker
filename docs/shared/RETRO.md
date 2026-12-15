@@ -26,7 +26,7 @@ Next id: R-25
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
 | R-13 | Test what can break, not what the framework already guarantees | the tdd skill or CONVENTIONS §5 | deferred (M10: React) | list-picker#117 |
 | R-14 | GOTCHAS: a timer moved into a React effect runs on every render; guard the effect | docs/GOTCHAS.md | deferred (M10: React) | list-picker#129 |
-| R-16 | Rename a pull request's branch only through GitHub's rename API | SESSION §4 | upstream (keel) | list-picker#150 |
+| R-16 | Never rename or delete an open pull request's branch: GitHub closes the pull request either way (keel#47) | SESSION §4 | upstream (keel) | list-picker#150 |
 | R-17 | A plan that contradicts a written keel rule is an explicit "Your decision" | SESSION §7 | upstream (keel) | list-picker#163 |
 | R-18 | The DECISIONS header's numbering rule has an exception for a redo in the same repository | the DECISIONS template | upstream (keel) | list-picker#139 |
 | R-19 | REWRITE §6: the old clone's protected.json blocks the restart; the owner runs the removal | REWRITE §6 | upstream (keel) | list-picker#147 |
