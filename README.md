@@ -42,12 +42,12 @@ record 0002, comes back with the engine).
 
 **Simpler: partly.**
 - Simpler: in the Board's API a position is "before this item" (or the end), never an index. That
-  is what the DOM's `insertBefore` takes, what a drop target finds under the pointer, and what the
-  `move` event reports (`prevId`, `nextId`), so no index arithmetic sits between the three, and a
-  move is checked in full before anything is unlinked.
+  is what the DOM's `insertBefore` takes and what the `move` event reports (`prevId`, `nextId`), so
+  no index arithmetic sits between them, and a move is checked in full before anything is unlinked.
 - Not simpler: a page still needs arrays to draw from, so `snapshot()` builds at most one per
-  change (O(n)); a position people hear ("position 2 of 3") is counted by walking the list; and
-  removing a list visits its cards to clear the index.
+  change (O(n)); and removing a list visits its cards to clear the index.
+
+The engine (M8) and the adapters answer the rest again: what the drag and the page cost.
 
 To repeat the measurement (Node 26):
 

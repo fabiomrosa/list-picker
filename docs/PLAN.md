@@ -25,7 +25,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
-- A single move emitted without `#emitMoves`' arrays and closure: since legacy's L4.24 they cost
+- A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
   about 0.05 µs per move, a third of a small board's move (`docs/decisions/0001`); `npm run bench`
   measures the fix.
 - When a package first imports another by name (M8): `vitest.config.ts`'s aliases and the root

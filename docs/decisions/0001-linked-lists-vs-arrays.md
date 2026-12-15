@@ -1,7 +1,7 @@
 # 0001 · Linked lists against arrays for the board model
 
-- **Status:** Accepted (owner, 2026-11-22, in `list-picker-legacy`; measured again on the rewrite,
-  L7.13, 2026-12-15). It records a measurement; DEC-31 stands.
+- **Status:** Accepted (owner, 2026-11-22, in `list-picker-legacy`; carried over by DEC-30 and
+  measured again in L7.13, 2026-12-15). It records a measurement; DEC-31 stands.
 
 ## Context
 DEC-31 chose doubly linked lists with an id Index for the Board, on the theory that a move is then a
@@ -35,15 +35,17 @@ Three runs:
 **Against the first measurement:** `list-picker-legacy` measured this at L1.11: 0.10, 0.14 and
 0.18 µs, and 1.2×, 2.9× and 8.0×. The same runner on legacy's code at each step shows where it
 changed. Legacy matches the first measurement up to L4.23. From L4.24 (`swapCards`) it matches
-this one: 0.16, 0.20 and 0.23 µs. L4.24 made every move emit through `#emitMoves`, which builds two
-arrays and a closure per move: about 0.05 µs, a third of a small board's move. This rewrite keeps
-1.0.0's code, so it measures the same.
+this one: 0.15, 0.19 and 0.22 µs. L4.24 made every move go through `#emitMoves`, which wraps it in
+a tuple and builds its events with two `map`s and a spread, where L4.23 built one array and two
+closures. Putting L4.23's single-move emit back inside L4.24, and nothing else, brings 10 × 10
+back to 0.10 µs: that path costs about 0.05 µs, a third of a small board's move. This rewrite
+keeps 1.0.0's code, so it measures the same.
 
 ## Decision
 Keep the linked-list model (DEC-31). From 10 to 500 cards per list (50× longer), a linked-list move
 gets about 1.5× slower (likely memory and cache; the work itself is O(1)), while an array move gets
-about 12× slower (`findIndex` and `splice` are O(n)). Arrays are about 15% faster on lists of 10
-cards, the linked list about 2× faster at 100 and 6.5× at 500.
+about 12× slower (`findIndex` and `splice` are O(n)). Arrays are about 20% faster on lists of 10
+cards (0.8 – 0.9×), the linked list about 2× faster at 100 and 6.5× at 500.
 
 ## Consequences
 - The theory holds for the model, but the absolute numbers are tiny: the slowest case is 1.5 µs

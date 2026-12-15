@@ -19,7 +19,7 @@ package.json           private; type module; engines.node; workspaces packages/*
                        scripts verify (the gate: lint, typecheck, test:coverage, build,
                        node scripts/check-pack.ts, then the browser tests and the site's
                        tests (`npm run e2e -w site`)), format, lint,
-                       typecheck, test, test:coverage, build, e2e
+                       typecheck, test, test:coverage, build, e2e, bench
 biome.json             recommended rules; **/*.md and .claude excluded; for site/**/*.astro,
                        noUnusedVariables and noUnusedImports off (GOTCHAS)
 scripts/check-pack.ts  the packages as npm ships them, from keel
@@ -39,6 +39,9 @@ packages/<name>/
   test/
     <thing>.test.ts
 vitest.config.ts       aliases each package to its src (GOTCHAS)
+bench/                 the benchmarks, `npm run bench` (decision records cite them, §5)
+  run.ts               the runner: fresh fixtures untimed, warm-up, alternating order, median
+  <thing>.test.ts      in the gate: both sides of a comparison do the same work
 e2e/<flow>.e2e.ts      Playwright, against the demo page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
                        with its own tsconfig (the root tsconfig excludes site)
