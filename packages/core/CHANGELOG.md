@@ -6,12 +6,12 @@ All notable changes to `@list-picker/core` are documented here, in the
 
 ## Unreleased
 - `LinkedList` and `Node` rewritten from zero, test-first, with 1.0.0's API and errors.
-- `Board` rewritten from zero with 1.0.0's `addList`, `addCard`, `updateList`, `updateCard`,
-  `removeList`, `removeCard`, `moveCard`, `moveList`, `getList`, `getCard`, `listOf`, `lists` and
-  `cards`, and their errors; `swapCards` and `neighbours` come back before the next release.
+- `Board` rewritten from zero with 1.0.0's whole API and errors: `addList`, `addCard`,
+  `updateList`, `updateCard`, `removeList`, `removeCard`, `moveCard`, `moveList`, `swapCards`,
+  `getList`, `getCard`, `listOf`, `lists`, `cards` and `neighbours`.
 - `Board.on` with 1.0.0's `move` and `change` events (`MoveEvent`, `BoardEvents`): one `change`
-  per add, update or remove, one `move` then one `change` per changing move, none for a move to the
-  same place or a call that throws.
+  per add, update or remove; one `move` per moved card or List, then one `change`, per changing
+  move or swap; none for a move to the same place or a call that throws.
 - `Board.snapshot()` and `Snapshot`, as in 1.0.0: the Board as one frozen value, the same object
   until the Board changes, already fresh inside `move` and `change` listeners.
 
