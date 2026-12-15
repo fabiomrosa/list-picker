@@ -32,6 +32,10 @@ Playwright):
 - The clipboard's promise (`navigator.clipboard.writeText`) doesn't settle under Playwright's fake
   clock (`page.clock`), so a browser test of a copy button passed against the bug; real time (about
   2.6 s) showed it (from `list-picker-legacy` #123). Test what awaits a browser promise in real time.
+- `npm run verify` failed twice without a visible cause, then passed (from `list-picker-legacy`
+  #116): when it fails and the cause isn't on screen, rerun it as `set -o pipefail; npm run verify
+  2>&1 | tee verify.log` (without `pipefail` the pipe exits with `tee`'s 0), read the cause in
+  full, and delete the log.
 - Vitest's default timeout is 5 s per test, and CI's runner with coverage on is several times
   slower than an M4 Pro: the Board's property test, about 1.4 s here, timed out in CI (#162). A
   property test sets its own timeout (30 s).
