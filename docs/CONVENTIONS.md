@@ -84,7 +84,9 @@ Biome's formatter and its recommended lint rules, configured in `biome.json` **[
 and `.claude/` are outside Biome. No `any` without a comment saying why.
 
 Markdown wraps its prose at 100 characters, like the code; a table row, a heading or a URL may be
-longer. keel's files follow keel (its check comes with K6, R-05).
+longer. Text kept word for word keeps its lines: PRODUCT (the owner's), the decisions brought from
+`list-picker-legacy`, core's README until its next release. The files from keel (SESSION, the
+shared skills, the hooks, the checks) follow keel, whose check comes with K6.
 
 ## 7. Versions and publishing
 - **Changelog:** each package keeps a `CHANGELOG.md`, in the Keep a Changelog format

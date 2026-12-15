@@ -21,12 +21,12 @@ arrays?) backed by a benchmark; then the documentation site on keel's template, 
   then reads `M<n> · Name · done (YYYY-MM-DD)`.
 
 ## M7 · The workspace and core · done (2026-12-15)
-The rewrite starts here (REWRITE.md): M0 to M5 are in `list-picker-legacy`, and M6, a first try
-on keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffold, and the
-docs' "slice 0.1" (CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its decisions, the
-npm workspace and `@list-picker/core`, each slice porting the old ones it names, test first: the
-doubly linked list and its Index, the Board, moves, events, the Snapshot, the rest of core's v1 API
-and the benchmark against arrays. keel's K6 comes after it.
+The rewrite starts here (REWRITE.md): M0 to M5 are in `list-picker-legacy`, and M6, a first try on
+keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffold, and the docs'
+"slice 0.1" (CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its
+decisions, the npm workspace and `@list-picker/core`, each slice porting the old ones it names, test
+first: the doubly linked list and its Index, the Board, moves, events, the Snapshot, the rest of
+core's v1 API and the benchmark against arrays. keel's K6 comes after it.
 
 | Repository | Slices |
 |---|---|
