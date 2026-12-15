@@ -21,8 +21,8 @@ arrays?) backed by a benchmark; then the documentation site on keel's template, 
   then reads `M<n> · Name · done (YYYY-MM-DD)`.
 
 ## M7 · The workspace and core
-The rewrite starts here (REWRITE.md): M0 to M6 are the old repository's, in `git log` and in
-`list-picker-legacy`; L7.1 replaced the old tree with keel's scaffold, and the docs' "slice 0.1"
+The rewrite starts here (REWRITE.md): M0 to M5 are in `list-picker-legacy`, and M6, a first try
+on keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffold, and the docs' "slice 0.1"
 (CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its decisions, the
 npm workspace and `@list-picker/core`, each slice porting the old ones it names, test first: the
 doubly linked list and its Index, the Board, moves, events, the Snapshot, the rest of core's v1 API
@@ -30,7 +30,7 @@ and the benchmark against arrays. keel's K6 comes after it.
 
 | Repository | Slices |
 |---|---|
-| `list-picker` | L7.2 → L7.3 → L7.4 → L7.5 → L7.6 → L7.7 → L7.8 → L7.9 → L7.10 → L7.11 → L7.12 → L7.13 |
+| `list-picker` | L7.2 → L7.3 → … → L7.14 |
 
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
@@ -42,8 +42,8 @@ and the benchmark against arrays. keel's K6 comes after it.
 - **M8 · The drag engine:** the old M2, and the engine's parts of M4 and M5 (pointer and keyboard
   drags, the Clone and Placeholder, auto-scroll, lists, `moveElements: false`).
 - **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, keyboard moving, live
-  announcements, the v1 options), M5's (following the Board, saving the order), and the bugs DEC-30
-  places here.
+  announcements, the v1 options, the drag's trace and record 0002), M5's (a pick-up surviving a
+  redraw, Esc's refocus, saving the order), and the bugs DEC-30 places here.
 - **M10 · The React adapter:** the old M5's `@list-picker/react`.
 - **M11 · The release:** each package's changelog, a check in real Safari and Firefox, and the
   owner's publish (P4) continuing each package's version.
@@ -52,7 +52,7 @@ and the benchmark against arrays. keel's K6 comes after it.
 - **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
-L7.2 to L7.13 in order, then keel's K6, then M8 to M13 in order.
+L7.2 to L7.14 in order, then keel's K6, then M8 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
 | Id | Question | Status | Needed by |

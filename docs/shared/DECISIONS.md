@@ -73,32 +73,32 @@ only for a web version of an app).
 
 ## Proposed (waiting for the owner)
 
-## DEC-30 · What carries over from list-picker before keel — Proposed
+## DEC-30 · What carries over from `list-picker-legacy` — Proposed
 list-picker is redone from zero on keel (owner, 2026-12-14; `docs/shared/REWRITE.md`). Its
 previous version, `list-picker-legacy` (this repository at L5.15, `6d83cbe`, with the uncommitted
 `wip/site-adjustments`), is a reference: read before re-deciding what it settled, its code ported
 test-first.
 - **Stand:**
   - The product: PRODUCT's language and invariants (L7.2 brings PRODUCT back).
-  - Its product decisions, DEC-06 to DEC-18, as DEC-31 to DEC-43, each ending "(from list-picker
-    DEC-nn)" (L7.2).
+  - Its product decisions, DEC-06 to DEC-18, as DEC-31 to DEC-43, each ending "(from
+    `list-picker-legacy` DEC-nn)" (L7.2).
   - What npm has: `@list-picker/core` 1.0.0 and `@list-picker/vanilla` 1.0.1, MIT, in the owner's
     `@list-picker` org. Their public API is the rewrite's floor: removing or changing any of it is a
     major version (REWRITE §4).
-  - What was built and never published is the target of M8 to M10: vanilla's
-    `moveElements: false`, following the Board, Esc's refocus, cancel on removal and saving the
-    order; the React adapter.
-  - The traps of GOTCHAS, each brought by the slice that touches its area, its versions checked.
+  - What was built and never published is the target of M8 to M10: `moveElements: false`, a
+    keyboard pick-up surviving a redraw, Esc's refocus, README's saving section; the React adapter.
+  - The traps of GOTCHAS, and the macOS scroll-bar trap of the first try (`fa52815`), each brought
+    by the slice that touches its area, its versions checked.
   - The stack keel's lib module leaves open: TypeScript strict, Biome, Vitest with fast-check,
     Playwright.
   - The technical records 0001 (linked lists against arrays) and 0002 (the drag's layout trace),
-    with the slices that redo their measures (L7.12, M8).
+    with the slices that redo their measures (L7.13, M9).
 - **Overridden:**
   - The process: keel's DEC-01 to DEC-29 replace the old DEC-01 to DEC-05 and the old CI jobs.
   - The code: rewritten test-first, not carried (owner, 2026-12-14). The first try, keel's process
     over the old code (#138 to #145), was replaced by L7.1.
   - The Vite site: keel's Astro site template, with the look of `wip/site-adjustments` (M12).
-  - The milestones go on from M7; the old M6, Angular, is M13.
+  - The milestones go on from M7; Angular (legacy's M6, the first try's M8) is M13.
   - The held publish (the old L5.8, #120, #146): the rewrite's release (M11).
 - **Dropped:**
   - The text of the old done slices: it stays in their pull requests and `git log`.
@@ -109,8 +109,8 @@ test-first.
   - PLAN's "Later" ideas stay ideas for a milestone's planning. Its two bugs (the focus lost after
     an outside Board change; Esc reaching the page's other handlers) and the keyboard's two
     `setTimeout` that outlive `destroy()` go to M9.
-  - The Retro sections of M5's pull requests (#111 to #137) were never gathered: M7's close reads
-    them, and what still applies goes to keel or to RETRO.md.
+  - The Retro sections of M5's and M6's pull requests (#111 to #146) were never gathered: M7's
+    close reads them, and what still applies goes to keel or to RETRO.md.
   - "A check in real Safari and Firefox before each publish" (#113) goes to M11.
 - **Why:** the owner's decision to redo the project from zero, with the old one as a reference only.
 - **Consequences:** every port names the old slice it reads (REWRITE §3); M7 is the first milestone,

@@ -29,7 +29,7 @@
     },
     {
      "name": "Vanilla", "title": "The vanilla adapter",
-     "text": "M9: mount, keyboard moving, live announcements, following the Board, saving the order, and the old bugs.",
+     "text": "M9: mount, keyboard moving, live announcements, saving the order, the old bugs, the drag's trace.",
      "add": ["vanilla"], "arrows": [["engine", "vanilla", ""]], "status": "next"
     },
     {
@@ -67,11 +67,11 @@
     "docs": {"kind": "service", "x": 280, "y": 40, "title": "product + decisions", "caption": "L7.2"},
     "ws": {"kind": "service", "x": 280, "y": 160, "title": "the workspace", "caption": "L7.3 · the gate"},
     "list": {"kind": "service", "x": 520, "y": 40, "title": "LinkedList", "caption": "L7.4–L7.5"},
-    "board": {"kind": "service", "x": 520, "y": 160, "title": "Board", "caption": "L7.6–L7.11"},
-    "bench": {"kind": "service", "x": 760, "y": 40, "title": "benchmark", "caption": "L7.12 · record 0001"},
+    "board": {"kind": "service", "x": 520, "y": 160, "title": "Board", "caption": "L7.6–L7.12"},
+    "bench": {"kind": "service", "x": 760, "y": 40, "title": "benchmark", "caption": "L7.13 · record 0001"},
     "pkg": {
      "kind": "external", "x": 760, "y": 160, "title": "the package",
-     "caption": "L7.13 · not published"
+     "caption": "L7.14 · not published"
     }
    },
    "steps": [
@@ -94,18 +94,18 @@
     },
     {
      "name": "Board", "title": "The Board",
-     "text": "L7.6 to L7.11: lists and cards, moves, events, the Snapshot, values, neighbours and swaps, with the Board's invariants.",
+     "text": "L7.6 to L7.12: lists and cards, moves, events, the Snapshot, values, neighbours and swaps, with the Board's invariants.",
      "add": ["board"], "arrows": [["list", "board", ""], ["legacy", "board", "L1.5–L1.10, L4.x"]],
      "status": "next"
     },
     {
      "name": "Bench", "title": "The lab's question",
-     "text": "L7.12: the Board against an array board on the same moves, and the record 0001 with the new numbers.",
+     "text": "L7.13: the Board against an array board on the same moves, and the record 0001 with the new numbers.",
      "add": ["bench"], "arrows": [["board", "bench", ""]], "status": "next"
     },
     {
      "name": "Package", "title": "core, ready again",
-     "text": "L7.13: package.json, README and CHANGELOG, checked packed; nothing is published until M11.",
+     "text": "L7.14: package.json, README and CHANGELOG, checked packed; nothing is published until M11.",
      "add": ["pkg"], "arrows": [["board", "pkg", ""]], "status": "next"
     }
    ]
