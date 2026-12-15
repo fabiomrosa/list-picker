@@ -9,3 +9,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L7.1 | The restart, keel's lib scaffold from zero | 2026-12-15 | #147 |
 | L7.2 | The product and its decisions | 2026-12-15 | #150 |
 | L7.3 | Runnable skeleton | 2026-12-15 | #151 |
+| L7.4 | The linked list | 2026-12-15 | #152 |
