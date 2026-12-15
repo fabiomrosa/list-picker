@@ -163,3 +163,82 @@ describe("Board removal", () => {
     ]);
   });
 });
+
+describe("Board.moveCard", () => {
+  /** Lists todo (a b c d), doing (empty) and done (x). */
+  const sample = () => {
+    const board = new Board<List, Card>();
+    for (const id of ["todo", "doing", "done"]) board.addList({ id }, null);
+    for (const id of ["a", "b", "c", "d"]) board.addCard("todo", { id }, null);
+    board.addCard("done", { id: "x" }, null);
+    return board;
+  };
+  const all = (board: Board<List, Card>) =>
+    listIds(board).map((id) => `${id}:${cardIds(board, id).join("")}`);
+
+  it.each([
+    ["up", "c", "a", "todo:cabd"],
+    ["down", "a", "d", "todo:bcad"],
+    ["to the end", "b", null, "todo:acdb"],
+    ["before its previous card", "c", "b", "todo:acbd"],
+  ])(
+    "moves a card and returns true when it moves %s within its list",
+    (_how, id, before, order) => {
+      const board = sample();
+      expect(board.moveCard(id, "todo", before)).toBe(true);
+      expect(all(board)).toEqual([order, "doing:", "done:x"]);
+    },
+  );
+
+  it("moves a card and its list when it moves before a card of another list or into an empty one", () => {
+    const board = sample();
+    expect(board.moveCard("b", "done", "x")).toBe(true);
+    expect(board.moveCard("c", "doing", null)).toBe(true);
+    expect(all(board)).toEqual(["todo:ad", "doing:c", "done:bx"]);
+    expect(board.listOf("b")?.id).toBe("done");
+    expect(board.listOf("c")?.id).toBe("doing");
+  });
+
+  it.each([
+    ["before its own next card", "b", "c"],
+    ["before itself", "b", "b"],
+    ["to the end when already last", "d", null],
+  ])("returns false and changes nothing when the card moves %s", (_how, id, before) => {
+    const board = sample();
+    expect(board.moveCard(id, "todo", before)).toBe(false);
+    expect(all(board)).toEqual(["todo:abcd", "doing:", "done:x"]);
+  });
+
+  it.each([
+    [
+      "the card is unknown, before the list is checked",
+      (b: Board<List, Card>) => b.moveCard("nope", "nope", null),
+      'list-picker: unknown id "nope"',
+    ],
+    [
+      "the list is unknown",
+      (b: Board<List, Card>) => b.moveCard("a", "nope", null),
+      'list-picker: unknown list "nope"',
+    ],
+    [
+      "the before card is unknown",
+      (b: Board<List, Card>) => b.moveCard("a", "todo", "nope"),
+      'list-picker: unknown id "nope"',
+    ],
+    [
+      "the before card is in another list",
+      (b: Board<List, Card>) => b.moveCard("a", "todo", "x"),
+      'list-picker: card "x" is not in list "todo"',
+    ],
+    [
+      "the before card is the card itself, in another list",
+      (b: Board<List, Card>) => b.moveCard("a", "done", "a"),
+      'list-picker: card "a" is not in list "done"',
+    ],
+  ])("throws and changes nothing when %s", (_case, act, message) => {
+    const board = sample();
+    expect(() => act(board)).toThrow(message);
+    expect(all(board)).toEqual(["todo:abcd", "doing:", "done:x"]);
+    expect(board.listOf("a")?.id).toBe("todo");
+  });
+});
