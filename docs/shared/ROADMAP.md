@@ -40,7 +40,8 @@ and the benchmark against arrays. keel's K6 comes after it.
 
 ## Later milestones (split when they start)
 - **M8 · The drag engine:** the old M2, and the engine's parts of M4 and M5 (pointer and keyboard
-  drags, the Clone and Placeholder, auto-scroll, lists, `moveElements: false`).
+  drags, the Clone and Placeholder, auto-scroll, lists, `moveElements: false`), and AGENTS' rule
+  on what the library writes on the user's elements and restores on `destroy()`.
 - **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, keyboard moving, live
   announcements, the v1 options, the drag's trace and record 0002), M5's (a pick-up surviving a
   redraw, Esc's refocus, saving the order), and the bugs DEC-30 places here.
