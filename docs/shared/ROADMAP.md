@@ -1,7 +1,10 @@
 # Roadmap
 
 ## The end goal
-<!-- One paragraph: what "launched" means. -->
+What list-picker had, redone from zero on keel (DEC-30, REWRITE.md): `core` with the linked-list
+model, the drag engine, the vanilla and React adapters, published on npm continuing their versions,
+and a written answer to the lab's question (do linked lists make the board simpler and faster than
+arrays?) backed by a benchmark; then the documentation site on keel's template, and Angular.
 
 ## How to use this plan
 - Each repository's `docs/PLAN.md` holds the full entries of its open slices and their status; the
@@ -17,22 +20,39 @@
 - A milestone is planned before its first slice and closed after its last (SESSION §7); its heading
   then reads `M<n> · Name · done (YYYY-MM-DD)`.
 
-## M7 · Foundations
-The rewrite on keel starts here (REWRITE.md): M0 to M6 are the old repository's, in `git log`
-and in `list-picker-legacy`. L7.1 replaced the old tree with keel's scaffold; the docs' "slice
-0.1" (CONVENTIONS, SITE, `.agents/gate.json`) is L7.2.
-<!-- Per repository: the runnable skeleton, CI gate, the contract pipeline. -->
+## M7 · The workspace and core
+The rewrite starts here (REWRITE.md): M0 to M5 are in `list-picker-legacy`, and M6, a first try
+on keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffold, and the docs' "slice 0.1"
+(CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its decisions, the
+npm workspace and `@list-picker/core`, each slice porting the old ones it names, test first: the
+doubly linked list and its Index, the Board, moves, events, the Snapshot, the rest of core's v1 API
+and the benchmark against arrays. keel's K6 comes after it.
 
 | Repository | Slices |
 |---|---|
+| `list-picker` | L7.2 → L7.3 → … → L7.14 |
 
 ## Prerequisites (only the owner can do these)
-<!-- Accounts, credentials, approvals. Id them P1, P2… and name the slice that needs each. -->
+- **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
+- **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
+- **P3** · The license: MIT. Done (2026-11-23).
+- **P4** · The publish of core, vanilla and react from the rewrite. Needed by M11.
 
 ## Later milestones (split when they start)
+- **M8 · The drag engine:** the old M2, and the engine's parts of M4 and M5 (pointer and keyboard
+  drags, the Clone and Placeholder, auto-scroll, lists, `moveElements: false`).
+- **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, keyboard moving, live
+  announcements, the v1 options, the drag's trace and record 0002), M5's (a pick-up surviving a
+  redraw, Esc's refocus, saving the order), and the bugs DEC-30 places here.
+- **M10 · The React adapter:** the old M5's `@list-picker/react`.
+- **M11 · The release:** each package's changelog, a check in real Safari and Firefox, and the
+  owner's publish (P4) continuing each package's version.
+- **M12 · The site:** keel's Astro template with the look of `wip/site-adjustments`, the demos and
+  the Pages workflow back.
+- **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
+L7.2 to L7.14 in order, then keel's K6, then M8 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
-| Id | Question | Status | Needed by |
-|---|---|---|---|
+None: DEC-30, what carries over, is accepted (owner, 2026-12-15).
