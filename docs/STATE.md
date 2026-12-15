@@ -6,8 +6,9 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 (`scripts/check-docs.py`).
 
 ## Capabilities
-None yet: the repository holds only docs, skills, hooks and the CI checks (size, frozen files, docs,
-secrets). The published packages (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come
+None yet: the repository holds keel's docs, skills, hooks and CI checks (title, size, frozen
+files, review, changelog, docs, plan, secrets), and the Astro site template in `site/`, not built
+yet. The published packages (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come
 from the old code; the rewrite continues their versions (REWRITE.md §4).
 
 ## Modules
@@ -17,7 +18,10 @@ None yet.
 None yet.
 
 ## Known issues
-None.
+- The published packages' READMEs on npm link to `packages/core` and `packages/vanilla` on `main`,
+  which 404 until the rewrite brings the packages back.
+- `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
+  CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
 - **2026-12-15, L7.1, the restart:** list-picker is redone from zero on keel (REWRITE.md). The old

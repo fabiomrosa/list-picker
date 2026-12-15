@@ -10,6 +10,12 @@
 
 # list-picker
 
+Being redone from zero on keel. Until the rewrite ships, the published packages are on npm
+([`@list-picker/core`](https://www.npmjs.com/package/@list-picker/core),
+[`@list-picker/vanilla`](https://www.npmjs.com/package/@list-picker/vanilla)) and documented on
+[the site](https://fabiomrosa.github.io/list-picker/); their code is in this repository's history
+before L7.1.
+
 <!-- What it is, in one sentence, and where it lives. Environment badges here once deployed:
 [![production][PRD__BADGE]][PRD__URL] -->
 

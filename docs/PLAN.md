@@ -12,6 +12,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Depends on:** the M7 plan (the survey and DEC-30, REWRITE.md §1–§2).
 - **In scope:**
   - The build tool and the toolchain at the ARCHITECTURE versions.
+  - `.gitignore`: `node_modules/`, `dist/`, `coverage/` and the browser tests' output.
   - The formatter and linter, wired into the gate.
   - One smoke test.
   - Coverage in the gate, failing below the floor of `docs/CONVENTIONS.md` §5 (fill it in: start

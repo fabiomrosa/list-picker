@@ -1,7 +1,8 @@
 # list-picker history
 
 The slices done, newest first: one line each, added by the slice's own pull request when its entry
-leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest.
+leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices before the rewrite
+(L0.1 to L6.7) are in `git log` and in `list-picker-legacy`.
 
 | Slice | Name | Done | Pull request |
 |---|---|---|---|
