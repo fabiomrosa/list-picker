@@ -6,19 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.11 · Changing a value
-- **Status:** next
-- **Goal:** a list's or a card's value changes in place, keeping its position.
-- **Depends on:** L7.10.
-- **In scope:** `updateList`, `updateCard`, `LinkedList.replace`, and their change event.
-- **Out of scope:** neighbours and swaps (L7.12).
-- **Public API:** `Board.updateList`, `Board.updateCard`, `LinkedList.replace`.
-- **Acceptance criteria:** 1. Each method's cases tested, an unknown id refused.
-- **Files:** ~6: `board.ts`, `linked-list.ts`, their tests, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.8 (#53), core's part; DEC-42.
-
 ### L7.12 · Neighbours and swaps
-- **Status:** waiting (L7.11)
+- **Status:** next
 - **Goal:** a card names its neighbours, and two cards swap.
 - **Depends on:** L7.11.
 - **In scope:** `neighbours` and `swapCards`, and the swap's events.

@@ -488,3 +488,68 @@ describe("Board.snapshot", () => {
     expect(seen).toEqual([3, 2]);
   });
 });
+
+describe("Board updates", () => {
+  /** Lists todo ("To do": c1 "one", c2 "two") and done ("Done": c3 "three"). */
+  const sample = () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo", title: "To do" }, null);
+    board.addList({ id: "done", title: "Done" }, null);
+    board.addCard("todo", { id: "c1", text: "one" }, null);
+    board.addCard("todo", { id: "c2", text: "two" }, null);
+    board.addCard("done", { id: "c3", text: "three" }, null);
+    return board;
+  };
+
+  it("replaces a card in place with one change and no move when a card is updated", () => {
+    const board = sample();
+    const events: string[] = [];
+    board.on("move", () => events.push("move"));
+    board.on("change", () => events.push(`change ${board.snapshot().lists[0]?.cards[0]?.text}`));
+    const before = board.snapshot();
+    const card = { id: "c1", text: "edited" };
+    expect(board.updateCard(card)).toEqual({ id: "c1", text: "one" });
+    expect(board.getCard("c1")).toBe(card);
+    expect(board.listOf("c1")?.id).toBe("todo");
+    expect([...board.cards("todo")]).toEqual([card, { id: "c2", text: "two" }]);
+    expect(board.snapshot()).not.toBe(before);
+    expect(board.snapshot().lists[0]?.cards[0]).toBe(card);
+    expect(events).toEqual(["change edited"]);
+    const other = { id: "c3", text: "edited too" };
+    board.updateCard(other);
+    expect(board.listOf("c3")?.id).toBe("done");
+    expect([...board.cards("done")]).toEqual([other]);
+    expect(cardIds(board, "todo")).toEqual(["c1", "c2"]);
+  });
+
+  it("replaces a list in place, its cards kept, with one change when a list is updated", () => {
+    const board = sample();
+    const events: string[] = [];
+    board.on("move", () => events.push("move"));
+    board.on("change", () => events.push(`change ${board.snapshot().lists[0]?.list.title}`));
+    const before = board.snapshot();
+    const list = { id: "todo", title: "Doing now" };
+    expect(board.updateList(list)).toEqual({ id: "todo", title: "To do" });
+    expect(board.getList("todo")).toBe(list);
+    expect(board.listOf("c2")).toBe(list);
+    expect([...board.lists()]).toEqual([list, { id: "done", title: "Done" }]);
+    expect(board.listOf("c3")?.id).toBe("done");
+    expect(cardIds(board, "todo")).toEqual(["c1", "c2"]);
+    expect(board.snapshot()).not.toBe(before);
+    expect(board.snapshot().lists[0]?.list).toBe(list);
+    expect(events).toEqual(["change Doing now"]);
+  });
+
+  it("throws and changes nothing when the id is unknown at its level", () => {
+    const board = sample();
+    const events: string[] = [];
+    board.on("change", () => events.push("change"));
+    const before = board.snapshot();
+    expect(() => board.updateCard({ id: "nope" })).toThrow('list-picker: unknown id "nope"');
+    expect(() => board.updateList({ id: "nope" })).toThrow('list-picker: unknown id "nope"');
+    expect(() => board.updateCard({ id: "todo" })).toThrow('list-picker: unknown id "todo"');
+    expect(() => board.updateList({ id: "c1" })).toThrow('list-picker: unknown id "c1"');
+    expect(board.snapshot()).toBe(before);
+    expect(events).toEqual([]);
+  });
+});
