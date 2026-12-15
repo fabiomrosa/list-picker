@@ -154,7 +154,7 @@ The engine listens to `pointerdown`/`pointermove`/`pointerup` with pointer captu
   Events cover mouse, touch and pen with one code path.
 - **Consequences:** the engine owns the threshold, the Clone, auto-scroll and Esc to cancel.
 
-## DEC-36 · The move event names neighbours, not indexes — Accepted (owner, 2026-11-22) (from `list-picker-legacy` DEC-11)
+## DEC-36 · The move event names neighbours, not indexes — Accepted (owner, 2026-11-22; amended by DEC-44) (from `list-picker-legacy` DEC-11)
 A move event carries `{ id, fromListId, toListId, prevId, nextId }` (`null` at the ends).
 - **Why:** it maps one-to-one onto the linked list, and a backend can persist the order from it
   (or compute a fractional rank) without trusting indexes that shift.
@@ -253,12 +253,13 @@ The engine gains a framework-neutral option, `createDrag(root, board, { moveElem
   the package from now on (`vanilla-v1.1.0`, `react-v1.0.0`). A card moved to another list is a new
   component instance in React: its local state does not travel (the README says so).
 
-## DEC-44 · The move event names its kind; a List's move has no lists — Accepted (owner, 2026-12-15)
+## DEC-44 · The move event names its kind; a List's move has no lists — Accepted (owner, 2026-12-15, R-12 at #163)
 Amends DEC-36: a move event is `{ kind, id, fromListId, toListId, prevId, nextId }`. `kind` is
 `"card"` or `"list"`; for a List's move `fromListId` and `toListId` are `null`, and `prevId` and
 `nextId` name Lists. A swap emits one event per card that moved, in an order a consumer can replay
 with `moveCard(id, toListId, nextId)`.
-- **Why:** core 1.0.0 shipped it so (its README and types); DEC-36 didn't say it (#157's review).
+- **Why:** core 1.0.0 shipped it so (its README and types; the swap since legacy's L4.24, L7.12
+  here); DEC-36 didn't say it (#157's review).
 - **Consequences:** the event's shape is 1.0.0's; changing it is a major version.
 
 ---
