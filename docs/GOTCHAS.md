@@ -45,8 +45,7 @@ Playwright):
 - A hook that blocks a Bash call (`.claude/hooks/guard-git.py`, `guard-edits.py`) blocks all of
   it: nothing in the call runs, edits included, so a chained `git checkout -b … && edit && commit`
   run on `main` leaves no trace. PLAN and STATE went missing that way (#133), and the M7 close hit
-  it again. After a block, fix the cause and rerun the whole call (R-01; the hooks' message is
-  keel's).
+  it again. After a block, fix the cause and rerun the whole call.
 
 ## Publishing
 From list-picker's first releases:

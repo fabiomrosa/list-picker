@@ -16,7 +16,7 @@ Next id: R-25
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
-| R-01 | When the hook blocks a command, nothing in it runs; the block message says so, and GOTCHAS records it | the hooks (keel); docs/GOTCHAS.md | upstream (keel) | list-picker#133 |
+| R-01 | When the hook blocks a command, nothing in it runs: the block message says so (GOTCHAS has it since #164) | the hooks (keel) | upstream (keel) | list-picker#133 |
 | R-02 | The code-review skill tells the fresh reviewer to remove only the files it creates | the code-review skill | upstream (keel) | list-picker#138 |
 | R-03 | `check-pr-review.py` refuses "(pending)" as a review | scripts/check-pr-review.py | upstream (keel) | list-picker#147 |
 | R-04 | Commit only when `verify` exits 0: the fast gate runs only lint and types | SESSION §4.1 | upstream (keel) | list-picker#136 |
