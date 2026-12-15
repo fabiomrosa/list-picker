@@ -16,3 +16,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L7.8 | Moving a list, and the Board's invariants | 2026-12-15 | #156 |
 | L7.9 | Events | 2026-12-15 | #157 |
 | L7.10 | The Snapshot | 2026-12-15 | #158 |
+| L7.11 | Changing a value | 2026-12-15 | #159 |
