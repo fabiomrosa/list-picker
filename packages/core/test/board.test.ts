@@ -190,13 +190,15 @@ describe("Board.moveCard", () => {
     },
   );
 
-  it("moves a card and its list when it moves before a card of another list or into an empty one", () => {
+  it("moves a card to another list when it moves before a card there, to its end or into an empty one", () => {
     const board = sample();
     expect(board.moveCard("b", "done", "x")).toBe(true);
     expect(board.moveCard("c", "doing", null)).toBe(true);
-    expect(all(board)).toEqual(["todo:ad", "doing:c", "done:bx"]);
+    expect(board.moveCard("d", "done", null)).toBe(true);
+    expect(all(board)).toEqual(["todo:a", "doing:c", "done:bxd"]);
     expect(board.listOf("b")?.id).toBe("done");
     expect(board.listOf("c")?.id).toBe("doing");
+    expect(board.listOf("d")?.id).toBe("done");
   });
 
   it.each([
