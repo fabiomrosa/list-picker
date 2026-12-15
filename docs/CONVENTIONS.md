@@ -83,6 +83,9 @@ they came first: the "Seen red" line of the pull request does that.
 Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown
 and `.claude/` are outside Biome. No `any` without a comment saying why.
 
+Markdown wraps its prose at 100 characters, like the code; a table row, a heading or a URL may be
+longer. keel's files follow keel (its check comes with K6, R-05).
+
 ## 7. Versions and publishing
 - **Changelog:** each package keeps a `CHANGELOG.md`, in the Keep a Changelog format
   (https://keepachangelog.com/en/1.1.0/), with plain headings: `## Unreleased`, then

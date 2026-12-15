@@ -9,8 +9,8 @@ arrays?) backed by a benchmark; then the documentation site on keel's template, 
 ## How to use this plan
 - Each repository's `docs/PLAN.md` holds the full entries of its open slices and their status; the
   done ones are lines in its `docs/HISTORY.md`. Slice ids start with the repository's prefix:
-  `L` (list-picker). This file is the map, the prerequisites and the order; `docs/plan/` draws the map,
-  step by step (its README).
+  `L` (list-picker). This file is the map, the prerequisites and the order; `docs/plan/` draws the
+  map, step by step (its README).
 - Only the current milestones have slices. A later milestone is split into slices for all
   repositories together, with the owner, before its first slice starts: ordered by feature, with its
   prerequisites, and every entry with its expected files.
@@ -22,8 +22,8 @@ arrays?) backed by a benchmark; then the documentation site on keel's template, 
 
 ## M7 · The workspace and core · done (2026-12-15)
 The rewrite starts here (REWRITE.md): M0 to M5 are in `list-picker-legacy`, and M6, a first try
-on keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffold, and the docs' "slice 0.1"
-(CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its decisions, the
+on keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffold, and the
+docs' "slice 0.1" (CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its decisions, the
 npm workspace and `@list-picker/core`, each slice porting the old ones it names, test first: the
 doubly linked list and its Index, the Board, moves, events, the Snapshot, the rest of core's v1 API
 and the benchmark against arrays. keel's K6 comes after it.

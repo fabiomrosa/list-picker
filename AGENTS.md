@@ -59,8 +59,8 @@ The rewrite follows `docs/shared/REWRITE.md`.
 ## Non-negotiable
 - TypeScript strict, ES modules, no runtime dependencies in `core` or the engine.
 - `core` never touches the DOM or a framework; the engine never imports a framework (DEC-34).
-- The model is the doubly linked list plus its Index; no array is the source of truth (DEC-31). Every
-  operation keeps the PRODUCT invariants, and each invariant has a test.
+- The model is the doubly linked list plus its Index; no array is the source of truth (DEC-31).
+  Every operation keeps the PRODUCT invariants, and each invariant has a test.
 - Cards stay in the document flow: no absolute positioning of cards, no computed `top`/`height`
   (DEC-33). The Clone moves only with a transform (the `translate` property), inside
   `requestAnimationFrame`.
