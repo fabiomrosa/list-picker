@@ -6,20 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.5 · The list's invariants against an array model
-- **Status:** next
-- **Goal:** every PRODUCT invariant of a list holds after any sequence of operations.
-- **Depends on:** L7.4.
-- **In scope:** a fast-check property test of the list against an array model.
-- **Out of scope:** the Board's (L7.8).
-- **Public API:** none.
-- **Acceptance criteria:** 1. Every invariant is checked, and the test fails when one is broken
-  (seen once).
-- **Files:** ~5: the property test, core's `package.json`; PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L1.4 (#8); PRODUCT's invariants.
-
 ### L7.6 · Lists and cards on a Board
-- **Status:** waiting (L7.5)
+- **Status:** next
 - **Goal:** a Board holds lists of cards, added, read and removed by id.
 - **Depends on:** L7.5.
 - **In scope:** `Board` with `addList`, `addCard`, `removeList`, `removeCard`, `getList`, `getCard`,

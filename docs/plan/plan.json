@@ -81,7 +81,7 @@
     {
      "name": "List", "title": "The linked list and its Index",
      "text": "L7.4 and L7.5: append, insert before, remove, read; every invariant against an array model.", "add": ["list"],
-     "arrows": [["ws", "list", ""], ["legacy", "list", "L1.1–L1.4"]], "status": "doing"
+     "arrows": [["ws", "list", ""], ["legacy", "list", "L1.1–L1.4"]], "status": "done"
     },
     {
      "name": "Board", "title": "The Board",
