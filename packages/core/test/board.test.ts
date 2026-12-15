@@ -665,7 +665,7 @@ describe("Board.swapCards", () => {
     expect(changes()).toBe(1);
   });
 
-  it("returns false for the same card, and throws on an unknown id, changing nothing", () => {
+  it("returns false or throws, changing nothing, when the cards are the same or an id is unknown", () => {
     const { board, moves, changes } = sample();
     const snapshot = board.snapshot();
     expect(board.swapCards("a", "a")).toBe(false);

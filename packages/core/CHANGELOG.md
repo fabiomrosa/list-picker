@@ -10,8 +10,8 @@ All notable changes to `@list-picker/core` are documented here, in the
   `updateList`, `updateCard`, `removeList`, `removeCard`, `moveCard`, `moveList`, `swapCards`,
   `getList`, `getCard`, `listOf`, `lists`, `cards` and `neighbours`.
 - `Board.on` with 1.0.0's `move` and `change` events (`MoveEvent`, `BoardEvents`): one `change`
-  per add, update or remove, one `move` then one `change` per changing move, none for a move to the
-  same place or a call that throws.
+  per add, update or remove; one `move` per moved card or List, then one `change`, per changing
+  move or swap; none for a move to the same place or a call that throws.
 - `Board.snapshot()` and `Snapshot`, as in 1.0.0: the Board as one frozen value, the same object
   until the Board changes, already fresh inside `move` and `change` listeners.
 
