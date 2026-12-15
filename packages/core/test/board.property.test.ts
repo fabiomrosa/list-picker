@@ -9,7 +9,8 @@ type Op =
   | { kind: "removeCard"; id: string }
   | { kind: "removeList"; id: string }
   | { kind: "moveCard"; id: string; list: string; before: string | null }
-  | { kind: "moveList"; id: string; before: string | null };
+  | { kind: "moveList"; id: string; before: string | null }
+  | { kind: "swapCards"; a: string; b: string };
 type Result = "changed" | "same" | "error";
 
 const LISTS = ["L1", "L2", "L3"];
@@ -48,6 +49,10 @@ const op: fc.Arbitrary<Op> = fc.oneof(
   {
     weight: 2,
     arbitrary: fc.record({ kind: fc.constant("moveList" as const), id: list, before: beforeList }),
+  },
+  {
+    weight: 2,
+    arbitrary: fc.record({ kind: fc.constant("swapCards" as const), a: card, b: card }),
   },
 );
 
@@ -118,6 +123,17 @@ function applyToModel(model: Model, o: Op): Result {
       model.splice(j, 0, entry);
       return JSON.stringify(model) === before ? "same" : "changed";
     }
+    case "swapCards": {
+      const listA = holder(o.a);
+      const listB = holder(o.b);
+      if (!listA || !listB) return "error";
+      if (o.a === o.b) return "same";
+      const at = listA[1].indexOf(o.a);
+      const bt = listB[1].indexOf(o.b);
+      listA[1][at] = o.b;
+      listB[1][bt] = o.a;
+      return "changed";
+    }
   }
 }
 
@@ -139,6 +155,8 @@ function applyToBoard(board: Board<Entity, Entity>, o: Op): [Result, string?] {
         return [board.moveCard(o.id, o.list, o.before) ? "changed" : "same"];
       case "moveList":
         return [board.moveList(o.id, o.before) ? "changed" : "same"];
+      case "swapCards":
+        return [board.swapCards(o.a, o.b) ? "changed" : "same"];
     }
   } catch (error) {
     if (!(error instanceof Error) || !error.message.startsWith("list-picker: ")) throw error;
@@ -185,6 +203,9 @@ const OUTCOMES = [
   "moveList:changed",
   "moveList:same",
   "moveList:error",
+  "swapCards:changed",
+  "swapCards:same",
+  "swapCards:error",
 ];
 
 describe("Board invariants", () => {
@@ -202,7 +223,7 @@ describe("Board invariants", () => {
           // A new Snapshot exactly when the Board changed; the cached one otherwise.
           if (expected === "changed") expect(board.snapshot()).not.toBe(previous);
           else expect(board.snapshot()).toBe(previous);
-          if (removed !== undefined) expect(removed).toBe(o.id);
+          if (removed !== undefined && "id" in o) expect(removed).toBe(o.id);
           expectInvariants(board, model);
           return expected;
         };
@@ -213,7 +234,7 @@ describe("Board invariants", () => {
           seen.set(key, (seen.get(key) ?? 0) + 1);
         }
       }),
-      { numRuns: 500 },
+      { numRuns: 1000 },
     );
     for (const outcome of OUTCOMES) {
       expect(seen.get(outcome) ?? 0, outcome).toBeGreaterThan(200);

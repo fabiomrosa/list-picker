@@ -553,3 +553,127 @@ describe("Board updates", () => {
     expect(events).toEqual([]);
   });
 });
+
+describe("Board.neighbours", () => {
+  it("gives a card's previous and next card, null at either end, when the card is known", () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo" }, null);
+    for (const id of ["a", "b", "c"]) board.addCard("todo", { id }, null);
+    expect(board.neighbours("b")).toEqual({ prev: { id: "a" }, next: { id: "c" } });
+    expect(board.neighbours("a")).toEqual({ prev: null, next: { id: "b" } });
+    expect(board.neighbours("c")).toEqual({ prev: { id: "b" }, next: null });
+    board.moveCard("a", "todo", null);
+    expect(board.neighbours("a")).toEqual({ prev: { id: "c" }, next: null });
+    // The values themselves, as stored: an update shows.
+    const c = { id: "c", text: "C" };
+    board.updateCard(c);
+    expect(board.neighbours("a").prev).toBe(c);
+  });
+
+  it("throws when the card is unknown, a list's id included", () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo" }, null);
+    expect(() => board.neighbours("nope")).toThrow('list-picker: unknown id "nope"');
+    expect(() => board.neighbours("todo")).toThrow('list-picker: unknown id "todo"');
+  });
+});
+
+describe("Board.swapCards", () => {
+  /** Lists todo (a b c d) and done (x), with listeners on both events. */
+  const sample = () => {
+    const board = new Board<List, Card>();
+    board.addList({ id: "todo" }, null);
+    board.addList({ id: "done" }, null);
+    for (const id of ["a", "b", "c", "d"]) board.addCard("todo", { id }, null);
+    board.addCard("done", { id: "x" }, null);
+    const moves: MoveEvent[] = [];
+    let changes = 0;
+    board.on("move", (event) => moves.push(event));
+    board.on("change", () => changes++);
+    return { board, moves, changes: () => changes };
+  };
+  /** Replays move events as a consumer would: each card before its new next (or last). */
+  const replay = (into: Board<List, Card>, moves: MoveEvent[]) => {
+    for (const e of moves) into.moveCard(e.id, e.toListId as string, e.nextId);
+  };
+  const copy = (from: Board<List, Card>) => {
+    const board = new Board<List, Card>();
+    for (const list of from.lists()) {
+      board.addList(list, null);
+      for (const card of from.cards(list.id)) board.addCard(list.id, card, null);
+    }
+    return board;
+  };
+
+  it.each([
+    ["apart in one list", "a", "c", "cbad", "x"],
+    ["side by side", "a", "b", "bacd", "x"],
+    ["side by side, the later one first", "c", "b", "acbd", "x"],
+    ["across lists", "b", "x", "axcd", "b"],
+    ["at both ends of a list", "d", "a", "dbca", "x"],
+  ])(
+    "swaps the cards with one change, replayable from its moves, when they are %s",
+    (_how, first, second, todo, done) => {
+      const { board, moves, changes } = sample();
+      const before = copy(board);
+      expect(board.swapCards(first, second)).toBe(true);
+      expect([cardIds(board, "todo").join(""), cardIds(board, "done").join("")]).toEqual([
+        todo,
+        done,
+      ]);
+      expect(board.listOf(first)?.id).toBe(
+        cardIds(board, "todo").includes(first) ? "todo" : "done",
+      );
+      expect(changes()).toBe(1);
+      replay(before, moves);
+      expect([cardIds(before, "todo").join(""), cardIds(before, "done").join("")]).toEqual([
+        todo,
+        done,
+      ]);
+    },
+  );
+
+  it("names each moved card's lists and final neighbours when cards swap", () => {
+    const apart = sample();
+    const order: string[] = [];
+    apart.board.on("move", (e) => order.push(`move ${e.id}`));
+    apart.board.on("change", () => order.push("change"));
+    apart.board.swapCards("b", "x");
+    expect(apart.moves).toEqual([
+      { kind: "card", id: "b", fromListId: "todo", toListId: "done", prevId: null, nextId: null },
+      { kind: "card", id: "x", fromListId: "done", toListId: "todo", prevId: "a", nextId: "c" },
+    ]);
+    expect(order).toEqual(["move b", "move x", "change"]);
+    const adjacent = sample();
+    adjacent.board.swapCards("a", "b");
+    expect(adjacent.moves).toEqual([
+      { kind: "card", id: "b", fromListId: "todo", toListId: "todo", prevId: null, nextId: "a" },
+    ]);
+  });
+
+  it("is fresh in the Snapshot and keeps the swap when a move listener throws", () => {
+    const { board, changes } = sample();
+    board.snapshot();
+    board.on("move", () => {
+      throw new Error("listener failed");
+    });
+    expect(() => board.swapCards("a", "x")).toThrow("listener failed");
+    expect(board.snapshot().lists.map((l) => l.cards.map((c) => c.id).join(""))).toEqual([
+      "xbcd",
+      "a",
+    ]);
+    expect(changes()).toBe(1);
+  });
+
+  it("returns false for the same card, and throws on an unknown id, changing nothing", () => {
+    const { board, moves, changes } = sample();
+    const snapshot = board.snapshot();
+    expect(board.swapCards("a", "a")).toBe(false);
+    expect(() => board.swapCards("a", "nope")).toThrow('list-picker: unknown id "nope"');
+    expect(() => board.swapCards("nope", "gone")).toThrow('list-picker: unknown id "nope"');
+    expect(() => board.swapCards("a", "todo")).toThrow('list-picker: unknown id "todo"');
+    expect(board.snapshot()).toBe(snapshot);
+    expect(moves).toEqual([]);
+    expect(changes()).toBe(0);
+  });
+});

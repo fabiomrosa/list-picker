@@ -6,8 +6,9 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core`, so far: the linked list and its Index, the Board's lists
-and cards (added, changed, moved and removed), its events and the Snapshot. It builds, and
+An npm workspace with `packages/core`, with core 1.0.0's whole API rewritten: the linked list and
+its Index, the Board's lists and cards (added, changed, moved, swapped and removed), its events and
+the Snapshot. It builds, and
 `npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the build) is CI's `gate` job;
 lint and types run before each commit (`.agents/gate.json`). Besides it, keel's docs, skills,
 hooks and CI checks, and the Astro site template in `site/`, outside the workspace until M12. The
@@ -16,12 +17,12 @@ code; the rewrite continues their versions (REWRITE.md §4).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
-(`emitter.ts`); neighbours and swaps come in L7.12.
+(`emitter.ts`); the benchmark comes in L7.13.
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
-`updateList`, `updateCard`, `moveCard`, `moveList`, `on`, `snapshot`), `MoveEvent`, `BoardEvents`
-and `Snapshot`.
+`updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
+`MoveEvent`, `BoardEvents` and `Snapshot`.
 
 ## Known issues
 - The published packages' READMEs on npm link to `packages/core` and `packages/vanilla` on `main`,
@@ -30,13 +31,13 @@ and `Snapshot`.
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-15, L7.12, neighbours and swaps:** `Board.neighbours` and `Board.swapCards` from legacy
+  L4.23 and L4.24 test-first. A swap emits a `move` per moved card, replayable with `moveCard`, then
+  one `change`. The property test runs swaps too, at 1000 runs. Core has 1.0.0's whole API again.
 - **2026-12-15, L7.11, changing a value:** `LinkedList.replace`, `Board.updateList` and
   `Board.updateCard` from legacy L4.8 test-first: the value changes in place, the position and the
   cards stay, one `change` and no `move`; an unknown id at its level throws.
 - **2026-12-15, L7.10, the Snapshot:** `Board.snapshot()` from legacy L1.10 test-first: frozen at
   every level the library creates, cached until the Board changes, dropped before any listener
   runs. The Board's property test checks it after every step.
-- **2026-12-15, L7.9, events:** the `Emitter` (`emitter.ts`) and `Board.on` from legacy L1.9
-  test-first: `move` names the new neighbours (DEC-36), then `change`; adds and removes emit
-  `change`. Every listener runs, the first error is rethrown after, and the change stays.
-- **Next:** L7.12, neighbours and swaps.
+- **Next:** L7.13, the benchmark against arrays.

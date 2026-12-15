@@ -6,19 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L7.12 · Neighbours and swaps
-- **Status:** next
-- **Goal:** a card names its neighbours, and two cards swap.
-- **Depends on:** L7.11.
-- **In scope:** `neighbours` and `swapCards`, and the swap's events.
-- **Out of scope:** the engine's use of them (M9).
-- **Public API:** `Board.neighbours`, `Board.swapCards`.
-- **Acceptance criteria:** 1. Each method's cases tested; the property test covers swaps.
-- **Files:** ~5: `board.ts`, its tests, core's CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.23 and L4.24 (#81, #82), core's part.
-
 ### L7.13 · The benchmark against arrays
-- **Status:** waiting (L7.12)
+- **Status:** next
 - **Goal:** the lab's question answered again, with numbers from this code.
 - **Depends on:** L7.12.
 - **In scope:**
