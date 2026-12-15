@@ -73,7 +73,9 @@ contract, used by several public methods (core's `Emitter`), may have its own te
 from its file; the public behaviour it serves is still tested through the API.
 
 **Property tests** assert that they reached their interesting outcomes (a minimum count of each),
-so a weak generator fails instead of passing blind.
+so a weak generator fails instead of passing blind. A new operation dilutes the others' counts:
+after adding one, print the counts over a few runs and raise the runs (or lower the floor) until
+each floor is about half the lowest count, or the floor fails only as a flake (L7.12).
 
 **Benchmarks** build their fixtures outside the timing, warm up each side, alternate which side runs
 first, and report a median; a decision record states the method next to the numbers.
