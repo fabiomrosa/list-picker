@@ -5,24 +5,359 @@
    "name": "list-picker",
    "level": "project",
    "nodes": {
-    "foundations": {
+    "legacy": {
+     "kind": "data",
+     "x": 40,
+     "y": 60,
+     "title": "list-picker-legacy",
+     "caption": "a reference only"
+    },
+    "core": {
      "kind": "service",
-     "x": 60,
-     "y": 50,
-     "title": "foundations",
-     "caption": "skeleton · CI"
+     "x": 300,
+     "y": 40,
+     "title": "core",
+     "caption": "M7 · test-first"
+    },
+    "engine": {
+     "kind": "service",
+     "x": 300,
+     "y": 160,
+     "title": "drag engine",
+     "caption": "M8"
+    },
+    "vanilla": {
+     "kind": "service",
+     "x": 300,
+     "y": 280,
+     "title": "vanilla",
+     "caption": "M9"
+    },
+    "react": {
+     "kind": "service",
+     "x": 560,
+     "y": 280,
+     "title": "react",
+     "caption": "M10"
+    },
+    "npm": {
+     "kind": "external",
+     "x": 560,
+     "y": 40,
+     "title": "npm",
+     "caption": "M11 · versions continue"
+    },
+    "site": {
+     "kind": "service",
+     "x": 800,
+     "y": 160,
+     "title": "the site",
+     "caption": "M12 · Astro"
+    },
+    "angular": {
+     "kind": "service",
+     "x": 800,
+     "y": 280,
+     "title": "angular",
+     "caption": "M13"
     }
    },
    "steps": [
     {
-     "name": "Foundations",
-     "title": "A skeleton that runs, checked",
-     "text": "M7: the rewrite's runnable skeleton (L7.2), its gate and CI, after L7.1 replaced the old tree with keel's scaffold. The M7 plan replaces this with the rewrite's milestones, before L7.2.",
+     "name": "Core",
+     "title": "The workspace and core",
+     "text": "M7: the product and its decisions back (DEC-30), the npm workspace, and @list-picker/core ported test-first from list-picker-legacy: the linked list and its Index, the Board, moves, events, the Snapshot, the rest of the v1 API and the benchmark against arrays. keel's K6 follows.",
      "add": [
-      "foundations"
+      "legacy",
+      "core"
+     ],
+     "arrows": [
+      [
+       "legacy",
+       "core",
+       "read, not copied"
+      ]
      ],
      "changes": [
-      "the gate passes locally and in CI"
+      "PRODUCT and DEC-31 to DEC-43",
+      "packages/core, test-first",
+      "the benchmark against arrays"
+     ],
+     "decision": "DEC-30, what carries over, is yours.",
+     "status": "next",
+     "opens": "core"
+    },
+    {
+     "name": "Engine",
+     "title": "The drag engine",
+     "text": "M8: pointer and keyboard drags with the Clone and Placeholder in the flow, auto-scroll, lists, moveElements: false.",
+     "add": [
+      "engine"
+     ],
+     "arrows": [
+      [
+       "core",
+       "engine",
+       ""
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "Vanilla",
+     "title": "The vanilla adapter",
+     "text": "M9: mount, keyboard moving, live announcements, following the Board, saving the order, and the old bugs.",
+     "add": [
+      "vanilla"
+     ],
+     "arrows": [
+      [
+       "engine",
+       "vanilla",
+       ""
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "React",
+     "title": "The React adapter",
+     "text": "M10: @list-picker/react, hooks over core and the engine.",
+     "add": [
+      "react"
+     ],
+     "arrows": [
+      [
+       "engine",
+       "react",
+       ""
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "Release",
+     "title": "The release",
+     "text": "M11: each package's changelog, a check in real Safari and Firefox, and the owner's publish, continuing core 1.0.0 and vanilla 1.0.1.",
+     "add": [
+      "npm"
+     ],
+     "arrows": [
+      [
+       "core",
+       "npm",
+       ""
+      ],
+      [
+       "vanilla",
+       "npm",
+       ""
+      ],
+      [
+       "react",
+       "npm",
+       ""
+      ]
+     ],
+     "decision": "The publish is yours.",
+     "status": "next"
+    },
+    {
+     "name": "Site",
+     "title": "The site",
+     "text": "M12: keel's Astro template with the look of wip/site-adjustments, the demos, and the Pages workflow back.",
+     "add": [
+      "site"
+     ],
+     "arrows": [
+      [
+       "npm",
+       "site",
+       "documents what npm has"
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "Angular",
+     "title": "The Angular adapter",
+     "text": "M13.",
+     "add": [
+      "angular"
+     ],
+     "arrows": [
+      [
+       "engine",
+       "angular",
+       ""
+      ]
+     ],
+     "status": "next"
+    }
+   ]
+  },
+  {
+   "key": "core",
+   "name": "M7 · The workspace and core",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "legacy": {
+     "kind": "data",
+     "x": 40,
+     "y": 160,
+     "title": "list-picker-legacy",
+     "caption": "PRODUCT · DEC · L1.x"
+    },
+    "docs": {
+     "kind": "service",
+     "x": 280,
+     "y": 40,
+     "title": "product + decisions",
+     "caption": "L7.2"
+    },
+    "ws": {
+     "kind": "service",
+     "x": 280,
+     "y": 160,
+     "title": "the workspace",
+     "caption": "L7.3 · the gate"
+    },
+    "list": {
+     "kind": "service",
+     "x": 520,
+     "y": 40,
+     "title": "LinkedList",
+     "caption": "L7.4–L7.5"
+    },
+    "board": {
+     "kind": "service",
+     "x": 520,
+     "y": 160,
+     "title": "Board",
+     "caption": "L7.6–L7.11"
+    },
+    "bench": {
+     "kind": "service",
+     "x": 760,
+     "y": 40,
+     "title": "benchmark",
+     "caption": "L7.12 · record 0001"
+    },
+    "pkg": {
+     "kind": "external",
+     "x": 760,
+     "y": 160,
+     "title": "the package",
+     "caption": "L7.13 · not published"
+    }
+   },
+   "steps": [
+    {
+     "name": "Decisions",
+     "title": "The product and its decisions",
+     "text": "L7.2: PRODUCT as the owner wrote it, and the old DEC-06 to DEC-18 as DEC-31 to DEC-43, \"(from list-picker DEC-nn)\".",
+     "add": [
+      "legacy",
+      "docs"
+     ],
+     "arrows": [
+      [
+       "legacy",
+       "docs",
+       "DEC-30"
+      ]
+     ],
+     "review": "owner",
+     "status": "next"
+    },
+    {
+     "name": "Workspace",
+     "title": "A skeleton that runs, checked",
+     "text": "L7.3: the npm workspace with packages/core empty, the gate as npm run verify in CI, ARCHITECTURE's stack and the toolchain's traps.",
+     "add": [
+      "ws"
+     ],
+     "arrows": [
+      [
+       "docs",
+       "ws",
+       ""
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "List",
+     "title": "The linked list and its Index",
+     "text": "L7.4 and L7.5: append, insert before, remove, read; every invariant against an array model.",
+     "add": [
+      "list"
+     ],
+     "arrows": [
+      [
+       "ws",
+       "list",
+       ""
+      ],
+      [
+       "legacy",
+       "list",
+       "L1.1–L1.4"
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "Board",
+     "title": "The Board",
+     "text": "L7.6 to L7.11: lists and cards, moves, events, the Snapshot, values, neighbours and swaps, with the Board's invariants.",
+     "add": [
+      "board"
+     ],
+     "arrows": [
+      [
+       "list",
+       "board",
+       ""
+      ],
+      [
+       "legacy",
+       "board",
+       "L1.5–L1.10, L4.x"
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "Bench",
+     "title": "The lab's question",
+     "text": "L7.12: the Board against an array board on the same moves, and the record 0001 with the new numbers.",
+     "add": [
+      "bench"
+     ],
+     "arrows": [
+      [
+       "board",
+       "bench",
+       ""
+      ]
+     ],
+     "status": "next"
+    },
+    {
+     "name": "Package",
+     "title": "core, ready again",
+     "text": "L7.13: package.json, README and CHANGELOG, checked packed; nothing is published until M11.",
+     "add": [
+      "pkg"
+     ],
+     "arrows": [
+      [
+       "board",
+       "pkg",
+       ""
+      ]
      ],
      "status": "next"
     }

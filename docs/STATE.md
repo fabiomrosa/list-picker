@@ -29,4 +29,4 @@ None yet.
   `labs/list-picker-legacy`, ported test-first. Until L7.2 the `gate` job runs the docs and plan
   checks, and the Pages workflow is left out, so the live site stays as last deployed. Milestones
   and slices go on from M7 and L7.1.
-- **Next:** the M7 plan (the survey, DEC-30, the rewrite's milestones), then L7.2.
+- **Next:** M7 is planned (DEC-30 proposed, L7.2 to L7.13); L7.2 waits on DEC-30.
