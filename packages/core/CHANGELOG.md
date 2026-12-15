@@ -14,6 +14,8 @@ All notable changes to `@list-picker/core` are documented here, in the
   move or swap; none for a move to the same place or a call that throws.
 - `Board.snapshot()` and `Snapshot`, as in 1.0.0: the Board as one frozen value, the same object
   until the Board changes, already fresh inside `move` and `change` listeners.
+- The package as 1.0.0 shipped it: its README, LICENSE and npm fields. The README links to
+  `@list-picker/vanilla` on npm.
 
 ## 1.0.0 - 2026-11-24
 - The first release, from the code before the rewrite (`list-picker-legacy`, tag `v1.0.0`):

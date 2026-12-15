@@ -9,7 +9,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "verify": "npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "verify": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && node scripts/check-pack.ts",
     "bench": "node bench/run.ts",
     "format": "biome check --write .",
     "lint": "biome ci .",

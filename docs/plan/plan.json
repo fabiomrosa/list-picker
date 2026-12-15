@@ -96,7 +96,7 @@
     {
      "name": "Package", "title": "core, ready again",
      "text": "L7.14: package.json, README and LICENSE, checked packed; nothing is published until M11.", "add": ["pkg"],
-     "arrows": [["board", "pkg", ""]], "status": "next"
+     "arrows": [["board", "pkg", ""]], "status": "done"
     }
    ]
   }

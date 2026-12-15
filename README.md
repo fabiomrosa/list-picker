@@ -78,7 +78,8 @@ npm test            # the tests once
 npm run format      # format and apply safe lint fixes
 ```
 
-Check everything CI checks (lint and format, types, tests with the coverage floor, build):
+Check everything CI checks (lint and format, types, tests with the coverage floor, build, the
+packed packages against their READMEs):
 
 ```sh
 npm run verify
