@@ -26,7 +26,8 @@ keel (#138 to #146), in `git log`; L7.1 replaced the old tree with keel's scaffo
 "slice 0.1" (CONVENTIONS, SITE, `.agents/gate.json`) is L7.3. M7 brings back the product and its
 decisions, the npm workspace and `@list-picker/core`, each slice porting the old ones it names, test
 first: the doubly linked list and its Index, the Board, moves, events, the Snapshot, the rest of
-core's v1 API and the benchmark against arrays. keel's K6 comes after it.
+core's v1 API and the benchmark against arrays. keel's K6 came after it (the update from keel
+88e35a9).
 
 | Repository | Slices |
 |---|---|
@@ -53,7 +54,7 @@ core's v1 API and the benchmark against arrays. keel's K6 comes after it.
 - **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
-L7.2 to L7.14 in order, then keel's K6, then M8 to M13 in order.
+L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then M8 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
 None: DEC-30, what carries over, is accepted (owner, 2026-12-15).

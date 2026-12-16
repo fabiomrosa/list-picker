@@ -19,11 +19,12 @@
      how they were fixed, or "No findings". -->
 
 ## Deviations and proposals
-<!-- Anything that differs from the entry; design gaps filled; decisions proposed. "None" if none. -->
+<!-- Anything that differs from the entry; design gaps filled; decisions proposed. "None" if
+     none. -->
 
 ## Retro
-<!-- The retro skill's proposals, most severe first, each with the file it would change. Nothing here
-     is applied until the owner agrees. -->
+<!-- The retro skill's proposals, most severe first, each with the file it would change. Nothing
+     here is applied until the owner agrees. -->
 
 ## Next
 <!-- The slices this unblocks. -->

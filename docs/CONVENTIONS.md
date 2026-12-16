@@ -1,11 +1,16 @@
 # list-picker conventions
 
-The exact shape of the code. Match it exactly; when something is not covered here, follow the nearest
-existing code and propose an addition to this file in the pull request.
+The exact shape of the code. Match it exactly; when something is not covered here, follow the
+nearest existing code and propose an addition to this file in the pull request.
 
-Rules are checked by the review (`list-picker-code-review`) unless tagged with the check that enforces
-them (**[lint]**, **[test]**). A rule gets a mechanical check only when a real mistake shows it is
-needed (DEC-03).
+Rules are checked by the review (`list-picker-code-review`) unless tagged with the check that
+enforces them (**[lint]**, **[test]**). A rule gets a mechanical check only when a real mistake
+shows it is needed (DEC-03).
+
+Markdown wraps its prose at 100 characters **[ci]**: the lines a pull request adds, apart from
+table rows, headings, fenced code, frontmatter, a line of one word (a long URL) and the shared
+skills kept as adapted from upstream. keel's text can pass 100 once the names fill it; a pull
+request that edits such a line rewraps it, and the next update from keel may conflict there.
 
 ## 1. One role per file
 - One exported class or function family per file, named after it.
@@ -20,8 +25,11 @@ package.json           private; type module; engines.node; workspaces packages/*
                        node scripts/check-pack.ts, then the browser tests and the site's
                        tests (`npm run e2e -w site`)), format, lint,
                        typecheck, test, test:coverage, build, e2e, bench
-biome.json             recommended rules; **/*.md and .claude excluded; for site/**/*.astro,
-                       noUnusedVariables and noUnusedImports off (GOTCHAS)
+biome.json             recommended rules; **/*.md, .claude, .agents, docs/plan and keel.json
+                       excluded (its formatter rewrites keel's JSON and the plan viewer); for
+                       site/**/*.astro, noUnusedVariables and noUnusedImports off (GOTCHAS)
+.gitignore             also node_modules/, dist/, coverage/ and the browser tests' output
+LICENSE                the license each package.json names (§7); the site's footer links it
 scripts/check-pack.ts  the packages as npm ships them, from keel
 tsconfig.json          strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
                        verbatimModuleSyntax, module nodenext, rewriteRelativeImportExtensions;
@@ -31,6 +39,8 @@ packages/<name>/
   package.json         name @<scope>/<name>; type module; exports "." (types, default) to dist/;
                        files [dist]
   CHANGELOG.md         `## Unreleased`, then the releases (§7)
+  LICENSE, README.md   a copy of the root's license, and the package's page; check-pack.ts
+                       requires both and type-checks the README's first ts block
   tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration;
                        paths {}; types [] (a browser package's build sees no Node: GOTCHAS)
   src/
@@ -86,13 +96,13 @@ coverage grows past it and lowered only with the owner's ok. A floor proves test
 they came first: the "Seen red" line of the pull request does that.
 
 ## 6. Formatting and style
-Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown
-and `.claude/` are outside Biome. No `any` without a comment saying why.
+Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown,
+`.claude/`, `.agents/`, `docs/plan` and `keel.json` are outside Biome (§2). No `any` without a
+comment saying why.
 
-Markdown wraps its prose at 100 characters, like the code; a table row, a heading or a URL may be
-longer. Text kept word for word keeps its lines: PRODUCT (the owner's), the decisions brought from
-`list-picker-legacy`, core's README until its next release. The files from keel (SESSION, the
-shared skills, the hooks, the checks) follow keel, whose check comes with K6.
+Markdown at 100 characters (the rule at the top): text kept word for word keeps its lines, since the
+check reads only the lines a pull request adds. That is PRODUCT (the owner's), the decisions brought
+from `list-picker-legacy` and core's README until its next release.
 
 ## 7. Versions and publishing
 - **Changelog:** each package keeps a `CHANGELOG.md`, in the Keep a Changelog format

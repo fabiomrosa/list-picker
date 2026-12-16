@@ -42,7 +42,8 @@ def strip_heredocs(cmd):
 
 
 def block(message):
-    print(f"BLOCKED: {message} (SESSION §4)", file=sys.stderr)
+    print(f"BLOCKED: {message} (SESSION §4)\nNothing in this command ran: fix the cause, then rerun "
+          "all of it.", file=sys.stderr)
     sys.exit(2)
 
 
