@@ -96,8 +96,9 @@ coverage grows past it and lowered only with the owner's ok. A floor proves test
 they came first: the "Seen red" line of the pull request does that.
 
 ## 6. Formatting and style
-Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown
-and `.claude/` are outside Biome. No `any` without a comment saying why.
+Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown,
+`.claude/`, `.agents/`, `docs/plan` and `keel.json` are outside Biome (§2). No `any` without a
+comment saying why.
 
 Markdown at 100 characters (the rule at the top): text kept word for word keeps its lines, since the
 check reads only the lines a pull request adds. That is PRODUCT (the owner's), the decisions brought

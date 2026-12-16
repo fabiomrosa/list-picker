@@ -32,13 +32,13 @@ continues their versions (REWRITE.md §4).
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-16, the first update from keel:** `keel.json` (keel c176cfb, 2026-12-15) and keel's
+  `scaffold.py --update` to keel 88e35a9: K8's and K6's lessons, `check-pr-width.py` (R-05) in CI;
+  `keel.json` out of Biome; RETRO's 15 upstream lines gone. Updating again: keel's README.
 - **2026-12-15, L7.14, core's package:** `@list-picker/core` at 1.0.0 with 1.0.0's README, LICENSE
   and npm fields; `npm run verify` runs `check-pack.ts`, which packs it and type-checks the README's
   example against the tarball. Nothing is published (M11). M7's last slice.
 - **2026-12-15, L7.13, the benchmark against arrays:** `bench/` from legacy L1.11, record 0001 and
   README's "The lab's question" with today's numbers. Arrays now win at 10 cards per list (0.8×):
   legacy's L4.24 made every move pay for `#emitMoves`, measured at legacy's commits (PLAN Later).
-- **2026-12-15, L7.12, neighbours and swaps:** `Board.neighbours` and `Board.swapCards` from legacy
-  L4.23 and L4.24 test-first. A swap emits a `move` per moved card, replayable with `moveCard`, then
-  one `change`. The property test runs swaps too, at 1000 runs. Core has 1.0.0's whole API again.
-- **Next:** M7 is closed; the accepted proposals, then keel's K6, then M8's plan.
+- **Next:** M8's plan, the engine (ROADMAP).
