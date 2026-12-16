@@ -21,13 +21,14 @@ the libraries don't drift apart.
      the buttons, then the links in one row; at 448px and under, the two groups a row each (docs,
      then site), no line between. Every page one tap away: no hamburger, no docs index page.
 2. **Footer:** three columns, each as wide as its content, the links narrowest: the name, one line
-   and the license ("MIT licensed", linked to the license file) │ Packages (each name, in the accent, links to its page,
-   with a short description) │ Links (Demos, Playground, About, GitHub, npm: the header's order).
+   and the license ("MIT licensed", linked to the license file) │ Packages (each name, in the
+   accent, links to its page, with a short description) │ Links (Demos, Playground, About, GitHub,
+   npm: the header's order).
 3. **Home:** the hero (badge line, title, the lede: the pitch in one sentence, the Install and Demos
-   buttons, the library running) → Install (a framework chooser, the command with a copy button, npm, yarn or
-   pnpm) → the idea in three cards (a small picture and a sentence each, no links), ending in
-   "Read more about it" when there is an about page → the footer. No packages table: the footer and
-   the install chooser say it.
+   buttons, the library running) → Install (a framework chooser, the command with a copy button,
+   npm, yarn or pnpm) → the idea in three cards (a small picture and a sentence each, no links),
+   ending in "Read more about it" when there is an about page → the footer. No packages table: the
+   footer and the install chooser say it.
 4. **Package pages:** one per package, its README (one source with npm). Order: Install → a minimal
    example → guides → API reference → License. The version under the name comes from npm. Code is
    the minimal implementation, lines of about 80 characters at most, wrapped when narrow (no

@@ -62,8 +62,11 @@ when it is published and works.
   field): `list-picker-legacy` is a second clone of it. On a slice branch of the first clone, from
   an up-to-date `main`, the first slice removes the old tree: `git rm -r -q .`, then
   `git clean -fdxq`, which deletes the untracked and ignored files too (uncommitted work is lost
-  here; it stays in the second clone). The scaffold then writes into the empty folder, and the
-  first slice fixes what an empty tree can't run yet:
+  here; it stays in the second clone). Until then the first clone runs the old tree's hooks: when
+  they block the removal (list-picker's: a read-only rule from an earlier try matched the first
+  clone after a folder rename), the owner runs the removal and the scaffold from their own terminal
+  (`!` in Claude Code). The scaffold then writes into the empty folder, and the first slice fixes
+  what an empty tree can't run yet:
   - **The required checks:** when `main` requires `gate`, it uncomments the `gate` job in
     `.github/workflows/ci.yml` with one step, `scripts/check-docs.py` (in the hub also
     `scripts/check-plan.py docs/plan/plan.json`); the skeleton slice puts back the setup steps

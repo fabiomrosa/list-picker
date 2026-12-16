@@ -5,16 +5,19 @@ description: The list-picker review checklist. Use when about to open any list-p
 
 # list-picker-code-review
 
-Review as a reader who did not write the change. If your agent can start a subagent, start one with a
-fresh context (not a fork of this conversation) and give it this skill, the slice entry and the diff,
-without your summary of the change. Otherwise ask for a new session to review it (SESSION §3.5).
+Review as a reader who did not write the change. If your agent can start a subagent, start one with
+a fresh context (not a fork of this conversation) and give it this skill, the slice entry and the
+diff, without your summary of the change, and tell it to leave the working tree as it found it: it
+removes only the files it creates, and reverts any change it tries. Otherwise ask for a new session
+to review it (SESSION §3.5).
 
 Run `git diff main...HEAD --stat` and read every changed file. Answer each item with yes/no + file
 reference. Any "no" is fixed before the pull request (or explicitly listed as a deviation in it).
 
 ## Scope
 - [ ] `scripts/check-pr-size.py main` passes (≤15 files, ≤400 lines).
-- [ ] The title is `<type>(<slice id>): <name>`, the name starts in lowercase, and the type matches the change (SESSION §4).
+- [ ] The title is `<type>(<slice id>): <name>`, the name starts in lowercase, and the type matches
+      the change (SESSION §4).
 - [ ] Nothing beyond what the entry asks (YAGNI): no unused abstraction, configuration or parameter.
 - [ ] Every change serves the current slice entry; nothing from "Out of scope"; extras moved to
       PLAN "Later".
@@ -33,14 +36,14 @@ reference. Any "no" is fixed before the pull request (or explicitly listed as a 
      adds them here, or in a `list-picker-security` skill, before its first feature slice. -->
 
 ## Docs
-- [ ] `docs/STATE.md` (capabilities, modules, contract, last session), the slice's entry moved from
-      `docs/PLAN.md` to a line in `docs/HISTORY.md`, decisions if any, `README.md` if run/config
-      changed, `docs/GOTCHAS.md` for new traps.
+- [ ] `docs/STATE.md` (capabilities, modules, Public API, last session), the slice's entry
+      moved from `docs/PLAN.md` to a line in `docs/HISTORY.md`, decisions if any, `README.md` if
+      run/config changed, `docs/GOTCHAS.md` for new traps.
 
 ## Tests
 - [ ] Every acceptance criterion has a test that was seen red (test-first, or the rule broken once).
-- [ ] Each test exercises what runs, not a declaration the runtime may ignore (break the code once if
-      unsure).
+- [ ] Each test exercises what runs, not a declaration the runtime may ignore (break the code once
+      if unsure).
 - [ ] A mistake this review keeps finding is proposed as a check in the retro.
 
 ## Output

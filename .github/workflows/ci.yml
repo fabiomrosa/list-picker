@@ -54,6 +54,9 @@ jobs:
       - name: Pull request size (SESSION §0; the owner's oversized-ok waives it)
         if: "!cancelled() && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'oversized-ok')"
         run: scripts/check-pr-size.py "${{ github.base_ref }}"
+      - name: Markdown lines the pull request adds, at most 100 characters (CONVENTIONS; not an update from keel)
+        if: "!cancelled() && github.event_name == 'pull_request' && !startsWith(github.event.pull_request.title, 'chore(keel)')"
+        run: scripts/check-pr-width.py "${{ github.base_ref }}"
       - name: Frozen files are unchanged (.agents/protected.json)
         if: "!cancelled() && github.event_name == 'pull_request'"
         run: scripts/check-frozen.py "${{ github.base_ref }}"

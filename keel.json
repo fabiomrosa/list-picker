@@ -1,0 +1,10 @@
+{
+  "keel": "88e35a9ec46d4e7ef99ad5b9602985b83514019e",
+  "date": "2026-12-15",
+  "project": "list-picker",
+  "repos": [
+    "list-picker:L:npm run verify"
+  ],
+  "type": "lib",
+  "previous": "../list-picker-legacy"
+}

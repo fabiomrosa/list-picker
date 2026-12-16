@@ -10,8 +10,8 @@ changes, what the owner decided, and how far it got. `docs/shared/ROADMAP.md` ke
 prerequisites and the open decisions; each repository's `docs/PLAN.md` keeps its slices. SESSION
 §7 says when a milestone is drawn, and §4 ("Levels") how the plan keeps up.
 
-- **See it:** `python3 -m http.server -d docs/plan 8000`, then open http://localhost:8000 (the viewer
-  reads `plan.json`, so it needs a server, not a file opened directly).
+- **See it:** `python3 -m http.server -d docs/plan 8000`, then open http://localhost:8000 (the
+  viewer reads `plan.json`, so it needs a server, not a file opened directly).
 - **Check it:** `scripts/check-plan.py docs/plan/plan.json` (CI runs it): parts a step names that
   its view lacks, arrows to parts not drawn yet, links between views, unknown levels, kinds or
   statuses, overlapping boxes; a warning over 10 steps.
@@ -25,15 +25,16 @@ prerequisites and the open decisions; each repository's `docs/PLAN.md` keeps its
   `milestone`, `feature`, `flow`), `parent` (the key of the view above it; none on the home),
   `groups` (optional column labels: `{"x", "y", "label"}`), `nodes` and `steps`. More than 10 steps
   gets a warning: it is two levels in one.
-- **A node** (a part of the diagram): `{"kind", "x", "y", "title", "caption"}`, `caption`
-  optional. Positions are set by hand, in pixels; the boxes of a view must not overlap. Kinds and
-  their box (width × height): `service` 150 × 62, `data` 130 × 80 (a cylinder), `external` 160 × 56
-  (a dashed cloud), `user` 64 × 84, `screen` with `"device": "phone"` (96 × 160) or `"browser"`
-  (180 × 120, the default). A screen may hold a sketch, blocks from top to bottom: `"sketch": ["bar",
-  "image", "card", "button"]` (also `space`, `input`, `tabs`).
+- **A node** (a part of the diagram): `{"kind", "x", "y", "title", "caption"}`, `caption` optional.
+  Positions are set by hand, in pixels; the boxes of a view must not overlap. Kinds and their box
+  (width × height): `service` 150 × 62, `data` 130 × 80 (a cylinder), `external` 160 × 56 (a dashed
+  cloud), `user` 64 × 84, `screen` with `"device": "phone"` (96 × 160) or `"browser"` (180 × 120,
+  the default). A screen may hold a sketch, blocks from top to bottom: `"sketch": ["bar", "image",
+  "card", "button"]` (also `space`, `input`, `tabs`).
 - **A step:** `name` (short, in the step bar), `title`, `text` (two or three lines), and optionally
   `add` (the nodes it draws), `touch` (the ones it changes, added by an earlier step), `arrows`
   (`[from, to, label]`, between parts already drawn), `changes` (the "What changes" list),
   `decision` (the "Your decision" box: what the owner decided), `status` (`done`, `doing` or
-  `next`, the default) and `opens` (the key of the view that details it, reached by "See in
-  detail").
+  `next`, the default), `opens` (the key of the view that details it, reached by "See in
+  detail") and `review` (`"owner"` when its pull request waits for the owner's review before the
+  merge, as its slice entry's `Review: owner`; the viewer doesn't draw it).

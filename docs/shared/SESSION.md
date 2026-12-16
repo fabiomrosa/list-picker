@@ -1,18 +1,19 @@
 # How a session runs
 
 One session works on **one slice** in **one repository** and ends with one pull request, or on a run
-of slices one after another up to the level the owner gives (§4 "Levels"). Follow the steps in order.
+of slices one after another up to the level the owner gives (§4 "Levels"). Follow the steps in
+order.
 
 ## 0. Slices
 A slice is an entry in a repository's `docs/PLAN.md`: **one endpoint, one screen or one acceptance
 criterion**, never a whole feature.
 
 **Size limit:** a slice's pull request changes **at most 15 files and 400 lines** (added + removed).
-Lockfiles, generated files and the `size_excluded` globs of `.agents/protected.json` don't count,
-and a renamed file counts once, with the lines it changed. CI enforces it
-(`scripts/check-pr-size.py`); the generated files are reviewed by the gate instead, which fails when
-one is stale (`scripts/check-generated.py`). Plan a slice at about two-thirds of the limit (10
-files, 270 lines), so the review's fixes still fit. A slice that won't fit is split in
+Lockfiles, the drawn plan (`docs/plan/plan.json`), generated files and the `size_excluded` globs of
+`.agents/protected.json` don't count, and a renamed file counts once, with the lines it changed. CI
+enforces it (`scripts/check-pr-size.py`); the generated files are reviewed by the gate instead,
+which fails when one is stale (`scripts/check-generated.py`). Plan a slice at about two-thirds of
+the limit (10 files, 270 lines), so the review's fixes still fit. A slice that won't fit is split in
 `docs/PLAN.md` with the owner before coding. The owner may waive the limit for one pull request with
 the `oversized-ok` label; an agent never adds it.
 
@@ -44,8 +45,10 @@ owner to confirm.
   signatures). "None" when it changes nothing there.
 - **Acceptance criteria:** numbered, observable; each becomes at least one test.
 - **Files:** the files it expects to add or change, docs included (PLAN, HISTORY, STATE and any
-  other doc it changes); an estimate; over 15 → split it. A slice with an interaction (a drag, a gesture, a form)
-  counts a UI test (browser or simulator) and a round of review fixes in its estimate.
+  other doc it changes); an estimate; over 15 → split it. A slice with an interaction (a drag, a
+  gesture, a form) counts a UI test (browser or simulator) and a round of review fixes in its
+  estimate; a slice that starts a workspace or a package counts each of its build files (every
+  config, the linter's, `.gitignore`, the package's CHANGELOG).
 - **References:** design screens, decisions, docs sections.
 - **Review:** owner (why). Only when the owner reviews the pull request before the merge (§4
   "Levels"); otherwise leave the line out.
@@ -64,8 +67,8 @@ owner to confirm.
 5. Check the dependencies. A proposed decision or an unfinished slice dependency: stop and ask the
    owner (in a level, first skip to a slice that needs neither, §4 "Levels"), unless the owner
    delegated that decision (DECISIONS.md).
-6. Restate the goal, scope and acceptance criteria in a few lines and wait for the owner's go (unless
-   already given; a level gives it, §4 "Levels").
+6. Restate the goal, scope and acceptance criteria in a few lines and wait for the owner's go
+   (unless already given; a level gives it, §4 "Levels").
 7. Branch `slice/<id>-<short-name>` from `main`.
 
 ## 2. Build
@@ -75,8 +78,8 @@ owner to confirm.
    passes. Then the next criterion.
 3. Only what the entry asks (YAGNI). Ideas go to the "Later" list in `docs/PLAN.md`; defects found
    outside the scope go to `docs/STATE.md` "Known issues".
-4. Wiring (routes, navigation, i18n, module dependencies, configuration) belongs to the slice that adds
-   the feature.
+4. Wiring (routes, navigation, i18n, module dependencies, configuration) belongs to the slice that
+   adds the feature.
 5. Blocked (missing decision, design gap, slice too big, a rule that contradicts a higher document):
    stop and ask (in a level, first skip to a slice that is not blocked, §4 "Levels"). Never
    improvise a product decision; one the owner delegated is decided, not improvised (DECISIONS.md).
@@ -109,10 +112,14 @@ owner to confirm.
 Nothing reaches `main` except a squash-merged pull request (DEC-04). Its title becomes the commit on
 `main`, so `git log main` is the list of merged slices.
 
-1. Commit on the slice branch, never on `main`: a short imperative subject; a body saying what
-   changed, why and how it was verified.
+1. Commit on the slice branch, never on `main`, and only once the gate (§3.1) has exited 0 on what
+   it commits: the hook's fast gate before a commit runs only quick checks, so a commit chained
+   after a red gate goes through. A short imperative subject; a body saying what changed, why and
+   how it was verified.
 2. `git push -u origin <branch>`. Never push to `main`; never force-push a branch with an open pull
-   request (add commits).
+   request (add commits). Never rename or delete the branch of an open pull request: GitHub closes
+   the pull request either way (its rename too). A new name means a new pull request that links the
+   old one.
 3. Open the pull request: `gh pr create --base main --title "<type>(<id>): <name>" --body-file
    <filled .github/pull_request_template.md>`. The title follows Conventional Commits with the slice
    id as scope (`feat(X1.2): sign in with email`; types `feat`, `fix`, `refactor`, `perf`,
@@ -146,11 +153,12 @@ stops only:
 - **at a "Your decision":** a choice only the owner makes (product, a proposed or open decision, an
   owner prerequisite, an entry that is incomplete or contradicts a higher document); first skip to
   the next slice in the plan's order that needs none, if the level has one. A call the owner
-  delegated ("you decide") is not a stop: the agent decides it and records it `Accepted (delegated
-  by the owner)` (DECISIONS.md);
+  delegated ("you decide") is not a stop: the agent decides it and records it
+  `Accepted (delegated by the owner)` (DECISIONS.md);
 - **at an entry marked `Review: owner`:** its pull request is opened and waits for the owner's ok
   before the merge, as does one that changes what only the owner decides (§4.4);
-- **at a red it cannot fix:** a check still red after a real attempt, or a review asking for changes;
+- **at a red it cannot fix:** a check still red after a real attempt, or a review asking for
+  changes;
 - **before anything outward or irreversible:** publishing a package, a release or a deploy to
   production, sending anything to a person or an outside service beyond the slice's own push and
   pull request and the owner's private plan page (below), deleting data, a repository or a branch
@@ -172,18 +180,19 @@ end of each level and after drawing a milestone (§7): the viewer without its do
 with `plan.json` beside it. The first publish adds the page's link to `docs/plan/README.md`; the
 repository stays the source.
 
-Only the owner adds the `oversized-ok` and `hold` labels. In Claude Code, `.claude/hooks/guard-git.py`
-blocks pushes and commits to `main`, a commit while the fast gate (`.agents/gate.json`) fails,
-force-pushes and non-squash merges; in CI, the `main-via-pr` job
-turns `main` red for any commit that did not come from a merged pull request.
+Only the owner adds the `oversized-ok` and `hold` labels. In Claude Code,
+`.claude/hooks/guard-git.py` blocks pushes and commits to `main`, a commit while the fast gate
+(`.agents/gate.json`) fails, force-pushes and non-squash merges; in CI, the `main-via-pr` job turns
+`main` red for any commit that did not come from a merged pull request.
 
-**Docs-only changes** (accepting a decision, a plan change the owner asked for): branch `docs/<topic>`
-in the repository that owns the file (shared docs: the hub), title `docs(<topic>): <what>`, same flow.
+**Docs-only changes** (accepting a decision, a plan change the owner asked for): branch
+`docs/<topic>` in the repository that owns the file (shared docs: the hub), title
+`docs(<topic>): <what>`, same flow.
 
 ## 5. Review comments
 Before the merge, on the same branch: fix each comment with new commits, re-run §3 for what changed,
-push, and reply to each comment with what was done. After the merge, a comment becomes a fix in a new
-pull request (or a slice in `docs/PLAN.md`); `main` is never rewritten.
+push, and reply to each comment with what was done. After the merge, a comment becomes a fix in a
+new pull request (or a slice in `docs/PLAN.md`); `main` is never rewritten.
 
 ## 6. Hotfix
 A defect on `main` that cannot wait for the plan. The owner asks: "hotfix: <what is broken>".
@@ -207,19 +216,22 @@ through a docs pull request that merges only after the owner's explicit ok.
 
 **Plan** ("plan M<n>"; "grill me on <idea>" first, with the `grilling` skill, when the idea is still
 open):
-1. Read `PRODUCT.md`, `DECISIONS.md`, `ROADMAP.md` and every repository's `docs/STATE.md`.
+1. Read `PRODUCT.md`, `DECISIONS.md`, `ROADMAP.md` and every repository's
+   `docs/STATE.md`.
    A rewrite surveys the previous repository first (`REWRITE.md` §1–§2).
-2. Split M<n> into slices for all repositories together (§0): ordered by feature, each entry complete,
-   with its dependencies and expected files. In each repository, the first slice ready is
+2. Split M<n> into slices for all repositories together (§0): ordered by feature, each entry
+   complete, with its dependencies and expected files. In each repository, the first slice ready is
    `next`.
 3. Draw M<n> in the hub's `docs/plan/plan.json` (its README has the format): a view of level
    `milestone`, its key in lowercase letters (`payments`), one step per feature (per slice when the
    milestone is small), at most 10, each with what changes and what the owner decided or has to
-   decide. The home view's step for M<n> (added if missing) opens it. Then `scripts/check-plan.py
-   docs/plan/plan.json`.
+   decide. The home view's step for M<n> (added if missing) opens it. Then
+   `scripts/check-plan.py docs/plan/plan.json`.
 4. One pull request per repository: `docs/plan-m<n>`, title `docs(M<n>): plan the slices`, the hub's
-   with the `ROADMAP.md` map and order and the drawn view. Mirror the plan on the owner's page
-   (§4, "Levels") so they see it drawn, and wait for their ok.
+   with the `ROADMAP.md` map and order and the drawn view. A plan that departs from a written rule
+   (a shared doc, a check, a decision) says so as a "Your decision" in its pull request, never
+   only in its text. Mirror the plan on the owner's page (§4, "Levels") so they see it drawn, and
+   wait for their ok.
 
 **Close** ("close M<n>", once every M<n> slice is in `docs/HISTORY.md` on `main`):
 1. Check M<n> against `ROADMAP.md`: what was promised, what landed, what moved to a later milestone.

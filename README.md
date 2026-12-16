@@ -101,25 +101,26 @@ npm run verify
 | `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md` | The shape of the code and its rules |
 | `docs/GOTCHAS.md` | Traps of this stack and machine |
 | `docs/decisions/` | Technical decisions of this repository |
-| `docs/shared/` | Session flow, product, decisions, roadmap, contract |
+| `docs/shared/` | Session flow, product, decisions, roadmap (its `README.md` lists them) |
 <!-- | `docs/design/` | Tokens, components, screen mocks, copy and brand files | -->
 
 ## Online versions
 
-<!-- The living versions of documents kept elsewhere (specs, design canvases). If they change, export
-     them again into `docs/`. Delete the section if there are none. -->
+<!-- The living versions of documents kept elsewhere (specs, design canvases). If they change,
+     export them again into `docs/`. Delete the section if there are none. -->
 
 ## Standards
 
-**Branches:** `slice/<id>-<short-name>` for a slice of `docs/PLAN.md` (`slice/L1.2-sign-in`),
-`fix/<short-name>` for a hotfix (`fix/lost-draft`), `docs/<topic>` for a docs-only change.
-Kebab-case, never `main`.
+**Branches:** `slice/<id>-<short-name>` for a slice of `docs/PLAN.md`
+(`slice/L1.2-sign-in`), `fix/<short-name>` for a hotfix (`fix/lost-draft`), `docs/<topic>`
+for a docs-only change. Kebab-case, never `main`.
 
-**Pull request titles** follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0),
-with the slice id (or the docs topic) as scope: `<type>(<scope>): <short name>`, imperative,
-starting in lowercase, with acronyms and names in their usual case and no final period.
-Every pull request is squash-merged, so its title becomes the commit on `main` and `git log main` is
-the list of merged slices. CI checks the title.
+**Pull request titles** follow
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0), with the slice id (or the
+docs topic) as scope: `<type>(<scope>): <short name>`, imperative, starting in lowercase, with
+acronyms and names in their usual case and no final period. Every pull request is squash-merged, so
+its title becomes the commit on `main` and `git log main` is the list of merged slices. CI checks
+the title.
 
 | Type | For |
 | --- | --- |
@@ -134,5 +135,5 @@ the list of merged slices. CI checks the title.
 | `chore` | configuration files only |
 | `revert` | reverting an earlier merge |
 
-Examples: `feat(L1.2): sign in with email`, `fix(L1.4): keep the draft after a timeout`,
-`docs(roadmap): split M2`.
+Examples: `feat(L1.2): sign in with email`,
+`fix(L1.4): keep the draft after a timeout`, `docs(roadmap): split M2`.

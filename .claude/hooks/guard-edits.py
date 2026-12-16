@@ -97,8 +97,10 @@ def released(path):
     return False
 
 
-def block(message):
-    print(f"BLOCKED: {message}", file=sys.stderr)
+def block(message, bash=False):
+    # A blocked Bash call runs none of its commands, so the message says so on a line of its own.
+    ran = "\nNothing in this command ran: fix the cause, then rerun all of it." if bash else ""
+    print(f"BLOCKED: {message}{ran}", file=sys.stderr)
     sys.exit(2)
 
 
@@ -106,10 +108,14 @@ def main():
     root = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
     try:
         data = json.load(sys.stdin)
+    except ValueError as error:
+        block(f"guard-edits cannot read its input ({error}); fix that first.")
+    bash = data.get("tool_name") == "Bash"
+    try:
         with open(os.path.join(root, ".agents", "protected.json")) as f:
             rules = json.load(f)
     except (OSError, ValueError) as error:
-        block(f"guard-edits cannot read its input or .agents/protected.json ({error}); fix that first.")
+        block(f"guard-edits cannot read .agents/protected.json ({error}); fix that first.", bash)
     cwd = data.get("cwd") or root
     for target in targets(data.get("tool_name", ""), data.get("tool_input", {})):
         if not target:
@@ -118,16 +124,16 @@ def main():
                                 else os.path.join(cwd, target))
         for rule in rules.get("readonly_anywhere", []):
             if fnmatch.fnmatch(path, rule["glob"]):
-                block(f"{path} is read-only: {rule['why']}.")
+                block(f"{path} is read-only: {rule['why']}.", bash)
         if not path.startswith(root + os.sep):
             continue
         relpath = os.path.relpath(path, root)
         for rule in rules.get("generated", []):
             if fnmatch.fnmatch(relpath, rule["glob"]):
-                block(f"{relpath} is generated. Do not edit it; {rule['how']}.")
+                block(f"{relpath} is generated. Do not edit it; {rule['how']}.", bash)
         for rule in rules.get("frozen_when_released", []):
             if fnmatch.fnmatch(relpath, rule["glob"]) and released(path):
-                block(f"{relpath} is on main and frozen: {rule['why']}.")
+                block(f"{relpath} is on main and frozen: {rule['why']}.", bash)
     sys.exit(0)
 
 

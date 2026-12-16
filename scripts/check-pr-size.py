@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fails a pull request too big to review (SESSION §0). Usage: scripts/check-pr-size.py <base branch>
 
-Lockfiles, the `generated` globs and the `size_excluded` globs of .agents/protected.json don't count.
+Lockfiles, the drawn plan (docs/plan/plan.json), and the `generated` and `size_excluded` globs of
+.agents/protected.json don't count.
 A glob without a "/" matches the file name in any folder; one with a "/" matches the path from the
 repository root, and its "*" also crosses folders. A renamed file counts once, with the lines it
 changed (git's rename detection), not as a whole file removed and another added.
@@ -19,6 +20,9 @@ LOCKFILES = [
     "composer.lock", "mix.lock", "Podfile.lock", "pubspec.lock", "packages.lock.json", "gradle.lockfile",
     "gradlew", "gradlew.bat", "gradle/wrapper/*",
 ]
+# The drawn plan is data the owner reads on their page, checked by check-plan.py; it pushed a
+# milestone's plan pull request to the limit (list-picker#148).
+DRAWN_PLAN = "docs/plan/plan.json"
 
 
 def git(*args):
@@ -44,7 +48,8 @@ def changes(base):
 
 with open(".agents/protected.json") as f:
     rules = json.load(f)
-globs = LOCKFILES + [r["glob"] for r in rules.get("generated", []) + rules.get("size_excluded", [])]
+globs = LOCKFILES + [DRAWN_PLAN] + [
+    r["glob"] for r in rules.get("generated", []) + rules.get("size_excluded", [])]
 
 base_ref = sys.argv[1]
 base = git("merge-base", f"origin/{base_ref}", "HEAD")

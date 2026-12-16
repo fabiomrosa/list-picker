@@ -12,9 +12,10 @@ to every session here. Slice ids in this repository start with `L`.
 Follow YAGNI and KISS strictly, in code and in communication.
 - **Code:** build only what the current slice needs, with the simplest solution that works. No
   abstraction, configuration or generalization "for later".
-- **TDD:** write the test first and watch it fail, then write the least code that passes (`tdd` skill).
-- **Communication:** short, direct answers. No options that won't be followed, no explanations nobody
-  asked for.
+- **TDD:** write the test first and watch it fail, then write the least code that passes (`tdd`
+  skill).
+- **Communication:** short, direct answers. No options that won't be followed, no explanations
+  nobody asked for.
 - **Replies:** every reply longer than a few lines opens with a summary of at most six lines, in
   bullets: what was done or found, the result, and what needs the owner, marked "Your decision" (in
   the owner's language: "Decisão sua" in Portuguese). Then a separator, then the details. The owner
@@ -49,7 +50,8 @@ Follow YAGNI and KISS strictly, in code and in communication.
    | `grilling` | when the owner wants a plan stress-tested |
 
    `tdd`, `diagnosing-bugs`, `retro`, `grilling` and `writing-for-agents` are shared and live in
-   `list-picker/.agents/skills/`. A new or renamed skill updates this table in the same pull request.
+   `list-picker/.agents/skills/`. A new or renamed skill updates this table in the same pull
+   request.
 
 The previous implementation (`../list-picker-legacy`) is a **reference only**: look there
 for a bug already solved or a decision already taken before re-deciding it; never edit it, and never
@@ -70,13 +72,14 @@ The rewrite follows `docs/shared/REWRITE.md`.
 - Every listener, observer and animation the library adds is removed by `destroy()`; no listener on
   `window` or `document` outside an active Drag.
 - A performance claim in a pull request comes with a benchmark or a trace.
-- Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit them.
+- Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit
+  them.
 
 ## Commands
 - **Gate:** `npm run verify`: one command that runs everything CI runs here (format, lint, types, tests
   with the coverage floor, build, and `scripts/check-generated.py` once a generated file has its
-  `run` in `.agents/protected.json`). CI runs it, plus one `checks` job: the title, size, frozen-files,
-  review-section, docs and secret (gitleaks) checks.
+  `run` in `.agents/protected.json`). CI runs it, plus one `checks` job: the title, size,
+  Markdown width, frozen-files, review-section, docs and secret (gitleaks) checks.
 - **Pull requests:** push the slice branch, open the pull request with `gh`, and squash-merge it
   yourself once every check is green (SESSION §4). Nothing reaches `main` any other way (DEC-04).
 <!-- Run, format, regenerate-contract commands. -->
