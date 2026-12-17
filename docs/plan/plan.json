@@ -31,8 +31,10 @@
     },
     {
      "name": "Vanilla", "title": "The vanilla adapter",
-     "text": "M9: mount, focusable cards, live announcements, onActivate, canMove, saving the order, the old bugs, the drag's trace.", "add": ["vanilla"],
-     "arrows": [["engine", "vanilla", ""]], "status": "next"
+     "text": "M9: mount drawing and following a Board, the test page drawn by it, live announcements, onActivate, canMove, a keyboard pick-up surviving a redraw, the old bugs, the README with saving the order, the drag's trace.", "add": ["vanilla"],
+     "arrows": [["engine", "vanilla", ""]],
+     "changes": ["mount.ts and announce.ts, test-first", "the v1 options", "record 0002"],
+     "status": "next", "opens": "vanilla"
     },
     {
      "name": "React", "title": "The React adapter", "text": "M10: @list-picker/react, hooks over core and the engine.", "add": ["react"],
@@ -163,6 +165,55 @@
      "text": "L8.13: moveElements: false, for a renderer drawing from the Snapshot (React, M10): the drop changes only the Board, and a change removing the dragged item cancels.",
      "add": ["render"], "arrows": [["pointer", "render", ""]], "changes": ["DragOptions.moveElements", "the README"],
      "status": "done"
+    }
+   ]
+  },
+  {
+   "key": "vanilla",
+   "name": "M9 · The vanilla adapter",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "legacy": {"kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy", "caption": "L3.x · L4.x · L5.2 · L5.13"},
+    "mount": {"kind": "service", "x": 280, "y": 40, "title": "mount", "caption": "L9.1–L9.4, L9.6"},
+    "page": {"kind": "external", "x": 280, "y": 160, "title": "the test page", "caption": "L9.5 · drawn by mount"},
+    "options": {"kind": "service", "x": 280, "y": 280, "title": "the v1 options", "caption": "L9.7–L9.12"},
+    "redraw": {"kind": "service", "x": 520, "y": 40, "title": "a redraw", "caption": "L9.13–L9.16 · the bugs"},
+    "readme": {"kind": "data", "x": 520, "y": 160, "title": "the README", "caption": "L9.17 · saving the order"},
+    "trace": {"kind": "data", "x": 520, "y": 280, "title": "the trace", "caption": "L9.18 · record 0002"}
+   },
+   "steps": [
+    {
+     "name": "Mount", "title": "mount draws and follows a Board",
+     "text": "L9.1 to L9.4 and L9.6: mount(root, board, renderers) draws the Renderers' elements in the engine's markup, follows the Board by id (moving, never redrawing), lets a Renderer's error reach the caller, waits for a drag's end, and redraws a changed value with the focus and a pick-up following it.",
+     "add": ["legacy", "mount"], "arrows": [["legacy", "mount", "read, not copied"]],
+     "changes": ["mount.ts", "drag.ts's hooks for mount"]
+    },
+    {
+     "name": "Page", "title": "The test page drawn by mount",
+     "text": "L9.5: e2e/board.html draws with mount, and every browser test runs on it.",
+     "add": ["page"], "arrows": [["mount", "page", ""]], "changes": ["board.html", "CONVENTIONS §2 and §5"],
+     "decision": "The test page drawn by mount is M9's demo page (no browser test then drives createDrag over hand-written markup); the site's demos stay M12's: yours."
+    },
+    {
+     "name": "Options", "title": "The v1 options",
+     "text": "L9.7 to L9.12: live announcements (messages), onActivate with Enter and the click after a drag, and canMove for the pointer and the keyboard, as 1.0.1 has them.",
+     "add": ["options"], "arrows": [["mount", "options", ""]], "changes": ["announce.ts", "drag.ts and keyboard.ts"]
+    },
+    {
+     "name": "Redraw", "title": "A redraw and the old bugs",
+     "text": "L9.13 to L9.16: a keyboard pick-up following a renderer's redraw (moveElements: false), Esc's refocus and no stray timer, a Board change from outside keeping a pick-up, Esc reaching no other handler.",
+     "add": ["redraw"], "arrows": [["options", "redraw", ""]], "changes": ["keyboard.ts", "mount.ts"]
+    },
+    {
+     "name": "README", "title": "vanilla's README",
+     "text": "L9.17: the markup, styling hooks, keyboard and saving the order, type-checked by check-pack; mount's example and each option come with their slices.",
+     "add": ["readme"], "arrows": [["redraw", "readme", ""]], "changes": ["packages/vanilla/README.md"]
+    },
+    {
+     "name": "Trace", "title": "The drag's trace",
+     "text": "L9.18: npm run trace counts forced layouts in real drags on the test page; record 0002 with today's numbers.",
+     "add": ["trace"], "arrows": [["page", "trace", ""]], "changes": ["bench/drag-trace.ts", "docs/decisions/0002"]
     }
    ]
   }

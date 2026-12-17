@@ -49,6 +49,19 @@ the user's elements and restores. M9 keeps what the engine's options add on top:
 |---|---|
 | `list-picker` | L8.1 → L8.2 → … → L8.13 |
 
+## M9 · The vanilla adapter
+`@list-picker/vanilla`'s `mount(root, board, renderers, options?)` and the v1 options, ported
+test-first from legacy's M3, M4 and M5: `mount` drawing a Board from the Renderers and following it
+by id (Renderer errors, during a drag, a changed value), the test page drawn by `mount`, live
+announcements, `onActivate` and the click after a drag, `canMove`, a keyboard pick-up surviving a
+redraw, the bugs DEC-30 places here (a Board change from outside, Esc reaching the page, timers
+outliving `destroy()`), the README as 1.0.1's with saving the order, and the drag's trace with
+record 0002. The site's demos stay M12's.
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L9.1 → L9.2 → … → L9.18 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
@@ -56,10 +69,6 @@ the user's elements and restores. M9 keeps what the engine's options add on top:
 - **P4** · The publish of core, vanilla and react from the rewrite. Needed by M11.
 
 ## Later milestones (split when they start)
-- **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, focusable cards, live
-  announcements, the v1 options, the README's markup, styling and keyboard sections, the drag's
-  trace and record 0002), M5's (a pick-up surviving a redraw, Esc's refocus, saving the order), and
-  the bugs DEC-30 places here.
 - **M10 · The React adapter:** the old M5's `@list-picker/react`.
 - **M11 · The release:** each package's changelog, a check in real Safari and Firefox, and the
   owner's publish (P4) continuing each package's version.
@@ -68,8 +77,8 @@ the user's elements and restores. M9 keeps what the engine's options add on top:
 - **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
-L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then M9 to
-M13 in order.
+L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
+L9.18 in order, then M10 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
 None: DEC-30, what carries over, is accepted (owner, 2026-12-15).
