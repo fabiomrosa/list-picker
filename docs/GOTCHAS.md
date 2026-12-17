@@ -71,6 +71,11 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - On a drop the engine calls `board.moveCard` (which emits `move` and `change` synchronously)
   before it moves the card into the Placeholder's place: a listener that writes the DOM at once
   races the engine.
+- Writing `scrollTop` or `scrollLeft` needs an up-to-date layout, so the engine's scroll write after
+  the Placeholder's move forces one layout per auto-scroll frame. Scrolling first avoids it but
+  breaks upward auto-scroll: the Placeholder then moves above the scroll anchor after the write, and
+  scroll anchoring (`overflow-anchor: auto`) pushes the list back by a card every few frames. The
+  write after `place()` overrides that adjustment (legacy L3.4).
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

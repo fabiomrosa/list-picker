@@ -24,6 +24,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - Esc (listened to on the document only during a drag) and `pointercancel` abandon a drag with
   nothing moved; a press on a control inside a card, of another button than the main one, or of a
   second pointer starts no drag.
+- Auto-scroll: during a drag, each scrollable container around the pointer (up to `root`, on
+  both axes) scrolls while the pointer is within 40 px of its visible edge, up to 20 px per frame,
+  faster closer, and stops at its limits.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

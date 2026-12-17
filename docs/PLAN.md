@@ -6,26 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.8 · Auto-scroll
-- **Status:** next
-- **Goal:** a drag near a scrollable container's edge scrolls it.
-- **Depends on:** L8.7.
-- **In scope:** each scrollable container from the element under the pointer up to `root`, both
-  axes, within 40 px of its visible edge, up to 20 px per frame, faster closer; the frames go on
-  while the pointer rests there; the scroll written after the Placeholder (GOTCHAS: legacy L3.4's
-  scroll anchoring).
-- **Out of scope:** scrolling the window outside `root`.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Near a tall list's bottom it scrolls down, near its top up, near a board's side sideways, and
-     stops at its limits.
-  2. In Chrome, a card dropped at the end of a tall list, and steadily at its top.
-- **Files:** ~9: `drag.ts`, its test, `drag.e2e.ts`, `board.html`, the CHANGELOG, GOTCHAS, PLAN,
-  HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.7 (#27), L3.4 (#39); GOTCHAS.
-
 ### L8.9 · Drag lists by a handle
-- **Status:** waiting (L8.8)
+- **Status:** next
 - **Goal:** a list pressed by its `[data-lp-list-handle]` is dragged among the lists, like a card.
 - **Depends on:** L8.8.
 - **In scope:** the same Drag for a `[data-lp-list]` along its parent, horizontally by the middles

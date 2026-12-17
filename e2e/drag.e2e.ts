@@ -220,3 +220,47 @@ test("a press on a control inside a card starts no drag", async ({ page }) => {
   await expect(page.locator("[data-lp-clone]")).toHaveCount(0);
   await page.mouse.up();
 });
+
+test("auto-scrolls a tall list to drop a card at its end", async ({ page }) => {
+  const todo = page.locator('[data-lp-cards="todo"]');
+  const box = await todo.boundingBox();
+  if (!box) throw new Error("To do is not shown");
+  await pickUp(page, "d");
+  // Rest the pointer just inside the list's bottom edge until it has scrolled to the end.
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 8, { steps: 12 });
+  await expect
+    .poll(() => todo.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 1))
+    .toBe(true);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 6);
+  await page.mouse.up();
+  expect((await dropped(page, "todo"))?.at(-1)).toBe("d");
+});
+
+test("auto-scrolls a tall list upward, steadily, to drop a card at its top", async ({ page }) => {
+  const todo = page.locator('[data-lp-cards="todo"]');
+  await todo.evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+  });
+  const box = await todo.boundingBox();
+  if (!box) throw new Error("To do is not shown");
+  await pickUp(page, "d");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+  // Record the list's scroll offset every frame while the pointer rests near its top edge.
+  await todo.evaluate((el) => {
+    const offsets: number[] = [];
+    (window as unknown as { offsets: number[] }).offsets = offsets;
+    const record = () => {
+      offsets.push(el.scrollTop);
+      if (el.scrollTop > 0) requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+  });
+  await page.mouse.move(box.x + box.width / 2, box.y + 8, { steps: 4 });
+  await expect.poll(() => todo.evaluate((el) => el.scrollTop)).toBe(0);
+  const offsets = await page.evaluate(() => (window as unknown as { offsets: number[] }).offsets);
+  // Never pushed back down (scroll anchoring does that when the scroll is written first).
+  expect(offsets.every((top, i) => i === 0 || top <= (offsets[i - 1] as number))).toBe(true);
+  await page.mouse.move(box.x + box.width / 2, box.y + 6);
+  await page.mouse.up();
+  expect((await dropped(page, "todo"))?.[0]).toBe("d");
+});

@@ -8,6 +8,24 @@ export interface Drag {
 
 /** How far (px) the pointer must move after a press before the press becomes a drag. */
 const THRESHOLD = 4;
+/** Auto-scroll: within this many px of a scrollable container's edge… */
+const EDGE = 40;
+/** …scroll up to this many px per frame, more the closer the pointer is to the edge. */
+const MAX_STEP = 20;
+const SCROLLS = /auto|scroll/;
+
+/** Pixels to scroll this frame for a pointer `distance` px inside an edge (0 beyond EDGE). */
+function speed(distance: number): number {
+  return distance < EDGE ? Math.ceil(((EDGE - Math.max(distance, 0)) / EDGE) * MAX_STEP) : 0;
+}
+
+/** Where to scroll a container this frame; an axis is absent when it does not move. */
+interface ScrollStep {
+  readonly element: HTMLElement;
+  readonly left?: number;
+  readonly top?: number;
+}
+
 /** Presses on these start no drag, so controls inside a card keep working. */
 const INTERACTIVE = "button, input, select, textarea, a[href], [contenteditable]";
 
@@ -91,11 +109,59 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   function update(): void {
     frame = undefined;
     if (!press || !active) return;
-    const target = dropTarget(active, document.elementFromPoint(pointerAt.x, pointerAt.y));
+    const under = document.elementFromPoint(pointerAt.x, pointerAt.y);
+    const target = dropTarget(active, under);
+    const steps = scrollSteps(under);
     // The `translate` property, not `transform`: it applies before an author's `rotate` or
     // `scale`, which would otherwise turn the offset too and pull the Clone off the pointer.
     active.clone.style.translate = `${pointerAt.x - press.x}px ${pointerAt.y - press.y}px`;
     if (target) place(active, target);
+    // After the Placeholder: written before, it would be undone by scroll anchoring (GOTCHAS).
+    for (const { element, left, top } of steps) {
+      if (left !== undefined) element.scrollLeft = left;
+      if (top !== undefined) element.scrollTop = top;
+    }
+    // Keep scrolling while the pointer rests near an edge; the Placeholder retargets each frame.
+    if (steps.length > 0) frame = requestAnimationFrame(update);
+  }
+
+  /**
+   * For each scrollable container around the pointer (from the element under it up to `root`), how
+   * far to scroll this frame: within EDGE px of an edge, faster closer to it. Read in the frame's
+   * read phase; an axis already at its limit stays put, so the frames stop.
+   */
+  function scrollSteps(under: Element | null): ScrollStep[] {
+    if (!under || !root.contains(under)) return [];
+    const steps: ScrollStep[] = [];
+    for (let el: Element | null = under; el; el = el === root ? null : el.parentElement) {
+      if (!(el instanceof HTMLElement)) continue;
+      const style = getComputedStyle(el);
+      const canY = SCROLLS.test(style.overflowY) && el.scrollHeight > el.clientHeight;
+      const canX = SCROLLS.test(style.overflowX) && el.scrollWidth > el.clientWidth;
+      if (!canX && !canY) continue;
+      // Only the visible part counts: a list cut off by the window scrolls at the window's edge.
+      const rect = el.getBoundingClientRect();
+      const top = Math.max(rect.top, 0);
+      const bottom = Math.min(rect.bottom, window.innerHeight);
+      const left = Math.max(rect.left, 0);
+      const right = Math.min(rect.right, window.innerWidth);
+      const dy = canY ? speed(bottom - pointerAt.y) - speed(pointerAt.y - top) : 0;
+      const dx = canX ? speed(right - pointerAt.x) - speed(pointerAt.x - left) : 0;
+      const step: { element: HTMLElement; left?: number; top?: number } = { element: el };
+      // 1 px short of the far end counts as there: zoomed pages have fractional offsets.
+      if (
+        dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : dy < 0 && el.scrollTop > 0
+      ) {
+        step.top = el.scrollTop + dy;
+      }
+      if (
+        dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth - 1 : dx < 0 && el.scrollLeft > 0
+      ) {
+        step.left = el.scrollLeft + dx;
+      }
+      if (step.top !== undefined || step.left !== undefined) steps.push(step);
+    }
+    return steps;
   }
 
   /**

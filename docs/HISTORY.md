@@ -27,3 +27,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L8.5 | The Placeholder follows the drop target | 2026-12-16 | #178 |
 | L8.6 | The drop | 2026-12-16 | #179 |
 | L8.7 | Cancel, and what starts nothing | 2026-12-16 | #180 |
+| L8.8 | Auto-scroll | 2026-12-17 | #181 |
