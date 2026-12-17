@@ -79,6 +79,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   scrolls to it, as for any focus), and a keyboard pick-up stays (it ended in Chrome).
 - The Esc that cancels a drag or a keyboard pick-up no longer reaches the page's own Esc
   handlers (a dialog's); any other Esc does.
+- The README documents the markup and styling hooks, styling a board, the keyboard and saving
+  the order, as 1.0.1's did.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
