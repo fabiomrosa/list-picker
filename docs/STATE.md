@@ -17,8 +17,9 @@ site template in `site/`, outside the workspace until M12. The published package
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
 so far a card is dragged by pointer to any list (scrolling a list or the board near its edges),
-its Clone following the pointer and a Placeholder at the drop target, dropped on the Board and in the DOM, or abandoned with Esc, checked in Chrome
-by Playwright (`e2e/`, on a test page) as the last step of `npm run verify`.
+its Clone following the pointer and a Placeholder at the drop target, dropped on the Board and in
+the DOM, or abandoned with Esc, checked in Chrome by Playwright (`e2e/`, on a test page) as the
+last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
