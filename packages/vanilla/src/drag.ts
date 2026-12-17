@@ -326,10 +326,20 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     return { container, before: null };
   }
 
+  /** `canMove`'s answer; if it throws, the drag ends first, so no drag outlives the error. */
+  function ask(move: ProposedMove): boolean {
+    try {
+      return canMove?.(move) ?? true;
+    } catch (error) {
+      cancel();
+      throw error;
+    }
+  }
+
   /** Whether `canMove` lets the dragged item go to `target` (its origin always may). */
   function allowed({ kind, item, origin }: Active, { container, before }: Target): boolean {
     if (!canMove || (container === origin.container && before === origin.before)) return true;
-    return canMove({
+    return ask({
       kind: name(kind),
       id: item.getAttribute(kind.attribute) ?? "",
       toListId: kind === LIST ? null : container.getAttribute("data-lp-cards"),
@@ -467,7 +477,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const beforeId = next?.getAttribute(kind.attribute) ?? null;
     // Asked again with what is applied: the Board or the rule may have changed since it was shown.
     const toListId = kind === LIST ? null : listId;
-    if (canMove && !canMove({ kind: name(kind), id, toListId, beforeId })) {
+    if (canMove && !ask({ kind: name(kind), id, toListId, beforeId })) {
       cancel();
       return;
     }

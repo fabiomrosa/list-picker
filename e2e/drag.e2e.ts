@@ -39,10 +39,7 @@ test("a card pressed and moved is hidden, and shown again at the release", async
 
 test("the Placeholder takes the width inside its list, by the list's scrollbar", async ({
   page,
-  browserName,
 }) => {
-  // Overlay scrollbars (WebKit on macOS) take no room: no narrower list to test there (GOTCHAS).
-  test.skip(browserName === "webkit", "overlay scrollbars");
   const list = page.locator('[data-lp-cards="todo"]');
   // To do scrolls: inside, it is narrower than its box by its scrollbar (and its 8 px paddings).
   const { inside, outside } = await list.evaluate((element) => ({
@@ -103,12 +100,7 @@ test("the Placeholder follows the pointer into another list, before a card or at
   await page.mouse.up();
 });
 
-test("a card from Doing, over To do, takes the width inside To do", async ({
-  page,
-  browserName,
-}) => {
-  // Overlay scrollbars (WebKit on macOS) take no room: no narrower list to test there (GOTCHAS).
-  test.skip(browserName === "webkit", "overlay scrollbars");
+test("a card from Doing, over To do, takes the width inside To do", async ({ page }) => {
   const list = page.locator('[data-lp-cards="todo"]');
   const inside = await list.evaluate((element) => element.clientWidth - 16);
   await pickUp(page, "d");

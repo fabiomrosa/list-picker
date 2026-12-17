@@ -140,6 +140,29 @@ describe("createDrag: rules for where a pointer drag may go (canMove)", () => {
     expect(moves).toEqual([]);
   });
 
+  it("finds the origin past what is not an item, and ends the drag when canMove throws", async () => {
+    drag?.destroy();
+    let fail = false;
+    drag = createDrag(root, board, {
+      canMove: (move) => {
+        if (fail) throw new Error("rule failed");
+        return move.toListId === "later";
+      },
+    });
+    // Not an item after b: b's origin is still the end of To do, so it may go back there.
+    cards("todo").append(document.createElement("hr"));
+    await dragOver("b", cards("later"), 300);
+    expect(placeholderIn()).toBe("later");
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => cards("todo"));
+    pointer(card("b"), "pointermove", 70, 310);
+    await frame();
+    expect(placeholderIn()).toBe("todo");
+    fail = true;
+    expect(() => pointer(card("b"), "pointerup", 70, 310)).toThrow("rule failed");
+    expect(root.querySelector("[data-lp-clone], [data-lp-placeholder]")).toBeNull();
+    expect(card("b").hasAttribute("data-lp-dragging")).toBe(false);
+  });
+
   it("asks for a pointer drag of a list, with a null list", async () => {
     const list = root.querySelector('[data-lp-list="later"]') as HTMLElement;
     const handle = list.querySelector("[data-lp-list-handle]") as HTMLElement;
@@ -152,6 +175,8 @@ describe("createDrag: rules for where a pointer drag may go (canMove)", () => {
     await frame();
     expect(asked).toContainEqual({ kind: "list", id: "later", toListId: null, beforeId: "todo" });
     pointer(handle, "pointerup", 10, 10);
+    // Asked again at the drop, with the place applied: where it was, as the rule refused the move.
+    expect(asked.at(-1)).toEqual({ kind: "list", id: "later", toListId: null, beforeId: "later" });
     expect([...board.lists()].map((l) => l.id)).toEqual(["todo", "done", "later"]);
   });
 });
