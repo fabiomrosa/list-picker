@@ -6,24 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.9 · Drag lists by a handle
-- **Status:** next
-- **Goal:** a list pressed by its `[data-lp-list-handle]` is dragged among the lists, like a card.
-- **Depends on:** L8.8.
-- **In scope:** the same Drag for a `[data-lp-list]` along its parent, horizontally by the middles
-  of its sibling lists, `board.moveList` at the drop; its Placeholder keeps the list's width; the
-  drop target skips the cards inside a list's Clone; a handle that is itself a control still drags.
-- **Out of scope:** the keyboard (L8.12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A list dragged past its neighbour's middle drops after it, with one move event.
-  2. In Chrome, a list dragged by its title to after the next list.
-- **Files:** ~8, about 340 lines: `drag.ts`, its test, `drag.e2e.ts`, `board.html`, the
-  CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.8 (#28); DEC-38.
-
 ### L8.10 · A card picked up with the keyboard
-- **Status:** waiting (L8.9)
+- **Status:** next
 - **Goal:** on a focused card, Space picks it up, ↑ ↓ move it in its list, Space drops it.
 - **Depends on:** L8.9.
 - **In scope:** a `keydown` listener on `root` (DEC-40), for keys on the card itself (its controls

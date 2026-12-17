@@ -16,10 +16,10 @@ commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI chec
 site template in `site/`, outside the workspace until M12. The published packages
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
-so far a card is dragged by pointer to any list (scrolling a list or the board near its edges),
-its Clone following the pointer and a Placeholder at the drop target, dropped on the Board and in
-the DOM, or abandoned with Esc, checked in Chrome by Playwright (`e2e/`, on a test page) as the
-last step of `npm run verify`.
+so far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
+a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
+target, dropped on the Board and in the DOM, or abandoned with Esc, checked in Chrome by Playwright
+(`e2e/`, on a test page) as the last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -39,13 +39,13 @@ tsconfig's `paths`). `bench/` times the Board against an array board (`npm run b
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L8.9, lists by a handle:** a `[data-lp-list]` pressed by its
+  `[data-lp-list-handle]` is dragged among its siblings by their horizontal middles and dropped
+  with `board.moveList`; the test page's lists have titles as handles.
 - **2026-12-17, L8.8, auto-scroll:** each scrollable container around the pointer scrolls within
   40 px of its visible edge, written after the Placeholder (scroll anchoring); Chrome drops at a
   tall list's end and, steadily, at its top.
 - **2026-12-16, L8.7, cancel and what starts nothing:** Esc (a `document` listener only during a
   drag) and `pointercancel` abandon a drag; controls, other buttons and a second pointer start
   none; AGENTS' rule on what the engine writes on the user's elements.
-- **2026-12-16, L8.6, the drop:** the release calls `board.moveCard` from the Placeholder's place
-  and puts the card there (back if the Board refuses; in step if a listener throws); Chrome drops
-  checked against the Board; ARCHITECTURE's drag flow; GOTCHAS' capture and listener race.
-- **Next:** L8.9, drag lists by a handle (PLAN).
+- **Next:** L8.10, a card picked up with the keyboard (PLAN).

@@ -264,3 +264,28 @@ test("auto-scrolls a tall list upward, steadily, to drop a card at its top", asy
   await page.mouse.up();
   expect((await dropped(page, "todo"))?.[0]).toBe("d");
 });
+
+test("drags a list by its title to after the next list", async ({ page }) => {
+  const title = await page.locator('[data-lp-list="todo"] [data-lp-list-handle]').boundingBox();
+  const doing = await page.locator('[data-lp-list="doing"]').boundingBox();
+  if (!title || !doing) throw new Error("the lists are not shown");
+  await page.mouse.move(title.x + 10, title.y + title.height / 2);
+  await page.mouse.down();
+  // Past Doing's middle.
+  await page.mouse.move(doing.x + doing.width * 0.75, title.y + title.height / 2, { steps: 10 });
+  await expect(page.locator('[data-lp-list="todo"]')).toHaveAttribute("data-lp-dragging", "");
+  await page.mouse.up();
+  const lists = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluateAll((all) => all.map((list) => list.getAttribute("data-lp-list")));
+  await expect.poll(() => lists("#root > [data-lp-list]")).toEqual(["doing", "todo", "done"]);
+  const fromBoard = await page.evaluate(() =>
+    [...(window as unknown as { board: { lists(): Iterable<{ id: string }> } }).board.lists()].map(
+      (list) => list.id,
+    ),
+  );
+  expect(fromBoard).toEqual(["doing", "todo", "done"]);
+  // Its cards went with it.
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});

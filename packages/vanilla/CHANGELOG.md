@@ -27,6 +27,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - Auto-scroll: during a drag, each scrollable container around the pointer (up to `root`, on
   both axes) scrolls while the pointer is within 40 px of its visible edge, up to 20 px per frame,
   faster closer, and stops at its limits.
+- Lists drag too: a `[data-lp-list]` pressed by a `[data-lp-list-handle]` inside it (a handle that
+  is itself a button included) moves among its sibling lists by their horizontal middles, its
+  Placeholder its width and height, and drops with `board.moveList`.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
