@@ -82,7 +82,8 @@ interface Active {
  * `[data-lp-card]` elements inside `[data-lp-cards]` list containers, and lists, `[data-lp-list]`
  * elements dragged by a `[data-lp-list-handle]` inside them. A press moved past the threshold picks
  * the item up: it is hidden and marked `data-lp-dragging`, its Clone follows the pointer and a
- * Placeholder shows where it would drop. The release drops it there, on the Board and in the DOM.
+ * Placeholder shows where it would drop. The release drops it there, on the Board and in the DOM
+ * (on the Board alone with `moveElements: false`).
  * A focused card, or a list by its focused handle, also moves with the keyboard (`keyboard.ts`,
  * DEC-40).
  */
@@ -340,8 +341,9 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
 
   /**
    * Applies the drop (DEC-38): the item goes before the Placeholder's next item, or last (a card
-   * into the Placeholder's list), then takes the Placeholder's place in the DOM. If the Board
-   * refuses the move, the item stays where it was; either way an error is rethrown.
+   * into the Placeholder's list), then takes the Placeholder's place in the DOM (unless
+   * `moveElements: false`). If the Board refuses the move, the item stays where it was; either way
+   * an error is rethrown.
    */
   function drop({ kind, item, placeholder }: Active): void {
     // Missing attributes become "", which the Board refuses like any unknown id.

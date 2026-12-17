@@ -37,5 +37,5 @@ handle, moves with Space, the arrows and Space (Esc puts it back).
 
 `createDrag(root, board, { moveElements: false })` leaves the drop to a renderer that draws from
 the Board's Snapshot: a pointer drop then only changes the Board, and the element stays where it
-was for the renderer to move. A Board change that removes the dragged card, or the list it would
-drop into, then cancels the drag. The default, `true`, moves the element itself.
+was for the renderer to move. A Board change that removes the dragged card or list, or the list it
+would drop into, then cancels the drag. The default, `true`, moves the element itself.

@@ -860,6 +860,18 @@ describe("createDrag: lists, by a handle", () => {
     expect(boardLists()).toEqual(["three", "two"]);
   });
 
+  it("with moveElements: false, a list's drop moves only the Board, and its removal cancels", async () => {
+    drag.destroy();
+    drag = createDrag(root, board, { moveElements: false });
+    const markup = root.innerHTML;
+    await dragList("one", 300);
+    expect(boardLists()).toEqual(["two", "three", "one"]);
+    expect(root.innerHTML).toBe(markup);
+    await dragList("two", 300, false);
+    board.removeList("two");
+    expect(root.querySelector("[data-lp-clone], [data-lp-placeholder]")).toBeNull();
+  });
+
   it("keeps the DOM in step when a listener throws after a list's move", async () => {
     board.on("move", () => {
       throw new Error("listener failed");
