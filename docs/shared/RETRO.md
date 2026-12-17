@@ -21,4 +21,3 @@ Next id: R-29
 | R-14 | GOTCHAS: a timer moved into a React effect runs on every render; guard the effect | docs/GOTCHAS.md | deferred (M10: React) | list-picker#129 |
 | R-26 | `check-pr-width.py` also reads the comments a pull request adds to `.ts` files | keel's check-pr-width.py | upstream (keel) | list-picker#185 |
 | R-27 | `check-docs.py` also fails when STATE's "Last session" keeps fewer than three entries, once HISTORY has three slices | keel's check-docs.py | upstream (keel) | list-picker#208 |
-| R-28 | A benchmark or trace checks that its scenario happened, not only that it measured something | docs/CONVENTIONS.md §5 | accepted (2026-12-17) | list-picker#208 |
