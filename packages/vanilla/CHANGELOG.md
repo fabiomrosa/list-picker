@@ -8,6 +8,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - `createDrag(root, board)` rewritten from zero, test-first: a press on a `[data-lp-card]` moved
   past 4 px picks the card up, hidden and marked `data-lp-dragging` until the release, which shows
   it again with its own inline `display`; `destroy()` removes every listener.
+- A picked-up card shows its Clone, an inert copy without ids, fixed over it in `root`
+  (`data-lp-clone`), and a Placeholder of its height holds its place in its list's width
+  (`data-lp-placeholder`); both go at the release.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

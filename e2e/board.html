@@ -10,6 +10,10 @@
     background: #eee; }
   [data-lp-card] { margin: 4px 0; padding: 8px; background: #fff; border: 1px solid #999;
     touch-action: none; }
+  /* A list that scrolls, so it is narrower inside by its scrollbar; a flex column that doesn't
+     stretch its cards, so a card is only as wide as its text. */
+  [data-lp-cards="todo"] { max-height: 160px; overflow-y: auto; display: flex;
+    flex-direction: column; align-items: flex-start; }
 </style>
 <!-- The packages as built (`npm run e2e` builds first), served from the repository's root. -->
 <script type="importmap">
@@ -28,7 +32,7 @@
   import { createDrag } from "@list-picker/vanilla";
 
   /** The lists and their cards, drawn in the engine's markup (DEC-38) and held by the Board. */
-  const lists = { todo: ["a", "b", "c"], doing: ["d"], done: [] };
+  const lists = { todo: ["a", "b", "c", "e", "f", "g"], doing: ["d"], done: [] };
   const board = new Board();
   const root = document.getElementById("root");
   for (const [listId, cards] of Object.entries(lists)) {
@@ -40,6 +44,11 @@
       const card = document.createElement("li");
       card.dataset.lpCard = id;
       card.textContent = id.toUpperCase();
+      // A control inside a card, which its Clone copies.
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = `remove ${id}`;
+      card.append(" ", remove);
       container.append(card);
     }
     root.append(container);
