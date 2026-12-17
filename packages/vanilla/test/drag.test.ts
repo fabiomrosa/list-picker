@@ -30,9 +30,9 @@ function setup() {
   return { root, board, card };
 }
 
-function pointer(target: Element, type: string, x: number, y: number) {
+function pointer(target: Element, type: string, x: number, y: number, pointerId = 1, button = 0) {
   target.dispatchEvent(
-    new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 }),
+    new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId, button }),
   );
 }
 
@@ -95,7 +95,7 @@ describe("createDrag: a card picked up", () => {
     drag.destroy();
     expect(ctx.root.innerHTML).toBe(before);
     const types = removed.mock.calls.map(([type]) => type).sort();
-    expect(types).toEqual(["pointerdown", "pointermove", "pointerup"]);
+    expect(types).toEqual(["pointercancel", "pointerdown", "pointermove", "pointerup"]);
   });
 
   it("starts nothing from a press outside a card", () => {
@@ -503,5 +503,120 @@ describe("createDrag: the drop", () => {
     ctx.board.removeCard("c");
     await dragCard("a", ctx.card("c"), 170);
     expect(boardOrder("todo")).toEqual(["b", "a"]);
+  });
+});
+
+describe("createDrag: cancel, and what starts nothing", () => {
+  let ctx: ReturnType<typeof setup>;
+  let drag: Drag;
+  let under: Element | null;
+  let moves: unknown[];
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const list = (id: string) => ctx.root.querySelector(`[data-lp-cards="${id}"]`) as HTMLElement;
+  const keydowns = (spy: { mock: { calls: unknown[][] } }) =>
+    spy.mock.calls.filter(([type]) => type === "keydown");
+
+  beforeEach(() => {
+    ctx = setup();
+    under = null;
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => under);
+    moves = [];
+    ctx.board.on("move", (event) => moves.push(event));
+    drag = createDrag(ctx.root, ctx.board);
+  });
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
+
+  async function dragToDone() {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    under = list("done");
+    pointer(ctx.card("a"), "pointermove", 60, 300);
+    await frame();
+  }
+  const press = (key: string) =>
+    document.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+
+  it.each(["Escape", "pointercancel", "destroy"])(
+    "restores the DOM and moves nothing on %s",
+    async (how) => {
+      const before = ctx.root.innerHTML;
+      const remove = vi.spyOn(document, "removeEventListener");
+      await dragToDone();
+      expect(list("done").querySelector("[data-lp-placeholder]")).not.toBeNull();
+      if (how === "Escape") press("Escape");
+      else if (how === "destroy") drag.destroy();
+      else pointer(ctx.card("a"), "pointercancel", 60, 300);
+      expect(ctx.root.innerHTML).toBe(before);
+      expect(keydowns(remove)).toHaveLength(1);
+      // No ghost drag afterwards: moving and releasing the still-pressed pointer does nothing.
+      pointer(ctx.card("a"), "pointermove", 90, 320);
+      await frame();
+      expect(document.querySelector("[data-lp-clone]")).toBeNull();
+      pointer(ctx.card("a"), "pointerup", 60, 300);
+      expect(moves).toEqual([]);
+      expect([...ctx.board.cards("todo")].map((card) => card.id)).toEqual(["a", "b"]);
+    },
+  );
+
+  it("ignores other keys", async () => {
+    await dragToDone();
+    press("a");
+    expect(document.querySelector("[data-lp-clone]")).not.toBeNull();
+  });
+
+  it("listens to keydown on the document only during a drag", () => {
+    const add = vi.spyOn(document, "addEventListener");
+    const remove = vi.spyOn(document, "removeEventListener");
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    expect(keydowns(add)).toEqual([]);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    expect(keydowns(add)).toHaveLength(1);
+    pointer(ctx.card("a"), "pointerup", 70, 30);
+    expect(keydowns(remove)).toHaveLength(1);
+  });
+
+  it("starts nothing from a press on a control inside the card", () => {
+    const before = ctx.root.innerHTML;
+    const remove = ctx.card("a").querySelector("button") as HTMLElement;
+    pointer(remove, "pointerdown", 50, 30);
+    pointer(remove, "pointermove", 80, 30);
+    expect(ctx.root.innerHTML).toBe(before);
+  });
+
+  it("starts nothing from another button than the main one", () => {
+    const before = ctx.root.innerHTML;
+    pointer(ctx.card("a"), "pointerdown", 50, 30, 1, 2);
+    pointer(ctx.card("a"), "pointermove", 80, 30);
+    expect(ctx.root.innerHTML).toBe(before);
+  });
+
+  it("follows only the pointer that pressed: a second one starts nothing, moves nothing", () => {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("b"), "pointerdown", 50, 120, 2);
+    pointer(ctx.card("b"), "pointermove", 80, 120, 2);
+    expect(document.querySelector("[data-lp-clone]")).toBeNull();
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    expect(ctx.card("a").hasAttribute("data-lp-dragging")).toBe(true);
+    expect(ctx.card("b").hasAttribute("data-lp-dragging")).toBe(false);
+    pointer(ctx.card("b"), "pointerup", 80, 120, 2);
+    expect(ctx.card("a").hasAttribute("data-lp-dragging")).toBe(true);
+  });
+});
+
+describe("createDrag: a board inside a control", () => {
+  it("still drags its cards: only a control inside the card stops a press", () => {
+    const ctx = setup();
+    const host = document.createElement("div");
+    host.setAttribute("contenteditable", "");
+    document.body.append(host);
+    host.append(ctx.root);
+    const drag = createDrag(ctx.root, ctx.board);
+    pointer(ctx.card("b"), "pointerdown", 50, 120);
+    pointer(ctx.card("b"), "pointermove", 70, 120);
+    expect(ctx.card("b").hasAttribute("data-lp-dragging")).toBe(true);
+    drag.destroy();
   });
 });

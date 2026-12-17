@@ -6,30 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.7 · Cancel, and what starts nothing
-- **Status:** next
-- **Goal:** Esc or a cancelled pointer abandons a drag, and presses that are not drags start none.
-- **Depends on:** L8.6.
-- **In scope:**
-  - A `keydown` listener on `document` only during a drag (AGENTS); Esc and `pointercancel` end it
-    as if never started.
-  - No drag from a press on a control inside the card (button, input, link…), a press of another
-    button than the main one, or a second pointer.
-  - AGENTS' rule (ROADMAP M8): what the engine writes on the user's elements (an inline `display`,
-    `data-lp-dragging`, the pointer capture) only during a Drag, restored at its end and on
-    `destroy()`; the Clone and the Placeholder are its own elements.
-- **Out of scope:** the announcement (M9); Esc reaching the page's other handlers (M9, DEC-30).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Esc or `pointercancel` during a drag restores the DOM and emits no event.
-  2. No listener is on `document` before a drag or after its end.
-  3. A press on a control, a right press and a second pointer start nothing; in Chrome, a click
-     without moving changes nothing.
-- **Files:** ~8: `drag.ts`, its test, `drag.e2e.ts`, the CHANGELOG, AGENTS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.5 (#25); DEC-35.
-
 ### L8.8 · Auto-scroll
-- **Status:** waiting (L8.7)
+- **Status:** next
 - **Goal:** a drag near a scrollable container's edge scrolls it.
 - **Depends on:** L8.7.
 - **In scope:** each scrollable container from the element under the pointer up to `root`, both
