@@ -59,10 +59,10 @@ the Board, and the element stays where it was for the renderer to move. A Board 
 the dragged card or list, or the list it would drop into, then cancels the drag. The default,
 `true`, moves the element itself.
 
-Each keyboard pick-up, move, drop and cancel is announced to screen readers in a live region
-(`aria-live`) appended to `body`, in English: "Picked up Write the README. To do, position 1 of 2."
-The item's label is its `aria-label`, else its text, else its id (a list's from its handle).
-`messages` replaces any of the four texts:
+Each pick-up, keyboard step, drop and cancel, by keyboard or pointer, is announced to screen readers
+in a live region (`aria-live`) appended to `body`, in English: "Picked up Write the README. To do,
+position 1 of 2." The item's label is its `aria-label`, else its text, else its id (a list's from
+its handle). `messages` replaces any of the four texts:
 
 ```ts
 import { Board } from "@list-picker/core";

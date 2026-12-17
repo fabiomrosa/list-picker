@@ -58,6 +58,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - Live announcements for the keyboard (DEC-41): each pick-up, step, drop and cancel is announced in
   an `aria-live` region on `body` (removed by `destroy()`), in English unless `messages` replaces
   a text; `Messages` and `Announcement` as 1.0.1 has them.
+- A pointer drag's pick-up, drop and cancel are announced too (not each pointer move); a message
+  that throws leaves a drag Esc still cancels, and `mount` still follows the Board.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

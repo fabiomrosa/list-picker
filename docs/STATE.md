@@ -20,7 +20,7 @@ so far a card is dragged by pointer to any list, and a list by its handle among 
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
 target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
 abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
-the arrows, Space or Esc), each step announced in a live region; checked in Chrome by Playwright
+the arrows, Space or Esc); both are announced in a live region; checked in Chrome by Playwright
 (`e2e/`) as the last step of `npm run verify`, on a demo page whose Board `mount` draws. `mount`
 draws a Board from the user's Renderers in that markup and follows its changes by id, redrawing a
 changed value.
@@ -44,13 +44,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`), `Messages`, `Ann
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.8, announcements for the pointer:** a pointer drag announces its pick-up, drop
+  and cancel (a throwing listener's drop too); `mount`'s cancel sits in a `try/finally`, so a
+  throwing message still lets it follow the Board; Chrome checks the live region.
 - **2026-12-17, L9.7, announcements for the keyboard:** `announce.ts`: an `aria-live` region on
   `body` announces each keyboard pick-up, step, drop and cancel (DEC-41), in English unless the
   `messages` option replaces a text; the README documents it.
 - **2026-12-17, L9.6, `mount` draws a changed value:** another value object runs its Renderer again,
   and the new element takes the old one's place, the focus, a keyboard pick-up and a press
   following (the engine's internal `replace`); Chrome checks a renamed, picked-up card.
-- **2026-12-17, L9.5, the test page drawn by `mount`:** `e2e/board.html` draws its Board with
-  `mount` and Renderers (its × removes a card from the Board), and every browser test passes on it,
-  plus a card removed during a drag; CONVENTIONS call it the demo page.
-- **Next:** L9.8, announcements for the pointer (PLAN).
+- **Next:** L9.9, activating a card or a list (PLAN).

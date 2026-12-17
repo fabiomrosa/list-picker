@@ -1,9 +1,17 @@
 // @vitest-environment happy-dom
 import { Board } from "@list-picker/core";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDrag } from "../src/index.ts";
 
 type Entity = { id: string };
+
+function pointer(target: Element, type: string, x: number, y: number) {
+  target.dispatchEvent(
+    new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 }),
+  );
+}
+
+const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
 function key(target: Element, name: string) {
   target.dispatchEvent(
@@ -142,6 +150,58 @@ describe("createDrag: live announcements for the keyboard", () => {
     board.removeCard("a");
     key(card("a"), " ");
     expect(said()).toBe("Picked up Card A. To do, position 1 of 2.");
+  });
+
+  it("announces a pointer drag's pick-up, drop and cancel, not each pointer move", async () => {
+    drag = createDrag(root, board);
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 70, 30);
+    expect(said()).toBe("Picked up Card A. To do, position 1 of 2.");
+    pointer(card("a"), "pointermove", 90, 60);
+    await frame();
+    expect(said()).toBe("Picked up Card A. To do, position 1 of 2.");
+    pointer(card("a"), "pointerup", 90, 60);
+    expect(said()).toBe("Dropped Card A. To do, position 1 of 2.");
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 70, 30);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(said()).toBe("Cancelled moving Card A. To do, position 1 of 2.");
+    vi.restoreAllMocks();
+  });
+
+  it("leaves a pointer drag Esc still cancels when the pick-up message throws", () => {
+    drag = createDrag(root, board, {
+      messages: {
+        pickUp: () => {
+          throw new Error("boom");
+        },
+      },
+    });
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    pointer(card("a"), "pointerdown", 50, 30);
+    expect(() => pointer(card("a"), "pointermove", 70, 30)).toThrow("boom");
+    expect(root.querySelector("[data-lp-clone]")).not.toBeNull();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(root.querySelector("[data-lp-clone]")).toBeNull();
+  });
+
+  it("announces a pointer drop that a throwing listener follows", async () => {
+    drag = createDrag(root, board);
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    card("b").getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => card("b"));
+    board.on("move", () => {
+      throw new Error("listener failed");
+    });
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 70, 30);
+    pointer(card("a"), "pointermove", 60, 130);
+    await frame();
+    expect(() => pointer(card("a"), "pointerup", 60, 130)).toThrow("listener failed");
+    expect(said()).toBe("Dropped Card A. To do, position 2 of 2.");
+    vi.restoreAllMocks();
   });
 
   it("removes its live region on destroy", () => {

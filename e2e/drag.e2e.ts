@@ -401,3 +401,12 @@ test("a renamed, picked-up card keeps the focus and the pick-up on its new eleme
   expect(await dropped(page, "todo")).toEqual(["a", "c", "b", "e", "f", "g"]);
   await expect(card).toBeFocused();
 });
+
+test("a pointer drag's drop is announced in the live region", async ({ page }) => {
+  await pickUp(page, "a");
+  await expect(page.locator("[data-lp-live]")).toContainText("Picked up");
+  await moveOver(page, '[data-lp-card="d"]', 0.25);
+  await page.mouse.up();
+  await expect(page.locator("[data-lp-live]")).toContainText("doing, position 1 of 2.");
+  await expect(page.locator("[data-lp-live]")).toContainText("Dropped");
+});
