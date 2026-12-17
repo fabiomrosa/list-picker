@@ -315,3 +315,28 @@ test("moves a focused card with the keyboard: it keeps the focus, and Space scro
   expect(await scrolled()).toEqual(before);
   expect(await dropped(page, "todo")).toEqual(["a", "c", "e", "b", "f", "g"]);
 });
+
+test("moves a picked-up card across lists with the arrows, and back with Esc", async ({ page }) => {
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  expect(await dropped(page, "doing")).toEqual(["d", "b"]);
+  await page.keyboard.press("ArrowRight");
+  expect(await dropped(page, "done")).toEqual(["b"]);
+  await expect(card).toBeFocused();
+  await page.keyboard.press("Escape");
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+  await expect(card).toBeFocused();
+  await expect(card).not.toHaveAttribute("data-lp-grabbed");
+});
+
+test("the focus leaving a picked-up card drops it where it is", async ({ page }) => {
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  await page.locator('[data-lp-card="a"]').focus();
+  await expect(card).not.toHaveAttribute("data-lp-grabbed");
+  expect(await dropped(page, "doing")).toEqual(["d", "b"]);
+});

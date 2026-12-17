@@ -18,8 +18,10 @@ function cardsIn(container: Element): HTMLElement[] {
 
 /**
  * Moves cards with the keyboard (DEC-40), in the drag engine's markup (DEC-38): on a focused card,
- * Space picks it up; ↑ ↓ move it one place in its list; Space drops it. Each step is one Board
- * move, then the card moves and keeps the focus. Nothing is picked up while `pointerBusy()`.
+ * Space picks it up; ↑ ↓ move it one place in its list, ← → to the same position (or the end) in
+ * the neighbouring list; Space drops it; Esc moves it back to where it was picked up; the focus
+ * leaving drops it. Each step is one Board move, then the card moves and keeps the focus. Nothing
+ * is picked up while `pointerBusy()`.
  */
 export function createKeyboard<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
@@ -28,6 +30,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
 ): Keyboard {
   /** The picked-up card. */
   let grabbed: HTMLElement | undefined;
+  /** Where it was picked up: its list container and the card after it. */
+  let origin: { container: HTMLElement; before: HTMLElement | null } | undefined;
+  /** Set while the focused card moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
+  let moving = false;
 
   function onKeyDown(event: KeyboardEvent): void {
     const focus = event.target;
@@ -39,14 +45,17 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       const movable =
         focus.hasAttribute("data-lp-card") && focus.parentElement?.hasAttribute("data-lp-cards");
       if (event.key !== " " || !movable || pointerBusy()) return;
-      grabbed = focus;
-      focus.setAttribute("data-lp-grabbed", "");
+      pick(focus);
     } else if (grabbed !== focus) {
       return;
     } else if (event.key === " ") {
       release();
+    } else if (event.key === "Escape") {
+      back(grabbed);
     } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       within(grabbed, event.key === "ArrowUp" ? -1 : 1);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      across(grabbed, event.key === "ArrowLeft" ? -1 : 1);
     } else {
       return;
     }
@@ -54,9 +63,54 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     event.preventDefault();
   }
 
+  function pick(card: HTMLElement): void {
+    const cards = cardsIn(card.parentElement as HTMLElement);
+    origin = {
+      container: card.parentElement as HTMLElement,
+      before: cards[cards.indexOf(card) + 1] ?? null,
+    };
+    grabbed = card;
+    card.setAttribute("data-lp-grabbed", "");
+    root.addEventListener("focusout", onFocusOut);
+  }
+
   function release(): void {
-    grabbed?.removeAttribute("data-lp-grabbed");
+    if (!grabbed) return;
+    grabbed.removeAttribute("data-lp-grabbed");
     grabbed = undefined;
+    origin = undefined;
+    root.removeEventListener("focusout", onFocusOut);
+  }
+
+  /**
+   * The focus leaving the picked-up card drops it where it is; its own moves don't count, nor the
+   * focus going to a control inside it.
+   */
+  function onFocusOut(event: FocusEvent): void {
+    // From the card or from a control inside it: either way the focus leaves through the card.
+    if (moving || !grabbed || !(event.target instanceof Node) || !grabbed.contains(event.target)) {
+      return;
+    }
+    if (event.relatedTarget instanceof Node && grabbed.contains(event.relatedTarget)) return;
+    release();
+  }
+
+  /** A card to the same position (or the end) in the previous (`-1`) or next (`1`) list. */
+  function across(card: HTMLElement, by: -1 | 1): void {
+    const from = card.parentElement as HTMLElement;
+    const lists = [...root.querySelectorAll<HTMLElement>("[data-lp-cards]")];
+    const to = lists[lists.indexOf(from) + by];
+    if (!to) return;
+    place(card, to, cardsIn(to)[cardsIn(from).indexOf(card)] ?? null);
+  }
+
+  /** Drops it back where it was picked up, at the end if the card after it has left that list. */
+  function back(card: HTMLElement): void {
+    const { container, before } = origin as { container: HTMLElement; before: HTMLElement | null };
+    release();
+    if (container.isConnected) {
+      place(card, container, before?.parentElement === container ? before : null);
+    }
   }
 
   /** One place back (`-1`) or forward (`1`) in its list; nothing past either end. */
@@ -79,8 +133,13 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const listId = container.getAttribute("data-lp-cards") ?? "";
     const beforeId = before?.getAttribute("data-lp-card") ?? null;
     const moveElement = () => {
-      if (before) before.before(card);
-      else container.append(card);
+      moving = true;
+      try {
+        if (before) before.before(card);
+        else container.append(card);
+      } finally {
+        moving = false;
+      }
       // Moving a focused element blurs it (Chrome, GOTCHAS): give the focus back.
       card.focus();
     };

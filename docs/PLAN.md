@@ -6,22 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.11 · The keyboard across lists, and Esc
-- **Status:** next
-- **Goal:** a picked-up card moves to the neighbouring lists with ← →, and Esc puts it back.
-- **Depends on:** L8.10.
-- **In scope:** ← → to the same position (or the end) in the neighbouring list; Esc moves it back
-  to where it was picked up; the focus leaving drops it.
-- **Out of scope:** lists (L8.12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. → moves the card to the next list at its position or the end; at the last list it does nothing.
-  2. Esc after steps leaves the Board as at the pick-up; the focus leaving keeps the steps.
-- **Files:** ~7: `keyboard.ts`, its test, `drag.e2e.ts`, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.2 (#46); DEC-40.
-
 ### L8.12 · A list moved with the keyboard
-- **Status:** waiting (L8.11)
+- **Status:** next
 - **Goal:** a list's focused handle picks the list up; ← → move it; Space drops; Esc puts it back.
 - **Depends on:** L8.11.
 - **In scope:** the same steps for a list, by `board.moveList`, `data-lp-grabbed` on the list.
