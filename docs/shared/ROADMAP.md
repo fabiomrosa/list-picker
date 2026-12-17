@@ -33,6 +33,20 @@ core's v1 API and the benchmark against arrays. keel's K6 came after it (the upd
 |---|---|
 | `list-picker` | L7.2 → L7.3 → … → L7.14 |
 
+## M8 · The drag engine
+`@list-picker/vanilla`'s `createDrag(root, board, options?)` over the user's markup (DEC-38), ported
+test-first from legacy's M2 and the engine's parts of M4 and M5: a card picked up, its Clone and
+Placeholder, the Clone following the pointer, the drop target, the drop, cancel, auto-scroll and
+lists by a handle (L2.1 to L2.8 and their fixes); the keyboard's steps for cards and lists (L4.2,
+L4.3); a pointer drop left to the renderer, `moveElements: false` (L5.1). The browser tests start
+here, in Chrome, on a test page of their own (the demo page is M9's). AGENTS gets the rule on what
+the engine writes on the user's elements and restores. M9 keeps what the engine's options add on
+top: announcements, `onActivate` and Enter, `canMove`, and the keyboard with `moveElements: false`.
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L8.1 → L8.2 → … → L8.13 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
@@ -40,10 +54,7 @@ core's v1 API and the benchmark against arrays. keel's K6 came after it (the upd
 - **P4** · The publish of core, vanilla and react from the rewrite. Needed by M11.
 
 ## Later milestones (split when they start)
-- **M8 · The drag engine:** the old M2, and the engine's parts of M4 and M5 (pointer and keyboard
-  drags, the Clone and Placeholder, auto-scroll, lists, `moveElements: false`), and AGENTS' rule
-  on what the library writes on the user's elements and restores on `destroy()`.
-- **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, keyboard moving, live
+- **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, focusable cards, live
   announcements, the v1 options, the drag's trace and record 0002), M5's (a pick-up surviving a
   redraw, Esc's refocus, saving the order), and the bugs DEC-30 places here.
 - **M10 · The React adapter:** the old M5's `@list-picker/react`.
@@ -54,7 +65,8 @@ core's v1 API and the benchmark against arrays. keel's K6 came after it (the upd
 - **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
-L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then M8 to M13 in order.
+L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then M9 to
+M13 in order.
 
 ## Open decisions (see DECISIONS.md)
 None: DEC-30, what carries over, is accepted (owner, 2026-12-15).

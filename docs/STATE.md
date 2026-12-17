@@ -41,4 +41,4 @@ continues their versions (REWRITE.md §4).
 - **2026-12-15, L7.13, the benchmark against arrays:** `bench/` from legacy L1.11, record 0001 and
   README's "The lab's question" with today's numbers. Arrays now win at 10 cards per list (0.8×):
   legacy's L4.24 made every move pay for `#emitMoves`, measured at legacy's commits (PLAN Later).
-- **Next:** M8's plan, the engine (ROADMAP).
+- **Next:** L8.1, the vanilla package and a card picked up (PLAN; M8 planned with the owner).
