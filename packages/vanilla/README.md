@@ -42,17 +42,19 @@ const view = mount(root, board, {
 window.addEventListener("pagehide", () => view.destroy());
 ```
 
-`mount` draws each list as a `[data-lp-list]` holding your header (marked `data-lp-list-handle`)
-and a `[data-lp-cards]` container of your cards (each marked `data-lp-card`), and makes headers
-and cards focusable. A Renderer returns a new element each time; your own markup can instead be
-dragged with `createDrag(root, board, options?)`: cards are `[data-lp-card="<id>"]` elements in a
-list container `[data-lp-cards="<listId>"]`, with the Board's ids. A card pressed and moved past 4 px is dragged, and dropped where its Placeholder
-shows; a list drags by a `[data-lp-list-handle]` inside its `[data-lp-list]`; a focused card, or
-handle, moves with Space, the arrows and Space (Esc puts it back).
+`mount` draws each list as a `[data-lp-list]` holding your header (marked `data-lp-list-handle`) and
+a `[data-lp-cards]` container of your cards (each marked `data-lp-card`), and makes headers and
+cards focusable. A Renderer returns a new element each time; your own markup can instead be dragged
+with `createDrag(root, board, options?)`: cards are `[data-lp-card="<id>"]` elements in a list
+container `[data-lp-cards="<listId>"]`, with the Board's ids. A card pressed and moved past 4 px is
+dragged, and dropped where its Placeholder shows; a list drags by a `[data-lp-list-handle]` inside
+its `[data-lp-list]`; a focused card, or handle, moves with Space, the arrows and Space (Esc puts it
+back).
 
 ## Options
 
-`mount` and `createDrag` take the same options. `createDrag(root, board, { moveElements: false })` leaves the drop to a renderer that draws from
-the Board's Snapshot: a pointer drop then only changes the Board, and the element stays where it
-was for the renderer to move. A Board change that removes the dragged card or list, or the list it
-would drop into, then cancels the drag. The default, `true`, moves the element itself.
+`mount` and `createDrag` take the same options. `createDrag(root, board, { moveElements: false })`
+leaves the drop to a renderer that draws from the Board's Snapshot: a pointer drop then only changes
+the Board, and the element stays where it was for the renderer to move. A Board change that removes
+the dragged card or list, or the list it would drop into, then cancels the drag. The default,
+`true`, moves the element itself.
