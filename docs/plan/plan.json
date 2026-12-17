@@ -27,7 +27,7 @@
      "text": "M8: @list-picker/vanilla's createDrag ported test-first from list-picker-legacy: a card picked up, the Clone and the Placeholder in the flow, the drop, cancel, auto-scroll, lists by a handle, the keyboard's steps, and a pointer drop left to the renderer. Browser tests start here.",
      "add": ["engine"], "arrows": [["core", "engine", ""]],
      "changes": ["packages/vanilla, test-first", "browser tests in Chrome", "AGENTS: what the engine writes and restores"],
-     "status": "doing", "opens": "engine"
+     "status": "done", "opens": "engine"
     },
     {
      "name": "Vanilla", "title": "The vanilla adapter",
