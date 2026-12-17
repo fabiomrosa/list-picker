@@ -47,7 +47,7 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 ## Last session
 - **2026-12-17, L9.13, a keyboard pick-up follows a redraw:** with `moveElements: false` a step
   changes the Board only; a `MutationObserver` finds the item by id after each redraw and puts the
-  pick-up and the focus back; `e2e/redraw.html` redraws from the Snapshot; GOTCHAS.
+  pick-up and the focus back; the demo page takes `?moveElements=false`; GOTCHAS.
 - **2026-12-17, L9.12, rules for keyboard steps:** a keyboard step asks `canMove` and skips to the
   next allowed place (in its list, or a further list), the origin always allowed by id; the v1
   options are all back (`messages`, `onActivate`, `canMove`).

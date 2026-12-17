@@ -434,24 +434,6 @@ test("the Placeholder never shows in a list canMove refuses, and a drop there mo
   expect(await dropped(page, "doing")).toEqual(["d"]);
 });
 
-test("with a renderer that redraws, a keyboard pick-up and the focus follow the card", async ({
-  page,
-}) => {
-  await page.goto("/e2e/redraw.html");
-  const card = page.locator('[data-lp-card="a"]');
-  await card.focus();
-  await page.keyboard.press(" ");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowRight");
-  // A new element each time, focused and still picked up.
-  await expect(card).toBeFocused();
-  await expect(card).toHaveAttribute("data-lp-grabbed", "");
-  await page.keyboard.press(" ");
-  await expect(card).not.toHaveAttribute("data-lp-grabbed");
-  expect(await dropped(page, "doing")).toEqual(["d", "a"]);
-  expect(await dropped(page, "todo")).toEqual(["b", "c"]);
-});
-
 test("with mount moving the elements (moveElements: false), a pick-up keeps the focus", async ({
   page,
 }) => {
