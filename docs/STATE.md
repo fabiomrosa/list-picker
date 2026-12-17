@@ -22,8 +22,8 @@ at the drop target, and dropped on the Board and in the DOM, checked in Chrome b
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
-(`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`). Tests and types resolve the packages'
-names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board
+(`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`) and its `landed` (`landed.ts`).
+Tests and types resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board
 against an array board (`npm run bench`, record 0001).
 
 ## Public API

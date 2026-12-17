@@ -38,7 +38,7 @@ past 4 px the card is hidden, its Clone appended to `root` and a Placeholder put
 Each `pointermove` stores the position; one animation frame reads what is under the pointer, then
 writes the Clone's `translate` and moves the Placeholder to the drop target. The release calls
 `board.moveCard` with the Placeholder's list and next card, which emits the move event, then puts
-the card where the Placeholder was and removes both.
+the card where the Placeholder was and removes the Clone.
 
 ## Persistence
 None. The library holds the order in memory and reports changes through events; the user persists.

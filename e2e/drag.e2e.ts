@@ -172,3 +172,13 @@ test("drops a card below a short list, in its column, at its end", async ({ page
   await page.mouse.up();
   expect(await dropped(page, "doing")).toEqual(["d", "a"]);
 });
+
+test("a release outside the board still ends the drag", async ({ page }) => {
+  await pickUp(page, "a");
+  // Off `root`, at the page's corner: the captured pointer still brings the release back.
+  await page.mouse.move(4, 4, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator("[data-lp-clone], [data-lp-placeholder]")).toHaveCount(0);
+  await expect(page.locator('[data-lp-card="a"]')).toBeVisible();
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});

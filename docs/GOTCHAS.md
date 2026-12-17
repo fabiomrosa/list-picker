@@ -64,8 +64,8 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   fails locally (equal widths) while CI (Linux) passes. "Always" restores the local run.
 - WebKit on macOS shows overlay scrollbars, which take no room, whatever Playwright's launch flags:
   a test about a scrollbar's width skips WebKit.
-- `setPointerCapture` keeps `pointermove` coming when the pointer leaves the card; without it, a
-  fast move loses the drag.
+- `setPointerCapture` keeps `pointermove` and `pointerup` coming when the pointer leaves `root` (or
+  the window): without it, a release outside `root` never ends the drag and the Clone stays.
 - On a drop the engine calls `board.moveCard` (which emits `move` and `change` synchronously)
   before it moves the card into the Placeholder's place: a listener that writes the DOM at once
   races the engine.

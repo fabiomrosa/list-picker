@@ -206,19 +206,15 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
    * next card or last, then takes the Placeholder's place in the DOM. If the Board refuses the
    * move, the card stays where it was; either way an error is rethrown.
    */
-  function drop({ item, placeholder, clone }: Active): void {
+  function drop({ item, placeholder }: Active): void {
     // Missing attributes become "", which the Board refuses like any unknown id.
     const id = item.getAttribute("data-lp-card") ?? "";
     const listId = placeholder.parentElement?.getAttribute("data-lp-cards") ?? "";
     let next = placeholder.nextElementSibling;
-    // Past the card, the Clone, and what the Board does not hold there: the DOM may lag behind a
-    // change made during the drag.
-    while (
-      next &&
-      (next === item ||
-        next === clone ||
-        board.listOf(next.getAttribute("data-lp-card") ?? "")?.id !== listId)
-    ) {
+    // Past the Clone, and what the Board does not hold there: the DOM may lag behind a change made
+    // during the drag. The card itself may come next (dropped where it was): the Board then
+    // moves nothing.
+    while (next && board.listOf(next.getAttribute("data-lp-card") ?? "")?.id !== listId) {
       next = next.nextElementSibling;
     }
     const beforeId = next?.getAttribute("data-lp-card") ?? null;
