@@ -51,4 +51,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   and the keyboard's stopped, so the page's own Esc handlers don't run; GOTCHAS (capture removal).
 - **2026-12-17, L9.15, a Board change from outside keeps a pick-up:** `mount`'s write moves
   elements inside the keyboard's `keep`, which keeps the focus and a pick-up; GOTCHAS.
-- **Next:** L9.18, The drag's trace and record 0002 (PLAN).
+- **Next:** L9.18, the drag's trace and record 0002 (PLAN).

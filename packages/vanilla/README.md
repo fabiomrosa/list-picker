@@ -2,9 +2,9 @@
 
 Lets people reorder the cards of a
 [`@list-picker/core`](https://github.com/fabiomrosa/list-picker/tree/main/packages/core) Board in
-your own markup, by pointer (mouse, touch, pen) and keyboard. It is headless: you write each card and list, and
-it ships no styles. No framework, no runtime dependencies besides the core. Being rewritten from
-zero: what works so far is in the [CHANGELOG](CHANGELOG.md).
+your own markup, by pointer (mouse, touch, pen) and keyboard. It is headless: you write each card
+and list, and it ships no styles. No framework, no runtime dependencies besides the core. Being
+rewritten from zero: what works so far is in the [CHANGELOG](CHANGELOG.md).
 
 ## Install
 
