@@ -468,3 +468,24 @@ test("with mount moving the elements (moveElements: false), Esc gives the focus 
   await expect(card).not.toHaveAttribute("data-lp-grabbed");
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
+
+test("a picked-up card that mount moves for an outside change keeps the focus and the pick-up", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html");
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  // An app putting back a failed save's order: a Board change the engine did not make.
+  await page.evaluate(() => {
+    const { board } = window as unknown as {
+      board: { moveCard(id: string, listId: string, beforeId: string | null): void };
+    };
+    board.moveCard("b", "doing", null);
+  });
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  expect(await dropped(page, "doing")).toEqual(["d", "b"]);
+  await page.keyboard.press("ArrowUp");
+  expect(await dropped(page, "doing")).toEqual(["b", "d"]);
+});

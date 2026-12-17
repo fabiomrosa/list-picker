@@ -132,7 +132,7 @@ describe("mount", () => {
     expect(() => mount(missing, ctx.board, ctx.renderers)).toThrow(/^list-picker: .*root/);
   });
 
-  it("throws for a Renderer that returns no element, and leaves the root as it was", () => {
+  it("throws for a Renderer that returns no element, and leaves the document as it was", () => {
     const before = ctx.root.innerHTML;
     const renderCard = (card: Entity) =>
       (card.id === "c" ? "C" : ctx.renderers.renderCard(card)) as HTMLElement;
@@ -144,6 +144,7 @@ describe("mount", () => {
       /^list-picker: .*"todo"/,
     );
     expect(ctx.root.innerHTML).toBe(before);
+    expect(document.querySelector("[data-lp-live]")).toBeNull(); // no announcer left behind
   });
 
   it("throws for an element given twice, or already in the document, and changes nothing", () => {
@@ -236,6 +237,20 @@ describe("mount: following the Board", () => {
     expect([...ctx.renders.values()].every((count) => count === 1)).toBe(true);
     expect(ctx.root.querySelector("[data-lp-card='b']")).toBeNull();
     expect(ctx.root.firstElementChild?.textContent).toBe("kept");
+  });
+
+  it("keeps a picked-up card focused when it moves for a change made outside the engine", async () => {
+    const b = ctx.rendered.get("b") as HTMLElement;
+    b.focus();
+    b.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }));
+    ctx.board.moveCard("b", "done", null); // an app putting back a failed save's order
+    await settle();
+    expect(domBoard()).toEqual([
+      ["todo", ["a"]],
+      ["done", ["c", "b"]],
+    ]);
+    expect(document.activeElement).toBe(b);
+    expect(b.hasAttribute("data-lp-grabbed")).toBe(true);
   });
 
   it("keeps the element of a card removed and added back with the same value", async () => {

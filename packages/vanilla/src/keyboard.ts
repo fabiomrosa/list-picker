@@ -10,6 +10,8 @@ export interface Keyboard {
   drop(): void;
   /** Puts `next` in the place of `current`; the focus and a pick-up of `current` move to `next`. */
   replace(current: HTMLElement, next: HTMLElement): void;
+  /** Runs `write`, which may move the focused element: it stays focused, and a pick-up stays. */
+  keep(write: () => void): void;
 }
 
 /**
@@ -392,6 +394,17 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
         }
       }
       if (focused) next.focus();
+    },
+    keep(write) {
+      const focused = document.activeElement;
+      moving = true;
+      try {
+        write();
+      } finally {
+        moving = false;
+      }
+      // Moving a focused element blurs it (Chrome, GOTCHAS): give the focus back.
+      if (focused instanceof HTMLElement && focused !== document.activeElement) focused.focus();
     },
   };
 }
