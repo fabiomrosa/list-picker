@@ -184,6 +184,25 @@ describe("mount: a changed value", () => {
     expect(texts()).toEqual([["To do", "A1", "B"], ["Done"]]);
   });
 
+  it("activates a list whose handle was redrawn between the press and the click", async () => {
+    mounted.destroy();
+    const activated: string[] = [];
+    mounted = mount(
+      root,
+      board,
+      { renderList: element("h2"), renderCard: element("article") },
+      { onActivate: ({ id }) => activated.push(id) },
+    );
+    const list = root.querySelector('[data-lp-list="todo"]') as HTMLElement;
+    pointer(rendered.get("todo") as HTMLElement, "pointerdown", 50, 10);
+    board.updateList({ id: "todo", title: "First" });
+    await settle();
+    pointer(list, "pointerup", 50, 10);
+    // The captured press sends the click to the list, which the redrawn handle now heads.
+    list.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+    expect(activated).toEqual(["todo"]);
+  });
+
   it("keeps a pointer press on a card redrawn before the drag starts", async () => {
     const old = rendered.get("a") as HTMLElement;
     pointer(old, "pointerdown", 50, 30);

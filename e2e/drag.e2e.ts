@@ -410,3 +410,17 @@ test("a pointer drag's drop is announced in the live region", async ({ page }) =
   await expect(page.locator("[data-lp-live]")).toContainText("doing, position 1 of 2.");
   await expect(page.locator("[data-lp-live]")).toContainText("Dropped");
 });
+
+test("a click on a list's title, without moving, activates the list; a drag activates nothing", async ({
+  page,
+}) => {
+  const activated = () =>
+    page.evaluate(() => (window as unknown as { activated: string[] }).activated);
+  // The pointer is captured on the list, so Chrome sends the click to the list, not its title.
+  await page.locator('[data-lp-list="todo"] [data-lp-list-handle]').click();
+  expect(await activated()).toEqual(["list:todo"]);
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="d"]', 0.25);
+  await page.mouse.up();
+  expect(await activated()).toEqual(["list:todo"]);
+});

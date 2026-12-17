@@ -142,6 +142,10 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   // A pointer drag and a keyboard move never run at once.
   const announcer = createAnnouncer(root, board, options.messages);
   const { onActivate } = options;
+  /** The latest press became a drag: the click that ends it is swallowed. */
+  let dragged = false;
+  /** What the latest press in `root` was on, if a card or a list's handle. */
+  let pressedOn: { kind: Kind; item: HTMLElement } | undefined;
   const keyboard = createKeyboard(
     root,
     board,
@@ -195,6 +199,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
         return;
       }
       active = start(press.kind, press.item);
+      dragged = true;
       // No renderer of ours follows the Board here: the engine does, during the drag.
       if (!moveElements) unfollow = board.on("change", cancelIfGone);
       // Only during a drag (AGENTS: no document listener outside one).
@@ -481,23 +486,48 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (ended) onEnd();
   }
 
+  /**
+   * Every press in `root`, even one a control stops from bubbling: a click after it is its own,
+   * not the one ending the last drag.
+   */
+  function onPressCapture(event: PointerEvent): void {
+    dragged = false;
+    pressedOn = event.target instanceof Element ? pressed(event.target) : undefined;
+  }
+
+  /** First of every click in `root` (capture): the one ending a drag goes no further (GOTCHAS). */
+  function onClickCapture(event: MouseEvent): void {
+    // A keyboard's click (`detail` 0, Enter on a control) never ends a drag.
+    if (!dragged || event.detail === 0) return;
+    dragged = false;
+    event.stopPropagation();
+    event.preventDefault();
+  }
+
   /** A click on a card or a list's handle (not on its controls) activates it. */
   function onClick(event: MouseEvent): void {
     if (!onActivate || !(event.target instanceof Element)) return;
-    const what = pressed(event.target);
+    // A list pressed by its handle holds the pointer capture, so the click comes to the list.
+    const what =
+      pressed(event.target) ?? (pressedOn?.item === event.target ? pressedOn : undefined);
+    pressedOn = undefined; // one click per press
     if (what) {
       onActivate({ kind: name(what.kind), id: what.item.getAttribute(what.kind.attribute) ?? "" });
     }
   }
 
+  root.addEventListener("pointerdown", onPressCapture, true);
   root.addEventListener("pointerdown", onPointerDown);
+  root.addEventListener("click", onClickCapture, true);
   root.addEventListener("click", onClick);
   return {
     destroy() {
       end();
       keyboard.destroy();
       announcer.destroy();
+      root.removeEventListener("pointerdown", onPressCapture, true);
       root.removeEventListener("pointerdown", onPointerDown);
+      root.removeEventListener("click", onClickCapture, true);
       root.removeEventListener("click", onClick);
     },
     dragged: () => active?.item,

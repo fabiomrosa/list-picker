@@ -42,3 +42,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.7 | Announcements for the keyboard | 2026-12-17 | #196 |
 | L9.8 | Announcements for the pointer | 2026-12-17 | #197 |
 | L9.9 | Activating a card or a list | 2026-12-17 | #198 |
+| L9.10 | The click that ends a drag | 2026-12-17 | #199 |

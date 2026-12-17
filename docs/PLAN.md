@@ -6,27 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.10 · The click that ends a drag
-- **Status:** next
-- **Goal:** the click that ends a drag reaches neither the item nor the page, and a list's handle
-  pressed with the pointer captured still activates the list.
-- **Depends on:** L9.9.
-- **In scope:** the click after a drag swallowed (capture phase) in a browser that fires one; a
-  keyboard's click (`detail` 0) never swallowed; the click a captured handle sends to the list
-  activates it; a press followed across `replace` (#57); GOTCHAS (Chrome fires no click after a
-  drag).
-- **Out of scope:** what the app opens.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A click dispatched after a drag reaches no listener of the item or the page, and calls no
-     `onActivate`; the next click does.
-  2. In Chrome, a click on a list's title, without moving, activates the list.
-- **Files:** ~9, about 180 lines: `drag.ts`, `test/activate.test.ts`, `board.html`, `drag.e2e.ts`,
-  the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.10 (#55, #57).
-
 ### L9.11 · Rules for where a pointer drag may go
-- **Status:** waiting (L9.10)
+- **Status:** next
 - **Goal:** `canMove` lets the app refuse a place; a refused place is never shown, nor dropped on.
 - **Depends on:** L9.10.
 - **In scope:** `canMove({ kind, id, toListId, beforeId })` asked in each frame before the

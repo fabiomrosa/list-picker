@@ -44,13 +44,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`), `A
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.10, the click that ends a drag:** swallowed in the capture phase (never a
+  keyboard's, `detail` 0); a captured handle's click, sent to the list, activates the list; the
+  demo page logs `onActivate`; Chrome checks a title's click; GOTCHAS.
 - **2026-12-17, L9.9, activating a card or a list:** `onActivate({ kind, id })` on a click on a card
   or a handle (not its controls) and on Enter on a focused one (never during a press); Enter never
   picks up or drops; the README documents it.
 - **2026-12-17, L9.8, announcements for the pointer:** a pointer drag announces its pick-up, drop
   and cancel (a throwing listener's drop too); `mount`'s cancel sits in a `try/finally`, so a
   throwing message still lets it follow the Board; Chrome checks the live region.
-- **2026-12-17, L9.7, announcements for the keyboard:** `announce.ts`: an `aria-live` region on
-  `body` announces each keyboard pick-up, step, drop and cancel (DEC-41), in English unless the
-  `messages` option replaces a text; the README documents it.
-- **Next:** L9.10, the click that ends a drag (PLAN).
+- **Next:** L9.11, rules for where a pointer drag may go (PLAN).

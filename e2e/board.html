@@ -42,6 +42,9 @@
     board.addList({ id: listId }, null);
     for (const id of cards) board.addCard(listId, { id }, null);
   }
+  const activated = [];
+  window.activated = activated; // for the tests
+  const options = { onActivate: ({ kind, id }) => activated.push(`${kind}:${id}`) };
   mount(document.getElementById("root"), board, {
     // A list, dragged by its title.
     renderList(list) {
@@ -60,7 +63,7 @@
       element.append(" ", remove);
       return element;
     },
-  });
+  }, options);
   window.board = board; // for the tests
 </script>
 </body>
