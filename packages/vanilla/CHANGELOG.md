@@ -30,6 +30,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - Lists drag too: a `[data-lp-list]` pressed by a `[data-lp-list-handle]` inside it (a handle that
   is itself a button included) moves among its sibling lists by their horizontal middles, its
   Placeholder its width and height, and drops with `board.moveList`.
+- The keyboard: on a focused card, Space picks it up (`data-lp-grabbed`), ↑ ↓ move it one place
+  in its list (each step one `board.moveCard`, the card keeping the focus), and Space drops it; a
+  pointer press drops it first, and nothing is picked up during a press.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

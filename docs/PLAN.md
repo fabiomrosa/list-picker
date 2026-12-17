@@ -6,28 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.10 · A card picked up with the keyboard
-- **Status:** next
-- **Goal:** on a focused card, Space picks it up, ↑ ↓ move it in its list, Space drops it.
-- **Depends on:** L8.9.
-- **In scope:** a `keydown` listener on `root` (DEC-40), for keys on the card itself (its controls
-  keep theirs); a held Space repeats nothing; a handled key is `preventDefault`ed; each step one
-  `board.moveCard`, then the card moves and keeps the focus; `data-lp-grabbed` while picked up; no
-  pick-up during a pointer press, and a press drops a picked-up card first; GOTCHAS: Chrome's
-  `focusout` on a moved element.
-- **Out of scope:** ← →, Esc and the focus leaving (L8.11); lists (L8.12); making cards focusable,
-  Enter and announcements (M9).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Space, ↓, Space moves the card one place down with one move event; at the list's end ↓ does
-     nothing.
-  2. In Chrome, the card keeps the focus after each step, and Space does not scroll the page.
-- **Files:** ~10, about 290 lines: `keyboard.ts`, its test, `drag.ts`, `drag.e2e.ts`,
-  `board.html` (focusable cards), the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.2 (#46); DEC-40.
-
 ### L8.11 · The keyboard across lists, and Esc
-- **Status:** waiting (L8.10)
+- **Status:** next
 - **Goal:** a picked-up card moves to the neighbouring lists with ← →, and Esc puts it back.
 - **Depends on:** L8.10.
 - **In scope:** ← → to the same position (or the end) in the neighbouring list; Esc moves it back

@@ -82,6 +82,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   items, so `:nth-child(…)` shifts (use `:nth-child(… of [data-lp-list])`).
 - With the pointer captured on press, Chrome and WebKit send the `click` to the capturing element:
   for a list pressed by its handle, the list, so a handle that is a button or a link gets no click.
+- Chrome fires `focusout` on a focused element moved in the DOM (`before`, `append`) and it loses
+  the focus; happy-dom does neither, so only the browser test catches a missing refocus after a
+  keyboard step.
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

@@ -1,4 +1,5 @@
 import type { Board } from "@list-picker/core";
+import { createKeyboard } from "./keyboard.ts";
 import { landed } from "./landed.ts";
 
 /** A running drag engine; `destroy()` removes every listener it added. */
@@ -71,6 +72,7 @@ interface Active {
  * elements dragged by a `[data-lp-list-handle]` inside them. A press moved past the threshold picks
  * the item up: it is hidden and marked `data-lp-dragging`, its Clone follows the pointer and a
  * Placeholder shows where it would drop. The release drops it there, on the Board and in the DOM.
+ * A focused card also moves with the keyboard (`keyboard.ts`, DEC-40).
  */
 export function createDrag<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
@@ -81,6 +83,8 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   /** The latest pointer position, read once per animation frame. */
   let pointerAt = { x: 0, y: 0 };
   let frame: number | undefined;
+  // A pointer drag and a keyboard move never run at once.
+  const keyboard = createKeyboard(root, board, () => press !== undefined);
 
   /** The list (by its handle) or the card a press on `target` would drag, if any. */
   function pressed(target: Element): { kind: Kind; item: HTMLElement } | undefined {
@@ -97,6 +101,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   }
 
   function onPointerDown(event: PointerEvent): void {
+    keyboard.drop();
     // One pointer at a time, its main button only.
     if (press || event.button !== 0 || !(event.target instanceof Element)) return;
     const what = pressed(event.target);
@@ -377,6 +382,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   return {
     destroy() {
       end();
+      keyboard.destroy();
       root.removeEventListener("pointerdown", onPointerDown);
     },
   };
