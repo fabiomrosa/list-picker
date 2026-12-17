@@ -65,10 +65,11 @@ The record explains its method and what it does not cover; numbers vary by machi
 ## Requirements
 
 - [Node](https://nodejs.org/en/download) 26 or later, with npm 11.
+- Google Chrome and Python 3, for the browser tests.
 
 ## Running locally
 
-The packages build and test; nothing else runs yet.
+The packages build and test, in Node and in Chrome; nothing else runs yet.
 
 ```sh
 git clone git@github.com:fabiomrosa/list-picker.git
@@ -76,10 +77,11 @@ cd list-picker
 npm ci
 npm test            # the tests once
 npm run format      # format and apply safe lint fixes
+npm run e2e         # build, then the browser tests in Chrome (e2e/board.html)
 ```
 
 Check everything CI checks (lint and format, types, tests with the coverage floor, build, the
-packed packages against their READMEs):
+packed packages against their READMEs, the browser tests):
 
 ```sh
 npm run verify
