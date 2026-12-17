@@ -6,14 +6,14 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core` and `packages/vanilla`, with core 1.0.0's whole API rewritten: the linked list and
-its Index, the Board's lists and cards (added, changed, moved, swapped and removed), its events and
-the Snapshot. The drag engine's rewrite (M8) has begun: a card pressed and moved past 4 px is
-picked up, hidden until the release. `@list-picker/core` is ready to publish again at 1.0.0's next version (M11). It
-builds, and `npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the build, and
-`scripts/check-pack.ts` on the packed package) is CI's `gate` job; lint and types run before each
-commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the Astro
-site template in `site/`, outside the workspace until M12. The published packages
+An npm workspace with `packages/core` and `packages/vanilla`. core has 1.0.0's whole API rewritten:
+the linked list and its Index, the Board's lists and cards (added, changed, moved, swapped and
+removed), its events and the Snapshot; it is ready to publish again at 1.0.0's next version (M11).
+The drag engine's rewrite (M8) has begun: a card pressed and moved past 4 px is picked up, hidden
+until the release. It builds, and `npm run verify` (Biome, `tsc`, Vitest with the 80% line floor,
+the build, and `scripts/check-pack.ts` on the packed packages) is CI's `gate` job; lint and types
+run before each commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks,
+and the Astro site template in `site/`, outside the workspace until M12. The published packages
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4).
 
@@ -26,7 +26,7 @@ tsconfig's `paths`). `bench/` times the Board against an array board (`npm run b
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
 `updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
-`MoveEvent`, `BoardEvents` and `Snapshot`. `@list-picker/vanilla`: `createDrag(root, board)` and
+`MoveEvent`, `BoardEvents` and `Snapshot`. `@list-picker/vanilla`: `createDrag(root, board)`,
 `Drag`.
 
 ## Known issues

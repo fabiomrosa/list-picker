@@ -10,10 +10,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   it again with its own inline `display`; `destroy()` removes every listener.
 
 ## 1.0.1 - 2026-11-25
-- The Clone is `inert` and hidden from assistive technology, so its copied controls are neither
-  reachable nor announced.
-- A release runs the last move's pending frame before the drop: a quick flick (WebKit fires the
-  moves and the release in one frame) drops where it points.
+- The Clone is `inert` and hidden from assistive technology.
+- A release runs the last move's pending frame before the drop (a quick flick in WebKit).
 
 ## 1.0.0 - 2026-11-24
 - The first release, from the code before the rewrite (`list-picker-legacy`, tag `v1.0.0`):

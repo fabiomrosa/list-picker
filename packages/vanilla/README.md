@@ -29,22 +29,18 @@ ES modules only; the types need TypeScript 5 or later.
 import { Board } from "@list-picker/core";
 import { createDrag } from "@list-picker/vanilla";
 
-type List = { id: string; title: string };
-type Card = { id: string; text: string };
-
-const board = new Board<List, Card>();
-board.addList({ id: "todo", title: "To do" }, null);
-board.addCard("todo", { id: "a", text: "Write the README" }, null);
-board.addCard("todo", { id: "b", text: "Publish" }, null);
+const board = new Board<{ id: string }, { id: string }>();
+board.addList({ id: "todo" }, null);
+board.addCard("todo", { id: "a" }, null);
+board.addCard("todo", { id: "b" }, null);
 
 const root = document.getElementById("board") as HTMLElement;
 const drag = createDrag(root, board);
 window.addEventListener("pagehide", () => drag.destroy());
 ```
 
-Cards are `[data-lp-card="<id>"]` elements inside a list container `[data-lp-cards="<listId>"]`,
-the ids of the Board's cards and lists. A card pressed and moved past 4 px is picked up: hidden
-and marked `data-lp-dragging` until the release.
+Cards are `[data-lp-card="<id>"]` elements in a list container `[data-lp-cards="<listId>"]`, with
+the Board's ids. A card pressed and moved past 4 px is picked up until the release.
 
 ## License
 
