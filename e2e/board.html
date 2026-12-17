@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>list-picker: the engine's test page</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 16px; }
+  #root { display: flex; gap: 16px; align-items: flex-start; }
+  [data-lp-cards] { list-style: none; margin: 0; padding: 8px; width: 200px; min-height: 40px;
+    background: #eee; }
+  [data-lp-card] { margin: 4px 0; padding: 8px; background: #fff; border: 1px solid #999;
+    touch-action: none; }
+</style>
+<!-- The packages as built (`npm run e2e` builds first), served from the repository's root. -->
+<script type="importmap">
+  {
+    "imports": {
+      "@list-picker/core": "/packages/core/dist/index.js",
+      "@list-picker/vanilla": "/packages/vanilla/dist/index.js"
+    }
+  }
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+  import { Board } from "@list-picker/core";
+  import { createDrag } from "@list-picker/vanilla";
+
+  /** The lists and their cards, drawn in the engine's markup (DEC-38) and held by the Board. */
+  const lists = { todo: ["a", "b", "c"], doing: ["d"], done: [] };
+  const board = new Board();
+  const root = document.getElementById("root");
+  for (const [listId, cards] of Object.entries(lists)) {
+    board.addList({ id: listId }, null);
+    const container = document.createElement("ul");
+    container.dataset.lpCards = listId;
+    for (const id of cards) {
+      board.addCard(listId, { id }, null);
+      const card = document.createElement("li");
+      card.dataset.lpCard = id;
+      card.textContent = id.toUpperCase();
+      container.append(card);
+    }
+    root.append(container);
+  }
+  createDrag(root, board);
+  window.board = board; // for the tests
+</script>
+</body>
+</html>

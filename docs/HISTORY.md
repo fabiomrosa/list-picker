@@ -21,3 +21,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L7.13 | The benchmark against arrays | 2026-12-15 | #161 |
 | L7.14 | core's package | 2026-12-15 | #162 |
 | L8.1 | The vanilla package and a card picked up | 2026-12-16 | #174 |
+| L8.2 | Drags in a real browser | 2026-12-16 | #175 |
