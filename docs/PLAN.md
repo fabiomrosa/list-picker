@@ -44,7 +44,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   1. After adds, removes, moves and swaps the DOM equals the Snapshot, and a kept element is the
      same element (its focus and input state kept).
   2. After a drop `mount` writes nothing (the engine already moved the element).
-- **Files:** ~6, about 250 lines: `mount.ts`, `test/mount.test.ts`, the CHANGELOG, GOTCHAS, PLAN,
+- **Files:** ~7, about 250 lines: `mount.ts`, `test/mount.test.ts`, the CHANGELOG, GOTCHAS, PLAN,
   HISTORY, STATE.
 - **References:** `list-picker-legacy` L3.2 (#37); DEC-39.
 
@@ -62,7 +62,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   1. A Renderer that throws on an add: `addCard` throws its error, the DOM is unchanged.
   2. The next changes throw again and write nothing, until the Renderer succeeds; then the DOM
      equals the Board.
-- **Files:** ~6, about 150 lines: `mount.ts`, `test/mount.test.ts`, the CHANGELOG, GOTCHAS, PLAN,
+- **Files:** ~7, about 150 lines: `mount.ts`, `test/mount.test.ts`, the CHANGELOG, GOTCHAS, PLAN,
   HISTORY, STATE.
 - **References:** `list-picker-legacy` L4.1 (#45); its GOTCHAS (after a Renderer error).
 
@@ -83,7 +83,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   2. Removing the dragged card, or its Placeholder's list, during a drag cancels it; a removed
      list takes no Placeholder; a press on a card removed before 4 px drags nothing.
   3. With `moveElements: false`, a drop under `mount` changes the Board and `mount` moves the card.
-- **Files:** ~8, about 290 lines: `mount.ts`, `drag.ts`, `test/mount.test.ts`, `test/drag.test.ts`,
+- **Files:** ~9, about 290 lines: `mount.ts`, `drag.ts`, `test/mount.test.ts`, `test/drag.test.ts`,
   the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
 - **References:** `list-picker-legacy` L4.1 (#45), its `mount.test.ts`; DEC-39.
 
@@ -184,7 +184,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   1. A click dispatched after a drag reaches no listener of the item or the page, and calls no
      `onActivate`; the next click does.
   2. In Chrome, a click on a list's title, without moving, activates the list.
-- **Files:** ~8, about 180 lines: `drag.ts`, `test/activate.test.ts`, `board.html`, `drag.e2e.ts`,
+- **Files:** ~9, about 180 lines: `drag.ts`, `test/activate.test.ts`, `board.html`, `drag.e2e.ts`,
   the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
 - **References:** `list-picker-legacy` L4.10 (#55, #57).
 
@@ -237,7 +237,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
      Space move the card with the focus and the pick-up following it.
   2. The same under `mount` with `moveElements: false`.
   3. In Chrome, the same on the redrawing page.
-- **Files:** ~10, about 300 lines: `keyboard.ts`, `drag.ts`, `test/keyboard.test.ts`, `redraw.html`,
+- **Files:** ~11, about 300 lines: `keyboard.ts`, `drag.ts`, `test/keyboard.test.ts`, `redraw.html`,
   `drag.e2e.ts`, the README, the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
 - **References:** `list-picker-legacy` L5.2 (#112); its GOTCHAS.
 
