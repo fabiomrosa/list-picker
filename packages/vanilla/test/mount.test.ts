@@ -144,6 +144,7 @@ describe("mount", () => {
       /^list-picker: .*"todo"/,
     );
     expect(ctx.root.innerHTML).toBe(before);
+    expect(document.querySelector("[data-lp-live]")).toBeNull(); // no announcer left behind
   });
 
   it("throws for an element given twice, or already in the document, and changes nothing", () => {
