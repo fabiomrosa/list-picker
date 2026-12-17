@@ -52,6 +52,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - During a drag `mount` writes nothing until the drag ends; a change that removes the dragged item,
   or the list its Placeholder is in, cancels the drag. The Placeholder never goes into a list the
   Board removed, and a press on a card removed before 4 px drags nothing.
+- `updateList` or `updateCard` redraws that item alone (the same value object redraws nothing): its
+  Renderer's new element takes the old one's place, and the focus, a keyboard pick-up and a press
+  follow it.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

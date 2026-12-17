@@ -38,3 +38,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.3 | Renderer errors | 2026-12-17 | #192 |
 | L9.4 | `mount` during a drag | 2026-12-17 | #193 |
 | L9.5 | The test page drawn by `mount` | 2026-12-17 | #194 |
+| L9.6 | `mount` draws a changed value | 2026-12-17 | #195 |

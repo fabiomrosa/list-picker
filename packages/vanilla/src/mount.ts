@@ -97,26 +97,52 @@ export function mount<L extends { id: string }, C extends { id: string }>(
   const headers = new Map<string, HTMLElement>();
   const cards = new Map<string, HTMLElement>();
   const lists = new Map<string, ListElements>();
+  /** The value each element was drawn from: another value draws it again. */
+  const drawn = new WeakMap<HTMLElement, unknown>();
+  /** A newer element for an id (key) and the one the DOM may still hold for it, until a write. */
+  const replaced = new Map<HTMLElement, HTMLElement>();
 
   /** Runs the Renderers for every list and card not rendered yet, before any DOM write. */
   function render(): void {
     for (const { list, cards: listCards } of board.snapshot().lists) {
-      if (!headers.has(list.id)) headers.set(list.id, checked(renderers.renderList(list), list.id));
-      for (const card of listCards) {
-        if (cards.has(card.id)) continue;
-        const element = checked(renderers.renderCard(card), card.id);
-        // Detached still: marking it is no write to the document.
-        element.setAttribute("data-lp-card", card.id);
-        // Focusable, for moving with the keyboard (DEC-40).
-        if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
-        cards.set(card.id, element);
-      }
+      draw(headers, list, renderers.renderList, "data-lp-list-handle", "");
+      for (const card of listCards)
+        draw(cards, card, renderers.renderCard, "data-lp-card", card.id);
+    }
+  }
+
+  /**
+   * The element of `value` in `elements`: the one drawn from this very value, or the Renderer's new
+   * one, marked with `attribute` and focusable (DEC-40) while still detached (no document write);
+   * a new element for a kept id takes the old one's place at the next write.
+   */
+  function draw<T extends { id: string }>(
+    elements: Map<string, HTMLElement>,
+    value: T,
+    renderer: (value: T) => HTMLElement,
+    attribute: string,
+    mark: string,
+  ): void {
+    const current = elements.get(value.id);
+    if (current && drawn.get(current) === value) return;
+    const element = checked(renderer(value), value.id);
+    element.setAttribute(attribute, mark);
+    if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
+    drawn.set(element, value);
+    elements.set(value.id, element);
+    if (current) {
+      replaced.set(element, replaced.get(current) ?? current);
+      replaced.delete(current);
     }
   }
 
   /** Brings the DOM in line with the Board's Snapshot, writing only what differs. */
   function write(): void {
     const snapshot = board.snapshot().lists;
+    // A changed value's new element takes the old one's place (the focus, a keyboard pick-up and
+    // a press follow it); an item added since the last write has no old one in the DOM.
+    for (const [next, current] of replaced) if (current.isConnected) drag.replace(current, next);
+    replaced.clear();
     const listIds = new Set(snapshot.map(({ list }) => list.id));
     const cardIds = new Set(snapshot.flatMap((entry) => entry.cards.map((card) => card.id)));
     for (const id of headers.keys()) {
@@ -133,9 +159,6 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     for (const { list } of snapshot) {
       if (!lists.has(list.id)) {
         const header = headers.get(list.id) as HTMLElement;
-        header.setAttribute("data-lp-list-handle", "");
-        // Focusable, for moving with the keyboard (DEC-40).
-        if (!header.hasAttribute("tabindex")) header.tabIndex = 0;
         const container = document.createElement("div");
         container.setAttribute("data-lp-list", list.id);
         const cardsContainer = document.createElement("div");
