@@ -183,6 +183,8 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     });
   }
 
+  // Before the engine starts: a Renderer's error leaves nothing of it behind.
+  render();
   let queued = false;
   /** A Renderer failed on the latest change: write nothing until a later change renders all. */
   let failed = false;
@@ -208,7 +210,6 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     },
     options,
   );
-  render();
   write();
   /**
    * Whether the active drag can still drop: its card or list, and the list its Placeholder is in,

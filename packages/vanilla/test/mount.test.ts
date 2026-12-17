@@ -132,7 +132,7 @@ describe("mount", () => {
     expect(() => mount(missing, ctx.board, ctx.renderers)).toThrow(/^list-picker: .*root/);
   });
 
-  it("throws for a Renderer that returns no element, and leaves the root as it was", () => {
+  it("throws for a Renderer that returns no element, and leaves the document as it was", () => {
     const before = ctx.root.innerHTML;
     const renderCard = (card: Entity) =>
       (card.id === "c" ? "C" : ctx.renderers.renderCard(card)) as HTMLElement;
