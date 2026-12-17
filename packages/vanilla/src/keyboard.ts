@@ -70,6 +70,8 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   let stepped = false;
   /** A focus decision waiting for the renderer (`moveElements: false`); cleared by `release()`. */
   let decision: ReturnType<typeof setTimeout> | undefined;
+  /** Esc's refocus waiting for the renderer (`moveElements: false`); cleared by `destroy()`. */
+  let refocus: ReturnType<typeof setTimeout> | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
   let moving = false;
 
@@ -278,6 +280,16 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       const stays =
         next !== null &&
         (kind === "card" ? board.listOf(next)?.id === listId : board.getList(next) !== undefined);
+      // Dropped, so not followed: once the renderer has drawn it back, the focus goes back on it,
+      // unless the user has put the focus somewhere else meanwhile. Set before the move, so a
+      // `destroy()` from a listener clears it, and a listener's throw still refocuses.
+      clearTimeout(refocus);
+      refocus = setTimeout(() => {
+        refocus = undefined;
+        const active = document.activeElement;
+        if (active !== document.body && active !== focus) return;
+        drawn(kind, id).focus?.focus();
+      }, 0);
       byId(kind, id, item, listId, stays ? next : null, "cancel");
       return;
     }
@@ -358,6 +370,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   return {
     destroy() {
       release();
+      clearTimeout(refocus);
       root.removeEventListener("keydown", onKeyDown);
     },
     drop: release,

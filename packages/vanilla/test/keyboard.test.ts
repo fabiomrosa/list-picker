@@ -367,7 +367,78 @@ describe.each(["sync", "microtask"] as const)(
       key(ctx.card("a"), "Escape");
       await settle();
       expect(boardOrder()).toEqual([["a", "b", "c"], ["d"], []]);
+      expect([grabbed(), document.activeElement]).toEqual([[], ctx.card("a")]);
+    });
+
+    it("Esc does not take the focus back from where the user moved it meanwhile", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      key(ctx.card("a"), "Escape");
+      (document.getElementById("elsewhere") as HTMLElement).focus();
+      await settle();
+      expect(document.activeElement?.id).toBe("elsewhere");
+    });
+
+    it("Esc puts it at the end when the card after it has left its list", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      ctx.board.moveCard("b", "done", null);
+      await settle();
+      key(ctx.card("a"), "Escape");
+      await settle();
+      expect(boardOrder()).toEqual([["c", "a"], ["d"], ["b"]]);
+    });
+
+    it("Esc moves nothing when the list it was picked up in has left the Board", async () => {
+      ctx.card("d").focus();
+      key(ctx.card("d"), " ");
+      key(ctx.card("d"), "ArrowRight");
+      await settle();
+      ctx.board.removeList("doing");
+      await settle();
+      key(ctx.card("d"), "Escape");
+      await settle();
+      expect(boardOrder()).toEqual([["a", "b", "c"], ["d"]]);
       expect(grabbed()).toEqual([]);
+    });
+
+    it("leaves no timer running after destroy()", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      key(ctx.card("a"), "Escape"); // its refocus waits for a timer
+      await Promise.resolve(); // the renderer has drawn it back; the focus is on body
+      drag.destroy();
+      await settle();
+      expect(document.activeElement).toBe(document.body);
+    });
+
+    it("leaves no timer after a destroy() from a change listener during Esc", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      vi.useFakeTimers();
+      ctx.board.on("change", () => drag.destroy());
+      key(ctx.card("a"), "Escape");
+      expect(vi.getTimerCount()).toBe(0);
+      vi.useRealTimers();
+    });
+
+    it("leaves no focus decision pending after destroy()", () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      vi.useFakeTimers();
+      (document.getElementById("elsewhere") as HTMLElement).focus();
+      expect(vi.getTimerCount()).toBe(1);
+      drag.destroy();
+      expect(vi.getTimerCount()).toBe(0);
+      vi.useRealTimers();
     });
 
     it("a click away (the focus on body) after a step drops it, and leaves the focus there", async () => {

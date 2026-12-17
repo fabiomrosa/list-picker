@@ -73,6 +73,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   a further list), or does nothing; where the item was picked up is always allowed.
 - `moveElements: false` for the keyboard too: a step only changes the Board, and the pick-up and
   the focus follow the item's id to the element the renderer draws (a click away still drops it).
+- With `moveElements: false`, Esc gives the focus back to the card once the renderer draws it,
+  unless the focus has moved meanwhile; no keyboard timer runs after `destroy()`.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
