@@ -6,31 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.1 · `mount` draws a Board
-- **Status:** next
-- **Goal:** `mount(root, board, renderers)` draws a Board from the user's Renderers and drags it.
-- **Depends on:** L8.13; DEC-39.
-- **In scope:** per list a `[data-lp-list]` holding the list Renderer's element (marked
-  `data-lp-list-handle`, focusable) and a `[data-lp-cards]` of its cards (each the card Renderer's
-  element, marked `data-lp-card`, focusable unless it sets `tabindex`); `mount` throws without a
-  root element, and when a Renderer returns no element, an attached one or one it returned before;
-  `createDrag` started on `root`; `destroy()` removes the containers and every listener; the
-  README's example becomes `mount`'s.
-- **Out of scope:** following later Board changes (L9.2 to L9.6); the options (L9.7 to L9.12).
-- **Public API:** `mount(root, board, renderers, options?)`, `Mount` (`destroy()`), `Renderers`
-  (`renderList`, `renderCard`), as 1.0.1 has them; `options` is `DragOptions`.
-- **Acceptance criteria:**
-  1. A Board of lists and cards is drawn in order, in the engine's markup, the Renderers' elements
-     themselves (no wrapper).
-  2. A missing root, or a Renderer returning a non-element, an attached or a reused element, throws
-     `list-picker: …` naming the id.
-  3. `destroy()` leaves `root` as it was and drags nothing.
-- **Files:** ~8, about 230 lines: `mount.ts`, `test/mount.test.ts`, `index.ts`, the README, the
-  CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L3.1 (#36); DEC-32, DEC-39.
-
 ### L9.2 · `mount` follows the Board by id
-- **Status:** waiting (L9.1)
+- **Status:** next
 - **Goal:** each Board change shows in the page, kept elements moved, never redrawn.
 - **Depends on:** L9.1.
 - **In scope:** on `change`, the Renderers run for new lists and cards only; the DOM writes follow
