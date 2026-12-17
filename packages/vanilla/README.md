@@ -47,11 +47,13 @@ window.addEventListener("pagehide", () => view.destroy());
 `mount` draws each list as a `[data-lp-list]` holding your header (marked `data-lp-list-handle`) and
 a `[data-lp-cards]` container of your cards (each marked `data-lp-card`), and makes headers and
 cards focusable. A Renderer returns a new element each time; your own markup can instead be dragged
-with `createDrag(root, board, options?)`: cards are `[data-lp-card="<id>"]` elements in a list
-container `[data-lp-cards="<listId>"]`, with the Board's ids. A card pressed and moved past 4 px is
-dragged, and dropped where its Placeholder shows; a list drags by a `[data-lp-list-handle]` inside
-its `[data-lp-list]`; a focused card, or handle, moves with Space, the arrows and Space (Esc puts it
-back).
+with `createDrag(root, board, options?)`: cards are `[data-lp-card="<id>"]` children of a list
+container `[data-lp-cards="<listId>"]`, and lists sibling `[data-lp-list="<id>"]` elements, with the
+Board's ids; you give cards and handles a `tabindex`. A card pressed and moved past 4 px is dragged,
+and dropped where its Placeholder shows; a list drags by a `[data-lp-list-handle]` inside its
+`[data-lp-list]`; near an edge, a scrollable container under the pointer scrolls (never the page),
+and the click that ends a drag never reaches the card; a focused card, or handle, moves with Space,
+the arrows and Space (Esc puts it back).
 
 ## Markup and styling hooks
 
@@ -73,7 +75,8 @@ back).
 ## Styling a board
 
 The package ships no styles: your Renderers' elements keep your classes, and the engine adds only
-the attributes above. A starting point:
+the attributes above, a `tabindex="0"` where your element has none, and an inline `display: none` on
+the item while it is dragged. A starting point:
 
 ```css
 #board { display: flex; align-items: flex-start; gap: 1rem; }
@@ -106,9 +109,9 @@ The rules that are easy to miss:
 6. **A list that scrolls (`overflow: auto`) clips what is drawn outside a card:** draw outlines
    inside (a negative `outline-offset`), and give shadows room with the list's padding.
 7. **The Clone is `position: fixed` inside your root:** an ancestor of the root with `transform`,
-   `filter`, `will-change: transform` or `contain: layout` (or `paint`) becomes its frame, and the
-   Clone lands off the pointer (or is clipped by that ancestor's `overflow: hidden`). Keep those
-   off the board's ancestors.
+   `filter`, `will-change: transform`, `contain: layout` (or `paint`) or `container-type` becomes
+   its frame, and the Clone lands off the pointer (or is clipped by that ancestor's `overflow:
+   hidden`). Keep those off the board's ancestors.
 
 ## Keyboard
 
@@ -123,7 +126,8 @@ The rules that are easy to miss:
 | Esc | Put it back where it was picked up. |
 
 Moving the focus away drops it where it is. During a pointer drag, Esc cancels the drag. The Esc
-that cancels a drag or a pick-up reaches none of the page's own Esc handlers.
+that cancels a drag or a pick-up reaches no Esc handler of the page's on `document` or `window` (a
+dialog's), unless it listens in the capture phase.
 
 ## Options
 
@@ -169,8 +173,9 @@ often, so keep it synchronous and cheap.
 The Board lives in the page; your backend keeps the order. Load the Board from it, then save each
 `move` event: it names where the card (or list) went by its new neighbours, `prevId` and `nextId`,
 so the backend can place it without indexes that shift. Show the move at once; if the save fails,
-put the backend's order back. A card the engine is not moving keeps its focus and a keyboard
-pick-up when `mount` moves it back.
+put the backend's order back. A focused card or list keeps its focus and a keyboard pick-up when
+`mount` moves it back (a pointer drag ends first). With the example's `List`, `Card`, `root` and
+`renderers`:
 
 ```ts
 type Saved = { lists: { list: List; cards: Card[] }[] };
