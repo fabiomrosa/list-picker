@@ -45,6 +45,8 @@ Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks f
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
   about 0.05 µs per move, a third of a small board's move (`docs/decisions/0001`); `npm run bench`
   measures the fix.
+- Esc held down: its repeats, after the first cancels a drag or a pick-up, reach the page's own Esc
+  handlers (catching them would need a listener past the drag's end, which AGENTS forbids).
 - Click to select several cards, then click a target list to move them all (from list-picker-js).
 - A "keep original order" mode: a card returning to a list goes back to its original position.
 - A grab-side state attribute, so the user can tilt the Clone.

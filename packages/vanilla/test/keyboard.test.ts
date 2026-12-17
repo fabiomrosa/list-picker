@@ -127,6 +127,16 @@ describe("createDrag: a card picked up with the keyboard", () => {
     }
   });
 
+  it("keeps the browser's Esc action too when a Board listener throws during Esc", () => {
+    press("b", " ", "ArrowDown");
+    ctx.board.on("move", () => {
+      throw new Error("listener");
+    });
+    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    expect(() => ctx.card("b").dispatchEvent(event)).toThrow("listener");
+    expect(event.defaultPrevented).toBe(true);
+  });
+
   it("puts it back at the end on Esc when the card after it has left the list", () => {
     press("b", " ", "ArrowRight");
     ctx.board.moveCard("c", "done", null);
