@@ -104,6 +104,20 @@ describe("createDrag: a card picked up with the keyboard", () => {
     key(button, "ArrowDown");
     expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(false);
     expect(ctx.moves).toHaveLength(0);
+    // …also while the card is picked up.
+    press("a", " ");
+    button.focus();
+    key(button, "ArrowDown");
+    key(button, " ");
+    expect(ctx.moves).toHaveLength(0);
+    expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(true);
+  });
+
+  it("lets go of a picked-up card that other code removed", () => {
+    press("a", " ");
+    ctx.card("a").remove();
+    press("b", " ");
+    expect(ctx.card("b").hasAttribute("data-lp-grabbed")).toBe(true);
   });
 
   it("keeps the DOM in step when a listener throws after a step, and rethrows", () => {
