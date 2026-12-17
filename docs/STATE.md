@@ -17,8 +17,8 @@ site template in `site/`, outside the workspace until M12. The published package
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
 so far a card pressed and moved past 4 px is picked up until the release, its Clone following the
-pointer and a Placeholder in its place, checked in Chrome by Playwright (`e2e/`, on a test page) as the last
-step of `npm run verify`.
+pointer and a Placeholder in its place, checked in Chrome by Playwright (`e2e/`, on a test page)
+as the last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
