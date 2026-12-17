@@ -64,8 +64,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   Enter on a focused one, activates it (never its controls, nor during a press); Enter never picks
   up or drops.
 - The click that ends a drag reaches no listener inside `root` nor a bubbling one on the page (a
-  keyboard's click is never swallowed), and a click on a list's handle activates the list even though the pointer capture
-  sends it to the list.
+  keyboard's click is never swallowed), and a click on a list's handle activates the list even
+  though the pointer capture sends it to the list.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
