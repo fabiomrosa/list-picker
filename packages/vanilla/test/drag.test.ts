@@ -160,3 +160,61 @@ describe("createDrag: the Clone and the Placeholder", () => {
     expect(ctx.root.innerHTML).toBe(before);
   });
 });
+
+describe("createDrag: the Clone follows the pointer", () => {
+  let ctx: ReturnType<typeof setup>;
+  let drag: Drag;
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const clone = () => document.querySelector("[data-lp-clone]") as HTMLElement;
+  beforeEach(() => {
+    ctx = setup();
+    drag = createDrag(ctx.root, ctx.board);
+  });
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
+
+  it("moves the Clone by the pointer's offset from the press, on the next frame", async () => {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    pointer(ctx.card("a"), "pointermove", 95, 12);
+    expect(clone().style.translate).toBe("");
+    await frame();
+    // The `translate` property, applied before an author's `rotate` or `scale` (no drift).
+    expect(clone().style.translate).toBe("45px -18px");
+    expect(clone().style.transform).toBe("");
+  });
+
+  it("writes once per frame however many moves arrive", async () => {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    await frame();
+    const raf = vi.spyOn(window, "requestAnimationFrame");
+    for (const x of [71, 72, 73, 74]) pointer(ctx.card("a"), "pointermove", x, 30);
+    expect(raf).toHaveBeenCalledTimes(1);
+    await frame();
+    expect(clone().style.translate).toBe("24px 0px");
+  });
+
+  it("runs a pending frame at the release, before the end", async () => {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    await frame();
+    const picture = clone();
+    // A quick flick: the last move and the release in one frame (WebKit fires them so).
+    pointer(ctx.card("a"), "pointermove", 95, 12);
+    pointer(ctx.card("a"), "pointerup", 95, 12);
+    expect(picture.style.translate).toBe("45px -18px");
+    expect(picture.isConnected).toBe(false);
+  });
+
+  it.each(["release", "destroy"])("leaves no frame to run after the %s", async (how) => {
+    const cancel = vi.spyOn(window, "cancelAnimationFrame");
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    if (how === "destroy") drag.destroy();
+    else pointer(ctx.card("a"), "pointerup", 70, 30);
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+});

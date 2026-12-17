@@ -56,3 +56,21 @@ test("the Clone's copied controls are neither announced nor reachable", async ({
   await page.mouse.up();
   expect(reachable).toBe(0);
 });
+
+test("a tilted Clone stays under the pointer on a long drag", async ({ page }) => {
+  const from = await page.locator('[data-lp-card="a"]').boundingBox();
+  if (!from) throw new Error("card a is not shown");
+  await pickUp(page, "a", 500, 250);
+  const clone = page.locator("[data-lp-clone]");
+  // Its middle moved by the pointer's offset: a `rotate` turns it around that point, not the offset.
+  await expect
+    .poll(async () => {
+      const box = await clone.boundingBox();
+      if (!box) return Number.POSITIVE_INFINITY;
+      const dx = box.x + box.width / 2 - (from.x + from.width / 2 + 500);
+      const dy = box.y + box.height / 2 - (from.y + from.height / 2 + 250);
+      return Math.hypot(dx, dy);
+    })
+    .toBeLessThan(3);
+  await page.mouse.up();
+});
