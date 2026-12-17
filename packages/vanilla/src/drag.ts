@@ -1,4 +1,5 @@
 import type { Board } from "@list-picker/core";
+import { createAnnouncer, type Messages } from "./announce.ts";
 import { createKeyboard } from "./keyboard.ts";
 import { landed } from "./landed.ts";
 
@@ -16,6 +17,11 @@ export interface DragOptions {
    * removes the dragged item, or the list its Placeholder is in, cancels the drag.
    */
   readonly moveElements?: boolean;
+  /**
+   * The live announcements' texts (DEC-41): each replaces one English default; a keyboard pick-up,
+   * move, drop and cancel are announced in an `aria-live` region appended to `body`.
+   */
+  readonly messages?: Partial<Messages>;
 }
 
 /** How far (px) the pointer must move after a press before the press becomes a drag. */
@@ -122,7 +128,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   let pointerAt = { x: 0, y: 0 };
   let frame: number | undefined;
   // A pointer drag and a keyboard move never run at once.
-  const keyboard = createKeyboard(root, board, () => press !== undefined);
+  const announcer = createAnnouncer(root, board, options.messages);
+  const keyboard = createKeyboard(root, board, () => press !== undefined, announcer.say);
 
   /** The list (by its handle) or the card a press on `target` would drag, if any. */
   function pressed(target: Element): { kind: Kind; item: HTMLElement } | undefined {
@@ -450,6 +457,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     destroy() {
       end();
       keyboard.destroy();
+      announcer.destroy();
       root.removeEventListener("pointerdown", onPointerDown);
     },
     dragged: () => active?.item,

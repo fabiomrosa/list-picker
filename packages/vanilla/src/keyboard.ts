@@ -1,4 +1,5 @@
 import type { Board } from "@list-picker/core";
+import type { Announcer } from "./announce.ts";
 import { landed } from "./landed.ts";
 
 /** The engine's keyboard moving; `destroy()` removes its listener. */
@@ -49,6 +50,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   root: HTMLElement,
   board: Board<L, C>,
   pointerBusy: () => boolean,
+  say: Announcer["say"],
 ): Keyboard {
   let grab: Grab | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
@@ -84,6 +86,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       return;
     } else if (event.key === " ") {
       release();
+      say("drop", held.kind, held.item);
     } else if (event.key === "Escape") {
       back(held);
     } else if (horizontal && held.kind === "card") {
@@ -102,6 +105,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     grab = { ...what, before: items[items.indexOf(what.item) + 1] ?? null };
     what.item.setAttribute("data-lp-grabbed", "");
     root.addEventListener("focusout", onFocusOut);
+    say("pickUp", what.kind, what.item); // last, so a message that throws leaves a full pick-up
   }
 
   function release(): void {
@@ -122,7 +126,9 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       return;
     }
     if (event.relatedTarget instanceof Node && focus.contains(event.relatedTarget)) return;
+    const { kind, item } = grab as Grab;
     release();
+    say("drop", kind, item);
   }
 
   /** One place back (`-1`) or forward (`1`) among its siblings; nothing past either end. */
@@ -150,14 +156,17 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   function back({ kind, item, focus, container, before }: Grab): void {
     release();
     if (container.isConnected) {
-      place(kind, item, focus, container, before?.parentElement === container ? before : null);
+      const at = before?.parentElement === container ? before : null;
+      place(kind, item, focus, container, at, "cancel");
+    } else {
+      say("cancel", kind, item);
     }
   }
 
   /**
-   * Moves the item on the Board, then its element, before `before` (or last) in `container`, and
-   * keeps the focus. If the Board throws, the element follows only when the move happened anyway;
-   * the error is rethrown.
+   * Moves the item on the Board, then its element, before `before` (or last) in `container`, keeps
+   * the focus and announces `event`. If the Board throws, the element follows (and is announced)
+   * only when the move happened anyway; the error is rethrown.
    */
   function place(
     kind: Kind,
@@ -165,6 +174,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     focus: HTMLElement,
     container: HTMLElement,
     before: HTMLElement | null,
+    event: "move" | "cancel" = "move",
   ): void {
     const id = item.getAttribute(ATTRIBUTE[kind]) ?? "";
     const listId = kind === "card" ? (container.getAttribute("data-lp-cards") ?? "") : "";
@@ -179,6 +189,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       }
       // Moving a focused element blurs it (Chrome, GOTCHAS): give the focus back.
       focus.focus();
+      say(event, kind, item);
     };
     try {
       if (kind === "list") board.moveList(id, beforeId);

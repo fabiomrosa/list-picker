@@ -20,36 +20,37 @@ so far a card is dragged by pointer to any list, and a list by its handle among 
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
 target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
 abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
-the arrows, Space or Esc); checked in Chrome by Playwright (`e2e/`) as the last step of `npm run
-verify`, on a demo page whose Board `mount` draws. `mount` draws a Board from the user's Renderers
-in that markup and follows its changes by id, redrawing a changed value.
+the arrows, Space or Esc), each step announced in a live region; checked in Chrome by Playwright
+(`e2e/`) as the last step of `npm run verify`, on a demo page whose Board `mount` draws. `mount`
+draws a Board from the user's Renderers in that markup and follows its changes by id, redrawing a
+changed value.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
 (`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), `mount` (`mount.ts`), its keyboard
-(`keyboard.ts`) and `landed` (`landed.ts`). Tests and types resolve the packages' names to their
-`src` (`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board against an array
-board (`npm run bench`, record 0001).
+(`keyboard.ts`), `createAnnouncer` (`announce.ts`) and `landed` (`landed.ts`). Tests and types
+resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`).
+`bench/` times the Board against an array board (`npm run bench`, record 0001).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
 `updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
 `MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board,
-options?)`, `Drag`, `DragOptions` (`moveElements`), `mount(root, board, renderers, options?)`,
-`Mount`, `Renderers`.
+options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`), `Messages`, `Announcement`,
+`mount(root, board, renderers, options?)`, `Mount`, `Renderers`.
 
 ## Known issues
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.7, announcements for the keyboard:** `announce.ts`: an `aria-live` region on
+  `body` announces each keyboard pick-up, step, drop and cancel (DEC-41), in English unless the
+  `messages` option replaces a text; the README documents it.
 - **2026-12-17, L9.6, `mount` draws a changed value:** another value object runs its Renderer again,
   and the new element takes the old one's place, the focus, a keyboard pick-up and a press
   following (the engine's internal `replace`); Chrome checks a renamed, picked-up card.
 - **2026-12-17, L9.5, the test page drawn by `mount`:** `e2e/board.html` draws its Board with
   `mount` and Renderers (its × removes a card from the Board), and every browser test passes on it,
   plus a card removed during a drag; CONVENTIONS call it the demo page.
-- **2026-12-17, L9.4, `mount` during a drag:** writes wait for the drag's end; a change removing the
-  dragged item or its list cancels it (the engine's internal `startDrag` gives `mount` `dragged`,
-  `cancel` and `onEnd`); a removed list takes no Placeholder; GOTCHAS.
-- **Next:** L9.7, announcements for the keyboard (PLAN).
+- **Next:** L9.8, announcements for the pointer (PLAN).

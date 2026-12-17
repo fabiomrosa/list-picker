@@ -58,3 +58,22 @@ leaves the drop to a renderer that draws from the Board's Snapshot: a pointer dr
 the Board, and the element stays where it was for the renderer to move. A Board change that removes
 the dragged card or list, or the list it would drop into, then cancels the drag. The default,
 `true`, moves the element itself.
+
+Each keyboard pick-up, move, drop and cancel is announced to screen readers in a live region
+(`aria-live`) appended to `body`, in English: "Picked up Write the README. To do, position 1 of 2."
+The item's label is its `aria-label`, else its text, else its id (a list's from its handle).
+`messages` replaces any of the four texts:
+
+```ts
+import { Board } from "@list-picker/core";
+import { createDrag } from "@list-picker/vanilla";
+
+const board = new Board<{ id: string }, { id: string }>();
+const root = document.getElementById("board") as HTMLElement;
+createDrag(root, board, {
+  messages: {
+    pickUp: ({ label, listLabel, position, count }) =>
+      `${label} pris dans ${listLabel ?? "le tableau"}, ${position} sur ${count}.`,
+  },
+});
+```

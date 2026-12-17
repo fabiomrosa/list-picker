@@ -55,6 +55,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - `updateList` or `updateCard` redraws that item alone (the same value object redraws nothing): its
   Renderer's new element takes the old one's place, and the focus, a keyboard pick-up and a press
   follow it.
+- Live announcements for the keyboard (DEC-41): each pick-up, step, drop and cancel is announced in
+  an `aria-live` region on `body` (removed by `destroy()`), in English unless `messages` replaces
+  a text; `Messages` and `Announcement` as 1.0.1 has them.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
