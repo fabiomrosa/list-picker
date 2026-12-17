@@ -25,9 +25,9 @@ the last step of `npm run verify`.
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
 (`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), its keyboard (`keyboard.ts`) and
-`landed` (`landed.ts`). Tests and types resolve the packages' names to their `src` (`vitest.config.ts`, the root
-tsconfig's `paths`). `bench/` times the Board against an array board (`npm run bench`, record
-0001).
+`landed` (`landed.ts`). Tests and types resolve the packages' names to their `src`
+(`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board against an array board
+(`npm run bench`, record 0001).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
