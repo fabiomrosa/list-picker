@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { Board } from "@list-picker/core";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDrag, type Drag } from "../src/index.ts";
 
 type Entity = { id: string };
@@ -61,7 +61,8 @@ describe("createDrag: a card picked up", () => {
     const before = ctx.root.innerHTML;
     pointer(ctx.card("a"), "pointerdown", 50, 30);
     pointer(ctx.card("a"), "pointermove", 70, 30);
-    pointer(ctx.card("a"), "pointerup", 70, 30);
+    pointer(ctx.card("a"), "pointermove", 75, 30);
+    pointer(ctx.card("a"), "pointerup", 75, 30);
     expect(ctx.card("a").style.display).toBe("flex");
     expect(ctx.root.innerHTML).toBe(before);
     pointer(ctx.card("a"), "pointermove", 90, 30);
@@ -80,10 +81,11 @@ describe("createDrag: a card picked up", () => {
     const before = ctx.root.innerHTML;
     pointer(ctx.card("a"), "pointerdown", 50, 30);
     pointer(ctx.card("a"), "pointermove", 80, 30);
+    const removed = vi.spyOn(ctx.root, "removeEventListener");
     drag.destroy();
     expect(ctx.root.innerHTML).toBe(before);
-    pointer(ctx.card("a"), "pointermove", 90, 30);
-    expect(ctx.root.innerHTML).toBe(before);
+    const types = removed.mock.calls.map(([type]) => type).sort();
+    expect(types).toEqual(["pointerdown", "pointermove", "pointerup"]);
   });
 
   it("starts nothing from a press outside a card", () => {

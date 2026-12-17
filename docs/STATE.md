@@ -6,7 +6,8 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core`, with core 1.0.0's whole API rewritten: the linked list and
+An npm workspace with `packages/core` and `packages/vanilla`, with core 1.0.0's whole API
+rewritten: the linked list and
 its Index, the Board's lists and cards (added, changed, moved, swapped and removed), its events and
 the Snapshot. `@list-picker/core` is ready to publish again at 1.0.0's next version (M11). It
 builds, and `npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the build, and
