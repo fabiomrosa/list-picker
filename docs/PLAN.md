@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.15 · A Board change from outside keeps a pick-up
-- **Status:** next
-- **Goal:** a picked-up card that `mount` moves for a change made outside the engine (an app
-  putting back a failed save's order) keeps the focus and the pick-up (a bug DEC-30 places here).
-- **Depends on:** L9.14.
-- **In scope:** `mount`'s write moves a focused element without the engine reading the blur as the
-  focus leaving, and gives the focus back.
-- **Out of scope:** the bugs PLAN's Later keeps (radio buttons, `destroy()` in a listener).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. In Chrome, a picked-up card moved by an outside `moveCard` keeps the focus and the pick-up,
-     and the next arrow moves it.
-- **Files:** ~9, about 150 lines: `mount.ts`, `keyboard.ts`, `test/mount.test.ts`, `drag.e2e.ts`,
-  the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** DEC-30 ("the open items"); `list-picker-legacy` GOTCHAS (a Board change made
-  outside the engine).
-
 ### L9.16 · Esc is the engine's alone
-- **Status:** waiting (L9.15)
+- **Status:** next
 - **Goal:** the Esc that cancels a drag or a pick-up reaches no other Esc handler of the page (a bug
   DEC-30 places here).
 - **Depends on:** L9.15.

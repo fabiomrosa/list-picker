@@ -169,19 +169,20 @@ export function mount<L extends { id: string }, C extends { id: string }>(
       }
     }
     const elementsOf = (id: string) => lists.get(id) as ListElements;
-    arrange(
-      root,
-      snapshot.map(({ list }) => elementsOf(list.id).container),
-      "data-lp-list",
-    );
-    for (const { list, cards: listCards } of snapshot) {
-      const elements = listCards.map((card) => cards.get(card.id) as HTMLElement);
-      arrange(elementsOf(list.id).cards, elements, "data-lp-card");
-    }
+    // A move made outside the engine may move the focused card, or a picked-up one (DEC-30).
+    drag.keep(() => {
+      arrange(
+        root,
+        snapshot.map(({ list }) => elementsOf(list.id).container),
+        "data-lp-list",
+      );
+      for (const { list, cards: listCards } of snapshot) {
+        const elements = listCards.map((card) => cards.get(card.id) as HTMLElement);
+        arrange(elementsOf(list.id).cards, elements, "data-lp-card");
+      }
+    });
   }
 
-  render();
-  write();
   let queued = false;
   /** A Renderer failed on the latest change: write nothing until a later change renders all. */
   let failed = false;
@@ -207,6 +208,8 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     },
     options,
   );
+  render();
+  write();
   /**
    * Whether the active drag can still drop: its card or list, and the list its Placeholder is in,
    * are still on the Board.

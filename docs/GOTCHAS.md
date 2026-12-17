@@ -106,6 +106,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   focused element is moved (`mount`'s keyed write), not when it is removed (`replaceChildren`), so
   for the first, `focusout` must not drop the item before `follow` refocuses; its browser test
   (`?moveElements=false` on the demo page) fails every run if it does.
+- `mount`'s write moves elements for any Board change, also one made outside the engine (an app
+  putting back a failed save's order): it runs inside the keyboard's `keep`, so the moved focused
+  card keeps the focus and a pick-up; a write that moves elements outside `keep` ends a pick-up in
+  Chrome (its browser test, an outside `moveCard`, catches it).
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

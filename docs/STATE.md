@@ -45,12 +45,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.15, a Board change from outside keeps a pick-up:** `mount`'s write moves
+  elements inside the keyboard's `keep`, which keeps the focus and a pick-up; GOTCHAS.
 - **2026-12-17, L9.14, Esc's refocus after a redraw:** with `moveElements: false`, Esc refocuses
   the card's new element in a timer `destroy()` clears; tests for `back()`'s by-id branches.
 - **2026-12-17, L9.13, a keyboard pick-up follows a redraw:** with `moveElements: false` a step
   changes the Board only; a `MutationObserver` finds the item by id after each redraw and puts the
   pick-up and the focus back; the demo page takes `?moveElements=false`; GOTCHAS.
-- **2026-12-17, L9.12, rules for keyboard steps:** a keyboard step asks `canMove` and skips to the
-  next allowed place (in its list, or a further list), the origin always allowed by id; the v1
-  options are all back (`messages`, `onActivate`, `canMove`).
-- **Next:** L9.15, a Board change from outside keeps a pick-up (PLAN).
+- **Next:** L9.16, Esc is the engine's alone (PLAN).

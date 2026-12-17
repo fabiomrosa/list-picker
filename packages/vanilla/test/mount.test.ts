@@ -238,6 +238,20 @@ describe("mount: following the Board", () => {
     expect(ctx.root.firstElementChild?.textContent).toBe("kept");
   });
 
+  it("keeps a picked-up card focused when it moves for a change made outside the engine", async () => {
+    const b = ctx.rendered.get("b") as HTMLElement;
+    b.focus();
+    b.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }));
+    ctx.board.moveCard("b", "done", null); // an app putting back a failed save's order
+    await settle();
+    expect(domBoard()).toEqual([
+      ["todo", ["a"]],
+      ["done", ["c", "b"]],
+    ]);
+    expect(document.activeElement).toBe(b);
+    expect(b.hasAttribute("data-lp-grabbed")).toBe(true);
+  });
+
   it("keeps the element of a card removed and added back with the same value", async () => {
     const b = ctx.rendered.get("b");
     const value = ctx.board.getCard("b") as Entity;

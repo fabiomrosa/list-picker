@@ -75,6 +75,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   the focus follow the item's id to the element the renderer draws (a click away still drops it).
 - With `moveElements: false`, Esc gives the focus back to the card once the renderer draws it,
   unless the focus has moved meanwhile; no keyboard timer runs after `destroy()`.
+- A card `mount` moves for a Board change made outside the engine keeps the focus, and a
+  keyboard pick-up stays (it ended in Chrome).
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
