@@ -368,12 +368,13 @@ test("a card removed with its × during a drag leaves the page and the Board in 
   await expect(page.locator("[data-lp-clone]")).toHaveCount(1);
   // The × by keyboard: the pointer is busy dragging.
   await page.getByRole("button", { name: "remove c" }).press("Enter");
-  // Below d's middle, so the drop goes after it in either browser's layout.
-  await moveOver(page, '[data-lp-card="d"]', 0.9);
+  // Off the Board, still shown: `mount` writes nothing until the drag ends.
+  await expect(page.locator('[data-lp-card="c"]')).toHaveCount(1);
+  // Before the stale c: the drop skips it and goes before e, the next card the Board holds.
+  await moveOver(page, '[data-lp-card="c"]', 0.25);
   await page.mouse.up();
   await expect(page.locator("[data-lp-clone], [data-lp-placeholder]")).toHaveCount(0);
   await expect(page.locator('[data-lp-card="c"]')).toHaveCount(0);
-  expect(await dropped(page, "doing")).toEqual(["d", "a"]);
-  expect(await dropped(page, "todo")).toEqual(["b", "e", "f", "g"]);
+  expect(await dropped(page, "todo")).toEqual(["b", "a", "e", "f", "g"]);
   expect(errors).toEqual([]);
 });

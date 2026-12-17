@@ -57,7 +57,7 @@ playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit)
 e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos
                        are M12's), the packages' `dist` through an import map (`npm run e2e`
                        builds first)
-e2e/<flow>.e2e.ts      Playwright, against the test page
+e2e/<flow>.e2e.ts      Playwright, against the demo page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
                        with its own tsconfig (the root tsconfig excludes site)
   src/site.config.ts   its name, line, repository and packages; the rest reads it
