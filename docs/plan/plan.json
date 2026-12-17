@@ -34,7 +34,7 @@
      "text": "M9: mount drawing and following a Board, the test page drawn by it, live announcements, onActivate, canMove, a keyboard pick-up surviving a redraw, the old bugs, the README with saving the order, the drag's trace.", "add": ["vanilla"],
      "arrows": [["engine", "vanilla", ""]],
      "changes": ["mount.ts and announce.ts, test-first", "the v1 options", "record 0002"],
-     "status": "doing", "opens": "vanilla"
+     "status": "done", "opens": "vanilla"
     },
     {
      "name": "React", "title": "The React adapter", "text": "M10: @list-picker/react, hooks over core and the engine.", "add": ["react"],

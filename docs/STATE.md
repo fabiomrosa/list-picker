@@ -52,4 +52,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   keyboard and saving the order, each `ts` block type-checked by check-pack.
 - **2026-12-17, L9.16, Esc is the engine's alone:** the drag's Esc is caught in the capture phase
   and the keyboard's stopped, so the page's own Esc handlers don't run; GOTCHAS (capture removal).
-- **Next:** M9's close (SESSION §7).
+- **Next:** M10's plan, the React adapter (SESSION §7).

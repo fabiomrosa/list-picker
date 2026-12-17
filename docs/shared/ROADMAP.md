@@ -49,7 +49,7 @@ the user's elements and restores. M9 keeps what the engine's options add on top:
 |---|---|
 | `list-picker` | L8.1 → L8.2 → … → L8.13 |
 
-## M9 · The vanilla adapter
+## M9 · The vanilla adapter · done (2026-12-17)
 `@list-picker/vanilla`'s `mount(root, board, renderers, options?)` and the v1 options, ported
 test-first from legacy's M3, M4 and M5: `mount` drawing a Board from the Renderers and following it
 by id (Renderer errors, during a drag, a changed value), the test page drawn by `mount`, live
