@@ -33,7 +33,7 @@ core's v1 API and the benchmark against arrays. keel's K6 came after it (the upd
 |---|---|
 | `list-picker` | L7.2 → L7.3 → … → L7.14 |
 
-## M8 · The drag engine
+## M8 · The drag engine · done (2026-12-17)
 `@list-picker/vanilla`'s `createDrag(root, board, options?)` over the user's markup (DEC-38), ported
 test-first from legacy's M2 and the engine's parts of M4 and M5: a card picked up, its Clone and
 Placeholder, the Clone following the pointer, the drop target, the drop, cancel, auto-scroll and

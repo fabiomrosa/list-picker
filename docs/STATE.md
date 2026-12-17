@@ -50,4 +50,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`).
 - **2026-12-17, L8.11, the keyboard across lists, and Esc:** ← → to the neighbouring list's same
   position or end, Esc back to the pick-up, the focus leaving (not to the card's controls) drops it;
   Chrome checks the focus kept across moves.
-- **Next:** close M8 (SESSION §7), then M9's plan, the vanilla adapter (ROADMAP).
+- **Next:** M9's plan, the vanilla adapter (ROADMAP), once M8's close (#187) is merged.
