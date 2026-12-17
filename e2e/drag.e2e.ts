@@ -433,3 +433,22 @@ test("the Placeholder never shows in a list canMove refuses, and a drop there mo
   await page.mouse.up();
   expect(await dropped(page, "doing")).toEqual(["d"]);
 });
+
+test("with mount moving the elements (moveElements: false), a pick-up keeps the focus", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html?moveElements=false");
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  // To another list: mount must move the focused card itself, Chrome blurs it, and the engine
+  // takes the focus back once the move is drawn.
+  await page.keyboard.press("ArrowRight");
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  expect(await dropped(page, "doing")).toEqual(["d", "b"]);
+  await page.keyboard.press("ArrowLeft");
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});

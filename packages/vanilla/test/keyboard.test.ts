@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { Board, type MoveEvent } from "@list-picker/core";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { createDrag, type Drag } from "../src/index.ts";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createDrag, type Drag, mount } from "../src/index.ts";
 
 type Entity = { id: string };
 
@@ -285,5 +285,186 @@ describe("createDrag: a list moved with the keyboard", () => {
     (list("one").querySelector("[data-lp-card]") as HTMLElement).focus();
     expect(list("one").hasAttribute("data-lp-grabbed")).toBe(false);
     expect(boardOrder()).toEqual(["two", "one", "three"]);
+  });
+});
+
+describe.each(["sync", "microtask"] as const)(
+  "createDrag with moveElements: false, keyboard, a renderer redrawing in %s",
+  (when) => {
+    let ctx: ReturnType<typeof setup>;
+    let drag: Drag;
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const boardOrder = () =>
+      [...ctx.board.lists()].map((list) => [...ctx.board.cards(list.id)].map((card) => card.id));
+    const grabbed = () => [...ctx.root.querySelectorAll("[data-lp-grabbed]")].map((el) => el.id);
+
+    /** Draws every list and card from the Snapshot with new elements, as a framework may. */
+    function redraw(): void {
+      ctx.root.replaceChildren(
+        ...ctx.board.snapshot().lists.map(({ list, cards }) => {
+          const ul = document.createElement("ul");
+          ul.setAttribute("data-lp-cards", list.id);
+          for (const card of cards) {
+            const li = document.createElement("li");
+            li.setAttribute("data-lp-card", card.id);
+            li.id = card.id;
+            li.tabIndex = 0;
+            ul.append(li);
+          }
+          return ul;
+        }),
+      );
+    }
+
+    beforeEach(() => {
+      ctx = setup();
+      redraw();
+      ctx.board.on("change", () => (when === "sync" ? redraw() : queueMicrotask(redraw)));
+      drag = createDrag(ctx.root, ctx.board, { moveElements: false });
+    });
+    afterEach(() => {
+      drag.destroy();
+      vi.restoreAllMocks();
+    });
+
+    it("steps move the Board only; the pick-up and the focus follow the redrawn item", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowDown");
+      await settle();
+      expect(boardOrder()).toEqual([["b", "a", "c"], ["d"], []]);
+      expect([grabbed(), document.activeElement]).toEqual([["a"], ctx.card("a")]);
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      // The same position in the next list: after "d", at its end.
+      expect(boardOrder()).toEqual([["b", "c"], ["d", "a"], []]);
+      expect([grabbed(), document.activeElement]).toEqual([["a"], ctx.card("a")]);
+      key(ctx.card("a"), " ");
+      await settle();
+      expect(grabbed()).toEqual([]);
+      expect(ctx.moves).toHaveLength(2);
+    });
+
+    it.runIf(when === "microtask")(
+      "the engine writes no element move: until the renderer runs, the DOM is as it was",
+      () => {
+        ctx.card("a").focus();
+        key(ctx.card("a"), " ");
+        const markup = ctx.root.innerHTML.replace(/ data-lp-grabbed=""/g, "");
+        key(ctx.card("a"), "ArrowRight");
+        expect(boardOrder()).toEqual([["b", "c"], ["a", "d"], []]); // first place: "a" was first
+        expect(ctx.root.innerHTML.replace(/ data-lp-grabbed=""/g, "")).toBe(markup);
+      },
+    );
+
+    it("Esc puts the Board back where the item was picked up", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      key(ctx.card("a"), "ArrowRight");
+      await settle();
+      key(ctx.card("a"), "Escape");
+      await settle();
+      expect(boardOrder()).toEqual([["a", "b", "c"], ["d"], []]);
+      expect(grabbed()).toEqual([]);
+    });
+
+    it("a click away (the focus on body) after a step drops it, and leaves the focus there", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowDown");
+      await settle();
+      expect(document.activeElement).toBe(ctx.card("a"));
+      ctx.card("a").blur();
+      await settle();
+      expect([grabbed(), document.activeElement]).toEqual([[], document.body]);
+    });
+
+    it("a step the Board refuses is not announced as a move", async () => {
+      drag.destroy();
+      let moves = 0;
+      drag = createDrag(ctx.root, ctx.board, {
+        moveElements: false,
+        messages: { move: () => `move ${++moves}` },
+      });
+      ctx.card("d").focus();
+      key(ctx.card("d"), " ");
+      key(ctx.card("d"), "ArrowRight"); // to "done"
+      await settle();
+      const ghost = document.createElement("ul");
+      ghost.setAttribute("data-lp-cards", "ghost"); // not on the Board
+      ctx.root.append(ghost);
+      expect(() => key(ctx.card("d"), "ArrowRight")).toThrow(/unknown/);
+      expect(moves).toBe(1);
+    });
+
+    it("leaves the focus on a control inside the picked-up card", () => {
+      const button = ctx.card("a").appendChild(document.createElement("button"));
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      button.focus();
+      key(button, "Enter");
+      expect(document.activeElement).toBe(button);
+    });
+
+    it("the observer is disconnected on a drop and by destroy()", () => {
+      const disconnect = vi.spyOn(MutationObserver.prototype, "disconnect");
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), " ");
+      expect(disconnect).toHaveBeenCalledTimes(1);
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      drag.destroy();
+      expect(disconnect).toHaveBeenCalledTimes(2);
+    });
+
+    it("the focus really leaving drops it; then a redraw neither marks nor focuses it", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      (document.getElementById("elsewhere") as HTMLElement).focus();
+      await settle();
+      expect(grabbed()).toEqual([]);
+      ctx.board.moveCard("d", "done", null); // a redraw after the drop
+      await settle();
+      expect(grabbed()).toEqual([]);
+      expect(document.activeElement?.id).toBe("elsewhere");
+    });
+  },
+);
+
+describe("mount with moveElements: false, keyboard", () => {
+  it("a step changes the Board, mount moves the element, and the pick-up and the focus stay", async () => {
+    document.body.innerHTML = `<main id="root"></main>`;
+    const root = document.getElementById("root") as HTMLElement;
+    const board = new Board<Entity, Entity>();
+    board.addList({ id: "todo" }, null);
+    for (const id of ["a", "b", "c"]) board.addCard("todo", { id }, null);
+    const element = (tag: string) => (item: Entity) => {
+      const el = document.createElement(tag);
+      el.textContent = item.id;
+      return el;
+    };
+    const mounted = mount(
+      root,
+      board,
+      { renderList: element("h2"), renderCard: element("article") },
+      { moveElements: false },
+    );
+    const card = (id: string) => root.querySelector(`[data-lp-card="${id}"]`) as HTMLElement;
+    card("a").focus();
+    key(card("a"), " ");
+    key(card("a"), "ArrowDown");
+    expect(root.querySelector("[data-lp-card]")).toBe(card("a")); // the engine moved no element
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const order = [...root.querySelectorAll("[data-lp-card]")].map((el) => el.textContent);
+    expect(order).toEqual(["b", "a", "c"]);
+    expect(document.activeElement).toBe(card("a"));
+    key(card("a"), "ArrowDown");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect([...board.cards("todo")].map((value) => value.id)).toEqual(["b", "c", "a"]);
+    expect(card("a").hasAttribute("data-lp-grabbed")).toBe(true);
+    mounted.destroy();
   });
 });

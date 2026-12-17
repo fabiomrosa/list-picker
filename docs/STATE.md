@@ -45,13 +45,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.13, a keyboard pick-up follows a redraw:** with `moveElements: false` a step
+  changes the Board only; a `MutationObserver` finds the item by id after each redraw and puts the
+  pick-up and the focus back; the demo page takes `?moveElements=false`; GOTCHAS.
 - **2026-12-17, L9.12, rules for keyboard steps:** a keyboard step asks `canMove` and skips to the
   next allowed place (in its list, or a further list), the origin always allowed by id; the v1
   options are all back (`messages`, `onActivate`, `canMove`).
-- **2026-12-17, L9.11, rules for a pointer drag:** `canMove` asked each frame before the Placeholder
-  moves and again at the drop (refused: cancelled), the origin always allowed; the demo page takes
-  `?refuse=<list>`, and styles To do's scrollbar so the width test holds on any Mac setting.
-- **2026-12-17, L9.10, the click that ends a drag:** swallowed in the capture phase (never a
-  keyboard's, `detail` 0); a captured handle's click, sent to the list, activates the list; the
-  demo page logs `onActivate`; Chrome checks a title's click; GOTCHAS.
-- **Next:** L9.13, a keyboard pick-up follows a redraw (PLAN).
+- **Next:** L9.14, Esc's refocus after a redraw, and no stray timer (PLAN).

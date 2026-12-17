@@ -203,7 +203,7 @@
     {
      "name": "Redraw", "title": "A redraw and the old bugs",
      "text": "L9.13 to L9.16: a keyboard pick-up following a renderer's redraw (moveElements: false), Esc's refocus and no stray timer, a Board change from outside keeping a pick-up, Esc reaching no other handler.",
-     "add": ["redraw"], "arrows": [["options", "redraw", ""]], "changes": ["keyboard.ts", "mount.ts"]
+     "add": ["redraw"], "arrows": [["options", "redraw", ""]], "changes": ["keyboard.ts", "mount.ts"], "status": "doing"
     },
     {
      "name": "README", "title": "vanilla's README",

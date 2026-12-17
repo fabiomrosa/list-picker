@@ -6,35 +6,15 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.13 · A keyboard pick-up follows a redraw
-- **Status:** next
-- **Goal:** with `moveElements: false`, a keyboard step only changes the Board, and the pick-up and
-  the focus follow the item's id to the element the renderer draws.
-- **Depends on:** L9.12.
-- **In scope:** `drag.ts` passes `moveElements` to the keyboard; a step moves the Board only; a
-  `MutationObserver` while picked up finds the item by id again and puts the pick-up and the focus
-  back (only right after a step: a click away still drops it); a redrawing test page; under
-  `mount`, a step changes the Board and `mount` moves the element, the pick-up and the focus
-  staying; GOTCHAS (the focus on `body` after a redraw); the README's option.
-- **Out of scope:** Esc's refocus and the timers (L9.14); React (M10).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. With a renderer that redraws from the Snapshot (in sync or in a microtask), Space, ↓, → and
-     Space move the card with the focus and the pick-up following it.
-  2. The same under `mount` with `moveElements: false`.
-  3. In Chrome, the same on the redrawing page.
-- **Files:** ~11, about 300 lines: `keyboard.ts`, `drag.ts`, `test/keyboard.test.ts`, `redraw.html`,
-  `drag.e2e.ts`, the README, the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L5.2 (#112); its GOTCHAS.
-
 ### L9.14 · Esc's refocus after a redraw, and no stray timer
-- **Status:** waiting (L9.13)
+- **Status:** next
 - **Goal:** Esc puts a redrawn card back with the focus on its new element, and nothing of the
   keyboard runs after `destroy()` (a bug DEC-30 places here).
 - **Depends on:** L9.13.
-- **In scope:** Esc's move by id, the focus following once the renderer draws it back (unless the
-  user moved it meanwhile); the `focusout` decision after a redraw; no timer, or one cleared by
-  `destroy()`.
+- **In scope:** Esc's refocus once the renderer draws the card back (unless the user moved the
+  focus meanwhile); tests for `back()`'s by-id branches (the pick-up's list gone, the card after it
+  moved away); no timer, or one cleared by `destroy()` (L9.13 shipped the by-id move and the
+  `focusout` decision).
 - **Out of scope:** React (M10).
 - **Public API:** none.
 - **Acceptance criteria:**

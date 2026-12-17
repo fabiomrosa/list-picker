@@ -25,6 +25,7 @@ const ATTRIBUTE = { card: "data-lp-card", list: "data-lp-list" } as const;
  */
 interface Grab {
   readonly kind: Kind;
+  readonly id: string;
   readonly item: HTMLElement;
   readonly focus: HTMLElement;
   readonly container: HTMLElement;
@@ -56,13 +57,24 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   say: Announcer["say"],
   activate?: (kind: Kind, id: string) => void,
   canMove?: (move: ProposedMove) => boolean,
+  moveElements = true,
 ): Keyboard {
   let grab: Grab | undefined;
+  /**
+   * `moveElements: false` (DEC-43): a step only moves the Board and the renderer draws it, maybe
+   * with new elements; while an item is picked up, this finds its element again by id after each
+   * redraw and puts the pick-up and the focus back on it.
+   */
+  const observer = moveElements ? undefined : new MutationObserver(() => follow());
+  /** Set by a step of ours until the next key or focus decision: only then is a focus on body a redraw's. */
+  let stepped = false;
+  /** A focus decision waiting for the renderer (`moveElements: false`); cleared by `release()`. */
+  let decision: ReturnType<typeof setTimeout> | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
   let moving = false;
 
   /** The card or the list (by its handle) that `focus` would move, if any. */
-  function movable(focus: HTMLElement): Omit<Grab, "before" | "origin"> | undefined {
+  function movable(focus: HTMLElement): Omit<Grab, "before" | "origin" | "id"> | undefined {
     if (focus.hasAttribute(ATTRIBUTE.card) && focus.parentElement?.hasAttribute("data-lp-cards")) {
       return { kind: "card", item: focus, focus, container: focus.parentElement };
     }
@@ -78,6 +90,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     // Only on the card or the handle itself: their controls keep their keys.
     if (!(focus instanceof HTMLElement) || !root.contains(focus)) return;
     if (event.repeat && (event.key === " " || event.key === "Enter")) return;
+    if (!moveElements) {
+      follow();
+      stepped = false;
+    }
     if (grab && !grab.focus.isConnected) release(); // removed by other code, or its handle
     const held = grab;
     if (event.key === "Enter") {
@@ -113,14 +129,16 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     event.preventDefault();
   }
 
-  function pick(what: Omit<Grab, "before" | "origin">): void {
+  function pick(what: Omit<Grab, "before" | "origin" | "id">): void {
     const items = itemsIn(what.container, what.kind);
     const before = items[items.indexOf(what.item) + 1] ?? null;
     const listId = what.kind === "card" ? what.container.getAttribute("data-lp-cards") : null;
     const beforeId = before?.getAttribute(ATTRIBUTE[what.kind]) ?? null;
-    grab = { ...what, before, origin: { listId, beforeId } };
+    const id = what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "";
+    grab = { ...what, id, before, origin: { listId, beforeId } };
     what.item.setAttribute("data-lp-grabbed", "");
     root.addEventListener("focusout", onFocusOut);
+    observer?.observe(root, { childList: true, subtree: true });
     say("pickUp", what.kind, what.item); // last, so a message that throws leaves a full pick-up
   }
 
@@ -129,6 +147,36 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     grab.item.removeAttribute("data-lp-grabbed");
     grab = undefined;
     root.removeEventListener("focusout", onFocusOut);
+    observer?.disconnect();
+    clearTimeout(decision);
+    decision = undefined;
+  }
+
+  /** The element the renderer draws for an item, by id, and what takes its focus (a list's handle). */
+  function drawn(kind: Kind, id: string) {
+    const item = [...root.querySelectorAll<HTMLElement>(`[${ATTRIBUTE[kind]}]`)].find(
+      (element) => element.getAttribute(ATTRIBUTE[kind]) === id,
+    );
+    const focus =
+      kind === "card" ? item : item?.querySelector<HTMLElement>("[data-lp-list-handle]");
+    return { item, focus };
+  }
+
+  /** `moveElements: false`: the pick-up's elements, found again by id after a redraw; the focus too. */
+  function follow(): void {
+    if (!grab) return;
+    const { item, focus } = drawn(grab.kind, grab.id);
+    if (!item?.parentElement || !focus) return; // not drawn (yet): the next redraw may
+    if (item !== grab.item) {
+      grab.item.removeAttribute("data-lp-grabbed");
+      item.setAttribute("data-lp-grabbed", "");
+    }
+    // Taken back only from body right after our own step (a redraw's blur); body otherwise is a
+    // click away, which drops the item, and a control inside it keeps its focus.
+    const lost = stepped && document.activeElement === document.body;
+    grab = { ...grab, item, focus };
+    if (lost && document.activeElement !== focus) focus.focus();
+    if (document.activeElement === focus) stepped = false; // back on it: the redraw is over
   }
 
   /**
@@ -142,9 +190,24 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       return;
     }
     if (event.relatedTarget instanceof Node && focus.contains(event.relatedTarget)) return;
-    const { kind, item } = grab as Grab;
-    release();
-    say("drop", kind, item);
+    if (moveElements) {
+      const { kind, item } = grab as Grab;
+      release();
+      say("drop", kind, item);
+      return;
+    }
+    // A redraw that replaced or moved the focused element blurs it too (Chrome): decide once the
+    // renderer and `follow` are done; only a focus that really left drops the item.
+    clearTimeout(decision);
+    decision = setTimeout(() => {
+      decision = undefined;
+      follow();
+      stepped = false;
+      if (!grab || grab.focus.contains(document.activeElement)) return;
+      const { kind, item } = grab;
+      release();
+      say("drop", kind, item);
+    }, 0);
   }
 
   /**
@@ -202,8 +265,22 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   }
 
   /** Drops it back where it was picked up, at the end if the item after it has left that place. */
-  function back({ kind, item, focus, container, before }: Grab): void {
+  function back({ kind, id, item, focus, container, before, origin }: Grab): void {
     release();
+    if (!moveElements) {
+      // By id, on the Board alone (the renderer draws it); at the end if the item after it left.
+      const listId = origin.listId ?? "";
+      if (kind === "card" && !board.getList(listId)) {
+        say("cancel", kind, item);
+        return;
+      }
+      const next = origin.beforeId;
+      const stays =
+        next !== null &&
+        (kind === "card" ? board.listOf(next)?.id === listId : board.getList(next) !== undefined);
+      byId(kind, id, item, listId, stays ? next : null, "cancel");
+      return;
+    }
     if (container.isConnected) {
       const at = before?.parentElement === container ? before : null;
       place(kind, item, focus, container, at, "cancel");
@@ -228,6 +305,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const id = item.getAttribute(ATTRIBUTE[kind]) ?? "";
     const listId = kind === "card" ? (container.getAttribute("data-lp-cards") ?? "") : "";
     const beforeId = before?.getAttribute(ATTRIBUTE[kind]) ?? null;
+    if (!moveElements) {
+      byId(kind, id, item, listId, beforeId, event);
+      return;
+    }
     const moveElement = () => {
       moving = true;
       try {
@@ -248,6 +329,29 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       throw error;
     }
     moveElement();
+  }
+
+  /**
+   * `moveElements: false`: one Board move, announced; the renderer draws it and `follow` refocuses.
+   */
+  function byId(
+    kind: Kind,
+    id: string,
+    item: HTMLElement,
+    listId: string,
+    beforeId: string | null,
+    event: "move" | "cancel",
+  ): void {
+    stepped = true;
+    try {
+      if (kind === "list") board.moveList(id, beforeId);
+      else board.moveCard(id, listId, beforeId);
+    } catch (error) {
+      // Announced only if the Board moved it anyway (a listener threw after the move).
+      if (landed(board, kind, id, listId, beforeId)) say(event, kind, item);
+      throw error;
+    }
+    say(event, kind, item);
   }
 
   root.addEventListener("keydown", onKeyDown);
