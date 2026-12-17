@@ -13,6 +13,20 @@ async function pickUp(page: Page, id: string, dx = 20, dy = 0) {
   await page.mouse.move(box.x + 10 + dx, box.y + box.height / 2 + dy, { steps: 4 });
 }
 
+/** Moves the pressed pointer over `selector`'s box, at `fraction` of its height. */
+async function moveOver(page: Page, selector: string, fraction = 0.5) {
+  const box = await page.locator(selector).boundingBox();
+  if (!box) throw new Error(`${selector} is not shown`);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * fraction, { steps: 8 });
+}
+
+/** The ids of a list's children, "_" for the Placeholder, the hidden card skipped. */
+async function order(page: Page, listId: string) {
+  return page
+    .locator(`[data-lp-cards="${listId}"] > :not([data-lp-dragging])`)
+    .evaluateAll((all) => all.map((element) => element.getAttribute("data-lp-card") ?? "_"));
+}
+
 test("a card pressed and moved is hidden, and shown again at the release", async ({ page }) => {
   const card = page.locator('[data-lp-card="a"]');
   await pickUp(page, "a");
@@ -72,5 +86,36 @@ test("a tilted Clone stays under the pointer on a long drag", async ({ page }) =
       return Math.hypot(dx, dy);
     })
     .toBeLessThan(3);
+  await page.mouse.up();
+});
+
+test("the Placeholder follows the pointer into another list, before a card or at its end", async ({
+  page,
+}) => {
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="d"]', 0.25);
+  await expect.poll(() => order(page, "doing")).toEqual(["_", "d"]);
+  await moveOver(page, '[data-lp-card="d"]', 0.75);
+  await expect.poll(() => order(page, "doing")).toEqual(["d", "_"]);
+  await moveOver(page, '[data-lp-cards="done"]');
+  await expect.poll(() => order(page, "done")).toEqual(["_"]);
+  expect(await order(page, "doing")).toEqual(["d"]);
+  await page.mouse.up();
+});
+
+test("a card from Doing, over To do, takes the width inside To do", async ({
+  page,
+  browserName,
+}) => {
+  // Overlay scrollbars (WebKit on macOS) take no room: no narrower list to test there (GOTCHAS).
+  test.skip(browserName === "webkit", "overlay scrollbars");
+  const list = page.locator('[data-lp-cards="todo"]');
+  const inside = await list.evaluate((element) => element.clientWidth - 16);
+  await pickUp(page, "d");
+  await moveOver(page, '[data-lp-card="b"]', 0.25);
+  const placeholder = list.locator("[data-lp-placeholder]");
+  await expect(placeholder).toHaveCount(1);
+  // Not card d's width (Doing has no scrollbar), nor b's (To do's cards are as wide as their text).
+  expect((await placeholder.boundingBox())?.width).toBeCloseTo(inside, 0);
   await page.mouse.up();
 });

@@ -16,6 +16,12 @@ interface Press {
   readonly y: number;
 }
 
+/** A place among the cards of `container`: before a card, or at the end (`before: null`). */
+interface Target {
+  readonly container: HTMLElement;
+  readonly before: HTMLElement | null;
+}
+
 /** A drag: the picked-up card, its Clone and its Placeholder. */
 interface Active {
   readonly item: HTMLElement;
@@ -69,13 +75,70 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     frame ??= requestAnimationFrame(update);
   }
 
-  /** Once per frame: moves the Clone by the pointer's offset from the press. */
+  /**
+   * Once per frame: reads what is under the pointer, then writes (no layout read after a write):
+   * the Clone moves by the pointer's offset from the press, the Placeholder to the drop target.
+   */
   function update(): void {
     frame = undefined;
     if (!press || !active) return;
+    const target = dropTarget(active, document.elementFromPoint(pointerAt.x, pointerAt.y));
     // The `translate` property, not `transform`: it applies before an author's `rotate` or
     // `scale`, which would otherwise turn the offset too and pull the Clone off the pointer.
     active.clone.style.translate = `${pointerAt.x - press.x}px ${pointerAt.y - press.y}px`;
+    if (target) place(active, target);
+  }
+
+  /**
+   * Where the Placeholder belongs: in the list container under the pointer (directly, or through
+   * a card or the Placeholder), else the list `column` finds; before the first card whose middle
+   * is below the pointer, or at the end. Gaps between cards follow the same rule, so the
+   * Placeholder never jumps while crossing them. `undefined` outside: it stays.
+   */
+  function dropTarget(drag: Active, under: Element | null): Target | undefined {
+    if (!under || !root.contains(under)) return undefined;
+    const over = under.closest<HTMLElement>("[data-lp-cards]");
+    const container = over ?? column(under);
+    if (!container || !root.contains(container)) return undefined;
+    // Below a list (not over its cards): its end, even past a card its scrolling cuts off.
+    if (!over && pointerAt.y > container.getBoundingClientRect().bottom) {
+      return { container, before: null };
+    }
+    for (const card of container.querySelectorAll<HTMLElement>(":scope > [data-lp-card]")) {
+      if (card === drag.item) continue;
+      const { top, height } = card.getBoundingClientRect();
+      if (pointerAt.y < top + height / 2) return { container, before: card };
+    }
+    return { container, before: null };
+  }
+
+  /**
+   * Off every list container: the list under the pointer (over its header), else the nearest list
+   * above the pointer in its column (below a short list, on the board's background), so stacked
+   * or wrapped lists pick the right one.
+   */
+  function column(under: Element): HTMLElement | null {
+    const own = under.closest("[data-lp-list]")?.querySelector<HTMLElement>("[data-lp-cards]");
+    if (own && root.contains(own)) return own;
+    let nearest: { container: HTMLElement; top: number } | undefined;
+    for (const container of root.querySelectorAll<HTMLElement>("[data-lp-cards]")) {
+      const { left, right, top } = (
+        container.closest("[data-lp-list]") ?? container
+      ).getBoundingClientRect();
+      const inColumn = pointerAt.x >= left && pointerAt.x <= right && top <= pointerAt.y;
+      if (inColumn && (!nearest || top > nearest.top)) nearest = { container, top };
+    }
+    return nearest?.container ?? null;
+  }
+
+  /** Moves the Placeholder to `target`, writing the DOM only when its place changes. */
+  function place({ placeholder, item, clone }: Active, { container, before }: Target): void {
+    // The hidden card and the Clone may sit next to it in the DOM: look through them.
+    let next = placeholder.nextElementSibling;
+    while (next === item || next === clone) next = next.nextElementSibling;
+    if (placeholder.parentElement === container && next === before) return;
+    if (before) before.before(placeholder);
+    else container.append(placeholder);
   }
 
   /** Reads the card's box once, then shows its Clone and holds its place (DEC-33). */

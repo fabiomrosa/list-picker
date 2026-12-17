@@ -6,30 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.5 · The Placeholder follows the drop target
-- **Status:** next
-- **Goal:** the Placeholder shows where the card would drop, in any list.
-- **Depends on:** L8.4.
-- **In scope:**
-  - In each frame, read first, then write: the list container under the pointer (`elementFromPoint`,
-    through a card or the Placeholder), and before the first card whose middle is past the pointer,
-    or at the end; the DOM written only when the place changes.
-  - Off every container: the list under the pointer, else the nearest list above it in its column;
-    below a list, its end (legacy's #76). Outside `root`: it stays.
-  - GOTCHAS: `elementFromPoint` returns the Clone unless it has `pointer-events: none`.
-- **Out of scope:** the drop (L8.6), auto-scroll (L8.8).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Over a card's upper half the Placeholder goes before it, over its lower half after it, over an
-     empty list into it, below a short list at its end.
-  2. A frame whose place is unchanged writes no DOM.
-  3. In Chrome, the Placeholder follows the pointer across two lists: a card from Doing, over To
-     do, takes the width inside To do (legacy's #29; L8.3's test keeps it in the card's own list).
-- **Files:** ~8: `drag.ts`, its test, `drag.e2e.ts`, the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.3 (#23) and its fix (#76); DEC-33.
-
 ### L8.6 · The drop
-- **Status:** waiting (L8.5)
+- **Status:** next
 - **Goal:** releasing a card moves it on the Board and in the DOM, where the Placeholder was.
 - **Depends on:** L8.5.
 - **In scope:**
