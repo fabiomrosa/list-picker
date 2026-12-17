@@ -8,6 +8,8 @@ export interface Drag {
 
 /** How far (px) the pointer must move after a press before the press becomes a drag. */
 const THRESHOLD = 4;
+/** Presses on these start no drag, so controls inside a card keep working. */
+const INTERACTIVE = "button, input, select, textarea, a[href], [contenteditable]";
 
 /** A press on a card, which becomes a drag past the threshold. */
 interface Press {
@@ -50,9 +52,12 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   let frame: number | undefined;
 
   function onPointerDown(event: PointerEvent): void {
-    if (press || !(event.target instanceof Element)) return;
+    // One pointer at a time, its main button only.
+    if (press || event.button !== 0 || !(event.target instanceof Element)) return;
     const item = event.target.closest<HTMLElement>("[data-lp-card]");
     if (!item || !root.contains(item)) return;
+    const control = event.target.closest(INTERACTIVE);
+    if (control && item.contains(control)) return;
     press = { item, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
     // Captured from the press, so the release comes back here even outside `root`; the browser
     // releases it at the release.
@@ -63,6 +68,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     }
     root.addEventListener("pointermove", onPointerMove);
     root.addEventListener("pointerup", onPointerEnd);
+    root.addEventListener("pointercancel", onPointerEnd);
   }
 
   function onPointerMove(event: PointerEvent): void {
@@ -71,6 +77,8 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     if (!active) {
       if (Math.hypot(pointerAt.x - press.x, pointerAt.y - press.y) <= THRESHOLD) return;
       active = start(press.item);
+      // Only during a drag (AGENTS: no document listener outside one).
+      document.addEventListener("keydown", onKeyDown);
     }
     // Only store the pointer here; the DOM is written once per frame (no layout thrashing).
     frame ??= requestAnimationFrame(update);
@@ -189,16 +197,25 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     return { item, clone, placeholder, display };
   }
 
+  /** Esc abandons the drag: everything goes back, nothing moves. */
+  function onKeyDown(event: KeyboardEvent): void {
+    if (event.key === "Escape") end();
+  }
+
+  /** The release drops; a cancelled pointer (`pointercancel`) abandons the drag like Esc. */
   function onPointerEnd(event: PointerEvent): void {
     if (!press || event.pointerId !== press.pointerId) return;
+    if (event.type !== "pointerup" || !active) {
+      end();
+      return;
+    }
     // A move whose frame has not run yet (a quick flick; WebKit can fire the moves and the
     // release in one frame) still counts: run that frame now, then drop where it points.
     if (frame !== undefined) {
       cancelAnimationFrame(frame);
       update();
     }
-    if (active) drop(active);
-    else end();
+    drop(active);
   }
 
   /**
@@ -236,7 +253,9 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     frame = undefined;
     root.removeEventListener("pointermove", onPointerMove);
     root.removeEventListener("pointerup", onPointerEnd);
+    root.removeEventListener("pointercancel", onPointerEnd);
     if (active) {
+      document.removeEventListener("keydown", onKeyDown);
       active.clone.remove();
       active.placeholder.remove();
       active.item.style.display = active.display;

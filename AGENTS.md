@@ -71,6 +71,9 @@ The rewrite follows `docs/shared/REWRITE.md`.
 - Never `innerHTML` with user values; the user's Renderer returns an element (or a component).
 - Every listener, observer and animation the library adds is removed by `destroy()`; no listener on
   `window` or `document` outside an active Drag.
+- The engine writes on the user's elements only during a Drag (an inline `display`,
+  `data-lp-dragging`, the pointer capture) and restores each at its end and on `destroy()`; the
+  Clone and the Placeholder are its own elements, removed then too.
 - A performance claim in a pull request comes with a benchmark or a trace.
 - Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit
   them.

@@ -182,3 +182,33 @@ test("a release outside the board still ends the drag", async ({ page }) => {
   await expect(page.locator('[data-lp-card="a"]')).toBeVisible();
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
+
+test("a click without moving changes nothing", async ({ page }) => {
+  const before = await page.locator("#root").innerHTML();
+  await page.locator('[data-lp-card="a"]').click({ position: { x: 10, y: 10 } });
+  expect(await page.locator("#root").innerHTML()).toBe(before);
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});
+
+test("Esc during a drag puts everything back, and the release then drops nothing", async ({
+  page,
+}) => {
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="d"]', 0.25);
+  await expect.poll(() => order(page, "doing")).toEqual(["_", "d"]);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-lp-clone], [data-lp-placeholder]")).toHaveCount(0);
+  await page.mouse.up();
+  expect(await dropped(page, "doing")).toEqual(["d"]);
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});
+
+test("a press on a control inside a card starts no drag", async ({ page }) => {
+  const button = await page.getByRole("button", { name: "remove a" }).boundingBox();
+  if (!button) throw new Error("the button is not shown");
+  await page.mouse.move(button.x + 5, button.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(button.x + 60, button.y + 40, { steps: 6 });
+  await expect(page.locator("[data-lp-clone]")).toHaveCount(0);
+  await page.mouse.up();
+});

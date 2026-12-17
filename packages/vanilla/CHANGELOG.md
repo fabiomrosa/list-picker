@@ -21,6 +21,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   (past any the Board no longer holds there), then the card takes the Placeholder's place. If the
   Board refuses, the card goes back; if a listener throws after the move, the DOM still follows;
   both rethrow.
+- Esc (listened to on the document only during a drag) and `pointercancel` abandon a drag with
+  nothing moved; a press on a control inside a card, of another button than the main one, or of a
+  second pointer starts no drag.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
