@@ -6,39 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.1 · The vanilla package and a card picked up
-- **Status:** next
-- **Goal:** `createDrag(root, board)` picks up a card: a press moved past the threshold hides it
-  until the release.
-- **Depends on:** M7 (done).
-- **In scope:**
-  - `@list-picker/vanilla` in the workspace: its build files, LICENSE, a README opening with its
-    lede and a `createDrag` example, a CHANGELOG with `## Unreleased`, then 1.0.1 and 1.0.0 as
-    npm has them; `version` 1.0.1 (REWRITE §4, as core did). STATE's "404 until M9" issue goes.
-  - The first import by name (PLAN's Later, now here): a `vitest.config.ts` aliasing each package
-    to its `src`, the root tsconfig's `paths` too, vanilla's tsconfig `paths: {}` (core imports
-    nothing by name); `happy-dom` joins.
-  - A `[data-lp-card]` in a `[data-lp-cards]` under `root`: `pointerdown` captures the pointer
-    (the browser releases it at the release); past 4 px the card is hidden (inline
-    `display: none`) and marked `data-lp-dragging`; the release shows it again with the author's
-    own inline `display` (DEC-38). `destroy()` removes every listener.
-- **Out of scope:** `options` (L8.13); a browser test (L8.2); the Clone and the Placeholder (L8.3);
-  the drop (L8.6); the presses that start nothing (L8.7); lists (L8.9).
-- **Public API:** `@list-picker/vanilla`: `createDrag(root, board)`, `Drag` (`destroy()`).
-- **Acceptance criteria:**
-  1. A press moved 4 px or less hides nothing; past 4 px the card is hidden and marked; the release
-     restores its own inline `display` and removes the mark.
-  2. After `destroy()` a press starts nothing.
-  3. `npm run verify` passes from a clean clone (the alias, not a stale `dist`).
-- **Files:** ~14, about 370 lines (a package start counts its build files, SESSION §0): the
-  package's `package.json`, `tsconfig.json`, CHANGELOG, LICENSE, README, `src/index.ts`,
-  `src/drag.ts`, `test/drag.test.ts`; the root `package.json`, `vitest.config.ts`,
-  `tsconfig.json`; PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.1 (#21); DEC-35, DEC-38; REWRITE §4; GOTCHAS (imports by
-  name).
-
 ### L8.2 · Drags in a real browser
-- **Status:** waiting (L8.1)
+- **Status:** next
 - **Goal:** a card is picked up in Chrome, by Playwright, in the gate; every later drag slice adds
   its browser test.
 - **Depends on:** L8.1.
