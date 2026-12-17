@@ -100,11 +100,11 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   after one abandoned with Esc and released inside `root`: the engine swallows the next click after
   a drag, and a browser test checks it. A page's own capture-phase click listeners on `window` or
   `document` still see that click.
-- After a redraw blurs a focused element, the focus is on `body`, exactly as after a click on a blank
-  part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard takes
-  the focus back from `body` only right after its own step. Chrome fires `focusout` when a focused
-  element is moved (`mount`'s keyed write), not when it is removed (`replaceChildren`), so the
-  deferred focus decision matters for the first; its browser test catches a broken decision only
+- After a redraw blurs a focused element, the focus is on `body`, exactly as after a click on a
+  blank part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard
+  takes the focus back from `body` only right after its own step. Chrome fires `focusout` when a
+  focused element is moved (`mount`'s keyed write), not when it is removed (`replaceChildren`), so
+  the deferred focus decision matters for the first; its browser test catches a broken decision only
   in about half the runs (timing).
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
