@@ -35,6 +35,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   pointer press drops it first, and nothing is picked up during a press.
 - ← → move a picked-up card to the same position (or the end) in the neighbouring list, Esc puts
   it back where it was picked up, and the focus leaving it (not to its own controls) drops it.
+- A list moves the same way by its focused `[data-lp-list-handle]`: Space, ← →, Space or Esc, with
+  `board.moveList` and `data-lp-grabbed` on the list.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

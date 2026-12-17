@@ -6,22 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.12 · A list moved with the keyboard
-- **Status:** next
-- **Goal:** a list's focused handle picks the list up; ← → move it; Space drops; Esc puts it back.
-- **Depends on:** L8.11.
-- **In scope:** the same steps for a list, by `board.moveList`, `data-lp-grabbed` on the list.
-- **Out of scope:** making handles focusable (M9).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Space, →, Space on a handle moves its list one place right with one move event.
-  2. In Chrome, the handle keeps the focus; Esc puts the list back.
-- **Files:** ~8: `keyboard.ts`, its test, `drag.e2e.ts`, `board.html` (focusable handles), the
-  CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.3 (#47); DEC-40.
-
 ### L8.13 · A pointer drop left to the renderer
-- **Status:** waiting (L8.12)
+- **Status:** next
 - **Goal:** with `moveElements: false`, a pointer drop only changes the Board, for a renderer that
   draws from the Snapshot.
 - **Depends on:** L8.12.
@@ -54,7 +40,8 @@ Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks f
   `moveCard`, so the card never takes the Placeholder's place: the DOM and the Board disagree (in
   legacy too; L8.6's review).
 - A card that is itself a control (`<button data-lp-card>`) starts no drag, and a `root` that is
-  itself a `[data-lp-list]` would hide itself when its handle drags (L8.9's review; legacy too).
+  itself a `[data-lp-list]` would hide itself when its handle drags, or move itself with the
+  keyboard (L8.9's and L8.12's reviews; legacy too).
 - Bugs for M9: a Board change from outside ends a keyboard pick-up (the focus is lost); Esc during a
   drag also reaches the page's other Esc handlers; the keyboard's two `setTimeout(…, 0)` outlive
   `destroy()`.

@@ -340,3 +340,21 @@ test("the focus leaving a picked-up card drops it where it is", async ({ page })
   await expect(card).not.toHaveAttribute("data-lp-grabbed");
   expect(await dropped(page, "doing")).toEqual(["d", "b"]);
 });
+
+test("moves a list with the keyboard by its title, then back with Esc", async ({ page }) => {
+  const lists = () =>
+    page
+      .locator("#root > [data-lp-list]")
+      .evaluateAll((all) => all.map((list) => list.getAttribute("data-lp-list")));
+  const title = page.locator('[data-lp-list="todo"] [data-lp-list-handle]');
+  await title.focus();
+  await page.keyboard.press(" ");
+  await expect(page.locator('[data-lp-list="todo"]')).toHaveAttribute("data-lp-grabbed", "");
+  await page.keyboard.press("ArrowRight");
+  expect(await lists()).toEqual(["doing", "todo", "done"]);
+  await expect(title).toBeFocused();
+  await page.keyboard.press("Escape");
+  expect(await lists()).toEqual(["todo", "doing", "done"]);
+  await expect(title).toBeFocused();
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});
