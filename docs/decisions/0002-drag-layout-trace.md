@@ -21,7 +21,10 @@ A layout (`Layout`) or style recalculation (`UpdateLayoutTree`) on the renderer'
 falls inside a JavaScript task was forced by that script. The script counts them inside each
 `pointermove` dispatch (`EventDispatch`) and each animation-frame callback (`FireAnimationFrame`),
 and totals every layout. It fails if it finds no `pointermove` dispatch or no animation frame, so a
-wrong thread cannot read as zero (seen: a filter on a wrong event type throws).
+wrong thread cannot read as zero (seen: a filter on a wrong event type throws), and if a drag did
+not land where its comment says (read from the Board after each drag), so a press that misses a
+card cannot shrink the run. Call sites were read once by adding the
+`disabled-by-default-devtools.timeline.stack` category (not part of `npm run trace`).
 
 Machine: Apple M4 Pro, macOS 27.0.1, Node 26.13.1, Chrome 159.0.8154.107, Playwright 1.65.1.
 
@@ -30,20 +33,19 @@ Three runs, identical:
 
 | Inside | Count | Forced layouts | Forced style recalcs |
 |---|---|---|---|
-| `pointermove` dispatch | 333 | 0 | 0 |
-| animation-frame callback | 208 | 4 | 24 |
+| `pointermove` dispatch | 335 | 0 | 0 |
+| animation-frame callback | 328 | 2 | 17 |
 
-All layouts on the main thread: 15 per run.
+All layouts on the main thread: 19 per run.
 
 - **`pointermove`: zero,** as in legacy (333 – 335 dispatches, 0 and 0). The handlers store the
   pointer; the drag start reads the item's box before it writes.
-- **Animation frames: the auto-scroll drag accounts for 2 layouts and 11 recalcs.** Without it (a
-  run with the other four drags only) the frames force 2 layouts and 13 recalcs, at most about one
-  per drag: consistent with legacy's first-frame read (`elementFromPoint` after the drag start's
-  writes). The scroll write after `place()` needs a fresh layout (GOTCHAS: the write order and
-  scroll anchoring).
-- **Fewer than legacy's 12 layouts and 34 recalcs** in frames: the demo page's To do list is short
-  (it scrolled about 60 px), where legacy's Backlog was tall. It is not a faster engine.
+- **Animation frames, by call site:** both layouts and 12 of the recalcs are forced by
+  auto-scroll's `scrollTop` write, which comes after `place()` moves the Placeholder (GOTCHAS: the
+  write order and scroll anchoring). The other 5 recalcs are forced by the frame's first read,
+  `elementFromPoint`.
+- **Legacy's frames forced 12 layouts and 34 recalcs:** its page, its board and its drags differ,
+  so the two runs are not comparable beyond the `pointermove` claim.
 
 ## Decision
 Keep the engine as it is: the claim (no forced layout per pointer move) holds on the rewrite.
@@ -51,5 +53,5 @@ Keep the engine as it is: the claim (no forced layout per pointer move) holds on
 ## Consequences
 - Repeat it with `npm run trace` after changing the engine's frame loop; it is not part of the gate
   (a trace is slow and its counts depend on the browser).
-- Auto-scroll still costs a forced layout per frame while it scrolls, by the frame order GOTCHAS
-  records.
+- Auto-scroll's scroll write is the one call site that forces layout in this run; the order that
+  costs it is kept on purpose (GOTCHAS).

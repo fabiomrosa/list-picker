@@ -53,6 +53,7 @@ bench/                 the benchmarks, `npm run bench`, and the drag's trace, `n
                        (decision records cite them, §5)
   run.ts               the runner: fresh fixtures untimed, warm-up, alternating order, median
   <thing>.test.ts      in the gate: both sides of a comparison do the same work
+  drag-trace.ts        `npm run trace`: five drags on the demo page, forced layouts counted
 playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit), real scrollbars,
                        the repository served by `python3 -m http.server` on port 5180
 e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos

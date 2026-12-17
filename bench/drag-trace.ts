@@ -38,17 +38,37 @@ async function drag(page: Page, from: string, to: string, at = 0.5, restMs = 0):
   await page.waitForTimeout(100);
 }
 
+/** Throws unless the Board is `expected` ("list:cards …"): a drag that pressed no card did nothing. */
+async function landed(page: Page, expected: string): Promise<void> {
+  const actual = await page.evaluate(() => {
+    const { board } = window as unknown as {
+      board: { snapshot(): { lists: { list: { id: string }; cards: { id: string }[] }[] } };
+    };
+    return board
+      .snapshot()
+      .lists.map(({ list, cards }) => `${list.id}:${cards.map((card) => card.id).join("")}`)
+      .join(" ");
+  });
+  if (actual !== expected) throw new Error(`the Board is "${actual}", not "${expected}"`);
+}
+
 async function record(browser: Browser): Promise<TraceEvent[]> {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
   await page.goto(`http://127.0.0.1:${PORT}/e2e/board.html`);
   await page.waitForSelector("[data-lp-card]");
   await browser.startTracing(page, { categories: ["devtools.timeline"] });
-  await drag(page, '[data-lp-card="a"]', '[data-lp-card="f"]', 0.9); // within To do
+  // Within To do's visible part: a drag past its edge would scroll it, and the next presses miss.
+  await drag(page, '[data-lp-card="a"]', '[data-lp-card="c"]', 0.6);
+  await landed(page, "todo:bcaefg doing:d done:");
   await drag(page, '[data-lp-card="b"]', '[data-lp-card="d"]', 0.1); // into Doing
+  await landed(page, "todo:caefg doing:bd done:");
   await drag(page, '[data-lp-card="c"]', '[data-lp-cards="done"]'); // into the empty Done
+  await landed(page, "todo:aefg doing:bd done:c");
   // Rest near To do's bottom edge: auto-scroll runs while the pointer barely moves.
   await drag(page, '[data-lp-card="d"]', '[data-lp-cards="todo"]', 0.97, 1500);
+  await landed(page, "todo:aefgd doing:b done:c");
   await drag(page, '[data-lp-list="todo"] [data-lp-list-handle]', '[data-lp-list="doing"]', 0.2);
+  await landed(page, "doing:b todo:aefgd done:c");
   const buffer = await browser.stopTracing();
   await page.close();
   return (JSON.parse(buffer.toString()) as { traceEvents: TraceEvent[] }).traceEvents;
