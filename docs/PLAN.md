@@ -6,32 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.3 · The Clone and the Placeholder
-- **Status:** next
-- **Goal:** a picked-up card shows its Clone, and a Placeholder holds its place.
-- **Depends on:** L8.2.
-- **In scope:**
-  - The Clone: a deep copy of the card, in `root`, without the card's attribute or any `id`,
-    marked `data-lp-clone`, `inert` and `aria-hidden` (legacy's #100), fixed at the card's box
-    with `pointer-events: none`.
-  - The Placeholder: an element of the card's tag, `data-lp-placeholder`, the card's height and
-    margins, the width of the list it is in (legacy's #29); before the card.
-  - Both removed at the release and on `destroy()`.
-  - R-08 (RETRO): GOTCHAS' scrollbar traps (macOS's overlay scrollbars, headless Chrome hiding
-    them); R-08's line leaves RETRO.
-- **Out of scope:** moving them (L8.4, L8.5).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A drag start puts one Clone in `root` and one Placeholder before the card, as above.
-  2. The release and `destroy()` remove both and leave the user's markup as it was.
-  3. In Chrome, the Placeholder takes the width of a list with a scrollbar, and the Clone's
-     controls are not reachable.
-- **Files:** ~10: `drag.ts`, its test, `drag.e2e.ts`, `board.html`, the CHANGELOG, GOTCHAS, RETRO,
-  PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.1 (#21), its fixes #29 and #100; DEC-33; RETRO R-08.
-
 ### L8.4 · The Clone follows the pointer
-- **Status:** waiting (L8.3)
+- **Status:** next
 - **Goal:** the Clone moves with the pointer, once per frame.
 - **Depends on:** L8.3.
 - **In scope:**
@@ -67,7 +43,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   1. Over a card's upper half the Placeholder goes before it, over its lower half after it, over an
      empty list into it, below a short list at its end.
   2. A frame whose place is unchanged writes no DOM.
-  3. In Chrome, the Placeholder follows the pointer across two lists.
+  3. In Chrome, the Placeholder follows the pointer across two lists, and in the scrolling list
+     takes its narrower width (legacy's #29: L8.3's test keeps it in the card's own list).
 - **Files:** ~8: `drag.ts`, its test, `drag.e2e.ts`, the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
 - **References:** `list-picker-legacy` L2.3 (#23) and its fix (#76); DEC-33.
 

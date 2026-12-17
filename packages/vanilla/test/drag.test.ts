@@ -10,7 +10,7 @@ function setup() {
   document.body.innerHTML = `
     <div id="root">
       <section><ul data-lp-cards="todo">
-        <li data-lp-card="a">A <button type="button">×</button></li>
+        <li data-lp-card="a" id="card-a">A <button type="button" id="remove-a">×</button></li>
         <li data-lp-card="b">B</li>
       </ul></section>
     </div>`;
@@ -22,6 +22,8 @@ function setup() {
   const card = (id: string) => root.querySelector(`[data-lp-card="${id}"]`) as HTMLElement;
   // The author's own inline display, which a drag restores.
   card("a").style.display = "flex";
+  // happy-dom has no layout: give card a a box.
+  card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
   return { root, board, card };
 }
 
@@ -93,6 +95,66 @@ describe("createDrag: a card picked up", () => {
     const list = ctx.root.querySelector("[data-lp-cards]") as HTMLElement;
     pointer(list, "pointerdown", 50, 30);
     pointer(list, "pointermove", 80, 30);
+    expect(ctx.root.innerHTML).toBe(before);
+  });
+});
+
+describe("createDrag: the Clone and the Placeholder", () => {
+  let ctx: ReturnType<typeof setup>;
+  let drag: Drag;
+  beforeEach(() => {
+    ctx = setup();
+    drag = createDrag(ctx.root, ctx.board);
+  });
+  afterEach(() => drag.destroy());
+
+  /** Picks card a up. */
+  function pickUp() {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 60, 30);
+  }
+
+  it("shows one Clone in root, fixed over the card, a picture of it with no ids", () => {
+    pickUp();
+    const clones = document.querySelectorAll<HTMLElement>("[data-lp-clone]");
+    expect(clones).toHaveLength(1);
+    const clone = clones[0] as HTMLElement;
+    expect(clone.parentElement).toBe(ctx.root);
+    const { position, left, top, width, height, margin, pointerEvents } = clone.style;
+    expect([position, left, top, width, height]).toEqual([
+      "fixed",
+      "10px",
+      "20px",
+      "200px",
+      "40px",
+    ]);
+    expect([margin, pointerEvents]).toEqual(["0px", "none"]);
+    expect(clone.textContent).toContain("A");
+    expect(clone.hasAttribute("data-lp-card")).toBe(false);
+    expect(clone.querySelectorAll("[id]")).toHaveLength(0);
+    expect(clone.id).toBe("");
+    // A picture of the card, which is hidden meanwhile: its controls neither reachable nor read.
+    expect([clone.inert, clone.getAttribute("aria-hidden")]).toEqual([true, "true"]);
+  });
+
+  it("holds the card's place with a Placeholder of its tag and height, in its list's width", () => {
+    pickUp();
+    const placeholder = ctx.card("a").previousElementSibling as HTMLElement;
+    expect(placeholder.tagName).toBe("LI");
+    expect(placeholder.hasAttribute("data-lp-placeholder")).toBe(true);
+    expect(document.querySelectorAll("[data-lp-placeholder]")).toHaveLength(1);
+    // Only the height is the card's: the width is the list's, like any card in it.
+    expect([placeholder.style.width, placeholder.style.height]).toEqual(["", "40px"]);
+    // …even in a flex column that does not stretch its children.
+    expect(placeholder.style.alignSelf).toBe("stretch");
+  });
+
+  it.each(["release", "destroy"])("removes both at the %s", (how) => {
+    const before = ctx.root.innerHTML;
+    pickUp();
+    if (how === "release") pointer(ctx.card("a"), "pointerup", 60, 30);
+    else drag.destroy();
+    expect(document.querySelector("[data-lp-clone], [data-lp-placeholder]")).toBeNull();
     expect(ctx.root.innerHTML).toBe(before);
   });
 });

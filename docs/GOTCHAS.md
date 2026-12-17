@@ -54,6 +54,17 @@ Playwright):
   run on `main` leaves no trace. PLAN and STATE went missing that way (#133), and the M7 close hit
   it again. After a block, fix the cause and rerun the whole call.
 
+## DOM and drag
+From `list-picker-legacy`, checked again by the engine's browser tests (M8):
+- Headless Chrome hides scrollbars by default (`--hide-scrollbars`), so a list with a scrollbar is
+  as wide inside as one without; `playwright.config.ts` turns that off, so layout bugs that depend
+  on scrollbars show up (the Placeholder's width did not, until then).
+- Chrome on macOS draws overlay scrollbars, which take no room, when System Settings → Appearance →
+  "Show scroll bars" is "Automatically" and no mouse is connected: the Placeholder's width test then
+  fails locally (equal widths) while CI (Linux) passes. "Always" restores the local run.
+- WebKit on macOS always shows overlay scrollbars, whatever Playwright's flags: a test about a
+  scrollbar's width skips WebKit.
+
 ## Publishing
 From list-picker's first releases:
 - A version number is published once: npm never takes it again, even after an unpublish (and a
