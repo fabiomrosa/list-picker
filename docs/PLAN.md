@@ -29,7 +29,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Acceptance criteria:**
   1. A press moved 4 px or less hides nothing; past 4 px the card is hidden and marked; the release
      restores its own inline `display` and removes the mark.
-  2. A press on a control inside the card, a right press, or a press after `destroy()` starts nothing.
+  2. A press on a control inside the card, a right press, or a press after `destroy()` starts
+     nothing.
   3. `npm run verify` passes from a clean clone (the alias, not a stale `dist`).
 - **Files:** ~14 (a package start counts its build files, SESSION §0): the package's
   `package.json`, `tsconfig.json`, CHANGELOG, LICENSE, README, `src/index.ts`, `src/drag.ts`,
