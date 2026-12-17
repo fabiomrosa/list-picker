@@ -23,3 +23,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L8.1 | The vanilla package and a card picked up | 2026-12-16 | #174 |
 | L8.2 | Drags in a real browser | 2026-12-16 | #175 |
 | L8.3 | The Clone and the Placeholder | 2026-12-16 | #176 |
+| L8.4 | The Clone follows the pointer | 2026-12-16 | #177 |

@@ -64,6 +64,11 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   fails locally (equal widths) while CI (Linux) passes. "Always" restores the local run.
 - WebKit on macOS shows overlay scrollbars, which take no room, whatever Playwright's launch flags:
   a test about a scrollbar's width skips WebKit.
+- CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
+  `transform: translate(…)` turns the offset too. The engine writes the `translate` property.
+- Playwright in WebKit fires a `mouse.move` with `steps` and the following `mouse.up` within one
+  animation frame (Chrome paces each step to a frame): code that writes on `requestAnimationFrame`
+  sees the release before its frame. The engine runs a pending frame at the release.
 
 ## Publishing
 From list-picker's first releases:

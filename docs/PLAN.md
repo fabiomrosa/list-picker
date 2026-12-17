@@ -6,28 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.4 · The Clone follows the pointer
-- **Status:** next
-- **Goal:** the Clone moves with the pointer, once per frame.
-- **Depends on:** L8.3.
-- **In scope:**
-  - `pointermove` stores the position; one `requestAnimationFrame` writes the Clone's `translate`
-    property (not `transform`, so an author's `rotate` keeps it under the pointer: legacy's #69).
-  - A frame still pending at the release runs first (legacy's #102: WebKit fires the moves and the
-    release in one frame); the end cancels a pending frame.
-  - GOTCHAS: `translate` before `rotate`, and WebKit's pacing.
-- **Out of scope:** what is under the pointer (L8.5).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. Several moves in one frame write the Clone once, at the latest position.
-  2. A release with a frame pending applies that frame first; after the end no frame runs.
-  3. In Chrome, a tilted Clone stays under the pointer on a long drag.
-- **Files:** ~8: `drag.ts`, its test, `drag.e2e.ts`, the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.2 (#22), the fixes #69 and #102; DEC-33; AGENTS (no
-  layout read after a write).
-
 ### L8.5 · The Placeholder follows the drop target
-- **Status:** waiting (L8.4)
+- **Status:** next
 - **Goal:** the Placeholder shows where the card would drop, in any list.
 - **Depends on:** L8.4.
 - **In scope:**

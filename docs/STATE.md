@@ -16,9 +16,9 @@ commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI chec
 site template in `site/`, outside the workspace until M12. The published packages
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
-so far a card pressed and moved past 4 px is picked up until the release, with its Clone and a
-Placeholder in its place, checked in Chrome by Playwright (`e2e/`, on a test page) as the last
-step of `npm run verify`.
+so far a card pressed and moved past 4 px is picked up until the release, its Clone following the
+pointer and a Placeholder in its place, checked in Chrome by Playwright (`e2e/`, on a test page)
+as the last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -37,13 +37,13 @@ against an array board (`npm run bench`, record 0001).
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-16, L8.4, the Clone follows the pointer:** one `requestAnimationFrame` per burst of
+  moves writes the Clone's `translate`; a pending frame runs at the release; the test page tilts
+  the Clone; GOTCHAS' `translate` order and WebKit's pacing.
 - **2026-12-16, L8.3, the Clone and the Placeholder:** a picked-up card shows its Clone (an inert,
   `aria-hidden` copy without ids, fixed in `root`) and a Placeholder in its list's width; the test
   page's To do list scrolls; GOTCHAS' scrollbar traps (R-08, out of RETRO).
 - **2026-12-16, L8.2, drags in a real browser:** Playwright 1.65.1 in the installed Chrome against
   `e2e/board.html`, the packages' `dist` through an import map, served by `python3 -m http.server`;
   `npm run e2e` builds first, `npm run verify` and CI run it. CONVENTIONS §2 and §5 say so.
-- **2026-12-16, L8.1, the vanilla package:** `@list-picker/vanilla` at npm's 1.0.1 with its
-  CHANGELOG; `createDrag(root, board)` picks a card up past 4 px until the release; the packages'
-  names resolve to their `src` in tests and types; `happy-dom` joined. M8's first slice.
-- **Next:** L8.4, the Clone follows the pointer (PLAN).
+- **Next:** L8.5, the Placeholder follows the drop target (PLAN).

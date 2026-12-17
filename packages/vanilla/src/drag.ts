@@ -38,6 +38,9 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
 ): Drag {
   let press: Press | undefined;
   let active: Active | undefined;
+  /** The latest pointer position, read once per animation frame. */
+  let pointerAt = { x: 0, y: 0 };
+  let frame: number | undefined;
 
   function onPointerDown(event: PointerEvent): void {
     if (press || !(event.target instanceof Element)) return;
@@ -56,9 +59,23 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   }
 
   function onPointerMove(event: PointerEvent): void {
-    if (!press || event.pointerId !== press.pointerId || active) return;
-    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) <= THRESHOLD) return;
-    active = start(press.item);
+    if (!press || event.pointerId !== press.pointerId) return;
+    pointerAt = { x: event.clientX, y: event.clientY };
+    if (!active) {
+      if (Math.hypot(pointerAt.x - press.x, pointerAt.y - press.y) <= THRESHOLD) return;
+      active = start(press.item);
+    }
+    // Only store the pointer here; the DOM is written once per frame (no layout thrashing).
+    frame ??= requestAnimationFrame(update);
+  }
+
+  /** Once per frame: moves the Clone by the pointer's offset from the press. */
+  function update(): void {
+    frame = undefined;
+    if (!press || !active) return;
+    // The `translate` property, not `transform`: it applies before an author's `rotate` or
+    // `scale`, which would otherwise turn the offset too and pull the Clone off the pointer.
+    active.clone.style.translate = `${pointerAt.x - press.x}px ${pointerAt.y - press.y}px`;
   }
 
   /** Reads the card's box once, then shows its Clone and holds its place (DEC-33). */
@@ -109,11 +126,20 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   }
 
   function onPointerEnd(event: PointerEvent): void {
-    if (press && event.pointerId === press.pointerId) end();
+    if (!press || event.pointerId !== press.pointerId) return;
+    // A move whose frame has not run yet (a quick flick; WebKit can fire the moves and the
+    // release in one frame) still counts: run that frame now.
+    if (frame !== undefined) {
+      cancelAnimationFrame(frame);
+      update();
+    }
+    end();
   }
 
   /** Ends the press or drag: removes the Clone and the Placeholder and shows the card, as it was. */
   function end(): void {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
     root.removeEventListener("pointermove", onPointerMove);
     root.removeEventListener("pointerup", onPointerEnd);
     if (active) {

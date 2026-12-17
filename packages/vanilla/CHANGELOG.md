@@ -11,6 +11,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - A picked-up card shows its Clone, an inert copy without ids, fixed over it in `root`
   (`data-lp-clone`), and a Placeholder of its height holds its place in its list's width
   (`data-lp-placeholder`); both go at the release.
+- The Clone follows the pointer, written once per animation frame with the `translate` property
+  (an author's `rotate` keeps it under the pointer); a frame still pending at the release runs
+  first.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
