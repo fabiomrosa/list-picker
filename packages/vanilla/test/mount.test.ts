@@ -110,6 +110,23 @@ describe("mount", () => {
     expect(a.nextElementSibling).toBe(b);
   });
 
+  it("marks each card with its own id, whatever the Renderer's element carried", () => {
+    const { renderCard } = ctx.renderers;
+    mounted = mount(ctx.root, ctx.board, {
+      ...ctx.renderers,
+      renderCard: (card) => {
+        const el = renderCard(card);
+        el.setAttribute("data-lp-card", "stale");
+        return el;
+      },
+    });
+    const ids = [...ctx.root.querySelectorAll("[data-lp-card]")].map((el) =>
+      el.getAttribute("data-lp-card"),
+    );
+    expect(ids).toEqual(["a", "b", "c"]);
+    expect(ctx.rendered.get("a")?.getAttribute("tabindex")).toBe("0");
+  });
+
   it("throws for a missing root", () => {
     const missing = document.getElementById("nope") as HTMLElement;
     expect(() => mount(missing, ctx.board, ctx.renderers)).toThrow(/^list-picker: .*root/);
@@ -134,7 +151,8 @@ describe("mount", () => {
     expect(() =>
       mount(ctx.root, ctx.board, { ...ctx.renderers, renderCard: () => shared }),
     ).toThrow(/^list-picker: .*"b"/);
-    expect(shared.attributes).toHaveLength(0);
+    // Marked when first returned (for card a), but never put in the document.
+    expect(shared.isConnected).toBe(false);
     const before = ctx.root.innerHTML;
     const kept = ctx.root.firstElementChild as HTMLElement;
     const renderList = (list: Entity) =>
@@ -303,6 +321,6 @@ describe("mount: following the Board", () => {
       ),
       { numRuns: 200, interruptAfterTimeLimit: 25_000, markInterruptAsFailure: true },
     );
-    expect(reached).toBeGreaterThan(50);
+    expect(reached).toBeGreaterThan(70);
   }, 30_000);
 });

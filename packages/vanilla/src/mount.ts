@@ -100,7 +100,13 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     for (const { list, cards: listCards } of board.snapshot().lists) {
       if (!headers.has(list.id)) headers.set(list.id, checked(renderers.renderList(list), list.id));
       for (const card of listCards) {
-        if (!cards.has(card.id)) cards.set(card.id, checked(renderers.renderCard(card), card.id));
+        if (cards.has(card.id)) continue;
+        const element = checked(renderers.renderCard(card), card.id);
+        // Detached still: marking it is no write to the document.
+        element.setAttribute("data-lp-card", card.id);
+        // Focusable, for moving with the keyboard (DEC-40).
+        if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
+        cards.set(card.id, element);
       }
     }
   }
@@ -121,7 +127,7 @@ export function mount<L extends { id: string }, C extends { id: string }>(
       element.remove();
       cards.delete(id);
     }
-    for (const { list, cards: listCards } of snapshot) {
+    for (const { list } of snapshot) {
       if (!lists.has(list.id)) {
         const header = headers.get(list.id) as HTMLElement;
         header.setAttribute("data-lp-list-handle", "");
@@ -133,12 +139,6 @@ export function mount<L extends { id: string }, C extends { id: string }>(
         cardsContainer.setAttribute("data-lp-cards", list.id);
         container.append(header, cardsContainer);
         lists.set(list.id, { container, cards: cardsContainer });
-      }
-      for (const card of listCards) {
-        const element = cards.get(card.id) as HTMLElement;
-        if (element.hasAttribute("data-lp-card")) continue;
-        element.setAttribute("data-lp-card", card.id);
-        if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
       }
     }
     const elementsOf = (id: string) => lists.get(id) as ListElements;
