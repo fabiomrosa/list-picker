@@ -18,9 +18,10 @@ site template in `site/`, outside the workspace until M12. The published package
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
 so far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
-target, dropped on the Board and in the DOM, or abandoned with Esc; a focused card, or a list by its
-focused handle, moves with the keyboard (Space, the arrows, Space or Esc); checked in Chrome by
-Playwright (`e2e/`, on a test page) as the last step of `npm run verify`.
+target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
+abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
+the arrows, Space or Esc); checked in Chrome by Playwright (`e2e/`, on a test page) as the last step
+of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -32,21 +33,21 @@ Playwright (`e2e/`, on a test page) as the last step of `npm run verify`.
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
 `updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
-`MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board)`,
-`Drag`.
+`MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board,
+options?)`, `Drag`, `DragOptions` (`moveElements`).
 
 ## Known issues
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L8.13, a pointer drop left to the renderer:** `createDrag`'s `options` and
+  `DragOptions.moveElements`; with `false` a drop changes the Board alone, and a Board change that
+  removes the dragged item or its list cancels the drag. M8's last slice.
 - **2026-12-17, L8.12, a list moved with the keyboard:** `keyboard.ts` generalised to a card or a
   list (by its focused handle): Space, ← →, Space or Esc, with `board.moveList`; the test page's
   titles are focusable.
 - **2026-12-17, L8.11, the keyboard across lists, and Esc:** ← → to the neighbouring list's same
   position or end, Esc back to the pick-up, the focus leaving (not to the card's controls) drops it;
   Chrome checks the focus kept across moves.
-- **2026-12-17, L8.10, a card picked up with the keyboard:** `keyboard.ts`: Space on a focused card
-  picks it up, ↑ ↓ move it a place (one `board.moveCard` each, the focus kept), Space drops; the
-  test page's cards are focusable; GOTCHAS' `focusout` on a moved element.
-- **Next:** L8.13, a pointer drop left to the renderer (PLAN).
+- **Next:** close M8 (SESSION §7), then M9's plan, the vanilla adapter (ROADMAP).

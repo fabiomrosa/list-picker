@@ -872,3 +872,114 @@ describe("createDrag: lists, by a handle", () => {
     expect(domLists()).toEqual(boardLists());
   });
 });
+
+describe("createDrag with moveElements: false (a renderer draws the move)", () => {
+  let ctx: ReturnType<typeof setup>;
+  let drag: Drag;
+  let under: Element | null;
+  let markup: string;
+  const list = (id: string) => ctx.root.querySelector(`[data-lp-cards="${id}"]`) as HTMLElement;
+  const ids = (id: string) => [...ctx.board.cards(id)].map((card) => card.id);
+  const leftovers = () => document.querySelectorAll("[data-lp-placeholder], [data-lp-clone]");
+
+  function start(): void {
+    drag = createDrag(ctx.root, ctx.board, { moveElements: false });
+    markup = ctx.root.innerHTML;
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+  }
+  /** Points at the empty "done" list and lets the frame place the Placeholder there. */
+  async function overDone(): Promise<void> {
+    under = list("done");
+    pointer(ctx.card("a"), "pointermove", 60, 300);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  }
+
+  beforeEach(() => {
+    ctx = setup();
+    under = null;
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => under);
+  });
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
+
+  it("a drop changes the Board, with one move event, and moves no element", async () => {
+    const moves: unknown[] = [];
+    ctx.board.on("move", (event) => moves.push(event));
+    start();
+    await overDone();
+    expect(list("done").querySelector("[data-lp-placeholder]")).not.toBeNull();
+    pointer(ctx.card("a"), "pointerup", 60, 300);
+    expect([ids("todo"), ids("done")]).toEqual([["b"], ["a"]]);
+    expect(moves).toHaveLength(1);
+    // The card is shown again where it was, as it was: the renderer draws the move.
+    expect(leftovers()).toHaveLength(0);
+    expect(ctx.root.innerHTML).toBe(markup);
+  });
+
+  it("Esc changes nothing", async () => {
+    start();
+    await overDone();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect([ids("todo"), ids("done")]).toEqual([["a", "b"], []]);
+    expect(ctx.root.innerHTML).toBe(markup);
+  });
+
+  it("removing the dragged card cancels the drag; the release does nothing", async () => {
+    start();
+    await overDone();
+    ctx.board.removeCard("a");
+    expect(leftovers()).toHaveLength(0);
+    pointer(ctx.card("a"), "pointerup", 60, 300);
+    expect([ids("todo"), ids("done")]).toEqual([["b"], []]);
+  });
+
+  it("removing the list the Placeholder is in cancels the drag; the release does nothing", async () => {
+    start();
+    await overDone();
+    ctx.board.removeList("done");
+    expect(leftovers()).toHaveLength(0);
+    pointer(ctx.card("a"), "pointerup", 60, 300);
+    expect(ids("todo")).toEqual(["a", "b"]);
+  });
+
+  it("another Board change goes on with the drag", async () => {
+    start();
+    await overDone();
+    ctx.board.addCard("todo", { id: "x" }, null);
+    expect(leftovers()).toHaveLength(2);
+  });
+
+  it("a listener that throws after the move: the Board moved, no element did", async () => {
+    ctx.board.on("move", () => {
+      throw new Error("listener failed");
+    });
+    start();
+    await overDone();
+    expect(() => pointer(ctx.card("a"), "pointerup", 60, 300)).toThrow("listener failed");
+    expect([ids("todo"), ids("done")]).toEqual([["b"], ["a"]]);
+    expect(leftovers()).toHaveLength(0);
+    expect(ctx.root.innerHTML).toBe(markup);
+  });
+
+  it.each(["drop", "Esc", "destroy"])("its Board listener is removed on %s", async (how) => {
+    // Every unsubscribe the engine gets from the Board is recorded, then still unsubscribes.
+    const removed: string[] = [];
+    const on = ctx.board.on.bind(ctx.board);
+    vi.spyOn(ctx.board, "on").mockImplementation((event, listener) => {
+      const off = on(event, listener);
+      return () => {
+        removed.push(String(event));
+        off();
+      };
+    });
+    start();
+    await overDone();
+    if (how === "drop") pointer(ctx.card("a"), "pointerup", 60, 300);
+    else if (how === "Esc") document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    else drag.destroy();
+    expect(removed).toEqual(["change"]);
+  });
+});

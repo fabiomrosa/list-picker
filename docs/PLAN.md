@@ -6,23 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.13 · A pointer drop left to the renderer
-- **Status:** next
-- **Goal:** with `moveElements: false`, a pointer drop only changes the Board, for a renderer that
-  draws from the Snapshot.
-- **Depends on:** L8.12.
-- **In scope:** `createDrag`'s `options`; the drop calls the Board and leaves the element where it
-  was; a Board change that removes the dragged item, or the list its Placeholder is in, cancels the
-  drag; `true` stays the default.
-- **Out of scope:** the keyboard with `moveElements: false` (a pick-up surviving a redraw, M9).
-- **Public API:** `createDrag(root, board, options?)`, `DragOptions` with `moveElements?: boolean`.
-- **Acceptance criteria:**
-  1. With `false`, a drop emits one move event and writes no DOM besides removing the Clone and the
-     Placeholder.
-  2. Removing the dragged card from the Board during a drag cancels it.
-- **Files:** ~8: `drag.ts`, its test, `index.ts`, the README, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L5.1 (#111); DEC-38, DEC-43.
-
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost

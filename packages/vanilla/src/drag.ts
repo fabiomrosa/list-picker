@@ -7,6 +7,17 @@ export interface Drag {
   destroy(): void;
 }
 
+/** Options of `createDrag`. */
+export interface DragOptions {
+  /**
+   * Whether a pointer drop moves the dragged element itself (DEC-38; the default, `true`). `false`
+   * is for a renderer that draws from the Snapshot (React, DEC-43): the drop then only changes the
+   * Board and the element stays where it was, for the renderer to move; and a Board change that
+   * removes the dragged item, or the list its Placeholder is in, cancels the drag.
+   */
+  readonly moveElements?: boolean;
+}
+
 /** How far (px) the pointer must move after a press before the press becomes a drag. */
 const THRESHOLD = 4;
 /** Auto-scroll: within this many px of a scrollable container's edge… */
@@ -78,7 +89,11 @@ interface Active {
 export function createDrag<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
   board: Board<L, C>,
+  options: DragOptions = {},
 ): Drag {
+  const moveElements = options.moveElements !== false;
+  /** With `moveElements: false`, the Board `change` listener of the active drag. */
+  let unfollow: (() => void) | undefined;
   let press: Press | undefined;
   let active: Active | undefined;
   /** The latest pointer position, read once per animation frame. */
@@ -127,6 +142,8 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     if (!active) {
       if (Math.hypot(pointerAt.x - press.x, pointerAt.y - press.y) <= THRESHOLD) return;
       active = start(press.kind, press.item);
+      // No renderer of ours follows the Board here: the engine does, during the drag.
+      if (!moveElements) unfollow = board.on("change", cancelIfGone);
       // Only during a drag (AGENTS: no document listener outside one).
       document.addEventListener("keydown", onKeyDown);
     }
@@ -341,14 +358,27 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
       else board.moveCard(id, listId, beforeId);
     } catch (error) {
       // A listener may throw after the Board has moved the item: keep the DOM in step anyway.
-      if (landed(board, kind === LIST ? "list" : "card", id, listId, beforeId)) {
+      if (moveElements && landed(board, kind === LIST ? "list" : "card", id, listId, beforeId)) {
         placeholder.replaceWith(item);
       }
       end();
       throw error;
     }
-    placeholder.replaceWith(item);
+    if (moveElements) placeholder.replaceWith(item);
     end();
+  }
+
+  /** `moveElements: false`: a drag whose item, or whose Placeholder's list, left the Board ends. */
+  function cancelIfGone(): void {
+    if (!active) return;
+    const { kind, item, placeholder } = active;
+    const id = item.getAttribute(kind.attribute) ?? "";
+    const listId = placeholder.parentElement?.getAttribute("data-lp-cards") ?? "";
+    const there =
+      kind === LIST
+        ? board.getList(id) !== undefined
+        : board.getCard(id) !== undefined && board.getList(listId) !== undefined;
+    if (!there) end();
   }
 
   /** Whether `element` is an item the Board holds (for a card, in list `listId`). */
@@ -357,7 +387,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     return kind === LIST ? board.getList(id) !== undefined : board.listOf(id)?.id === listId;
   }
 
-  /** Ends the press or drag: removes the Clone and the Placeholder and shows the item, as it was. */
+  /** Ends the press or drag: removes the Clone and the Placeholder, shows the item as it was. */
   function end(): void {
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;
@@ -365,6 +395,8 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     root.removeEventListener("pointerup", onPointerEnd);
     root.removeEventListener("pointercancel", onPointerEnd);
     if (active) {
+      unfollow?.();
+      unfollow = undefined;
       document.removeEventListener("keydown", onKeyDown);
       active.clone.remove();
       active.placeholder.remove();
