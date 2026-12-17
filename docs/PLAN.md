@@ -6,23 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.5 · The test page drawn by `mount`
-- **Status:** next
-- **Goal:** the browser tests drive a Board drawn by `mount`, M9's demo page.
-- **Depends on:** L9.4.
-- **In scope:** `e2e/board.html` draws its Board with `mount` and Renderers (no hand-written
-  markup, no `tabindex` of its own); every M8 browser test still passes on it; a card removed with
-  its × during a drag leaves the page and the Board in step; CONVENTIONS §2 and §5 say so.
-- **Out of scope:** the site's demos (M12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. The whole browser suite passes on the page drawn by `mount`.
-  2. In Chrome, a card removed with its × during a drag: after the drop the DOM equals the Board.
-- **Files:** ~6, about 200 lines: `board.html`, `drag.e2e.ts`, CONVENTIONS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L3.3 (#38), its #98 test; CONVENTIONS §5.
-
 ### L9.6 · `mount` draws a changed value
-- **Status:** waiting (L9.5)
+- **Status:** next
 - **Goal:** `updateList` or `updateCard` redraws that item alone, and the focus, a keyboard pick-up
   and a press follow the new element.
 - **Depends on:** L9.5.

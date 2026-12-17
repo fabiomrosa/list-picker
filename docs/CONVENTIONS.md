@@ -54,9 +54,10 @@ bench/                 the benchmarks, `npm run bench` (decision records cite th
   <thing>.test.ts      in the gate: both sides of a comparison do the same work
 playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit), real scrollbars,
                        the repository served by `python3 -m http.server` on port 5180
-e2e/board.html         the engine's test page until M9's demo: the packages' `dist` through an
-                       import map (`npm run e2e` builds first)
-e2e/<flow>.e2e.ts      Playwright, against the test page
+e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos
+                       are M12's), the packages' `dist` through an import map (`npm run e2e`
+                       builds first)
+e2e/<flow>.e2e.ts      Playwright, against the demo page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
                        with its own tsconfig (the root tsconfig excludes site)
   src/site.config.ts   its name, line, repository and packages; the rest reads it
@@ -80,7 +81,7 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | A model behaviour | the `core` public API | `packages/core/test/<thing>.test.ts`, `it('<does what> when <case>')` |
 | A PRODUCT invariant | the `core` public API, random inputs | property test beside the unit tests |
 | An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
-| A real interaction | the test page (`e2e/board.html`) in Playwright, in Chrome | `e2e/<flow>.e2e.ts` |
+| A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome | `e2e/<flow>.e2e.ts` |
 
 **Browser tests** are seen red against the bug they guard, not only without the feature: the pull
 request's "Seen red" breaks that code once, on a copy, and names the break. In M8 three passed with

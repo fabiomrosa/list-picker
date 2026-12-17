@@ -192,7 +192,7 @@
     {
      "name": "Page", "title": "The test page drawn by mount",
      "text": "L9.5: e2e/board.html draws with mount, and every browser test runs on it.",
-     "add": ["page"], "arrows": [["mount", "page", ""]], "changes": ["board.html", "CONVENTIONS §2 and §5"],
+     "add": ["page"], "arrows": [["mount", "page", ""]], "changes": ["board.html", "CONVENTIONS §2 and §5"], "status": "done",
      "decision": "The test page drawn by mount is M9's demo page (no browser test then drives createDrag over hand-written markup); the site's demos stay M12's: yours."
     },
     {
