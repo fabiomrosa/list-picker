@@ -198,7 +198,7 @@
     {
      "name": "Options", "title": "The v1 options",
      "text": "L9.7 to L9.12: live announcements (messages), onActivate with Enter and the click after a drag, and canMove for the pointer and the keyboard, as 1.0.1 has them.",
-     "add": ["options"], "arrows": [["mount", "options", ""]], "changes": ["announce.ts", "drag.ts and keyboard.ts"], "status": "doing"
+     "add": ["options"], "arrows": [["mount", "options", ""]], "changes": ["announce.ts", "drag.ts and keyboard.ts"], "status": "done"
     },
     {
      "name": "Redraw", "title": "A redraw and the old bugs",

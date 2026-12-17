@@ -6,22 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.12 · Rules for keyboard steps
-- **Status:** next
-- **Goal:** a keyboard step skips to the next place `canMove` allows, or does nothing.
-- **Depends on:** L9.11.
-- **In scope:** before each step, `canMove` for the next place, then the one after (within a list,
-  across lists), the origin always allowed.
-- **Out of scope:** asynchronous rules.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. With Doing full, → from To do skips Doing to Done; Esc puts the card back.
-- **Files:** ~6, about 150 lines: `keyboard.ts`, `test/can-move.test.ts`, the CHANGELOG, PLAN,
-  HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.11 (#56).
-
 ### L9.13 · A keyboard pick-up follows a redraw
-- **Status:** waiting (L9.12)
+- **Status:** next
 - **Goal:** with `moveElements: false`, a keyboard step only changes the Board, and the pick-up and
   the focus follow the item's id to the element the renderer draws.
 - **Depends on:** L9.12.

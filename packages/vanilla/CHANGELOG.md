@@ -69,6 +69,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - `canMove(move)` and `ProposedMove`, as 1.0.1, for a pointer drag: asked in each frame before the
   Placeholder goes to a place, and again at the drop (a refused drop cancels); the origin is always
   allowed.
+- `canMove` for the keyboard too: a step skips to the next place it allows (within a list, or to
+  a further list), or does nothing; where the item was picked up is always allowed.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

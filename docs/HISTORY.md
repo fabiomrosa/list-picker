@@ -44,3 +44,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.9 | Activating a card or a list | 2026-12-17 | #198 |
 | L9.10 | The click that ends a drag | 2026-12-17 | #199 |
 | L9.11 | Rules for where a pointer drag may go | 2026-12-17 | #200 |
+| L9.12 | Rules for keyboard steps | 2026-12-17 | #201 |
