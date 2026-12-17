@@ -66,6 +66,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - The click that ends a drag reaches no listener inside `root` nor a bubbling one on the page (a
   keyboard's click is never swallowed), and a click on a list's handle activates the list even
   though the pointer capture sends it to the list.
+- `canMove(move)` and `ProposedMove`, as 1.0.1, for a pointer drag: asked in each frame before the
+  Placeholder goes to a place, and again at the drop (a refused drop cancels); the origin is always
+  allowed.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

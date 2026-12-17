@@ -81,3 +81,8 @@ createDrag(root, board, {
 `onActivate({ kind, id })` is called on a click on a card or a list's handle that started no
 drag, and on Enter on a focused one, to open your own view of it; never on the controls inside
 them. Enter never picks up or drops: Space does.
+
+`canMove({ kind, id, toListId, beforeId })` lets your app refuse a place, such as a full list:
+a pointer drag never shows its Placeholder there, and is asked again at the drop (a refused drop
+cancels). `toListId` is `null` for a list; `beforeId` is `null` for the end. Where the item was
+picked up is always allowed. It is asked often, so keep it synchronous and cheap.

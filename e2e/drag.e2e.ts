@@ -429,3 +429,15 @@ test("a click on a list's title activates the list; the click after a drag cance
   await page.mouse.up();
   expect(await activated()).toEqual(["list:todo"]);
 });
+
+test("the Placeholder never shows in a list canMove refuses, and a drop there moves nothing", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html?refuse=doing");
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="d"]', 0.25);
+  await moveOver(page, '[data-lp-cards="doing"]', 0.9);
+  await expect(page.locator('[data-lp-cards="doing"] [data-lp-placeholder]')).toHaveCount(0);
+  await page.mouse.up();
+  expect(await dropped(page, "doing")).toEqual(["d"]);
+});
