@@ -82,6 +82,11 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
 | A real interaction | the test page (`e2e/board.html`) in Playwright, in Chrome | `e2e/<flow>.e2e.ts` |
 
+**Browser tests** are seen red against the bug they guard, not only without the feature: the pull
+request's "Seen red" breaks that code once, on a copy, and names the break. In M8 three passed with
+their bug in (a width a block list already gave, a click that never moved, Space scrolling a list
+rather than the page).
+
 **Internal helpers:** a test goes through the package's public API. An internal helper with its own
 contract, used by several public methods (core's `Emitter`), may have its own test too, imported
 from its file; the public behaviour it serves is still tested through the API.
