@@ -148,10 +148,15 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
       const dy = canY ? speed(bottom - pointerAt.y) - speed(pointerAt.y - top) : 0;
       const dx = canX ? speed(right - pointerAt.x) - speed(pointerAt.x - left) : 0;
       const step: { element: HTMLElement; left?: number; top?: number } = { element: el };
-      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight : dy < 0 && el.scrollTop > 0) {
+      // 1 px short of the far end counts as there: zoomed pages have fractional offsets.
+      if (
+        dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : dy < 0 && el.scrollTop > 0
+      ) {
         step.top = el.scrollTop + dy;
       }
-      if (dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth : dx < 0 && el.scrollLeft > 0) {
+      if (
+        dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth - 1 : dx < 0 && el.scrollLeft > 0
+      ) {
         step.left = el.scrollLeft + dx;
       }
       if (step.top !== undefined || step.left !== undefined) steps.push(step);

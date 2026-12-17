@@ -36,7 +36,8 @@ A call on the Board (L7.6 to L7.12) changes the linked lists and their Indexes, 
 A drag (`packages/vanilla`'s `createDrag`, DEC-38): `pointerdown` on a card captures the pointer;
 past 4 px the card is hidden, its Clone appended to `root` and a Placeholder put in its place.
 Each `pointermove` stores the position; one animation frame reads what is under the pointer, then
-writes the Clone's `translate` and moves the Placeholder to the drop target. The release calls
+writes the Clone's `translate`, moves the Placeholder to the drop target, then scrolls a container
+whose edge the pointer is near; frames go on while it rests there. The release calls
 `board.moveCard` with the Placeholder's list and next card, which emits the move event, then puts
 the card where the Placeholder was and removes the Clone. Esc and `pointercancel` end the drag
 with nothing moved, the pointer capture given back.

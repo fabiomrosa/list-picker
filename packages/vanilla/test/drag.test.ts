@@ -688,7 +688,17 @@ describe("createDrag: auto-scroll", () => {
     expect(scroller.scrollTop).toBe(0);
   });
 
-  it("scrolls the board sideways near its right edge", async () => {
+  it("stops at the far end, even half a pixel short of it (a zoomed page)", async () => {
+    scroller.scrollTop = 799.5;
+    pointer(ctx.card("a"), "pointermove", 60, 195);
+    await frame();
+    const raf = vi.spyOn(window, "requestAnimationFrame");
+    await frame();
+    expect(raf.mock.calls.length).toBeLessThanOrEqual(1);
+    expect(scroller.scrollTop).toBe(799.5);
+  });
+
+  it("scrolls the board sideways near its edges, and stops at its far end", async () => {
     const board = ctx.root;
     board.style.overflowX = "auto";
     Object.defineProperty(board, "clientWidth", { value: 300 });
@@ -698,6 +708,15 @@ describe("createDrag: auto-scroll", () => {
     pointer(ctx.card("a"), "pointermove", 295, 100);
     await frame();
     expect(board.scrollLeft).toBeGreaterThan(0);
+    board.scrollLeft = 300;
+    pointer(ctx.card("a"), "pointermove", 5, 100);
+    await frame();
+    expect(board.scrollLeft).toBeLessThan(300);
+    board.scrollLeft = 599.5;
+    pointer(ctx.card("a"), "pointermove", 295, 100);
+    await frame();
+    await frame();
+    expect(board.scrollLeft).toBe(599.5);
   });
 
   it("stops scrolling when the drag ends", async () => {

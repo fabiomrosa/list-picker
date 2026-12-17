@@ -39,7 +39,7 @@ tsconfig's `paths`). `bench/` times the Board against an array board (`npm run b
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
-- **2026-12-16, L8.8, auto-scroll:** each scrollable container around the pointer scrolls within
+- **2026-12-17, L8.8, auto-scroll:** each scrollable container around the pointer scrolls within
   40 px of its visible edge, written after the Placeholder (scroll anchoring); Chrome drops at a
   tall list's end and, steadily, at its top.
 - **2026-12-16, L8.7, cancel and what starts nothing:** Esc (a `document` listener only during a
