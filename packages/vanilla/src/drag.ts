@@ -72,7 +72,8 @@ interface Active {
  * elements dragged by a `[data-lp-list-handle]` inside them. A press moved past the threshold picks
  * the item up: it is hidden and marked `data-lp-dragging`, its Clone follows the pointer and a
  * Placeholder shows where it would drop. The release drops it there, on the Board and in the DOM.
- * A focused card also moves with the keyboard (`keyboard.ts`, DEC-40).
+ * A focused card, or a list by its focused handle, also moves with the keyboard (`keyboard.ts`,
+ * DEC-40).
  */
 export function createDrag<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,

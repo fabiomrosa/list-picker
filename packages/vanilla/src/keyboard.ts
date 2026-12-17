@@ -15,7 +15,10 @@ export interface Keyboard {
 type Kind = "card" | "list";
 const ATTRIBUTE = { card: "data-lp-card", list: "data-lp-list" } as const;
 
-/** A picked-up item, what holds the focus, and where it was picked up (its container, the next item). */
+/**
+ * A picked-up item, what holds the focus, and where it was picked up (its container, the item
+ * after it).
+ */
 interface Grab {
   readonly kind: Kind;
   readonly item: HTMLElement;
@@ -66,7 +69,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     // Only on the card or the handle itself: their controls keep their keys.
     if (!(focus instanceof HTMLElement) || !root.contains(focus)) return;
     if (event.repeat && event.key === " ") return;
-    if (grab && !grab.item.isConnected) release(); // removed by other code
+    if (grab && !grab.focus.isConnected) release(); // removed by other code, or its handle
     const held = grab;
     const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
     const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
