@@ -19,7 +19,7 @@ function key(target: Element, name: string) {
   );
 }
 
-describe("createDrag: live announcements for the keyboard", () => {
+describe("createDrag: live announcements", () => {
   let root: HTMLElement;
   let board: Board<Entity, Entity>;
   let drag: ReturnType<typeof createDrag> | undefined;
@@ -42,7 +42,9 @@ describe("createDrag: live announcements for the keyboard", () => {
     root = document.getElementById("root") as HTMLElement;
     drag = undefined;
   });
-  afterEach(() => drag?.destroy());
+  afterEach(() => {
+    drag?.destroy();
+  });
 
   const region = () => document.querySelector("[data-lp-live]");
   const said = () => region()?.textContent;
@@ -156,6 +158,10 @@ describe("createDrag: live announcements for the keyboard", () => {
     drag = createDrag(root, board);
     card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
     vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    // A press released before the threshold says nothing.
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointerup", 50, 30);
+    expect(said()).toBe("");
     pointer(card("a"), "pointerdown", 50, 30);
     pointer(card("a"), "pointermove", 70, 30);
     expect(said()).toBe("Picked up Card A. To do, position 1 of 2.");
@@ -168,7 +174,18 @@ describe("createDrag: live announcements for the keyboard", () => {
     pointer(card("a"), "pointermove", 70, 30);
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(said()).toBe("Cancelled moving Card A. To do, position 1 of 2.");
-    vi.restoreAllMocks();
+    // A cancelled pointer, and a refused drop, say "cancel" too.
+    pointer(card("b"), "pointerdown", 50, 30);
+    pointer(card("b"), "pointermove", 70, 30);
+    pointer(card("b"), "pointercancel", 70, 30);
+    expect(said()).toBe("Cancelled moving B. To do, position 2 of 2.");
+    vi.spyOn(board, "moveCard").mockImplementation(() => {
+      throw new Error("refused");
+    });
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 70, 30);
+    expect(() => pointer(card("a"), "pointerup", 70, 30)).toThrow("refused");
+    expect(said()).toBe("Cancelled moving Card A. To do, position 1 of 2.");
   });
 
   it("leaves a pointer drag Esc still cancels when the pick-up message throws", () => {
@@ -201,7 +218,6 @@ describe("createDrag: live announcements for the keyboard", () => {
     await frame();
     expect(() => pointer(card("a"), "pointerup", 60, 130)).toThrow("listener failed");
     expect(said()).toBe("Dropped Card A. To do, position 2 of 2.");
-    vi.restoreAllMocks();
   });
 
   it("removes its live region on destroy", () => {
