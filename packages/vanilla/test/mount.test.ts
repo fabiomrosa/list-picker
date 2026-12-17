@@ -376,3 +376,129 @@ describe("mount: following the Board", () => {
     expect(reached).toBeGreaterThan(70);
   }, 30_000);
 });
+
+describe("mount: during a drag", () => {
+  let ctx: ReturnType<typeof setup>;
+  let mounted: Mount;
+  const settle = () => new Promise((resolve) => setTimeout(resolve));
+  const domBoard = () =>
+    [...ctx.root.querySelectorAll("[data-lp-list]")].map((list) => [
+      list.getAttribute("data-lp-list"),
+      [...list.querySelectorAll("[data-lp-card]")].map((card) => card.getAttribute("data-lp-card")),
+    ]);
+  const board = () =>
+    [...ctx.board.lists()].map((list) => [
+      list.id,
+      [...ctx.board.cards(list.id)].map((card) => card.id),
+    ]);
+  const leftovers = () => ctx.root.querySelector("[data-lp-clone], [data-lp-placeholder]");
+  beforeEach(() => {
+    ctx = setup();
+    mounted = mount(ctx.root, ctx.board, ctx.renderers);
+  });
+  afterEach(() => {
+    mounted.destroy();
+    vi.restoreAllMocks();
+  });
+
+  /**
+   * Starts dragging card a over card `over` (b by default: after it, the end of its list; above
+   * its middle at `y` 110); returns the release.
+   */
+  async function dragA(over = "b", y = 130) {
+    const a = ctx.rendered.get("a") as HTMLElement;
+    const target = ctx.rendered.get(over) as HTMLElement;
+    a.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    target.getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => target);
+    pointer(a, "pointerdown", 50, 30);
+    pointer(a, "pointermove", 70, 30);
+    pointer(a, "pointermove", 60, y);
+    await frame();
+    return () => pointer(a, "pointerup", 60, y);
+  }
+
+  it("writes nothing while a drag is active, then matches the Board once it drops", async () => {
+    const release = await dragA();
+    const during = ctx.root.innerHTML;
+    ctx.board.moveCard("b", "done", null);
+    ctx.board.addCard("todo", { id: "d", title: "D" }, null);
+    ctx.board.moveList("done", "todo");
+    await settle();
+    expect(ctx.root.innerHTML).toBe(during);
+    release();
+    await settle();
+    expect([...ctx.board.cards("todo")].map((card) => card.id)).toEqual(["d", "a"]);
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("cancels the drag when its card leaves the Board, and the release then does nothing", async () => {
+    const release = await dragA();
+    ctx.board.removeCard("a");
+    await settle();
+    expect(leftovers()).toBeNull();
+    expect(domBoard()).toEqual(board());
+    const before = ctx.root.innerHTML;
+    expect(release).not.toThrow();
+    await settle();
+    expect(ctx.root.innerHTML).toBe(before);
+  });
+
+  it("cancels the drag when the list it would drop into leaves the Board", async () => {
+    const release = await dragA("c");
+    ctx.board.removeList("done");
+    await settle();
+    expect(leftovers()).toBeNull();
+    expect(release).not.toThrow();
+    await settle();
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("keeps the Placeholder out of a list the Board removed during the drag", async () => {
+    const release = await dragA();
+    ctx.board.removeList("done");
+    const c = ctx.rendered.get("c") as HTMLElement;
+    c.getBoundingClientRect = () => new DOMRect(300, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => c);
+    pointer(ctx.rendered.get("a") as HTMLElement, "pointermove", 320, 30);
+    await frame();
+    expect(c.parentElement?.querySelector("[data-lp-placeholder]")).toBeNull();
+    expect(release).not.toThrow();
+    await settle();
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("starts no drag for a card removed between the press and the move", async () => {
+    const a = ctx.rendered.get("a") as HTMLElement;
+    pointer(a, "pointerdown", 50, 30);
+    ctx.board.removeCard("a");
+    await settle();
+    // The removed card lost the capture: the events now reach `root` from what is under the pointer.
+    pointer(ctx.root, "pointermove", 70, 60);
+    await frame();
+    expect(() => pointer(ctx.root, "pointerup", 70, 60)).not.toThrow();
+    expect(leftovers()).toBeNull();
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("drops before the next card the Board still holds there, past one it no longer does", async () => {
+    ctx.board.addCard("todo", { id: "d", title: "D" }, null);
+    await settle();
+    const release = await dragA("b", 110);
+    ctx.board.moveCard("b", "done", null);
+    expect(release).not.toThrow();
+    await settle();
+    expect([...ctx.board.cards("todo")].map((card) => card.id)).toEqual(["a", "d"]);
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("with moveElements: false, a drop changes the Board and mount moves the card", async () => {
+    mounted.destroy();
+    mounted = mount(ctx.root, ctx.board, ctx.renderers, { moveElements: false });
+    const release = await dragA();
+    release();
+    expect([...ctx.board.cards("todo")].map((card) => card.id)).toEqual(["b", "a"]);
+    await settle();
+    expect(domBoard()).toEqual(board());
+  });
+});

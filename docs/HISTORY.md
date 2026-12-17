@@ -36,3 +36,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.1 | `mount` draws a Board | 2026-12-17 | #190 |
 | L9.2 | `mount` follows the Board by id | 2026-12-17 | #191 |
 | L9.3 | Renderer errors | 2026-12-17 | #192 |
+| L9.4 | `mount` during a drag | 2026-12-17 | #193 |

@@ -71,6 +71,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - On a drop the engine calls `board.moveCard` (which emits `move` and `change` synchronously)
   before it moves the card into the Placeholder's place: a listener that writes the DOM at once
   races the engine, so `mount` writes in a microtask (its Renderers run in the listener itself).
+- During an active drag `mount` writes nothing: the DOM can show cards and lists the Board has
+  moved or removed until the drag ends. Code that reads the mounted DOM after a `change` must check
+  each id against the Board; the engine's drop skips such items (from `list-picker-legacy`).
 - After a Renderer error the item stays on the Board (the operation is done; only its listener
   failed): every later change runs that Renderer again and rethrows (a drop's, from `pointerup`,
   reaches the page as an uncaught error; happy-dom rethrows it from `dispatchEvent`), and `mount`
