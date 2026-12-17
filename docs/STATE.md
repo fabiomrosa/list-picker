@@ -17,8 +17,8 @@ site template in `site/`, outside the workspace until M12. The published package
 (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
 so far a card pressed and moved past 4 px is picked up until the release, its Clone following the
-pointer and a Placeholder in its place, checked in Chrome by Playwright (`e2e/`, on a test page)
-as the last step of `npm run verify`.
+pointer and a Placeholder at the drop target, in any list, checked in Chrome by Playwright
+(`e2e/`, on a test page) as the last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -37,13 +37,13 @@ against an array board (`npm run bench`, record 0001).
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-16, L8.5, the Placeholder follows the drop target:** each frame reads what is under
+  the pointer, then writes: before a card above its middle, at a list's end, the column's list off
+  every list; Chrome tests across lists and for #29's width; GOTCHAS' `elementFromPoint`.
 - **2026-12-16, L8.4, the Clone follows the pointer:** one `requestAnimationFrame` per burst of
   moves writes the Clone's `translate`; a pending frame runs at the release; the test page tilts
   the Clone; GOTCHAS' `translate` order and WebKit's pacing.
 - **2026-12-16, L8.3, the Clone and the Placeholder:** a picked-up card shows its Clone (an inert,
   `aria-hidden` copy without ids, fixed in `root`) and a Placeholder in its list's width; the test
   page's To do list scrolls; GOTCHAS' scrollbar traps (R-08, out of RETRO).
-- **2026-12-16, L8.2, drags in a real browser:** Playwright 1.65.1 in the installed Chrome against
-  `e2e/board.html`, the packages' `dist` through an import map, served by `python3 -m http.server`;
-  `npm run e2e` builds first, `npm run verify` and CI run it. CONVENTIONS §2 and §5 say so.
-- **Next:** L8.5, the Placeholder follows the drop target (PLAN).
+- **Next:** L8.6, the drop (PLAN).

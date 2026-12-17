@@ -14,6 +14,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - The Clone follows the pointer, written once per animation frame with the `translate` property
   (an author's `rotate` keeps it under the pointer); a frame still pending at the release runs
   first.
+- The Placeholder follows the drop target: in the list under the pointer (or, off every list, the
+  list in the pointer's column), before the first card whose middle is below the pointer, or at
+  the end; the DOM is written only when its place changes.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
