@@ -213,7 +213,7 @@
     {
      "name": "Trace", "title": "The drag's trace",
      "text": "L9.18: npm run trace counts forced layouts in real drags on the test page; record 0002 with today's numbers.",
-     "add": ["trace"], "arrows": [["page", "trace", ""]], "changes": ["bench/drag-trace.ts", "docs/decisions/0002"]
+     "add": ["trace"], "arrows": [["page", "trace", ""]], "changes": ["bench/drag-trace.ts", "docs/decisions/0002"], "status": "done"
     }
    ]
   }
