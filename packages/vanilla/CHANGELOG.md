@@ -17,6 +17,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - The Placeholder follows the drop target: in the list under the pointer (or, off every list, the
   list in the pointer's column), before the first card whose middle is below the pointer, or at
   the end; the DOM is written only when its place changes.
+- The release drops the card: `board.moveCard` into the Placeholder's list, before its next card
+  (past any the Board no longer holds there), then the card takes the Placeholder's place. If the
+  Board refuses, the card goes back; if a listener throws after the move, the DOM still follows;
+  both rethrow.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

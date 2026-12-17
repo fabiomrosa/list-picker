@@ -25,3 +25,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L8.3 | The Clone and the Placeholder | 2026-12-16 | #176 |
 | L8.4 | The Clone follows the pointer | 2026-12-16 | #177 |
 | L8.5 | The Placeholder follows the drop target | 2026-12-16 | #178 |
+| L8.6 | The drop | 2026-12-16 | #179 |

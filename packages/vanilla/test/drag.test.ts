@@ -384,3 +384,124 @@ describe("createDrag: the Placeholder follows the drop target", () => {
     expect(writes).toEqual([]);
   });
 });
+
+describe("createDrag: the drop", () => {
+  let ctx: ReturnType<typeof setup>;
+  let drag: Drag;
+  let under: Element | null;
+  let moves: unknown[];
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const list = (id: string) => ctx.root.querySelector(`[data-lp-cards="${id}"]`) as HTMLElement;
+  const domOrder = (id: string) =>
+    [...list(id).children].map((element) => element.getAttribute("data-lp-card") ?? "?");
+  const boardOrder = (id: string) => [...ctx.board.cards(id)].map((card) => card.id);
+  /** Runs `act`, catching what it throws or what reaches the window's `error` event. */
+  async function errorsOf(act: () => Promise<void>) {
+    const errors: unknown[] = [];
+    const onError = (event: ErrorEvent) => {
+      errors.push(event.error);
+      event.preventDefault();
+    };
+    window.addEventListener("error", onError);
+    try {
+      await act();
+    } catch (error) {
+      errors.push(error);
+    }
+    window.removeEventListener("error", onError);
+    return errors;
+  }
+
+  beforeEach(() => {
+    ctx = setup();
+    // A third card c, and boxes: b 100–140, c 160–200.
+    const c = document.createElement("li");
+    c.setAttribute("data-lp-card", "c");
+    ctx.card("b").after(c);
+    ctx.board.addCard("todo", { id: "c" }, null);
+    ctx.card("b").getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
+    ctx.card("c").getBoundingClientRect = () => new DOMRect(10, 160, 200, 40);
+    under = null;
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => under);
+    moves = [];
+    ctx.board.on("move", (event) => moves.push(event));
+    drag = createDrag(ctx.root, ctx.board);
+  });
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
+
+  async function dragCard(id: string, target: Element | null, y: number) {
+    pointer(ctx.card(id), "pointerdown", 50, 30);
+    pointer(ctx.card(id), "pointermove", 70, 30);
+    under = target;
+    pointer(ctx.card(id), "pointermove", 60, y);
+    await frame();
+    pointer(ctx.card(id), "pointerup", 60, y);
+  }
+
+  it("moves the card before another card, in the Board and the DOM, with one move event", async () => {
+    await dragCard("a", ctx.card("c"), 170);
+    expect(boardOrder("todo")).toEqual(["b", "a", "c"]);
+    expect(domOrder("todo")).toEqual(["b", "a", "c"]);
+    expect(moves).toEqual([
+      { kind: "card", id: "a", fromListId: "todo", toListId: "todo", prevId: "b", nextId: "c" },
+    ]);
+  });
+
+  it("moves a card to the top of its list, and to the end of another", async () => {
+    // Above a's middle (a spans 20–60).
+    await dragCard("c", ctx.card("a"), 25);
+    expect(boardOrder("todo")).toEqual(["c", "a", "b"]);
+    expect(domOrder("todo")).toEqual(["c", "a", "b"]);
+    await dragCard("a", list("done"), 300);
+    expect(boardOrder("done")).toEqual(["a"]);
+    expect(domOrder("done")).toEqual(["a"]);
+    expect(domOrder("todo")).toEqual(boardOrder("todo"));
+  });
+
+  it("changes nothing when dropped where it was", async () => {
+    const before = ctx.root.innerHTML;
+    await dragCard("a", ctx.card("b"), 105);
+    expect(moves).toEqual([]);
+    expect(ctx.root.innerHTML).toBe(before);
+  });
+
+  it("cleans up after a drop: no Clone, no Placeholder, no drag state, no drag listener", async () => {
+    await dragCard("a", list("done"), 300);
+    expect(
+      document.querySelector("[data-lp-clone], [data-lp-placeholder], [data-lp-dragging]"),
+    ).toBeNull();
+    expect(ctx.card("a").style.display).toBe("flex");
+    pointer(ctx.card("a"), "pointermove", 200, 200);
+    await frame();
+    expect(document.querySelector("[data-lp-clone]")).toBeNull();
+  });
+
+  it("puts the card back where it was when the Board refuses the move, and rethrows", async () => {
+    ctx.board.removeCard("a");
+    const before = ctx.root.innerHTML;
+    const errors = await errorsOf(() => dragCard("a", list("done"), 300));
+    expect(ctx.root.innerHTML).toBe(before);
+    expect(String(errors[0])).toContain('unknown id "a"');
+  });
+
+  it("keeps the DOM in step with the Board when a listener throws after the move", async () => {
+    ctx.board.on("move", () => {
+      throw new Error("listener failed");
+    });
+    const errors = await errorsOf(() => dragCard("a", ctx.card("c"), 170));
+    expect(boardOrder("todo")).toEqual(["b", "a", "c"]);
+    expect(domOrder("todo")).toEqual(["b", "a", "c"]);
+    expect(String(errors[0])).toContain("listener failed");
+    expect(document.querySelector("[data-lp-placeholder], [data-lp-clone]")).toBeNull();
+  });
+
+  it("drops past a card the Board no longer holds there", async () => {
+    // c left the Board during the drag, still shown: a goes to the end, not before c.
+    ctx.board.removeCard("c");
+    await dragCard("a", ctx.card("c"), 170);
+    expect(boardOrder("todo")).toEqual(["b", "a"]);
+  });
+});

@@ -1,4 +1,5 @@
 import type { Board } from "@list-picker/core";
+import { landed } from "./landed.ts";
 
 /** A running drag engine; `destroy()` removes every listener it added. */
 export interface Drag {
@@ -34,12 +35,12 @@ interface Active {
 /**
  * Makes the cards under `root` draggable (DEC-33, DEC-35, DEC-38), in the user's own markup:
  * `[data-lp-card]` elements inside `[data-lp-cards]` list containers. A press moved past the
- * threshold picks the card up until the release: it is hidden and marked `data-lp-dragging`, its
- * Clone shows over it and a Placeholder holds its place.
+ * threshold picks the card up: it is hidden and marked `data-lp-dragging`, its Clone follows the
+ * pointer and a Placeholder shows where it would drop. The release drops it there, on the Board
+ * and in the DOM.
  */
 export function createDrag<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
-  // biome-ignore lint/correctness/noUnusedFunctionParameters: the drop moves the card on it (L8.6)
   board: Board<L, C>,
 ): Drag {
   let press: Press | undefined;
@@ -191,11 +192,45 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   function onPointerEnd(event: PointerEvent): void {
     if (!press || event.pointerId !== press.pointerId) return;
     // A move whose frame has not run yet (a quick flick; WebKit can fire the moves and the
-    // release in one frame) still counts: run that frame now.
+    // release in one frame) still counts: run that frame now, then drop where it points.
     if (frame !== undefined) {
       cancelAnimationFrame(frame);
       update();
     }
+    if (active) drop(active);
+    else end();
+  }
+
+  /**
+   * Applies the drop (DEC-38): the card goes into the Placeholder's list, before the Placeholder's
+   * next card or last, then takes the Placeholder's place in the DOM. If the Board refuses the
+   * move, the card stays where it was; either way an error is rethrown.
+   */
+  function drop({ item, placeholder, clone }: Active): void {
+    // Missing attributes become "", which the Board refuses like any unknown id.
+    const id = item.getAttribute("data-lp-card") ?? "";
+    const listId = placeholder.parentElement?.getAttribute("data-lp-cards") ?? "";
+    let next = placeholder.nextElementSibling;
+    // Past the card, the Clone, and what the Board does not hold there: the DOM may lag behind a
+    // change made during the drag.
+    while (
+      next &&
+      (next === item ||
+        next === clone ||
+        board.listOf(next.getAttribute("data-lp-card") ?? "")?.id !== listId)
+    ) {
+      next = next.nextElementSibling;
+    }
+    const beforeId = next?.getAttribute("data-lp-card") ?? null;
+    try {
+      board.moveCard(id, listId, beforeId);
+    } catch (error) {
+      // A listener may throw after the Board has moved the card: keep the DOM in step anyway.
+      if (landed(board, id, listId, beforeId)) placeholder.replaceWith(item);
+      end();
+      throw error;
+    }
+    placeholder.replaceWith(item);
     end();
   }
 

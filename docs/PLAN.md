@@ -6,33 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.6 · The drop
-- **Status:** next
-- **Goal:** releasing a card moves it on the Board and in the DOM, where the Placeholder was.
-- **Depends on:** L8.5.
-- **In scope:**
-  - `board.moveCard(id, listId, beforeId)` from the Placeholder's list and next card (past the
-    hidden card and the Clone, and past elements the Board no longer holds there), then the card
-    takes the Placeholder's place (DEC-38).
-  - The Board refuses (an unknown id): the card goes back, the error is rethrown. A listener throws
-    after the move: the DOM follows the Board, the error is rethrown (legacy's `landed`).
-  - ARCHITECTURE's drag flow; GOTCHAS: `setPointerCapture`, and `change` emitted before the card
-    moves in the DOM.
-- **Out of scope:** the click ending a drag and `onActivate`, `canMove` (M9).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A drop emits exactly one move event and the DOM order equals the Board's (PRODUCT's
-     invariant); a drop where it was picked up emits none.
-  2. A refused move leaves the Board and the DOM as they were; a throwing listener leaves them in
-     step; both rethrow.
-  3. In Chrome, a card dropped in its list, in another list before a card, into an empty list,
-     below a short list.
-- **Files:** ~10: `drag.ts`, `landed.ts`, its test, `drag.e2e.ts`, the CHANGELOG, ARCHITECTURE,
-  GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.4 (#24); DEC-36, DEC-38.
-
 ### L8.7 · Cancel, and what starts nothing
-- **Status:** waiting (L8.6)
+- **Status:** next
 - **Goal:** Esc or a cancelled pointer abandons a drag, and presses that are not drags start none.
 - **Depends on:** L8.6.
 - **In scope:**
