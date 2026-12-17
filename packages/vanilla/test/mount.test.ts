@@ -423,12 +423,35 @@ describe("mount: during a drag", () => {
     const during = ctx.root.innerHTML;
     ctx.board.moveCard("b", "done", null);
     ctx.board.addCard("todo", { id: "d", title: "D" }, null);
+    ctx.board.removeCard("c");
     ctx.board.moveList("done", "todo");
     await settle();
     expect(ctx.root.innerHTML).toBe(during);
     release();
     await settle();
     expect([...ctx.board.cards("todo")].map((card) => card.id)).toEqual(["d", "a"]);
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("writes the changes made during a drag when it ends with nothing dropped (Esc)", async () => {
+    await dragA();
+    ctx.board.addCard("todo", { id: "d", title: "D" }, null);
+    ctx.board.removeCard("c");
+    await settle();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    await settle();
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("cancels a list's drag when the list leaves the Board", async () => {
+    const header = ctx.rendered.get("todo") as HTMLElement;
+    pointer(header, "pointerdown", 50, 10);
+    pointer(header, "pointermove", 70, 10);
+    expect(ctx.root.querySelector("[data-lp-clone]")).not.toBeNull();
+    ctx.board.removeList("todo");
+    expect(leftovers()).toBeNull();
+    expect(() => pointer(header, "pointerup", 70, 10)).not.toThrow();
+    await settle();
     expect(domBoard()).toEqual(board());
   });
 

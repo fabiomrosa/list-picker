@@ -63,7 +63,9 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Goal:** a pointer pick-up, drop and cancel are announced too.
 - **Depends on:** L9.7.
 - **In scope:** the drag says `pickUp`, `drop` and `cancel` (a throwing listener's drop announced
-  only if the Board moved the item); a user's message that throws leaves a drag Esc still cancels.
+  only if the Board moved the item); a user's message that throws leaves a drag Esc still cancels;
+  `mount`'s cancel in its `change` listener wrapped in `try/finally`, so a throwing `cancel`
+  message still lets it render and write (legacy's test).
 - **Out of scope:** announcing each frame (no `move` for the pointer).
 - **Public API:** none.
 - **Acceptance criteria:**
