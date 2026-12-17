@@ -1,5 +1,6 @@
 import type { Board } from "@list-picker/core";
 import type { Announcer } from "./announce.ts";
+import type { ProposedMove } from "./drag.ts";
 import { landed } from "./landed.ts";
 
 /** The engine's keyboard moving; `destroy()` removes its listener. */
@@ -28,6 +29,8 @@ interface Grab {
   readonly focus: HTMLElement;
   readonly container: HTMLElement;
   readonly before: HTMLElement | null;
+  /** The same place by id: the list it was picked up in (`null` for a list), the item after it. */
+  readonly origin: { readonly listId: string | null; readonly beforeId: string | null };
 }
 
 /** The items of `kind` among the children of `container`, in order. */
@@ -52,13 +55,14 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   pointerBusy: () => boolean,
   say: Announcer["say"],
   activate?: (kind: Kind, id: string) => void,
+  canMove?: (move: ProposedMove) => boolean,
 ): Keyboard {
   let grab: Grab | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
   let moving = false;
 
   /** The card or the list (by its handle) that `focus` would move, if any. */
-  function movable(focus: HTMLElement): Omit<Grab, "before"> | undefined {
+  function movable(focus: HTMLElement): Omit<Grab, "before" | "origin"> | undefined {
     if (focus.hasAttribute(ATTRIBUTE.card) && focus.parentElement?.hasAttribute("data-lp-cards")) {
       return { kind: "card", item: focus, focus, container: focus.parentElement };
     }
@@ -109,9 +113,12 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     event.preventDefault();
   }
 
-  function pick(what: Omit<Grab, "before">): void {
+  function pick(what: Omit<Grab, "before" | "origin">): void {
     const items = itemsIn(what.container, what.kind);
-    grab = { ...what, before: items[items.indexOf(what.item) + 1] ?? null };
+    const before = items[items.indexOf(what.item) + 1] ?? null;
+    const listId = what.kind === "card" ? what.container.getAttribute("data-lp-cards") : null;
+    const beforeId = before?.getAttribute(ATTRIBUTE[what.kind]) ?? null;
+    grab = { ...what, before, origin: { listId, beforeId } };
     what.item.setAttribute("data-lp-grabbed", "");
     root.addEventListener("focusout", onFocusOut);
     say("pickUp", what.kind, what.item); // last, so a message that throws leaves a full pick-up
@@ -140,25 +147,58 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     say("drop", kind, item);
   }
 
-  /** One place back (`-1`) or forward (`1`) among its siblings; nothing past either end. */
-  function within({ kind, item, focus }: Grab, by: -1 | 1): void {
+  /**
+   * Whether `canMove` lets the picked-up item go before `before` (or last) in `container`; where it
+   * was picked up always may (by id: its elements may have been redrawn since).
+   */
+  function allowed(
+    { kind, item, origin }: Grab,
+    container: HTMLElement,
+    before: HTMLElement | null,
+  ) {
+    const toListId = kind === "card" ? container.getAttribute("data-lp-cards") : null;
+    const beforeId = before?.getAttribute(ATTRIBUTE[kind]) ?? null;
+    const home = toListId === origin.listId && beforeId === origin.beforeId;
+    const id = item.getAttribute(ATTRIBUTE[kind]) ?? "";
+    return !canMove || home || canMove({ kind, id, toListId, beforeId });
+  }
+
+  /**
+   * One place back (`-1`) or forward (`1`) among its siblings, or further to the first place
+   * `canMove` allows; nothing past either end.
+   */
+  function within(held: Grab, by: -1 | 1): void {
+    const { kind, item, focus } = held;
     const container = item.parentElement as HTMLElement;
     const items = itemsIn(container, kind);
     const at = items.indexOf(item);
-    if (by === -1 ? at === 0 : at === items.length - 1) return;
-    // Before the item before it, or before the one after the next (last when there is none).
-    const before = by === -1 ? (items[at - 1] as HTMLElement) : (items[at + 2] ?? null);
-    place(kind, item, focus, container, before);
+    // Before items[at - 1], items[at - 2]… going back; before items[at + 2]… (or last) forward.
+    for (let k = by === -1 ? at - 1 : at + 2; by === -1 ? k >= 0 : k <= items.length; k += by) {
+      const before = items[k] ?? null;
+      if (allowed(held, container, before)) {
+        place(kind, item, focus, container, before);
+        return;
+      }
+    }
   }
 
-  /** A card to the same position (or the end) in the previous (`-1`) or next (`1`) list. */
-  function across({ item, focus }: Grab, by: -1 | 1): void {
+  /**
+   * A card to the same position (or the end) in the previous (`-1`) or next (`1`) list, or the
+   * first list beyond it that `canMove` allows there.
+   */
+  function across(held: Grab, by: -1 | 1): void {
+    const { item, focus } = held;
     const from = item.parentElement as HTMLElement;
-    const lists = [...root.querySelectorAll<HTMLElement>("[data-lp-cards]")];
-    const to = lists[lists.indexOf(from) + by];
-    if (!to) return;
     const at = itemsIn(from, "card").indexOf(item);
-    place("card", item, focus, to, itemsIn(to, "card")[at] ?? null);
+    const lists = [...root.querySelectorAll<HTMLElement>("[data-lp-cards]")];
+    for (let i = lists.indexOf(from) + by; i >= 0 && i < lists.length; i += by) {
+      const to = lists[i] as HTMLElement;
+      const before = itemsIn(to, "card")[at] ?? null;
+      if (allowed(held, to, before)) {
+        place("card", item, focus, to, before);
+        return;
+      }
+    }
   }
 
   /** Drops it back where it was picked up, at the end if the item after it has left that place. */

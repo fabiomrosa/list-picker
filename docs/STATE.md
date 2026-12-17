@@ -45,13 +45,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.12, rules for keyboard steps:** a keyboard step asks `canMove` and skips to the
+  next allowed place (in its list, or a further list), the origin always allowed by id; the v1
+  options are all back (`messages`, `onActivate`, `canMove`).
 - **2026-12-17, L9.11, rules for a pointer drag:** `canMove` asked each frame before the Placeholder
   moves and again at the drop (refused: cancelled), the origin always allowed; the demo page takes
   `?refuse=<list>`, and styles To do's scrollbar so the width test holds on any Mac setting.
 - **2026-12-17, L9.10, the click that ends a drag:** swallowed in the capture phase (never a
   keyboard's, `detail` 0); a captured handle's click, sent to the list, activates the list; the
   demo page logs `onActivate`; Chrome checks a title's click; GOTCHAS.
-- **2026-12-17, L9.9, activating a card or a list:** `onActivate({ kind, id })` on a click on a card
-  or a handle (not its controls) and on Enter on a focused one (never during a press); Enter never
-  picks up or drops; the README documents it.
-- **Next:** L9.12, rules for keyboard steps (PLAN).
+- **Next:** L9.13, a keyboard pick-up follows a redraw (PLAN).

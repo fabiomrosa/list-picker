@@ -5,6 +5,12 @@ import { createDrag, type Drag, type ProposedMove } from "../src/index.ts";
 
 type Entity = { id: string };
 
+function key(target: Element, name: string) {
+  target.dispatchEvent(
+    new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true }),
+  );
+}
+
 function pointer(target: Element, type: string, x: number, y: number) {
   target.dispatchEvent(
     new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 }),
@@ -178,5 +184,72 @@ describe("createDrag: rules for where a pointer drag may go (canMove)", () => {
     // Asked again at the drop, with the place applied: where it was, as the rule refused the move.
     expect(asked.at(-1)).toEqual({ kind: "list", id: "later", toListId: null, beforeId: "later" });
     expect([...board.lists()].map((l) => l.id)).toEqual(["todo", "done", "later"]);
+  });
+
+  it("skips a refused list with the keyboard, to the next allowed one", () => {
+    card("a").focus();
+    key(card("a"), " ");
+    key(card("a"), "ArrowRight");
+    expect(boardOrder()[2]).toEqual(["later", ["a"]]);
+    expect(card("a").parentElement).toBe(cards("later"));
+    key(card("a"), "ArrowRight");
+    key(card("a"), "ArrowLeft");
+    expect(boardOrder()[0]).toEqual(["todo", ["a", "b"]]);
+    key(card("a"), "ArrowDown");
+    expect(boardOrder()[0]).toEqual(["todo", ["b", "a"]]);
+    key(card("a"), "Escape");
+    expect(boardOrder()[0]).toEqual(["todo", ["a", "b"]]);
+  });
+
+  it("lets a locked card make no keyboard step", () => {
+    card("b").focus();
+    key(card("b"), " ");
+    key(card("b"), "ArrowUp");
+    key(card("b"), "ArrowRight");
+    expect(moves).toEqual([]);
+  });
+
+  it("asks for a list's keyboard steps too, with a null list", () => {
+    const handle = root.querySelector(
+      '[data-lp-list="later"] [data-lp-list-handle]',
+    ) as HTMLElement;
+    handle.focus();
+    key(handle, " ");
+    key(handle, "ArrowLeft");
+    expect(asked).toContainEqual({ kind: "list", id: "later", toListId: null, beforeId: "done" });
+    expect([...board.lists()].map((list) => list.id)).toEqual(["todo", "done", "later"]);
+  });
+
+  it("skips a refused place among the lists, to the next allowed one", () => {
+    drag?.destroy();
+    drag = createDrag(root, board, { canMove: (move) => move.beforeId !== "later" });
+    const handle = root.querySelector('[data-lp-list="todo"] [data-lp-list-handle]') as HTMLElement;
+    handle.focus();
+    key(handle, " ");
+    key(handle, "ArrowRight");
+    expect([...board.lists()].map((list) => list.id)).toEqual(["done", "later", "todo"]);
+  });
+
+  it("skips back past a refused place among the lists", () => {
+    drag?.destroy();
+    drag = createDrag(root, board, { canMove: (move) => move.beforeId !== "done" });
+    const handle = root.querySelector(
+      '[data-lp-list="later"] [data-lp-list-handle]',
+    ) as HTMLElement;
+    handle.focus();
+    key(handle, " ");
+    key(handle, "ArrowLeft");
+    expect([...board.lists()].map((list) => list.id)).toEqual(["later", "todo", "done"]);
+  });
+
+  it("always allows the origin by keyboard: back there with the arrows", () => {
+    drag?.destroy();
+    // Refuses card a before b: where a was picked up.
+    drag = createDrag(root, board, { canMove: (move) => move.beforeId !== "b" });
+    card("a").focus();
+    key(card("a"), " ");
+    key(card("a"), "ArrowDown");
+    key(card("a"), "ArrowUp");
+    expect(boardOrder()[0]).toEqual(["todo", ["a", "b"]]);
   });
 });
