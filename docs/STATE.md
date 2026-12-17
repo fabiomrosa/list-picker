@@ -20,16 +20,17 @@ so far a card is dragged by pointer to any list, and a list by its handle among 
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
 target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
 abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
-the arrows, Space or Esc); checked in Chrome by Playwright (`e2e/`) as the last step of `npm run
-verify`, on a demo page whose Board `mount` draws. `mount` draws a Board from the user's Renderers
-in that markup and follows its changes by id, redrawing a changed value.
+the arrows, Space or Esc), each step announced in a live region; checked in Chrome by Playwright
+(`e2e/`) as the last step of `npm run verify`, on a demo page whose Board `mount` draws. `mount`
+draws a Board from the user's Renderers in that markup and follows its changes by id, redrawing a
+changed value.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
 (`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), `mount` (`mount.ts`), its keyboard
-(`keyboard.ts`) and `landed` (`landed.ts`). Tests and types resolve the packages' names to their
-`src` (`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board against an array
-board (`npm run bench`, record 0001).
+(`keyboard.ts`), `createAnnouncer` (`announce.ts`) and `landed` (`landed.ts`). Tests and types
+resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`).
+`bench/` times the Board against an array board (`npm run bench`, record 0001).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,

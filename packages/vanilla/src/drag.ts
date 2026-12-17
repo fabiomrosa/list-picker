@@ -18,8 +18,8 @@ export interface DragOptions {
    */
   readonly moveElements?: boolean;
   /**
-   * The live announcements' texts (DEC-41): each replaces one English default; pick-up, move, drop
-   * and cancel are announced in an `aria-live` region appended to `body`.
+   * The live announcements' texts (DEC-41): each replaces one English default; a keyboard pick-up,
+   * move, drop and cancel are announced in an `aria-live` region appended to `body`.
    */
   readonly messages?: Partial<Messages>;
 }

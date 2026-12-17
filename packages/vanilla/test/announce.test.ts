@@ -36,7 +36,7 @@ describe("createDrag: live announcements for the keyboard", () => {
   });
   afterEach(() => drag?.destroy());
 
-  const region = () => document.querySelector("[aria-live]");
+  const region = () => document.querySelector("[data-lp-live]");
   const said = () => region()?.textContent;
   const card = (id: string) => root.querySelector(`[data-lp-card="${id}"]`) as HTMLElement;
   /** Focuses `target` and presses `keys` on whatever holds the focus. */
@@ -48,6 +48,7 @@ describe("createDrag: live announcements for the keyboard", () => {
   it("announces a keyboard pick up, each move, the drop and a cancel, in its live region", () => {
     drag = createDrag(root, board);
     expect(region()?.getAttribute("aria-live")).toBe("assertive");
+    expect(region()?.getAttribute("aria-atomic")).toBe("true");
     expect(said()).toBe("");
     press(card("a"), " ");
     expect(said()).toBe("Picked up Card A. To do, position 1 of 2.");
@@ -115,6 +116,32 @@ describe("createDrag: live announcements for the keyboard", () => {
     expect(() => key(card("a"), " ")).toThrow("boom");
     (root.querySelector("[data-lp-list-handle]") as HTMLElement).focus();
     expect(card("a").hasAttribute("data-lp-grabbed")).toBe(false);
+  });
+
+  it("announces a drop when the focus leaves, after letting go (a throwing message too)", () => {
+    drag = createDrag(root, board, {
+      messages: {
+        drop: (item) => {
+          if (item.label === "B") throw new Error("boom");
+          return `Dropped ${item.label}.`;
+        },
+      },
+    });
+    press(card("a"), " ");
+    (root.querySelector("[data-lp-list-handle]") as HTMLElement).focus();
+    expect(said()).toBe("Dropped Card A.");
+    card("b").focus();
+    key(card("b"), " ");
+    expect(() => key(card("b"), " ")).toThrow("boom");
+    expect(card("b").hasAttribute("data-lp-grabbed")).toBe(false);
+  });
+
+  it("announces nothing for an item the Board no longer holds", () => {
+    drag = createDrag(root, board);
+    press(card("a"), " ");
+    board.removeCard("a");
+    key(card("a"), " ");
+    expect(said()).toBe("Picked up Card A. To do, position 1 of 2.");
   });
 
   it("removes its live region on destroy", () => {
