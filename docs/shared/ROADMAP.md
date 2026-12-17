@@ -52,15 +52,15 @@ the user's elements and restores. M9 keeps what the engine's options add on top:
 ## M9 · The vanilla adapter
 `@list-picker/vanilla`'s `mount(root, board, renderers, options?)` and the v1 options, ported
 test-first from legacy's M3, M4 and M5: `mount` drawing a Board from the Renderers and following it
-by id (during a drag, and for a changed value), the test page drawn by `mount`, live announcements,
-`onActivate` and the click after a drag, `canMove`, a keyboard pick-up surviving a redraw, the bugs
-DEC-30 places here (a Board change from outside, Esc reaching the page, timers outliving
-`destroy()`), the README as 1.0.1's with saving the order, and the drag's trace with record 0002.
-The site's demos stay M12's.
+by id (Renderer errors, during a drag, a changed value), the test page drawn by `mount`, live
+announcements, `onActivate` and the click after a drag, `canMove`, a keyboard pick-up surviving a
+redraw, the bugs DEC-30 places here (a Board change from outside, Esc reaching the page, timers
+outliving `destroy()`), the README as 1.0.1's with saving the order, and the drag's trace with
+record 0002. The site's demos stay M12's.
 
 | Repository | Slices |
 |---|---|
-| `list-picker` | L9.1 → L9.2 → … → L9.13 |
+| `list-picker` | L9.1 → L9.2 → … → L9.18 |
 
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
@@ -78,7 +78,7 @@ The site's demos stay M12's.
 
 ## Recommended order (one session at a time)
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
-L9.13 in order, then M10 to M13 in order.
+L9.18 in order, then M10 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
 None: DEC-30, what carries over, is accepted (owner, 2026-12-15).
