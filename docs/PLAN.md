@@ -6,26 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.6 · `mount` draws a changed value
-- **Status:** next
-- **Goal:** `updateList` or `updateCard` redraws that item alone, and the focus, a keyboard pick-up
-  and a press follow the new element.
-- **Depends on:** L9.5.
-- **In scope:** a Renderer runs again for a value that is another object than the one it drew; the
-  new element takes the old one's place; the engine's `replace(current, next)` moves the focus, a
-  pick-up and a press to it (internal).
-- **Out of scope:** content changes inside the user's element (the Renderer's own business).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. `updateCard` redraws that card only; the same value object redraws nothing.
-  2. In Chrome, renaming a focused, picked-up card keeps the focus and the pick-up on its new
-     element.
-- **Files:** ~10, about 300 lines: `mount.ts`, `drag.ts`, `keyboard.ts`, `test/mount.test.ts`,
-  `test/keyboard.test.ts`, `drag.e2e.ts`, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.8 (#53), L4.9 (#54).
-
 ### L9.7 · Announcements for the keyboard
-- **Status:** waiting (L9.6)
+- **Status:** next
 - **Goal:** a screen reader hears each keyboard pick-up, move, drop and cancel, in English unless
   the `messages` option replaces a message (DEC-41).
 - **Depends on:** L9.6.

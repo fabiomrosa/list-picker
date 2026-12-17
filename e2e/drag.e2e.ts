@@ -378,3 +378,26 @@ test("a card removed with its × during a drag leaves the page and the Board in 
   expect(await dropped(page, "todo")).toEqual(["b", "a", "e", "f", "g"]);
   expect(errors).toEqual([]);
 });
+
+test("a renamed, picked-up card keeps the focus and the pick-up on its new element", async ({
+  page,
+}) => {
+  await page.locator('[data-lp-card="b"]').focus();
+  await page.keyboard.press(" ");
+  await page.evaluate(() => {
+    document.querySelector('[data-lp-card="b"]')?.setAttribute("data-old", "");
+    const { board } = window as unknown as {
+      board: { updateCard(card: { id: string; title: string }): void };
+    };
+    board.updateCard({ id: "b", title: "renamed" });
+  });
+  const card = page.locator('[data-lp-card="b"]');
+  // The Renderer's new element took the old one's place (the page draws a card from its id).
+  await expect(card).toHaveCount(1);
+  await expect(card).not.toHaveAttribute("data-old");
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  await page.keyboard.press("ArrowDown");
+  expect(await dropped(page, "todo")).toEqual(["a", "c", "b", "e", "f", "g"]);
+  await expect(card).toBeFocused();
+});

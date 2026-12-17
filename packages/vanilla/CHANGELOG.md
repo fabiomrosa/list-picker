@@ -44,14 +44,17 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   from the Renderers' own elements in the engine's markup (headers and cards focusable), each result
   checked before anything is written, then dragged; `destroy()` removes the containers, with the
   elements, and every listener.
-- `mount` follows the Board by id: on each change a Renderer runs only for a new list or card,
-  and the DOM follows in a microtask, moving only what is out of place (kept elements are never
-  redrawn) and removing what left.
+- `mount` follows the Board by id: on each change a Renderer runs only for a new list or card (or,
+  below, a changed value), and the DOM follows in a microtask, moving only what is out of place
+  (kept elements are never redrawn) and removing what left.
 - A Renderer's error reaches the caller of the Board operation, and `mount` writes nothing until a
   later change renders every item (each change in between throws again, a drop's too).
 - During a drag `mount` writes nothing until the drag ends; a change that removes the dragged item,
   or the list its Placeholder is in, cancels the drag. The Placeholder never goes into a list the
   Board removed, and a press on a card removed before 4 px drags nothing.
+- `updateList` or `updateCard` redraws that item alone (the same value object redraws nothing): its
+  Renderer's new element takes the old one's place, and the focus, a keyboard pick-up and a press
+  follow it.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
