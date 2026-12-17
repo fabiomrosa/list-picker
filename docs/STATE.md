@@ -36,21 +36,21 @@ resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfi
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
 `updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
 `MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board,
-options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`), `Messages`, `Announcement`,
-`mount(root, board, renderers, options?)`, `Mount`, `Renderers`.
+options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`), `Activation`,
+`Messages`, `Announcement`, `mount(root, board, renderers, options?)`, `Mount`, `Renderers`.
 
 ## Known issues
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.9, activating a card or a list:** `onActivate({ kind, id })` on a click on a card
+  or a handle (not its controls) and on Enter on a focused one (never during a press); Enter never
+  picks up or drops; the README documents it.
 - **2026-12-17, L9.8, announcements for the pointer:** a pointer drag announces its pick-up, drop
   and cancel (a throwing listener's drop too); `mount`'s cancel sits in a `try/finally`, so a
   throwing message still lets it follow the Board; Chrome checks the live region.
 - **2026-12-17, L9.7, announcements for the keyboard:** `announce.ts`: an `aria-live` region on
   `body` announces each keyboard pick-up, step, drop and cancel (DEC-41), in English unless the
   `messages` option replaces a text; the README documents it.
-- **2026-12-17, L9.6, `mount` draws a changed value:** another value object runs its Renderer again,
-  and the new element takes the old one's place, the focus, a keyboard pick-up and a press
-  following (the engine's internal `replace`); Chrome checks a renamed, picked-up card.
-- **Next:** L9.9, activating a card or a list (PLAN).
+- **Next:** L9.10, the click that ends a drag (PLAN).

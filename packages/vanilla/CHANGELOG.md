@@ -60,6 +60,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   a text; `Messages` and `Announcement` as 1.0.1 has them.
 - A pointer drag's pick-up, drop and cancel are announced too (not each pointer move); a message
   that throws leaves a drag Esc still cancels, and `mount` still follows the Board.
+- `onActivate({ kind, id })` and `Activation`, as 1.0.1: a click on a card or a list's handle, or
+  Enter on a focused one, activates it (never its controls, nor during a press); Enter never picks
+  up or drops.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

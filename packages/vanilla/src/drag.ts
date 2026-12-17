@@ -8,7 +8,13 @@ export interface Drag {
   destroy(): void;
 }
 
-/** Options of `createDrag`. */
+/** What was activated: a card, or a list (by its handle). */
+export interface Activation {
+  readonly kind: "card" | "list";
+  readonly id: string;
+}
+
+/** Options of `createDrag` and `mount`. */
 export interface DragOptions {
   /**
    * Whether a pointer drop moves the dragged element itself (DEC-38; the default, `true`). `false`
@@ -22,6 +28,11 @@ export interface DragOptions {
    * keyboard step, drop and cancel is announced in an `aria-live` region appended to `body`.
    */
   readonly messages?: Partial<Messages>;
+  /**
+   * Called on a click on a card or a list's handle that started no drag, and on Enter on a focused
+   * one (DEC-42), to open the app's own view of it; not on its controls.
+   */
+  readonly onActivate?: (item: Activation) => void;
 }
 
 /** How far (px) the pointer must move after a press before the press becomes a drag. */
@@ -130,7 +141,14 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   let frame: number | undefined;
   // A pointer drag and a keyboard move never run at once.
   const announcer = createAnnouncer(root, board, options.messages);
-  const keyboard = createKeyboard(root, board, () => press !== undefined, announcer.say);
+  const { onActivate } = options;
+  const keyboard = createKeyboard(
+    root,
+    board,
+    () => press !== undefined,
+    announcer.say,
+    onActivate && ((kind, id) => onActivate({ kind, id })),
+  );
 
   /** The list (by its handle) or the card a press on `target` would drag, if any. */
   function pressed(target: Element): { kind: Kind; item: HTMLElement } | undefined {
@@ -463,13 +481,24 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (ended) onEnd();
   }
 
+  /** A click on a card or a list's handle (not on its controls) activates it. */
+  function onClick(event: MouseEvent): void {
+    if (!onActivate || !(event.target instanceof Element)) return;
+    const what = pressed(event.target);
+    if (what) {
+      onActivate({ kind: name(what.kind), id: what.item.getAttribute(what.kind.attribute) ?? "" });
+    }
+  }
+
   root.addEventListener("pointerdown", onPointerDown);
+  root.addEventListener("click", onClick);
   return {
     destroy() {
       end();
       keyboard.destroy();
       announcer.destroy();
       root.removeEventListener("pointerdown", onPointerDown);
+      root.removeEventListener("click", onClick);
     },
     dragged: () => active?.item,
     cancel,
