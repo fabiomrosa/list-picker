@@ -37,11 +37,13 @@ core's v1 API and the benchmark against arrays. keel's K6 came after it (the upd
 `@list-picker/vanilla`'s `createDrag(root, board, options?)` over the user's markup (DEC-38), ported
 test-first from legacy's M2 and the engine's parts of M4 and M5: a card picked up, its Clone and
 Placeholder, the Clone following the pointer, the drop target, the drop, cancel, auto-scroll and
-lists by a handle (L2.1 to L2.8 and their fixes); the keyboard's steps for cards and lists (L4.2,
-L4.3); a pointer drop left to the renderer, `moveElements: false` (L5.1). The browser tests start
-here, in Chrome, on a test page of their own (the demo page is M9's). AGENTS gets the rule on what
-the engine writes on the user's elements and restores. M9 keeps what the engine's options add on
-top: announcements, `onActivate` and Enter, `canMove`, and the keyboard with `moveElements: false`.
+lists by a handle (L2.1 to L2.8, and the fixes #29, #69, #76, #100, #102); the keyboard's steps for
+cards and lists (L4.2, L4.3); a pointer drop left to the renderer, `moveElements: false` (L5.1). The
+browser tests start with its second slice, in Chrome, on a test page of their own (the demo page is
+M9's), and every later drag slice adds its own. AGENTS gets the rule on what the engine writes on
+the user's elements and restores. M9 keeps what the engine's options add on top: announcements,
+`onActivate` and Enter, the click ending a drag, `canMove`, and the keyboard with
+`moveElements: false`.
 
 | Repository | Slices |
 |---|---|
@@ -55,8 +57,9 @@ top: announcements, `onActivate` and Enter, `canMove`, and the keyboard with `mo
 
 ## Later milestones (split when they start)
 - **M9 · The vanilla adapter:** the old M3 and M4's adapter (`mount`, focusable cards, live
-  announcements, the v1 options, the drag's trace and record 0002), M5's (a pick-up surviving a
-  redraw, Esc's refocus, saving the order), and the bugs DEC-30 places here.
+  announcements, the v1 options, the README's markup, styling and keyboard sections, the drag's
+  trace and record 0002), M5's (a pick-up surviving a redraw, Esc's refocus, saving the order), and
+  the bugs DEC-30 places here.
 - **M10 · The React adapter:** the old M5's `@list-picker/react`.
 - **M11 · The release:** each package's changelog, a check in real Safari and Firefox, and the
   owner's publish (P4) continuing each package's version.

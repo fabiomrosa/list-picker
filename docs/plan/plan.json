@@ -108,10 +108,10 @@
    "level": "milestone",
    "parent": "project",
    "nodes": {
-    "legacy": {"kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy", "caption": "L2.x · L4.2–L4.3 · L5.1"},
+    "legacy": {"kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy", "caption": "L2.x · L4.2–L4.3 · L5.1 · fixes"},
     "pkg": {"kind": "service", "x": 280, "y": 40, "title": "the vanilla package", "caption": "L8.1 · a card picked up"},
-    "pointer": {"kind": "service", "x": 280, "y": 160, "title": "the pointer drag", "caption": "L8.2–L8.6"},
-    "e2e": {"kind": "external", "x": 280, "y": 280, "title": "Chrome", "caption": "L8.7 · Playwright"},
+    "pointer": {"kind": "service", "x": 280, "y": 160, "title": "the pointer drag", "caption": "L8.3–L8.7"},
+    "e2e": {"kind": "external", "x": 280, "y": 280, "title": "Chrome", "caption": "L8.2 · then every slice"},
     "scroll": {"kind": "service", "x": 520, "y": 40, "title": "auto-scroll", "caption": "L8.8"},
     "lists": {"kind": "service", "x": 520, "y": 160, "title": "lists", "caption": "L8.9 · by a handle"},
     "keys": {"kind": "service", "x": 520, "y": 280, "title": "the keyboard", "caption": "L8.10–L8.12"},
@@ -123,19 +123,19 @@
      "text": "L8.1: @list-picker/vanilla in the workspace, at npm's 1.0.1, and createDrag hiding a card pressed past 4 px until the release. Imports by name resolve to each package's src.",
      "add": ["legacy", "pkg"], "arrows": [["legacy", "pkg", "read, not copied"]],
      "changes": ["packages/vanilla", "vitest and tsconfig aliases"],
-     "decision": "About 14 of 15 files, as a package start counts every build file: your oversized-ok if the review's fixes pass 15, or a split then."
-    },
-    {
-     "name": "Pointer", "title": "The pointer drag",
-     "text": "L8.2 to L8.6: the Clone and the Placeholder, the Clone following the pointer once per frame, the Placeholder at the drop target, the drop on the Board and in the DOM, and cancel (Esc, pointercancel). AGENTS' rule on what the engine writes on the user's elements.",
-     "add": ["pointer"], "arrows": [["pkg", "pointer", ""]], "changes": ["drag.ts and landed.ts", "AGENTS"]
+     "decision": "About 14 files and 370 lines, above SESSION §0's two-thirds (a package start counts every build file), under the limit: yours to accept as planned."
     },
     {
      "name": "Browser", "title": "Drags in Chrome",
-     "text": "L8.7: Playwright in the installed Chrome, on a test page served by Vite, in npm run verify and CI; GOTCHAS' scrollbar and WebKit traps (R-08).",
-     "add": ["e2e"], "arrows": [["pointer", "e2e", "drags for real"]],
-     "changes": ["playwright.config.ts, e2e/", "CONVENTIONS §2 and §5, GOTCHAS"],
-     "decision": "About 13 of 15 files: the same oversized-ok question as L8.1."
+     "text": "L8.2: Playwright in the installed Chrome, on a test page that imports the built packages, served by python3 -m http.server, in npm run verify and CI. Every later drag slice adds its browser test.",
+     "add": ["e2e"], "arrows": [["pkg", "e2e", "picks up for real"]],
+     "changes": ["playwright.config.ts, e2e/", "CONVENTIONS §2 and §5"],
+     "decision": "A test page instead of CONVENTIONS' demo page, until M9's demo: yours."
+    },
+    {
+     "name": "Pointer", "title": "The pointer drag",
+     "text": "L8.3 to L8.7: the Clone and the Placeholder, the Clone following the pointer once per frame, the Placeholder at the drop target, the drop on the Board and in the DOM, cancel and what starts nothing. AGENTS' rule on what the engine writes on the user's elements; GOTCHAS' drag traps, R-08 among them.",
+     "add": ["pointer"], "arrows": [["pkg", "pointer", ""], ["pointer", "e2e", ""]], "changes": ["drag.ts and landed.ts", "AGENTS, ARCHITECTURE, GOTCHAS"]
     },
     {
      "name": "Scroll", "title": "Auto-scroll",
