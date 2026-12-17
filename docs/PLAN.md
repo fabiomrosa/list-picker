@@ -6,27 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.14 · Esc's refocus after a redraw, and no stray timer
-- **Status:** next
-- **Goal:** Esc puts a redrawn card back with the focus on its new element, and nothing of the
-  keyboard runs after `destroy()` (a bug DEC-30 places here).
-- **Depends on:** L9.13.
-- **In scope:** Esc's refocus once the renderer draws the card back (unless the user moved the
-  focus meanwhile); tests for `back()`'s by-id branches (the pick-up's list gone, the card after it
-  moved away); no timer, or one cleared by `destroy()` (L9.13 shipped the by-id move and the
-  `focusout` decision).
-- **Out of scope:** React (M10).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. With `moveElements: false`, Esc after steps puts the card back and the focus on its new
-     element.
-  2. After `destroy()` no timer or observer of the keyboard runs.
-- **Files:** ~7, about 150 lines: `keyboard.ts`, `test/keyboard.test.ts`, `drag.e2e.ts`, the
-  CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L5.2's fix (#113); DEC-30.
-
 ### L9.15 · A Board change from outside keeps a pick-up
-- **Status:** waiting (L9.14)
+- **Status:** next
 - **Goal:** a picked-up card that `mount` moves for a change made outside the engine (an app
   putting back a failed save's order) keeps the focus and the pick-up (a bug DEC-30 places here).
 - **Depends on:** L9.14.

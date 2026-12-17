@@ -452,3 +452,19 @@ test("with mount moving the elements (moveElements: false), a pick-up keeps the 
   await expect(card).toHaveAttribute("data-lp-grabbed", "");
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
+
+test("with mount moving the elements (moveElements: false), Esc gives the focus back", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html?moveElements=false");
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  expect(await dropped(page, "doing")).toEqual(["d", "b"]);
+  // mount moves the card back, which blurs it (Chrome); the engine refocuses it once drawn.
+  await page.keyboard.press("Escape");
+  await expect(card).toBeFocused();
+  await expect(card).not.toHaveAttribute("data-lp-grabbed");
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});
