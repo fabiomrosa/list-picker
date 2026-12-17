@@ -61,9 +61,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   on scrollbars show up (the Placeholder's width did not, until then).
 - Chrome on macOS draws overlay scrollbars, which take no room, when System Settings → Appearance →
   "Show scroll bars" is "Automatically" and no mouse is connected: the Placeholder's width test then
-  fails locally (equal widths) while CI (Linux) passes. "Always" restores the local run.
-- WebKit on macOS shows overlay scrollbars, which take no room, whatever Playwright's launch flags:
-  a test about a scrollbar's width skips WebKit.
+  fails locally (equal widths) while CI (Linux) passes. The demo page styles To do's scrollbar
+  (`::-webkit-scrollbar`), which makes it take room whatever the setting.
+- WebKit on macOS shows overlay scrollbars, which take no room, whatever Playwright's launch flags,
+  unless the page styles them (`::-webkit-scrollbar`), as the demo page does for To do.
 - `setPointerCapture` keeps `pointermove` and `pointerup` coming when the pointer leaves `root` (or
   the window): without it, a release outside `root` never ends the drag and the Clone stays. Only
   the release gives the capture back: a drag ended by Esc releases it itself, or every

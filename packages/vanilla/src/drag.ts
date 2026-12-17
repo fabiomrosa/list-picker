@@ -14,6 +14,16 @@ export interface Activation {
   readonly id: string;
 }
 
+/** A move the engine is about to show or apply, for `canMove` to allow or refuse. */
+export interface ProposedMove {
+  readonly kind: "card" | "list";
+  readonly id: string;
+  /** The list a card would go into; `null` for a list. */
+  readonly toListId: string | null;
+  /** The card (or list) it would go before; `null` for the end. */
+  readonly beforeId: string | null;
+}
+
 /** Options of `createDrag` and `mount`. */
 export interface DragOptions {
   /**
@@ -33,6 +43,13 @@ export interface DragOptions {
    * one (DEC-42), to open the app's own view of it; not on its controls.
    */
   readonly onActivate?: (item: Activation) => void;
+  /**
+   * Whether an item may go to a place (DEC-42), asked in each frame of a pointer drag before the
+   * Placeholder goes there, and again at the drop (a refused drop cancels): a refused place is
+   * never shown or applied. Where the item was picked up is always allowed while it is shown.
+   * Synchronous and cheap.
+   */
+  readonly canMove?: (move: ProposedMove) => boolean;
 }
 
 /** How far (px) the pointer must move after a press before the press becomes a drag. */
@@ -93,6 +110,8 @@ interface Active {
   readonly placeholder: HTMLElement;
   /** The card's own inline `display`, restored at the end. */
   readonly display: string;
+  /** Where it was picked up: always an allowed place. */
+  readonly origin: Target;
 }
 
 /**
@@ -141,7 +160,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   let frame: number | undefined;
   // A pointer drag and a keyboard move never run at once.
   const announcer = createAnnouncer(root, board, options.messages);
-  const { onActivate } = options;
+  const { onActivate, canMove } = options;
   /** The latest press became a drag: the click that ends it is swallowed. */
   let dragged = false;
   /** What the latest press in `root` was on, if a card or a list's handle. */
@@ -223,10 +242,12 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const under = document.elementFromPoint(pointerAt.x, pointerAt.y);
     const target = dropTarget(active, under);
     const steps = scrollSteps(under);
+    // Asked before any write, so a rule that reads layout forces none.
+    const ok = target !== undefined && allowed(active, target);
     // The `translate` property, not `transform`: it applies before an author's `rotate` or
     // `scale`, which would otherwise turn the offset too and pull the Clone off the pointer.
     active.clone.style.translate = `${pointerAt.x - press.x}px ${pointerAt.y - press.y}px`;
-    if (target) place(active, target);
+    if (target && ok) place(active, target);
     // After the Placeholder: written before, it would be undone by scroll anchoring (GOTCHAS).
     for (const { element, left, top } of steps) {
       if (left !== undefined) element.scrollLeft = left;
@@ -305,6 +326,27 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     return { container, before: null };
   }
 
+  /** `canMove`'s answer; if it throws, the drag ends first, so no drag outlives the error. */
+  function ask(move: ProposedMove): boolean {
+    try {
+      return canMove?.(move) ?? true;
+    } catch (error) {
+      cancel();
+      throw error;
+    }
+  }
+
+  /** Whether `canMove` lets the dragged item go to `target` (its origin always may). */
+  function allowed({ kind, item, origin }: Active, { container, before }: Target): boolean {
+    if (!canMove || (container === origin.container && before === origin.before)) return true;
+    return ask({
+      kind: name(kind),
+      id: item.getAttribute(kind.attribute) ?? "",
+      toListId: kind === LIST ? null : container.getAttribute("data-lp-cards"),
+      beforeId: before?.getAttribute(kind.attribute) ?? null,
+    });
+  }
+
   /**
    * Off every list container: the list under the pointer (over its header), else the nearest list
    * above the pointer in its column (below a short list, on the board's background), so stacked
@@ -374,13 +416,19 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     });
 
     const display = item.style.display;
+    let after = item.nextElementSibling;
+    while (after && !after.hasAttribute(kind.attribute)) after = after.nextElementSibling;
+    const origin = {
+      container: item.parentElement as HTMLElement,
+      before: after as HTMLElement | null,
+    };
     item.before(placeholder);
     // Inline, so it wins over the author's `display` rules; restored at the end.
     item.style.display = "none";
     item.setAttribute("data-lp-dragging", "");
     // Inside `root`, so the author's descendant selectors still style it.
     root.append(clone);
-    return { kind, item, clone, placeholder, display };
+    return { kind, item, clone, placeholder, display, origin };
   }
 
   /** Esc abandons the drag: everything goes back, nothing moves. */
@@ -427,6 +475,12 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     // moves nothing.
     while (next && !holds(kind, next, listId)) next = next.nextElementSibling;
     const beforeId = next?.getAttribute(kind.attribute) ?? null;
+    // Asked again with what is applied: the Board or the rule may have changed since it was shown.
+    const toListId = kind === LIST ? null : listId;
+    if (canMove && !ask({ kind: name(kind), id, toListId, beforeId })) {
+      cancel();
+      return;
+    }
     try {
       if (kind === LIST) board.moveList(id, beforeId);
       else board.moveCard(id, listId, beforeId);

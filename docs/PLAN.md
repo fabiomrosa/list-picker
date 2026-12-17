@@ -6,26 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.11 · Rules for where a pointer drag may go
-- **Status:** next
-- **Goal:** `canMove` lets the app refuse a place; a refused place is never shown, nor dropped on.
-- **Depends on:** L9.10.
-- **In scope:** `canMove({ kind, id, toListId, beforeId })` asked in each frame before the
-  Placeholder goes there (read before any write) and again at the drop (refused: the drag cancels);
-  where the item was picked up is always allowed; the test page refuses a fourth card in Doing
-  only; the README's option.
-- **Out of scope:** the keyboard (L9.12); asynchronous rules.
-- **Public API:** `DragOptions.canMove?`, `ProposedMove`, as 1.0.1.
-- **Acceptance criteria:**
-  1. With Doing full, a card's Placeholder never goes into it and a drop there moves nothing; the
-     origin stays allowed.
-  2. In Chrome, the Placeholder never shows in a refused list.
-- **Files:** ~10, about 250 lines: `drag.ts`, `test/can-move.test.ts`, `index.ts`, `board.html`,
-  `drag.e2e.ts`, the README, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.11 (#56); DEC-42.
-
 ### L9.12 · Rules for keyboard steps
-- **Status:** waiting (L9.11)
+- **Status:** next
 - **Goal:** a keyboard step skips to the next place `canMove` allows, or does nothing.
 - **Depends on:** L9.11.
 - **In scope:** before each step, `canMove` for the next place, then the one after (within a list,

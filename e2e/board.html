@@ -16,6 +16,9 @@
      stretch its cards, so a card is only as wide as its text. */
   [data-lp-cards="todo"] { max-height: 160px; overflow-y: auto; display: flex;
     flex-direction: column; align-items: flex-start; }
+  /* Classic scrollbars, which take room whatever macOS's "Show scroll bars" setting (GOTCHAS). */
+  [data-lp-cards="todo"]::-webkit-scrollbar { width: 12px; }
+  [data-lp-cards="todo"]::-webkit-scrollbar-thumb { background: #999; }
   /* A tilted Clone, as an author's skin may make it. */
   [data-lp-clone] { rotate: 4deg; }
 </style>
@@ -44,7 +47,12 @@
   }
   const activated = [];
   window.activated = activated; // for the tests
-  const options = { onActivate: ({ kind, id }) => activated.push(`${kind}:${id}`) };
+  // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only.
+  const refused = new URLSearchParams(location.search).get("refuse");
+  const options = {
+    onActivate: ({ kind, id }) => activated.push(`${kind}:${id}`),
+    canMove: ({ toListId }) => refused === null || toListId !== refused,
+  };
   mount(document.getElementById("root"), board, {
     // A list, dragged by its title.
     renderList(list) {

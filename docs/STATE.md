@@ -36,21 +36,22 @@ resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfi
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
 `updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
 `MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board,
-options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`), `Activation`,
-`Messages`, `Announcement`, `mount(root, board, renderers, options?)`, `Mount`, `Renderers`.
+options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `canMove`),
+`Activation`, `ProposedMove`, `Messages`, `Announcement`, `mount(root, board, renderers, options?)`,
+`Mount`, `Renderers`.
 
 ## Known issues
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.11, rules for a pointer drag:** `canMove` asked each frame before the Placeholder
+  moves and again at the drop (refused: cancelled), the origin always allowed; the demo page takes
+  `?refuse=<list>`, and styles To do's scrollbar so the width test holds on any Mac setting.
 - **2026-12-17, L9.10, the click that ends a drag:** swallowed in the capture phase (never a
   keyboard's, `detail` 0); a captured handle's click, sent to the list, activates the list; the
   demo page logs `onActivate`; Chrome checks a title's click; GOTCHAS.
 - **2026-12-17, L9.9, activating a card or a list:** `onActivate({ kind, id })` on a click on a card
   or a handle (not its controls) and on Enter on a focused one (never during a press); Enter never
   picks up or drops; the README documents it.
-- **2026-12-17, L9.8, announcements for the pointer:** a pointer drag announces its pick-up, drop
-  and cancel (a throwing listener's drop too); `mount`'s cancel sits in a `try/finally`, so a
-  throwing message still lets it follow the Board; Chrome checks the live region.
-- **Next:** L9.11, rules for where a pointer drag may go (PLAN).
+- **Next:** L9.12, rules for keyboard steps (PLAN).
