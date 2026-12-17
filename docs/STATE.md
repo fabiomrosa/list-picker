@@ -19,8 +19,8 @@ continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag eng
 so far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
 target, dropped on the Board and in the DOM, or abandoned with Esc; a focused card moves in its list
-with the keyboard (Space, ↑ ↓, Space); checked in Chrome by Playwright (`e2e/`, on a test page) as
-the last step of `npm run verify`.
+and across lists with the keyboard (Space, the arrows, Space or Esc); checked in Chrome by
+Playwright (`e2e/`, on a test page) as the last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -40,13 +40,13 @@ the last step of `npm run verify`.
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L8.11, the keyboard across lists, and Esc:** ← → to the neighbouring list's same
+  position or end, Esc back to the pick-up, the focus leaving (not to the card's controls) drops it;
+  Chrome checks the focus kept across moves.
 - **2026-12-17, L8.10, a card picked up with the keyboard:** `keyboard.ts`: Space on a focused card
   picks it up, ↑ ↓ move it a place (one `board.moveCard` each, the focus kept), Space drops; the
   test page's cards are focusable; GOTCHAS' `focusout` on a moved element.
 - **2026-12-17, L8.9, lists by a handle:** a `[data-lp-list]` pressed by its
   `[data-lp-list-handle]` is dragged among its siblings by their horizontal middles and dropped
   with `board.moveList`; the test page's lists have titles as handles.
-- **2026-12-17, L8.8, auto-scroll:** each scrollable container around the pointer scrolls within
-  40 px of its visible edge, written after the Placeholder (scroll anchoring); Chrome drops at a
-  tall list's end and, steadily, at its top.
-- **Next:** L8.11, the keyboard across lists, and Esc (PLAN).
+- **Next:** L8.12, a list moved with the keyboard (PLAN).

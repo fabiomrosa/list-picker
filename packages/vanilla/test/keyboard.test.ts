@@ -16,7 +16,8 @@ function setup() {
       </ul>
       <ul data-lp-cards="doing"><li data-lp-card="d" tabindex="0">D</li></ul>
       <ul data-lp-cards="done"></ul>
-    </div>`;
+    </div>
+    <input id="elsewhere">`;
   const board = new Board<Entity, Entity>();
   for (const id of ["todo", "doing", "done"]) board.addList({ id }, null);
   for (const id of ["a", "b", "c"]) board.addCard("todo", { id }, null);
@@ -81,6 +82,47 @@ describe("createDrag: a card picked up with the keyboard", () => {
     // Nothing moves past the top.
     expect(ctx.moves).toHaveLength(4);
     expect(document.activeElement).toBe(ctx.card("a"));
+  });
+
+  it("moves across lists to the same position or the end, and stops at the first and last", () => {
+    press("a", " ", "ArrowLeft", " ");
+    expect(ctx.moves).toHaveLength(0);
+    press("b", " ", "ArrowRight");
+    expect(boardOrder()).toEqual([["a", "c"], ["d", "b"], []]);
+    press("b", "ArrowRight", "ArrowRight");
+    expect(boardOrder()).toEqual([["a", "c"], ["d"], ["b"]]);
+    expect(ctx.moves).toHaveLength(2);
+    press("b", "ArrowLeft");
+    expect(boardOrder()).toEqual([["a", "c"], ["b", "d"], []]);
+    press("b", "ArrowLeft", " ");
+    expect(boardOrder()).toEqual([["b", "a", "c"], ["d"], []]);
+    expect(domOrder()).toEqual(boardOrder());
+    expect(document.activeElement).toBe(ctx.card("b"));
+  });
+
+  it("puts the card back where it was picked up on Esc", () => {
+    press("b", " ", "ArrowDown", "ArrowRight", "Escape");
+    expect(boardOrder()).toEqual([["a", "b", "c"], ["d"], []]);
+    expect(domOrder()).toEqual(boardOrder());
+    expect(ctx.card("b").hasAttribute("data-lp-grabbed")).toBe(false);
+    expect(document.activeElement).toBe(ctx.card("b"));
+  });
+
+  it("puts it back at the end on Esc when the card after it has left the list", () => {
+    press("b", " ", "ArrowRight");
+    ctx.board.moveCard("c", "done", null);
+    ctx.root.querySelector('[data-lp-cards="done"]')?.append(ctx.card("c"));
+    press("b", "Escape");
+    expect(boardOrder()).toEqual([["a", "b"], ["d"], ["c"]]);
+    expect(domOrder()).toEqual(boardOrder());
+  });
+
+  it("drops the card where it is when the focus leaves it", () => {
+    press("a", " ", "ArrowDown");
+    (document.getElementById("elsewhere") as HTMLElement).focus();
+    expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(false);
+    press("a", "ArrowDown");
+    expect(boardOrder()).toEqual([["b", "a", "c"], ["d"], []]);
   });
 
   it("moves nothing past the list's end", () => {
