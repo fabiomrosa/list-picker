@@ -6,27 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.7 · Announcements for the keyboard
-- **Status:** next
-- **Goal:** a screen reader hears each keyboard pick-up, move, drop and cancel, in English unless
-  the `messages` option replaces a message (DEC-41).
-- **Depends on:** L9.6.
-- **In scope:** an `aria-live="assertive"` region (`data-lp-live`) appended to `body`, removed by
-  `destroy()`; the label from `aria-label`, else the text, else the id (a list's from its handle);
-  the position and count from the Board; an item off the Board is not announced; the README's
-  option.
-- **Out of scope:** the pointer's announcements (L9.8).
-- **Public API:** `DragOptions.messages?: Partial<Messages>`, `Messages`, `Announcement`, as 1.0.1.
-- **Acceptance criteria:**
-  1. A keyboard pick-up, step, drop and Esc each set the region's text to the default message, with
-     label, list and position.
-  2. A replaced message is used; `destroy()` removes the region.
-- **Files:** ~10, about 260 lines: `announce.ts`, `test/announce.test.ts`, `keyboard.ts`,
-  `drag.ts`, `index.ts`, the README, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.4 (#48); DEC-41.
-
 ### L9.8 · Announcements for the pointer
-- **Status:** waiting (L9.7)
+- **Status:** next
 - **Goal:** a pointer pick-up, drop and cancel are announced too.
 - **Depends on:** L9.7.
 - **In scope:** the drag says `pickUp`, `drop` and `cancel` (a throwing listener's drop announced

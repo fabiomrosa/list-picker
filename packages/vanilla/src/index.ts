@@ -1,3 +1,4 @@
+export type { Announcement, Messages } from "./announce.ts";
 export type { Drag, DragOptions } from "./drag.ts";
 export { createDrag } from "./drag.ts";
 export type { Mount, Renderers } from "./mount.ts";
