@@ -46,8 +46,8 @@ export interface DragOptions {
   /**
    * Whether an item may go to a place (DEC-42), asked in each frame of a pointer drag before the
    * Placeholder goes there, again at the drop (a refused drop cancels), and before a keyboard step
-   * (it skips to the next allowed place): a refused place is never shown or applied. Where the item was picked up is always allowed while it is shown.
-   * Synchronous and cheap.
+   * (it skips to the next allowed place): a refused place is never shown or applied. Where the item
+   * was picked up is always allowed while it is shown. Synchronous and cheap.
    */
   readonly canMove?: (move: ProposedMove) => boolean;
 }

@@ -51,4 +51,7 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-17, L9.11, rules for a pointer drag:** `canMove` asked each frame before the Placeholder
   moves and again at the drop (refused: cancelled), the origin always allowed; the demo page takes
   `?refuse=<list>`, and styles To do's scrollbar so the width test holds on any Mac setting.
+- **2026-12-17, L9.10, the click that ends a drag:** swallowed in the capture phase (never a
+  keyboard's, `detail` 0); a captured handle's click, sent to the list, activates the list; the
+  demo page logs `onActivate`; Chrome checks a title's click; GOTCHAS.
 - **Next:** L9.13, a keyboard pick-up follows a redraw (PLAN).

@@ -230,6 +230,18 @@ describe("createDrag: rules for where a pointer drag may go (canMove)", () => {
     expect([...board.lists()].map((list) => list.id)).toEqual(["done", "later", "todo"]);
   });
 
+  it("skips back past a refused place among the lists", () => {
+    drag?.destroy();
+    drag = createDrag(root, board, { canMove: (move) => move.beforeId !== "done" });
+    const handle = root.querySelector(
+      '[data-lp-list="later"] [data-lp-list-handle]',
+    ) as HTMLElement;
+    handle.focus();
+    key(handle, " ");
+    key(handle, "ArrowLeft");
+    expect([...board.lists()].map((list) => list.id)).toEqual(["later", "todo", "done"]);
+  });
+
   it("always allows the origin by keyboard: back there with the arrows", () => {
     drag?.destroy();
     // Refuses card a before b: where a was picked up.
