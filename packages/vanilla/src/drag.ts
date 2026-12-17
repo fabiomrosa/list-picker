@@ -26,25 +26,38 @@ interface ScrollStep {
   readonly top?: number;
 }
 
-/** Presses on these start no drag, so controls inside a card keep working. */
+/** Presses on these start no drag, so controls inside a card or a list keep working. */
 const INTERACTIVE = "button, input, select, textarea, a[href], [contenteditable]";
 
-/** A press on a card, which becomes a drag past the threshold. */
+/**
+ * What is dragged: a card among the cards of a list container (vertically), or a list among its
+ * sibling lists (horizontally, pressed by its handle).
+ */
+interface Kind {
+  readonly attribute: "data-lp-card" | "data-lp-list";
+  readonly horizontal: boolean;
+}
+const CARD: Kind = { attribute: "data-lp-card", horizontal: false };
+const LIST: Kind = { attribute: "data-lp-list", horizontal: true };
+
+/** A press on a card or a list's handle, which becomes a drag past the threshold. */
 interface Press {
+  readonly kind: Kind;
   readonly item: HTMLElement;
   readonly pointerId: number;
   readonly x: number;
   readonly y: number;
 }
 
-/** A place among the cards of `container`: before a card, or at the end (`before: null`). */
+/** A place among the items of `container`: before an item, or at the end (`before: null`). */
 interface Target {
   readonly container: HTMLElement;
   readonly before: HTMLElement | null;
 }
 
-/** A drag: the picked-up card, its Clone and its Placeholder. */
+/** A drag: the picked-up card or list, its Clone and its Placeholder. */
 interface Active {
+  readonly kind: Kind;
   readonly item: HTMLElement;
   readonly clone: HTMLElement;
   readonly placeholder: HTMLElement;
@@ -54,10 +67,10 @@ interface Active {
 
 /**
  * Makes the cards under `root` draggable (DEC-33, DEC-35, DEC-38), in the user's own markup:
- * `[data-lp-card]` elements inside `[data-lp-cards]` list containers. A press moved past the
- * threshold picks the card up: it is hidden and marked `data-lp-dragging`, its Clone follows the
- * pointer and a Placeholder shows where it would drop. The release drops it there, on the Board
- * and in the DOM.
+ * `[data-lp-card]` elements inside `[data-lp-cards]` list containers, and lists, `[data-lp-list]`
+ * elements dragged by a `[data-lp-list-handle]` inside them. A press moved past the threshold picks
+ * the item up: it is hidden and marked `data-lp-dragging`, its Clone follows the pointer and a
+ * Placeholder shows where it would drop. The release drops it there, on the Board and in the DOM.
  */
 export function createDrag<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
@@ -69,14 +82,27 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   let pointerAt = { x: 0, y: 0 };
   let frame: number | undefined;
 
+  /** The list (by its handle) or the card a press on `target` would drag, if any. */
+  function pressed(target: Element): { kind: Kind; item: HTMLElement } | undefined {
+    const handle = target.closest("[data-lp-list-handle]");
+    const list = handle?.closest<HTMLElement>("[data-lp-list]");
+    const [kind, item] = list
+      ? [LIST, list]
+      : [CARD, target.closest<HTMLElement>("[data-lp-card]")];
+    if (!item || !root.contains(item)) return undefined;
+    const control = target.closest(INTERACTIVE);
+    // A control inside the item keeps working; a handle that is itself a control still drags.
+    if (control && item.contains(control) && control !== handle) return undefined;
+    return { kind, item };
+  }
+
   function onPointerDown(event: PointerEvent): void {
     // One pointer at a time, its main button only.
     if (press || event.button !== 0 || !(event.target instanceof Element)) return;
-    const item = event.target.closest<HTMLElement>("[data-lp-card]");
-    if (!item || !root.contains(item)) return;
-    const control = event.target.closest(INTERACTIVE);
-    if (control && item.contains(control)) return;
-    press = { item, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    const what = pressed(event.target);
+    if (!what) return;
+    const { item } = what;
+    press = { ...what, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
     // Captured from the press, so the release comes back here even outside `root`; the browser
     // releases it at the release, `end()` before it.
     try {
@@ -94,7 +120,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     pointerAt = { x: event.clientX, y: event.clientY };
     if (!active) {
       if (Math.hypot(pointerAt.x - press.x, pointerAt.y - press.y) <= THRESHOLD) return;
-      active = start(press.item);
+      active = start(press.kind, press.item);
       // Only during a drag (AGENTS: no document listener outside one).
       document.addEventListener("keydown", onKeyDown);
     }
@@ -165,24 +191,27 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   }
 
   /**
-   * Where the Placeholder belongs: in the list container under the pointer (directly, or through
-   * a card or the Placeholder), else the list `column` finds; before the first card whose middle
-   * is below the pointer, or at the end. Gaps between cards follow the same rule, so the
-   * Placeholder never jumps while crossing them. `undefined` outside: it stays.
+   * Where the Placeholder belongs: among the items of its container (for a card, the list
+   * container under the pointer, directly or through a card or the Placeholder, else the list
+   * `column` finds; for a list, its own parent), before the first item whose middle (vertical for
+   * cards, horizontal for lists) is past the pointer, or at the end. Gaps between items follow the
+   * same rule, so the Placeholder never jumps while crossing them. `undefined` outside: it stays.
    */
   function dropTarget(drag: Active, under: Element | null): Target | undefined {
     if (!under || !root.contains(under)) return undefined;
     const over = under.closest<HTMLElement>("[data-lp-cards]");
-    const container = over ?? column(under);
+    const container = drag.kind === LIST ? drag.placeholder.parentElement : (over ?? column(under));
     if (!container || !root.contains(container)) return undefined;
     // Below a list (not over its cards): its end, even past a card its scrolling cuts off.
-    if (!over && pointerAt.y > container.getBoundingClientRect().bottom) {
+    if (drag.kind === CARD && !over && pointerAt.y > container.getBoundingClientRect().bottom) {
       return { container, before: null };
     }
-    for (const card of container.querySelectorAll<HTMLElement>(":scope > [data-lp-card]")) {
-      if (card === drag.item) continue;
-      const { top, height } = card.getBoundingClientRect();
-      if (pointerAt.y < top + height / 2) return { container, before: card };
+    const { attribute, horizontal } = drag.kind;
+    for (const item of container.querySelectorAll<HTMLElement>(`:scope > [${attribute}]`)) {
+      if (item === drag.item) continue;
+      const rect = item.getBoundingClientRect();
+      const middle = horizontal ? rect.left + rect.width / 2 : rect.top + rect.height / 2;
+      if ((horizontal ? pointerAt.x : pointerAt.y) < middle) return { container, before: item };
     }
     return { container, before: null };
   }
@@ -216,17 +245,17 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     else container.append(placeholder);
   }
 
-  /** Reads the card's box once, then shows its Clone and holds its place (DEC-33). */
-  function start(item: HTMLElement): Active {
+  /** Reads the item's box once, then shows its Clone and holds its place (DEC-33). */
+  function start(kind: Kind, item: HTMLElement): Active {
     const rect = item.getBoundingClientRect();
     const { margin } = getComputedStyle(item);
 
     const clone = item.cloneNode(true) as HTMLElement;
     clone.removeAttribute("id");
     for (const withId of clone.querySelectorAll("[id]")) withId.removeAttribute("id");
-    clone.removeAttribute("data-lp-card");
+    clone.removeAttribute(kind.attribute);
     clone.setAttribute("data-lp-clone", "");
-    // A picture of the card, which is hidden meanwhile: its copied controls are not reachable.
+    // A picture of the item, which is hidden meanwhile: its copied controls are not reachable.
     clone.inert = true;
     clone.setAttribute("aria-hidden", "true");
     Object.assign(clone.style, {
@@ -244,9 +273,11 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     const placeholder = document.createElement(item.tagName);
     placeholder.setAttribute("data-lp-placeholder", "");
     Object.assign(placeholder.style, {
-      // The card's height, and the width of the list it is in, like any card there (a list with
-      // a scrollbar is narrower); stretched even in a flex column that doesn't stretch its items.
-      alignSelf: "stretch",
+      // A card's: its height, and the width of the list it is in, like any card there (a list
+      // with a scrollbar is narrower), stretched even in a flex column that doesn't stretch its
+      // items. A list's: its width and height.
+      width: kind.horizontal ? `${rect.width}px` : "",
+      alignSelf: kind.horizontal ? "" : "stretch",
       height: `${rect.height}px`,
       margin,
       boxSizing: "border-box",
@@ -260,7 +291,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     item.setAttribute("data-lp-dragging", "");
     // Inside `root`, so the author's descendant selectors still style it.
     root.append(clone);
-    return { item, clone, placeholder, display };
+    return { kind, item, clone, placeholder, display };
   }
 
   /** Esc abandons the drag: everything goes back, nothing moves. */
@@ -285,27 +316,28 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   }
 
   /**
-   * Applies the drop (DEC-38): the card goes into the Placeholder's list, before the Placeholder's
-   * next card or last, then takes the Placeholder's place in the DOM. If the Board refuses the
-   * move, the card stays where it was; either way an error is rethrown.
+   * Applies the drop (DEC-38): the item goes before the Placeholder's next item, or last (a card
+   * into the Placeholder's list), then takes the Placeholder's place in the DOM. If the Board
+   * refuses the move, the item stays where it was; either way an error is rethrown.
    */
-  function drop({ item, placeholder }: Active): void {
+  function drop({ kind, item, placeholder }: Active): void {
     // Missing attributes become "", which the Board refuses like any unknown id.
-    const id = item.getAttribute("data-lp-card") ?? "";
+    const id = item.getAttribute(kind.attribute) ?? "";
     const listId = placeholder.parentElement?.getAttribute("data-lp-cards") ?? "";
     let next = placeholder.nextElementSibling;
     // Past the Clone, and what the Board does not hold there: the DOM may lag behind a change made
-    // during the drag. The card itself may come next (dropped where it was): the Board then
+    // during the drag. The item itself may come next (dropped where it was): the Board then
     // moves nothing.
-    while (next && board.listOf(next.getAttribute("data-lp-card") ?? "")?.id !== listId) {
-      next = next.nextElementSibling;
-    }
-    const beforeId = next?.getAttribute("data-lp-card") ?? null;
+    while (next && !holds(kind, next, listId)) next = next.nextElementSibling;
+    const beforeId = next?.getAttribute(kind.attribute) ?? null;
     try {
-      board.moveCard(id, listId, beforeId);
+      if (kind === LIST) board.moveList(id, beforeId);
+      else board.moveCard(id, listId, beforeId);
     } catch (error) {
-      // A listener may throw after the Board has moved the card: keep the DOM in step anyway.
-      if (landed(board, id, listId, beforeId)) placeholder.replaceWith(item);
+      // A listener may throw after the Board has moved the item: keep the DOM in step anyway.
+      if (landed(board, kind === LIST ? "list" : "card", id, listId, beforeId)) {
+        placeholder.replaceWith(item);
+      }
       end();
       throw error;
     }
@@ -313,7 +345,13 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     end();
   }
 
-  /** Ends the press or drag: removes the Clone and the Placeholder and shows the card, as it was. */
+  /** Whether `element` is an item the Board holds (for a card, in list `listId`). */
+  function holds(kind: Kind, element: Element, listId: string): boolean {
+    const id = element.getAttribute(kind.attribute) ?? "";
+    return kind === LIST ? board.getList(id) !== undefined : board.listOf(id)?.id === listId;
+  }
+
+  /** Ends the press or drag: removes the Clone and the Placeholder and shows the item, as it was. */
   function end(): void {
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;

@@ -729,3 +729,146 @@ describe("createDrag: auto-scroll", () => {
     expect(scroller.scrollTop).toBe(at);
   });
 });
+
+describe("createDrag: lists, by a handle", () => {
+  let board: Board<Entity, Entity>;
+  let root: HTMLElement;
+  let drag: Drag;
+  let under: Element | null;
+  let moves: unknown[];
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const list = (id: string) => root.querySelector(`[data-lp-list="${id}"]`) as HTMLElement;
+  const handle = (id: string) => list(id).querySelector("[data-lp-list-handle]") as HTMLElement;
+  const domLists = () =>
+    [...root.querySelectorAll(":scope > [data-lp-list]")].map((element) =>
+      element.getAttribute("data-lp-list"),
+    );
+  const boardLists = () => [...board.lists()].map((value) => value.id);
+
+  beforeEach(() => {
+    // Three lists side by side: x 0–100, 120–220, 240–340; each with a handle and one card.
+    document.body.innerHTML = `<div id="root">${["one", "two", "three"]
+      .map(
+        (id) => `<section data-lp-list="${id}">
+          <h2 data-lp-list-handle>${id}</h2>
+          <ul data-lp-cards="${id}"><li data-lp-card="${id}-card">card</li></ul>
+        </section>`,
+      )
+      .join("")}</div>`;
+    root = document.getElementById("root") as HTMLElement;
+    board = new Board<Entity, Entity>();
+    ["one", "two", "three"].forEach((id, i) => {
+      board.addList({ id }, null);
+      board.addCard(id, { id: `${id}-card` }, null);
+      list(id).getBoundingClientRect = () => new DOMRect(i * 120, 0, 100, 300);
+    });
+    under = null;
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => under);
+    moves = [];
+    board.on("move", (event) => moves.push(event));
+    drag = createDrag(root, board);
+  });
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
+
+  async function dragList(id: string, x: number, release = true) {
+    pointer(handle(id), "pointerdown", 50, 10);
+    pointer(handle(id), "pointermove", 60, 10);
+    under = root;
+    pointer(handle(id), "pointermove", x, 10);
+    await frame();
+    if (release) pointer(handle(id), "pointerup", x, 10);
+  }
+
+  it("holds a list's place with a Placeholder of its width and height", async () => {
+    await dragList("one", 60, false);
+    const placeholder = root.querySelector("[data-lp-placeholder]") as HTMLElement;
+    expect(placeholder.tagName).toBe("SECTION");
+    expect([placeholder.style.width, placeholder.style.height]).toEqual(["100px", "300px"]);
+    const clone = root.querySelector("[data-lp-clone]") as HTMLElement;
+    expect(clone.hasAttribute("data-lp-list")).toBe(false);
+  });
+
+  it("moves a list past another's middle, in the Board and the DOM, with one move event", async () => {
+    await dragList("one", 300);
+    expect(boardLists()).toEqual(["two", "three", "one"]);
+    expect(domLists()).toEqual(["two", "three", "one"]);
+    expect(moves).toEqual([
+      { kind: "list", id: "one", fromListId: null, toListId: null, prevId: "three", nextId: null },
+    ]);
+  });
+
+  it("moves a list before another when left of its middle", async () => {
+    await dragList("three", 140);
+    expect(domLists()).toEqual(["one", "three", "two"]);
+    expect(boardLists()).toEqual(["one", "three", "two"]);
+  });
+
+  it("still drags the card, not the list, when the card is pressed", () => {
+    const card = root.querySelector('[data-lp-card="one-card"]') as HTMLElement;
+    pointer(card, "pointerdown", 50, 100);
+    pointer(card, "pointermove", 80, 100);
+    expect(card.hasAttribute("data-lp-dragging")).toBe(true);
+    expect(list("one").hasAttribute("data-lp-dragging")).toBe(false);
+    pointer(card, "pointerup", 80, 100);
+    // Only the handle drags a list: a press elsewhere in it starts nothing.
+    const cards = root.querySelector('[data-lp-cards="two"]') as HTMLElement;
+    pointer(cards, "pointerdown", 170, 200);
+    pointer(cards, "pointermove", 200, 200);
+    expect(list("two").hasAttribute("data-lp-dragging")).toBe(false);
+  });
+
+  it("drags from a handle that is itself a button, but not from a button inside a handle", () => {
+    handle("one").innerHTML = '<button type="button">⋯</button>';
+    const inner = handle("one").querySelector("button") as HTMLButtonElement;
+    pointer(inner, "pointerdown", 50, 10);
+    pointer(inner, "pointermove", 80, 10);
+    expect(list("one").hasAttribute("data-lp-dragging")).toBe(false);
+    pointer(inner, "pointerup", 80, 10);
+    const button = document.createElement("button");
+    button.setAttribute("data-lp-list-handle", "");
+    list("two").prepend(button);
+    pointer(button, "pointerdown", 150, 10);
+    pointer(button, "pointermove", 180, 10);
+    expect(list("two").hasAttribute("data-lp-dragging")).toBe(true);
+  });
+
+  it("puts a list back when the Board refuses the move, and rethrows", async () => {
+    board.removeList("two");
+    const before = root.innerHTML;
+    const errors: unknown[] = [];
+    const onError = (event: ErrorEvent) => {
+      errors.push(event.error);
+      event.preventDefault();
+    };
+    window.addEventListener("error", onError);
+    try {
+      await dragList("two", 10);
+    } catch (error) {
+      errors.push(error);
+    }
+    window.removeEventListener("error", onError);
+    expect(root.innerHTML).toBe(before);
+    expect(String(errors[0])).toContain('unknown id "two"');
+  });
+
+  it("drops past a list the Board no longer holds", async () => {
+    board.removeList("one");
+    await dragList("three", 10);
+    expect(boardLists()).toEqual(["three", "two"]);
+  });
+
+  it("keeps the DOM in step when a listener throws after a list's move", async () => {
+    board.on("move", () => {
+      throw new Error("listener failed");
+    });
+    try {
+      await dragList("one", 300);
+    } catch {
+      // rethrown after the DOM follows the Board
+    }
+    expect(domLists()).toEqual(boardLists());
+  });
+});

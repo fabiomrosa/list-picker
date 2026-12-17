@@ -149,7 +149,8 @@
     {
      "name": "Lists", "title": "Lists by a handle",
      "text": "L8.9: a list pressed by its data-lp-list-handle is dragged among the lists, moveList at the drop.",
-     "add": ["lists"], "arrows": [["pointer", "lists", ""]], "changes": ["drag.ts", "a browser test"]
+     "add": ["lists"], "arrows": [["pointer", "lists", ""]], "changes": ["drag.ts", "a browser test"],
+     "status": "done"
     },
     {
      "name": "Keyboard", "title": "The keyboard's steps",

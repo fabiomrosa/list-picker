@@ -33,8 +33,10 @@ framework adapters without the vanilla mount, it splits into its own package the
 A call on the Board (L7.6 to L7.12) changes the linked lists and their Indexes, then emits its event
 (L7.9); a renderer reads the Snapshot.
 
-A drag (`packages/vanilla`'s `createDrag`, DEC-38): `pointerdown` on a card captures the pointer;
-past 4 px the card is hidden, its Clone appended to `root` and a Placeholder put in its place.
+A drag (`packages/vanilla`'s `createDrag`, DEC-38): `pointerdown` on a card, or on a list's
+`[data-lp-list-handle]` (the list then moves among its siblings, by `board.moveList`), captures the
+pointer;
+past 4 px the item is hidden, its Clone appended to `root` and a Placeholder put in its place.
 Each `pointermove` stores the position; one animation frame reads what is under the pointer, then
 writes the Clone's `translate`, moves the Placeholder to the drop target, then scrolls a container
 whose edge the pointer is near; frames go on while it rests there. The release calls

@@ -76,6 +76,12 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   breaks upward auto-scroll: the Placeholder then moves above the scroll anchor after the write, and
   scroll anchoring (`overflow-anchor: auto`) pushes the list back by a card every few frames. The
   write after `place()` overrides that adjustment (legacy L3.4).
+- Styling around the engine: a list's Clone has no `data-lp-list` (match it with
+  `[data-lp-clone]:has(> [data-lp-cards])`, or key styles on what it keeps, such as
+  `[data-lp-list-handle]`); during a drag the Placeholder and the hidden item are siblings of the
+  items, so `:nth-child(…)` shifts (use `:nth-child(… of [data-lp-list])`).
+- With the pointer captured on press, Chrome and WebKit send the `click` to the capturing element:
+  for a list pressed by its handle, the list, so a handle that is a button or a link gets no click.
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

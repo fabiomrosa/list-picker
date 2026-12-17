@@ -6,6 +6,7 @@
 <style>
   body { font: 16px system-ui, sans-serif; margin: 16px; }
   #root { display: flex; gap: 16px; align-items: flex-start; }
+  [data-lp-list-handle] { margin: 0 0 8px; font-size: 16px; touch-action: none; }
   [data-lp-cards] { list-style: none; margin: 0; padding: 8px; width: 200px; min-height: 40px;
     background: #eee; }
   [data-lp-card] { margin: 4px 0; padding: 8px; background: #fff; border: 1px solid #999;
@@ -39,6 +40,12 @@
   const root = document.getElementById("root");
   for (const [listId, cards] of Object.entries(lists)) {
     board.addList({ id: listId }, null);
+    // A list, dragged by its title.
+    const list = document.createElement("section");
+    list.dataset.lpList = listId;
+    const title = document.createElement("h2");
+    title.dataset.lpListHandle = "";
+    title.textContent = listId;
     const container = document.createElement("ul");
     container.dataset.lpCards = listId;
     for (const id of cards) {
@@ -53,7 +60,8 @@
       card.append(" ", remove);
       container.append(card);
     }
-    root.append(container);
+    list.append(title, container);
+    root.append(list);
   }
   createDrag(root, board);
   window.board = board; // for the tests
