@@ -1,7 +1,7 @@
 import type { Board } from "@list-picker/core";
 import { createDrag, type DragOptions } from "./drag.ts";
 
-/** A mounted Board; `destroy()` removes what `mount` added and every listener. */
+/** A mounted Board; `destroy()` removes the containers, with the elements, and every listener. */
 export interface Mount {
   destroy(): void;
 }

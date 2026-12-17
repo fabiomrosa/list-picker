@@ -20,8 +20,9 @@ so far a card is dragged by pointer to any list, and a list by its handle among 
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
 target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
 abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
-the arrows, Space or Esc); and `mount` draws a Board from the user's Renderers in that markup;
-checked in Chrome by Playwright (`e2e/`, on a test page) as the last step of `npm run verify`.
+the arrows, Space or Esc); checked in Chrome by Playwright (`e2e/`, on a test page) as the last step
+of `npm run verify`. `mount` draws a Board from the user's Renderers in that markup (unit-tested;
+the test page uses it from L9.5).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
