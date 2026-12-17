@@ -104,8 +104,8 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   blank part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard
   takes the focus back from `body` only right after its own step. Chrome fires `focusout` when a
   focused element is moved (`mount`'s keyed write), not when it is removed (`replaceChildren`), so
-  the deferred focus decision matters for the first; its browser test (`?moveElements=false` on the
-  demo page) catches a broken decision only in about half the runs (timing).
+  for the first, `focusout` must not drop the item before `follow` refocuses; its browser test
+  (`?moveElements=false` on the demo page) fails every run if it does.
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

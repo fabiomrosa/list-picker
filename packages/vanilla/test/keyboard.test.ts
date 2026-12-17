@@ -399,6 +399,15 @@ describe.each(["sync", "microtask"] as const)(
       expect(moves).toBe(1);
     });
 
+    it("leaves the focus on a control inside the picked-up card", () => {
+      const button = ctx.card("a").appendChild(document.createElement("button"));
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      button.focus();
+      key(button, "Enter");
+      expect(document.activeElement).toBe(button);
+    });
+
     it("the observer is disconnected on a drop and by destroy()", () => {
       const disconnect = vi.spyOn(MutationObserver.prototype, "disconnect");
       ctx.card("a").focus();
@@ -447,6 +456,7 @@ describe("mount with moveElements: false, keyboard", () => {
     card("a").focus();
     key(card("a"), " ");
     key(card("a"), "ArrowDown");
+    expect(root.querySelector("[data-lp-card]")).toBe(card("a")); // the engine moved no element
     await new Promise((resolve) => setTimeout(resolve, 0));
     const order = [...root.querySelectorAll("[data-lp-card]")].map((el) => el.textContent);
     expect(order).toEqual(["b", "a", "c"]);

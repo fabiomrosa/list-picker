@@ -446,6 +446,7 @@ test("with mount moving the elements (moveElements: false), a pick-up keeps the 
   await page.keyboard.press("ArrowRight");
   await expect(card).toBeFocused();
   await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  expect(await dropped(page, "doing")).toEqual(["d", "b"]);
   await page.keyboard.press("ArrowLeft");
   await expect(card).toBeFocused();
   await expect(card).toHaveAttribute("data-lp-grabbed", "");

@@ -11,9 +11,10 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Goal:** Esc puts a redrawn card back with the focus on its new element, and nothing of the
   keyboard runs after `destroy()` (a bug DEC-30 places here).
 - **Depends on:** L9.13.
-- **In scope:** Esc's move by id, the focus following once the renderer draws it back (unless the
-  user moved it meanwhile); the `focusout` decision after a redraw; no timer, or one cleared by
-  `destroy()`.
+- **In scope:** Esc's refocus once the renderer draws the card back (unless the user moved the
+  focus meanwhile); tests for `back()`'s by-id branches (the pick-up's list gone, the card after it
+  moved away); no timer, or one cleared by `destroy()` (L9.13 shipped the by-id move and the
+  `focusout` decision).
 - **Out of scope:** React (M10).
 - **Public API:** none.
 - **Acceptance criteria:**
