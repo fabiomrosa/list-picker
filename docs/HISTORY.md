@@ -48,3 +48,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.13 | A keyboard pick-up follows a redraw | 2026-12-17 | #202 |
 | L9.14 | Esc's refocus after a redraw, and no stray timer | 2026-12-17 | #203 |
 | L9.15 | A Board change from outside keeps a pick-up | 2026-12-17 | #204 |
+| L9.16 | Esc is the engine's alone | 2026-12-17 | #205 |

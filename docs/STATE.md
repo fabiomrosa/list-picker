@@ -45,11 +45,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.16, Esc is the engine's alone:** the drag's Esc is caught in the capture phase
+  and the keyboard's stopped, so the page's own Esc handlers don't run; GOTCHAS (capture removal).
 - **2026-12-17, L9.15, a Board change from outside keeps a pick-up:** `mount`'s write moves
   elements inside the keyboard's `keep`, which keeps the focus and a pick-up; GOTCHAS.
 - **2026-12-17, L9.14, Esc's refocus after a redraw:** with `moveElements: false`, Esc refocuses
   the card's new element in a timer `destroy()` clears; tests for `back()`'s by-id branches.
-- **2026-12-17, L9.13, a keyboard pick-up follows a redraw:** with `moveElements: false` a step
-  changes the Board only; a `MutationObserver` finds the item by id after each redraw and puts the
-  pick-up and the focus back; the demo page takes `?moveElements=false`; GOTCHAS.
-- **Next:** L9.16, Esc is the engine's alone (PLAN).
+- **Next:** L9.17, vanilla's README (PLAN).

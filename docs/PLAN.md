@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.16 · Esc is the engine's alone
-- **Status:** next
-- **Goal:** the Esc that cancels a drag or a pick-up reaches no other Esc handler of the page (a bug
-  DEC-30 places here).
-- **Depends on:** L9.15.
-- **In scope:** the drag's `document` listener moved to the capture phase, and the keyboard's Esc,
-  call `stopPropagation` and `preventDefault`; any other Esc goes on.
-- **Out of scope:** Esc while nothing is dragged or picked up; a page's `window` capture handler,
-  which runs first.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A page's own Esc handlers on `document` and `window` (bubble phase) do not run for the
-     engine's Esc, and do for any other.
-- **Files:** ~8, about 120 lines: `drag.ts`, `keyboard.ts`, `test/drag.test.ts`,
-  `test/keyboard.test.ts`, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** DEC-30 ("the open items").
-
 ### L9.17 · vanilla's README
-- **Status:** waiting (L9.16)
+- **Status:** next
 - **Goal:** the README documents vanilla as 1.0.1's did, and saving the order.
 - **Depends on:** L9.16.
 - **In scope:** the markup and its attributes, the styling hooks (`data-lp-dragging`, `-grabbed`,
@@ -62,6 +45,8 @@ Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks f
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
   about 0.05 µs per move, a third of a small board's move (`docs/decisions/0001`); `npm run bench`
   measures the fix.
+- Esc held down: its repeats, after the first cancels a drag or a pick-up, reach the page's own Esc
+  handlers (catching them would need a listener past the drag's end, which AGENTS forbids).
 - Click to select several cards, then click a target list to move them all (from list-picker-js).
 - A "keep original order" mode: a card returning to a list goes back to its original position.
 - A grab-side state attribute, so the user can tilt the Clone.

@@ -576,6 +576,27 @@ describe("createDrag: cancel, and what starts nothing", () => {
     expect(document.querySelector("[data-lp-clone]")).not.toBeNull();
   });
 
+  it("keeps its Esc from the page's own Esc handlers, and lets any other key through", async () => {
+    const seen: string[] = [];
+    const onDocument = (event: KeyboardEvent) => seen.push(`document ${event.key}`);
+    const onWindow = (event: KeyboardEvent) => seen.push(`window ${event.key}`);
+    document.addEventListener("keydown", onDocument);
+    window.addEventListener("keydown", onWindow);
+    const esc = (key: string) =>
+      document.body.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+    try {
+      await dragToDone();
+      esc("a");
+      esc("Escape"); // the drag's: cancels it
+      expect(document.querySelector("[data-lp-clone]")).toBeNull();
+      esc("Escape"); // no drag any more
+      expect(seen).toEqual(["document a", "window a", "document Escape", "window Escape"]);
+    } finally {
+      document.removeEventListener("keydown", onDocument);
+      window.removeEventListener("keydown", onWindow);
+    }
+  });
+
   it("listens to keydown on the document only during a drag", () => {
     const add = vi.spyOn(document, "addEventListener");
     const remove = vi.spyOn(document, "removeEventListener");

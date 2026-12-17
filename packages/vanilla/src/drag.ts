@@ -229,7 +229,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       // No renderer of ours follows the Board here: the engine does, during the drag.
       if (!moveElements) unfollow = board.on("change", cancelIfGone);
       // Only during a drag (AGENTS: no document listener outside one).
-      document.addEventListener("keydown", onKeyDown);
+      document.addEventListener("keydown", onKeyDown, true);
       // Last: a user's message that throws leaves a drag Esc still cancels.
       announcer.say("pickUp", name(press.kind), press.item);
     }
@@ -436,9 +436,15 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     return { kind, item, clone, placeholder, display, origin };
   }
 
-  /** Esc abandons the drag: everything goes back, nothing moves. */
+  /**
+   * Esc abandons the drag: everything goes back, nothing moves. Caught in the capture phase and
+   * stopped there, so no other Esc handler of the page (a dialog's) also runs.
+   */
   function onKeyDown(event: KeyboardEvent): void {
-    if (event.key === "Escape") cancel();
+    if (event.key !== "Escape") return;
+    event.stopPropagation();
+    event.preventDefault();
+    cancel();
   }
 
   /** Ends the press or drag without a move, announcing an abandoned drag. */
@@ -531,7 +537,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (active) {
       unfollow?.();
       unfollow = undefined;
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
       active.clone.remove();
       active.placeholder.remove();
       active.item.style.display = active.display;
