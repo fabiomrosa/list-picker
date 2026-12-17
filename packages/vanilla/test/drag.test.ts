@@ -22,6 +22,7 @@ function setup() {
   const card = (id: string) => root.querySelector(`[data-lp-card="${id}"]`) as HTMLElement;
   // The author's own inline display, which a drag restores.
   card("a").style.display = "flex";
+  card("a").style.margin = "3px 2px";
   // happy-dom has no layout: give card a a box.
   card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
   return { root, board, card };
@@ -145,6 +146,7 @@ describe("createDrag: the Clone and the Placeholder", () => {
     expect(document.querySelectorAll("[data-lp-placeholder]")).toHaveLength(1);
     // Only the height is the card's: the width is the list's, like any card in it.
     expect([placeholder.style.width, placeholder.style.height]).toEqual(["", "40px"]);
+    expect(placeholder.style.margin).toBe("3px 2px");
     // …even in a flex column that does not stretch its children.
     expect(placeholder.style.alignSelf).toBe("stretch");
   });
