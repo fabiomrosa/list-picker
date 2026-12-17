@@ -74,7 +74,9 @@ The rewrite follows `docs/shared/REWRITE.md`.
 - The engine writes on the user's elements only during a press, a Drag or a keyboard pick-up (the
   pointer capture from the press; an inline `display` and `data-lp-dragging` from the Drag;
   `data-lp-grabbed` from the pick-up) and restores each at its end and on `destroy()`; the Clone and
-  the Placeholder are its own elements, removed then too.
+  the Placeholder are its own elements, removed then too. `mount` marks the Renderers' elements
+  (`data-lp-list-handle`, `data-lp-card`, a `tabindex` unless set) while they are mounted (DEC-39);
+  `destroy()` removes them with its containers.
 - A performance claim in a pull request comes with a benchmark or a trace.
 - Generated and frozen files are listed in `.agents/protected.json`; regenerate them, never edit
   them.

@@ -40,6 +40,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - `createDrag(root, board, options?)` and `DragOptions`: `moveElements: false` leaves a pointer
   drop to a renderer that draws from the Snapshot (the Board changes, the element stays), and a
   Board change that removes the dragged item, or its Placeholder's list, cancels the drag.
+- `mount(root, board, renderers, options?)`, `Mount` and `Renderers` rewritten: the Board drawn
+  from the Renderers' own elements in the engine's markup (headers and cards focusable), each result
+  checked before anything is written, then dragged; `destroy()` removes the containers, with the
+  elements, and every listener.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

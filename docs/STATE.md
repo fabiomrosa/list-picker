@@ -21,33 +21,35 @@ a list or the board near its edges), its Clone following the pointer and a Place
 target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
 abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
 the arrows, Space or Esc); checked in Chrome by Playwright (`e2e/`, on a test page) as the last step
-of `npm run verify`.
+of `npm run verify`. `mount` draws a Board from the user's Renderers in that markup (unit-tested;
+the test page uses it from L9.5).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
-(`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), its keyboard (`keyboard.ts`) and
-`landed` (`landed.ts`). Tests and types resolve the packages' names to their `src`
-(`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board against an array board
-(`npm run bench`, record 0001).
+(`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), `mount` (`mount.ts`), its keyboard
+(`keyboard.ts`) and `landed` (`landed.ts`). Tests and types resolve the packages' names to their
+`src` (`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board against an array
+board (`npm run bench`, record 0001).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
 `updateList`, `updateCard`, `moveCard`, `moveList`, `swapCards`, `neighbours`, `on`, `snapshot`),
 `MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board,
-options?)`, `Drag`, `DragOptions` (`moveElements`).
+options?)`, `Drag`, `DragOptions` (`moveElements`), `mount(root, board, renderers, options?)`,
+`Mount`, `Renderers`.
 
 ## Known issues
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.1, `mount` draws a Board:** `mount(root, board, renderers, options?)` draws each
+  list and card from the Renderers' own elements (checked first), focusable, then `createDrag`;
+  the README's example is `mount`'s. M9's first slice.
 - **2026-12-17, L8.13, a pointer drop left to the renderer:** `createDrag`'s `options` and
   `DragOptions.moveElements`; with `false` a drop changes the Board alone, and a Board change that
   removes the dragged item or its list cancels the drag. M8's last slice.
 - **2026-12-17, L8.12, a list moved with the keyboard:** `keyboard.ts` generalised to a card or a
   list (by its focused handle): Space, ← →, Space or Esc, with `board.moveList`; the test page's
   titles are focusable.
-- **2026-12-17, L8.11, the keyboard across lists, and Esc:** ← → to the neighbouring list's same
-  position or end, Esc back to the pick-up, the focus leaving (not to the card's controls) drops it;
-  Chrome checks the focus kept across moves.
-- **Next:** L9.1, `mount` draws a Board (PLAN; M9 planned with the owner).
+- **Next:** L9.2, `mount` follows the Board by id (PLAN).
