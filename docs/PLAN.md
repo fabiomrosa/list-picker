@@ -6,26 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.3 · Renderer errors
-- **Status:** next
-- **Goal:** a Renderer that throws makes the Board call throw and writes nothing.
-- **Depends on:** L9.2.
-- **In scope:** the Renderers run inside the `change` listener, before any write, so their error
-  reaches the caller of the Board operation; after one, `mount` writes nothing until a later change
-  renders every item, and each later change (a drop's too) throws again; GOTCHAS.
-- **Out of scope:** recovering the item (the Board keeps it; the user removes it or fixes the
-  Renderer).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A Renderer that throws on an add: `addCard` throws its error, the DOM is unchanged.
-  2. The next changes throw again and write nothing, until the Renderer succeeds; then the DOM
-     equals the Board.
-- **Files:** ~7, about 150 lines: `mount.ts`, `test/mount.test.ts`, the CHANGELOG, GOTCHAS, PLAN,
-  HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.1 (#45); its GOTCHAS (after a Renderer error).
-
 ### L9.4 · `mount` during a drag
-- **Status:** waiting (L9.3)
+- **Status:** next
 - **Goal:** a Board change during a drag waits for the drag's end, and one that removes the
   dragged item (or the list the Placeholder is in) cancels it.
 - **Depends on:** L9.3.

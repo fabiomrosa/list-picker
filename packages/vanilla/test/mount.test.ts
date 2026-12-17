@@ -287,6 +287,58 @@ describe("mount: following the Board", () => {
     expect(ctx.renders.has("e")).toBe(false);
   });
 
+  it("throws a Renderer's error from the Board operation, writing and rendering nothing twice", async () => {
+    let fail = true;
+    const renderCard = ctx.renderers.renderCard;
+    ctx.renderers.renderCard = (card) => {
+      if (card.id === "bad" && fail) throw new Error("render failed");
+      return renderCard(card);
+    };
+    mounted.destroy();
+    mounted = mount(ctx.root, ctx.board, ctx.renderers);
+    const before = ctx.root.innerHTML;
+    // Queued by a good change in the same tick: the failure stops it too.
+    ctx.board.addList({ id: "new", title: "New" }, null);
+    expect(() => ctx.board.addCard("new", { id: "bad", title: "Bad" }, null)).toThrow(
+      "render failed",
+    );
+    await settle();
+    expect(ctx.root.innerHTML).toBe(before);
+    // Each later change throws again and writes nothing, until the Renderer succeeds.
+    expect(() => ctx.board.moveCard("a", "todo", null)).toThrow("render failed");
+    await settle();
+    expect(ctx.root.innerHTML).toBe(before);
+    fail = false;
+    ctx.board.addCard("new", { id: "good", title: "Good" }, null);
+    await settle();
+    expect(domBoard()).toEqual(board());
+    expect(ctx.renders.get("new")).toBe(1);
+    expect(ctx.renders.get("bad")).toBe(1);
+  });
+
+  it("a drop's change rethrows a pending Renderer error; the dropped card still lands", async () => {
+    const renderCard = ctx.renderers.renderCard;
+    ctx.renderers.renderCard = (card) => {
+      if (card.id === "bad") throw new Error("render failed");
+      return renderCard(card);
+    };
+    mounted.destroy();
+    mounted = mount(ctx.root, ctx.board, ctx.renderers);
+    expect(() => ctx.board.addCard("done", { id: "bad", title: "Bad" }, null)).toThrow();
+    const a = ctx.rendered.get("a") as HTMLElement;
+    const b = ctx.rendered.get("b") as HTMLElement;
+    a.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    b.getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => b);
+    pointer(a, "pointerdown", 50, 30);
+    pointer(a, "pointermove", 70, 30);
+    pointer(a, "pointermove", 60, 130);
+    await frame();
+    expect(() => pointer(a, "pointerup", 60, 130)).toThrow("render failed");
+    expect([...ctx.board.cards("todo")].map((card) => card.id)).toEqual(["b", "a"]);
+    expect(b.nextElementSibling).toBe(a);
+  });
+
   it("matches the Board after any sequence of moves", async () => {
     let reached = 0;
     await fc.assert(

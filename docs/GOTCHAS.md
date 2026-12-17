@@ -71,6 +71,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - On a drop the engine calls `board.moveCard` (which emits `move` and `change` synchronously)
   before it moves the card into the Placeholder's place: a listener that writes the DOM at once
   races the engine, so `mount` writes in a microtask (its Renderers run in the listener itself).
+- After a Renderer error the item stays on the Board (the operation is done; only its listener
+  failed): every later change runs that Renderer again and rethrows (a drop's, from `pointerup`,
+  reaches the page as an uncaught error; happy-dom rethrows it from `dispatchEvent`), and `mount`
+  writes nothing until the item is removed or the Renderer succeeds (from `list-picker-legacy`).
 - A `MutationObserver` with a callback hands its records to the callback in a microtask, so
   `takeRecords()` after an `await` returns nothing even when the DOM changed: a test counting
   `mount`'s writes spies on `after`, `before` and `append` instead (from `list-picker-legacy`).
