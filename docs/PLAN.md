@@ -6,24 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.17 · vanilla's README
-- **Status:** next
-- **Goal:** the README documents vanilla as 1.0.1's did, and saving the order.
-- **Depends on:** L9.16.
-- **In scope:** the markup and its attributes, the styling hooks (`data-lp-dragging`, `-grabbed`,
-  `-clone`, `-placeholder`, `touch-action`, the list's Clone), the keyboard, saving the order from
-  the `move` event and putting it back on failure (the options and `mount`'s example came with
-  their slices).
-- **Out of scope:** the site's pages (M12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. `npm run verify`'s check-pack type-checks every `ts` block of the README.
-  2. Every option and attribute the code has is documented, and nothing it doesn't.
-- **Files:** ~5, about 250 lines: the README, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` 1.0.1's README, L5.13 (#134).
-
 ### L9.18 · The drag's trace and record 0002
-- **Status:** waiting (L9.17)
+- **Status:** next
 - **Goal:** a measured answer to "does a drag force layouts?", redone on the rewrite.
 - **Depends on:** L9.17.
 - **In scope:** `npm run trace` (`npm run build`, then `bench/drag-trace.ts`): a static server of

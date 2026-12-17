@@ -208,7 +208,7 @@
     {
      "name": "README", "title": "vanilla's README",
      "text": "L9.17: the markup, styling hooks, keyboard and saving the order, type-checked by check-pack; mount's example and each option come with their slices.",
-     "add": ["readme"], "arrows": [["redraw", "readme", ""]], "changes": ["packages/vanilla/README.md"]
+     "add": ["readme"], "arrows": [["redraw", "readme", ""]], "changes": ["packages/vanilla/README.md"], "status": "done"
     },
     {
      "name": "Trace", "title": "The drag's trace",
