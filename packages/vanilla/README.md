@@ -54,10 +54,11 @@ back).
 ## Options
 
 `mount` and `createDrag` take the same options. `createDrag(root, board, { moveElements: false })`
-leaves the drop to a renderer that draws from the Board's Snapshot: a pointer drop then only changes
-the Board, and the element stays where it was for the renderer to move. A Board change that removes
-the dragged card or list, or the list it would drop into, then cancels the drag. The default,
-`true`, moves the element itself.
+leaves the drop to a renderer that draws from the Board's Snapshot: a pointer drop or a keyboard
+step then only changes the Board, and the element stays where it was for the renderer to move; a
+keyboard pick-up and its focus follow the item's id to the element the renderer draws. A Board
+change that removes the dragged card or list, or the list it would drop into, then cancels the drag.
+The default, `true`, moves the element itself.
 
 Each pick-up, keyboard step, drop and cancel, by keyboard or pointer, is announced to screen readers
 in a live region (`aria-live`) appended to `body`, in English: "Picked up Write the README. To do,

@@ -47,9 +47,12 @@
   }
   const activated = [];
   window.activated = activated; // for the tests
-  // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only.
-  const refused = new URLSearchParams(location.search).get("refuse");
+  // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only;
+  // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements.
+  const params = new URLSearchParams(location.search);
+  const refused = params.get("refuse");
   const options = {
+    moveElements: params.get("moveElements") !== "false",
     onActivate: ({ kind, id }) => activated.push(`${kind}:${id}`),
     canMove: ({ toListId }) => refused === null || toListId !== refused,
   };

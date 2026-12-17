@@ -71,6 +71,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   allowed.
 - `canMove` for the keyboard too: a step skips to the next place it allows (within a list, or to
   a further list), or does nothing; where the item was picked up is always allowed.
+- `moveElements: false` for the keyboard too: a step only changes the Board, and the pick-up and
+  the focus follow the item's id to the element the renderer draws (a click away still drops it).
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>list-picker: a renderer that redraws</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 16px; }
+  #root { display: flex; gap: 16px; align-items: flex-start; }
+  [data-lp-cards] { margin: 0; padding: 8px; width: 200px; min-height: 40px; background: #eee; }
+  [data-lp-card] { margin: 4px 0; padding: 8px; background: #fff; border: 1px solid #999; }
+</style>
+<!-- The packages as built (`npm run e2e` builds first), served from the repository's root. -->
+<script type="importmap">
+  {
+    "imports": {
+      "@list-picker/core": "/packages/core/dist/index.js",
+      "@list-picker/vanilla": "/packages/vanilla/dist/index.js"
+    }
+  }
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+  import { Board } from "@list-picker/core";
+  import { createDrag } from "@list-picker/vanilla";
+
+  /**
+   * A renderer that draws every list and card from the Snapshot with new elements on each change,
+   * as a framework may; the engine (`moveElements: false`) changes only the Board.
+   */
+  const board = new Board();
+  for (const [listId, cards] of Object.entries({ todo: ["a", "b", "c"], doing: ["d"] })) {
+    board.addList({ id: listId }, null);
+    for (const id of cards) board.addCard(listId, { id }, null);
+  }
+  const root = document.getElementById("root");
+  function draw() {
+    root.replaceChildren(
+      ...board.snapshot().lists.map(({ list, cards }) => {
+        const container = document.createElement("div");
+        container.dataset.lpCards = list.id;
+        for (const card of cards) {
+          const element = document.createElement("div");
+          element.dataset.lpCard = card.id;
+          element.tabIndex = 0;
+          element.textContent = card.id.toUpperCase();
+          container.append(element);
+        }
+        return container;
+      }),
+    );
+  }
+  draw();
+  board.on("change", draw);
+  createDrag(root, board, { moveElements: false });
+  window.board = board; // for the tests
+</script>
+</body>
+</html>
