@@ -18,15 +18,16 @@ site template in `site/`, outside the workspace until M12. The published package
 continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
 so far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
 a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
-target, dropped on the Board and in the DOM, or abandoned with Esc, checked in Chrome by Playwright
-(`e2e/`, on a test page) as the last step of `npm run verify`.
+target, dropped on the Board and in the DOM, or abandoned with Esc; a focused card moves in its list
+with the keyboard (Space, ↑ ↓, Space); checked in Chrome by Playwright (`e2e/`, on a test page) as
+the last step of `npm run verify`.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
-(`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`) and its `landed` (`landed.ts`).
-Tests and types resolve the packages' names to their `src` (`vitest.config.ts`, the root
-tsconfig's `paths`). `bench/` times the Board against an array board (`npm run bench`, record
-0001).
+(`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), its keyboard (`keyboard.ts`) and
+`landed` (`landed.ts`). Tests and types resolve the packages' names to their `src`
+(`vitest.config.ts`, the root tsconfig's `paths`). `bench/` times the Board against an array board
+(`npm run bench`, record 0001).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
@@ -39,13 +40,13 @@ tsconfig's `paths`). `bench/` times the Board against an array board (`npm run b
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L8.10, a card picked up with the keyboard:** `keyboard.ts`: Space on a focused card
+  picks it up, ↑ ↓ move it a place (one `board.moveCard` each, the focus kept), Space drops; the
+  test page's cards are focusable; GOTCHAS' `focusout` on a moved element.
 - **2026-12-17, L8.9, lists by a handle:** a `[data-lp-list]` pressed by its
   `[data-lp-list-handle]` is dragged among its siblings by their horizontal middles and dropped
   with `board.moveList`; the test page's lists have titles as handles.
 - **2026-12-17, L8.8, auto-scroll:** each scrollable container around the pointer scrolls within
   40 px of its visible edge, written after the Placeholder (scroll anchoring); Chrome drops at a
   tall list's end and, steadily, at its top.
-- **2026-12-16, L8.7, cancel and what starts nothing:** Esc (a `document` listener only during a
-  drag) and `pointercancel` abandon a drag; controls, other buttons and a second pointer start
-  none; AGENTS' rule on what the engine writes on the user's elements.
-- **Next:** L8.10, a card picked up with the keyboard (PLAN).
+- **Next:** L8.11, the keyboard across lists, and Esc (PLAN).

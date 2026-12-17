@@ -289,3 +289,29 @@ test("drags a list by its title to after the next list", async ({ page }) => {
   // Its cards went with it.
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
+
+test("moves a focused card with the keyboard: it keeps the focus, and Space scrolls nothing", async ({
+  page,
+}) => {
+  const focused = () =>
+    page.evaluate(() => document.activeElement?.getAttribute("data-lp-card") ?? null);
+  await page.locator('[data-lp-card="b"]').focus();
+  await page.keyboard.press(" ");
+  await expect(page.locator('[data-lp-card="b"]')).toHaveAttribute("data-lp-grabbed", "");
+  await page.keyboard.press("ArrowDown");
+  expect(await focused()).toBe("b");
+  await page.keyboard.press("ArrowDown");
+  expect(await focused()).toBe("b");
+  // Space drops it: neither the page nor To do (which scrolls) moves.
+  const scrolled = () =>
+    page.evaluate(() => [
+      window.scrollY,
+      document.querySelector('[data-lp-cards="todo"]')?.scrollTop,
+    ]);
+  const before = await scrolled();
+  await page.keyboard.press(" ");
+  expect(await focused()).toBe("b");
+  await page.waitForTimeout(100); // a smooth scroll would have started
+  expect(await scrolled()).toEqual(before);
+  expect(await dropped(page, "todo")).toEqual(["a", "c", "e", "b", "f", "g"]);
+});

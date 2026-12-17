@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>list-picker: the engine's test page</title>
 <style>
-  body { font: 16px system-ui, sans-serif; margin: 16px; }
+  /* Taller than the window, so a Space the engine does not handle would scroll the page. */
+  body { font: 16px system-ui, sans-serif; margin: 16px; min-height: 200vh; }
   #root { display: flex; gap: 16px; align-items: flex-start; }
   [data-lp-list-handle] { margin: 0 0 8px; font-size: 16px; touch-action: none; }
   [data-lp-cards] { list-style: none; margin: 0; padding: 8px; width: 200px; min-height: 40px;
@@ -52,6 +53,7 @@
       board.addCard(listId, { id }, null);
       const card = document.createElement("li");
       card.dataset.lpCard = id;
+      card.tabIndex = 0; // focusable, for the keyboard (M9's mount does this for the user)
       card.textContent = id.toUpperCase();
       // A control inside a card, which its Clone copies.
       const remove = document.createElement("button");
