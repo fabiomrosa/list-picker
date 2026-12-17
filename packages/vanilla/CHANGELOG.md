@@ -49,6 +49,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   redrawn) and removing what left.
 - A Renderer's error reaches the caller of the Board operation, and `mount` writes nothing until a
   later change renders every item (each change in between throws again, a drop's too).
+- During a drag `mount` writes nothing until the drag ends; a change that removes the dragged item,
+  or the list its Placeholder is in, cancels the drag. The Placeholder never goes into a list the
+  Board removed, and a press on a card removed before 4 px drags nothing.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

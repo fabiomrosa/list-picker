@@ -92,6 +92,25 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
   board: Board<L, C>,
   options: DragOptions = {},
 ): Drag {
+  const { destroy } = startDrag(root, board, () => {}, options);
+  return { destroy };
+}
+
+/** `mount`'s view of the engine (not exported from the package). */
+export interface MountedDrag extends Drag {
+  /** The card or list being dragged, if a drag is active. */
+  dragged(): HTMLElement | undefined;
+  /** Abandons the active drag, as Esc does. */
+  cancel(): void;
+}
+
+/** `createDrag`, plus `onEnd`, called each time a drag ends (dropped or abandoned). */
+export function startDrag<L extends { id: string }, C extends { id: string }>(
+  root: HTMLElement,
+  board: Board<L, C>,
+  onEnd: () => void,
+  options: DragOptions = {},
+): MountedDrag {
   const moveElements = options.moveElements !== false;
   /** With `moveElements: false`, the Board `change` listener of the active drag. */
   let unfollow: (() => void) | undefined;
@@ -142,6 +161,11 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     pointerAt = { x: event.clientX, y: event.clientY };
     if (!active) {
       if (Math.hypot(pointerAt.x - press.x, pointerAt.y - press.y) <= THRESHOLD) return;
+      // Removed since the press (`mount` follows the Board until a drag starts): nothing to drag.
+      if (!press.item.isConnected) {
+        end();
+        return;
+      }
       active = start(press.kind, press.item);
       // No renderer of ours follows the Board here: the engine does, during the drag.
       if (!moveElements) unfollow = board.on("change", cancelIfGone);
@@ -226,6 +250,10 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     const over = under.closest<HTMLElement>("[data-lp-cards]");
     const container = drag.kind === LIST ? drag.placeholder.parentElement : (over ?? column(under));
     if (!container || !root.contains(container)) return undefined;
+    // A list the Board no longer holds, still shown while `mount` waits for the drag to end.
+    if (drag.kind === CARD && !board.getList(container.getAttribute("data-lp-cards") ?? "")) {
+      return undefined;
+    }
     // Below a list (not over its cards): its end, even past a card its scrolling cuts off.
     if (drag.kind === CARD && !over && pointerAt.y > container.getBoundingClientRect().bottom) {
       return { container, before: null };
@@ -409,8 +437,10 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     if (press?.item.hasPointerCapture(press.pointerId)) {
       press.item.releasePointerCapture(press.pointerId);
     }
+    const ended = active;
     press = undefined;
     active = undefined;
+    if (ended) onEnd();
   }
 
   root.addEventListener("pointerdown", onPointerDown);
@@ -420,5 +450,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
       keyboard.destroy();
       root.removeEventListener("pointerdown", onPointerDown);
     },
+    dragged: () => active?.item,
+    cancel: end,
   };
 }

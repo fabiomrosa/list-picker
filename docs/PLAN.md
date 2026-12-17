@@ -6,29 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.4 · `mount` during a drag
-- **Status:** next
-- **Goal:** a Board change during a drag waits for the drag's end, and one that removes the
-  dragged item (or the list the Placeholder is in) cancels it.
-- **Depends on:** L9.3.
-- **In scope:** `mount`'s writes wait while a drag is active and run when it ends; the engine tells
-  `mount` what is dragged and when a drag ends, and cancels on request (internal, not exported);
-  the Placeholder never goes into a list the Board removed during the drag; a press whose card
-  `mount` removed before the threshold starts no drag; with `moveElements: false` under `mount`,
-  `mount` moves the dropped element; GOTCHAS (during a drag `mount` writes nothing).
-- **Out of scope:** the keyboard with `moveElements: false` (L9.13).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A card added and one removed during a drag show after the drop, the DOM equal to the Board.
-  2. Removing the dragged card, or its Placeholder's list, during a drag cancels it; a removed
-     list takes no Placeholder; a press on a card removed before 4 px drags nothing.
-  3. With `moveElements: false`, a drop under `mount` changes the Board and `mount` moves the card.
-- **Files:** ~9, about 290 lines: `mount.ts`, `drag.ts`, `test/mount.test.ts`, `test/drag.test.ts`,
-  the CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.1 (#45), its `mount.test.ts`; DEC-39.
-
 ### L9.5 · The test page drawn by `mount`
-- **Status:** waiting (L9.4)
+- **Status:** next
 - **Goal:** the browser tests drive a Board drawn by `mount`, M9's demo page.
 - **Depends on:** L9.4.
 - **In scope:** `e2e/board.html` draws its Board with `mount` and Renderers (no hand-written
@@ -84,7 +63,9 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **Goal:** a pointer pick-up, drop and cancel are announced too.
 - **Depends on:** L9.7.
 - **In scope:** the drag says `pickUp`, `drop` and `cancel` (a throwing listener's drop announced
-  only if the Board moved the item); a user's message that throws leaves a drag Esc still cancels.
+  only if the Board moved the item); a user's message that throws leaves a drag Esc still cancels;
+  `mount`'s cancel in its `change` listener wrapped in `try/finally`, so a throwing `cancel`
+  message still lets it render and write (legacy's test).
 - **Out of scope:** announcing each frame (no `move` for the pointer).
 - **Public API:** none.
 - **Acceptance criteria:**

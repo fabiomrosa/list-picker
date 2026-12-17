@@ -1,5 +1,5 @@
 import type { Board } from "@list-picker/core";
-import { createDrag, type DragOptions } from "./drag.ts";
+import { type DragOptions, startDrag } from "./drag.ts";
 
 /** A mounted Board; `destroy()` removes the containers, with the elements, and every listener. */
 export interface Mount {
@@ -71,7 +71,8 @@ function arrange(parent: HTMLElement, items: readonly HTMLElement[], attribute: 
  * `[data-lp-cards]` container of its cards (`[data-lp-card]`), each the Renderer's own element,
  * focusable unless it set a `tabindex`. Then it follows the Board by id: on each change a Renderer
  * runs only for a new list or card, every result checked before anything is written; the DOM
- * writes follow in a microtask (after a drop's own write), moving only what is out of place. A
+ * writes follow in a microtask (after a drop's own write), or once an active drag ends (one whose
+ * item, or Placeholder's list, leaves the Board is abandoned), moving only what is out of place. A
  * Renderer's error reaches the caller of the Board operation, and nothing is written until a later
  * change renders every item.
  */
@@ -160,19 +161,45 @@ export function mount<L extends { id: string }, C extends { id: string }>(
   let queued = false;
   /** A Renderer failed on the latest change: write nothing until a later change renders all. */
   let failed = false;
+  /** A write found a drag active: it runs when the drag ends. */
+  let waiting = false;
   let destroyed = false;
-  // The DOM writes wait for the change's own writes (a drop's), once per tick.
+  // The DOM writes wait for the change's own writes (a drop's), once per tick, and for a drag's end.
   const schedule = () => {
     if (queued) return;
     queued = true;
     queueMicrotask(() => {
       queued = false;
-      if (!destroyed && !failed) write();
+      if (destroyed || failed) return;
+      waiting = drag.dragged() !== undefined;
+      if (!waiting) write();
     });
   };
-  const drag = createDrag(root, board, options);
+  const drag = startDrag(
+    root,
+    board,
+    () => {
+      if (waiting) schedule();
+    },
+    options,
+  );
+  /**
+   * Whether the active drag can still drop: its card or list, and the list its Placeholder is in,
+   * are still on the Board.
+   */
+  const droppable = (item: HTMLElement) => {
+    const card = item.getAttribute("data-lp-card");
+    if (card === null) return board.getList(item.getAttribute("data-lp-list") ?? "") !== undefined;
+    const into = root.querySelector("[data-lp-placeholder]")?.closest("[data-lp-cards]");
+    return (
+      board.getCard(card) !== undefined &&
+      board.getList(into?.getAttribute("data-lp-cards") ?? "") !== undefined
+    );
+  };
   // The Renderers run in the listener, so their errors reach the caller of the Board operation.
   const unsubscribe = board.on("change", () => {
+    const dragged = drag.dragged();
+    if (dragged && !droppable(dragged)) drag.cancel();
     failed = true;
     render();
     failed = false;
