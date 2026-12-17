@@ -410,3 +410,22 @@ test("a pointer drag's drop is announced in the live region", async ({ page }) =
   await expect(page.locator("[data-lp-live]")).toContainText("doing, position 1 of 2.");
   await expect(page.locator("[data-lp-live]")).toContainText("Dropped");
 });
+
+test("a click on a list's title activates the list; the click after a drag cancelled with Esc, nothing", async ({
+  page,
+}) => {
+  const activated = () =>
+    page.evaluate(() => (window as unknown as { activated: string[] }).activated);
+  // The pointer is captured on the list, so Chrome sends the click to the list, not its title.
+  await page.locator('[data-lp-list="todo"] [data-lp-list-handle]').click();
+  expect(await activated()).toEqual(["list:todo"]);
+  // Chrome fires no click after a drop, but does after a drag abandoned with Esc and released over
+  // the card: the engine swallows it.
+  const box = await page.locator('[data-lp-card="a"]').boundingBox();
+  if (!box) throw new Error("card a is not shown");
+  await pickUp(page, "a");
+  await page.keyboard.press("Escape");
+  await page.mouse.move(box.x + 10, box.y + box.height / 2, { steps: 4 });
+  await page.mouse.up();
+  expect(await activated()).toEqual(["list:todo"]);
+});

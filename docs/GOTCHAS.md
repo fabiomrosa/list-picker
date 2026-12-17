@@ -95,6 +95,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - Chrome fires `focusout` on a focused element moved in the DOM (`before`, `append`) and it loses
   the focus; happy-dom loses the focus too but fires no `focusout`, so only the browser test catches
   a `focusout` handler's effect.
+- Chrome fires no `click` after a dropped pointer drag (even one dropped where it started), but does
+  after one abandoned with Esc and released inside `root`: the engine swallows the next click after
+  a drag, and a browser test checks it. A page's own capture-phase click listeners on `window` or
+  `document` still see that click.
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

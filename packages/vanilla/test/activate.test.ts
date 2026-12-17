@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { Board } from "@list-picker/core";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDrag, type Drag } from "../src/index.ts";
 
 type Entity = { id: string };
@@ -48,7 +48,10 @@ describe("createDrag: activating a card or a list", () => {
     activated = [];
     drag = createDrag(root, board, { onActivate: (item) => activated.push({ ...item }) });
   });
-  afterEach(() => drag?.destroy());
+  afterEach(() => {
+    drag?.destroy();
+    vi.restoreAllMocks();
+  });
 
   const card = (id: string) => root.querySelector(`[data-lp-card="${id}"]`) as HTMLElement;
   const handle = () => root.querySelector("[data-lp-list-handle]") as HTMLElement;
@@ -62,6 +65,99 @@ describe("createDrag: activating a card or a list", () => {
       { kind: "card", id: "a" },
       { kind: "list", id: "todo" },
     ]);
+  });
+
+  it("activates a list pressed by its handle when the click goes to the list (pointer capture)", () => {
+    const list = root.querySelector("[data-lp-list]") as HTMLElement;
+    pointer(handle(), "pointerdown", 50, 10);
+    pointer(list, "pointerup", 50, 10);
+    // Chrome sends the click to the element holding the capture: the list, not its handle.
+    click(list);
+    expect(activated).toEqual([{ kind: "list", id: "todo" }]);
+    // A click on the list's body, with no press on its handle, activates nothing.
+    pointer(list, "pointerdown", 50, 200);
+    click(list);
+    expect(activated).toHaveLength(1);
+    // Nor a later click on it, from code, after the press it belonged to.
+    pointer(handle(), "pointerdown", 50, 10);
+    pointer(list, "pointerup", 50, 10);
+    click(list);
+    list.click();
+    expect(activated).toHaveLength(2);
+  });
+
+  it("lets the click that ends a drag reach neither the card nor the page", () => {
+    const own: string[] = [];
+    card("a").addEventListener("click", () => own.push("card"));
+    document.addEventListener("click", () => own.push("page"));
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 80, 30);
+    pointer(card("a"), "pointerup", 80, 30);
+    click(card("a"));
+    expect(activated).toEqual([]);
+    expect(own).toEqual([]);
+    // The next press and click are ordinary again.
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointerup", 50, 30);
+    click(card("a"));
+    expect(activated).toEqual([{ kind: "card", id: "a" }]);
+    expect(own).toEqual(["card", "page"]);
+  });
+
+  it("swallows the click after a drag without `onActivate` too, preventing its default", () => {
+    drag?.destroy();
+    drag = createDrag(root, board);
+    const own: string[] = [];
+    card("a").addEventListener("click", () => own.push("card"));
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 80, 30);
+    pointer(card("a"), "pointerup", 80, 30);
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+    expect(card("a").dispatchEvent(event)).toBe(false);
+    expect(own).toEqual([]);
+  });
+
+  it("activates nothing for a list's press that became a drag, with no click after it", () => {
+    const list = root.querySelector("[data-lp-list]") as HTMLElement;
+    list.getBoundingClientRect = () => new DOMRect(0, 0, 200, 300);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(handle(), "pointerdown", 50, 10);
+    pointer(list, "pointermove", 80, 10);
+    pointer(list, "pointerup", 80, 10);
+    // No click followed the drag (Chrome sends none); a later click from code is not the press's.
+    list.click();
+    expect(activated).toEqual([]);
+  });
+
+  it("never swallows a keyboard's click (detail 0) after a drag", () => {
+    const own: string[] = [];
+    card("a").addEventListener("click", () => own.push("card"));
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 80, 30);
+    pointer(card("a"), "pointerup", 80, 30);
+    card("a").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
+    expect(own).toEqual(["card"]);
+  });
+
+  it("swallows no click after a drag whose next press a control keeps from `root`", () => {
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 80, 30);
+    pointer(card("a"), "pointerup", 80, 30);
+    const button = card("b").appendChild(document.createElement("span"));
+    button.addEventListener("pointerdown", (event) => event.stopPropagation());
+    const clicks: string[] = [];
+    button.addEventListener("click", () => clicks.push("control"));
+    pointer(button, "pointerdown", 50, 120);
+    click(button);
+    expect(clicks).toEqual(["control"]);
   });
 
   it("activates nothing on Enter during a pointer press", () => {

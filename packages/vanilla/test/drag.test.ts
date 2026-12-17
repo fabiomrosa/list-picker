@@ -97,8 +97,10 @@ describe("createDrag: a card picked up", () => {
     const types = removed.mock.calls.map(([type]) => type).sort();
     expect(types).toEqual([
       "click",
+      "click",
       "keydown",
       "pointercancel",
+      "pointerdown",
       "pointerdown",
       "pointermove",
       "pointerup",
