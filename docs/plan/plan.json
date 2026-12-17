@@ -24,12 +24,14 @@
     },
     {
      "name": "Engine", "title": "The drag engine",
-     "text": "M8: pointer and keyboard drags with the Clone and Placeholder in the flow, auto-scroll, lists, moveElements: false.",
-     "add": ["engine"], "arrows": [["core", "engine", ""]], "status": "next"
+     "text": "M8: @list-picker/vanilla's createDrag ported test-first from list-picker-legacy: a card picked up, the Clone and the Placeholder in the flow, the drop, cancel, auto-scroll, lists by a handle, the keyboard's steps, and a pointer drop left to the renderer. Browser tests start here.",
+     "add": ["engine"], "arrows": [["core", "engine", ""]],
+     "changes": ["packages/vanilla, test-first", "browser tests in Chrome", "AGENTS: what the engine writes and restores"],
+     "status": "next", "opens": "engine"
     },
     {
      "name": "Vanilla", "title": "The vanilla adapter",
-     "text": "M9: mount, keyboard moving, live announcements, saving the order, the old bugs, the drag's trace.", "add": ["vanilla"],
+     "text": "M9: mount, focusable cards, live announcements, onActivate, canMove, saving the order, the old bugs, the drag's trace.", "add": ["vanilla"],
      "arrows": [["engine", "vanilla", ""]], "status": "next"
     },
     {
@@ -97,6 +99,63 @@
      "name": "Package", "title": "core, ready again",
      "text": "L7.14: package.json, README and LICENSE, checked packed; nothing is published until M11.", "add": ["pkg"],
      "arrows": [["board", "pkg", ""]], "status": "done"
+    }
+   ]
+  },
+  {
+   "key": "engine",
+   "name": "M8 · The drag engine",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "legacy": {"kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy", "caption": "L2.x · L4.2–L4.3 · L5.1 · fixes"},
+    "pkg": {"kind": "service", "x": 280, "y": 40, "title": "the vanilla package", "caption": "L8.1 · a card picked up"},
+    "pointer": {"kind": "service", "x": 280, "y": 160, "title": "the pointer drag", "caption": "L8.3–L8.7"},
+    "e2e": {"kind": "external", "x": 280, "y": 280, "title": "Chrome", "caption": "L8.2 · then every slice"},
+    "scroll": {"kind": "service", "x": 520, "y": 40, "title": "auto-scroll", "caption": "L8.8"},
+    "lists": {"kind": "service", "x": 520, "y": 160, "title": "lists", "caption": "L8.9 · by a handle"},
+    "keys": {"kind": "service", "x": 520, "y": 280, "title": "the keyboard", "caption": "L8.10–L8.12"},
+    "render": {"kind": "service", "x": 760, "y": 160, "title": "moveElements: false", "caption": "L8.13 · for M10's React"}
+   },
+   "steps": [
+    {
+     "name": "Package", "title": "A card picked up",
+     "text": "L8.1: @list-picker/vanilla in the workspace, at npm's 1.0.1, and createDrag hiding a card pressed past 4 px until the release. Imports by name resolve to each package's src.",
+     "add": ["legacy", "pkg"], "arrows": [["legacy", "pkg", "read, not copied"]],
+     "changes": ["packages/vanilla", "vitest and tsconfig aliases"],
+     "decision": "About 14 files and 370 lines, above SESSION §0's two-thirds (a package start counts every build file), under the limit: yours to accept as planned."
+    },
+    {
+     "name": "Browser", "title": "Drags in Chrome",
+     "text": "L8.2: Playwright in the installed Chrome, on a test page that imports the built packages, served by python3 -m http.server, in npm run verify and CI. Every later drag slice adds its browser test.",
+     "add": ["e2e"], "arrows": [["pkg", "e2e", "picks up for real"]],
+     "changes": ["playwright.config.ts, e2e/", "CONVENTIONS §2 and §5"],
+     "decision": "A test page instead of CONVENTIONS' demo page, until M9's demo: yours."
+    },
+    {
+     "name": "Pointer", "title": "The pointer drag",
+     "text": "L8.3 to L8.7: the Clone and the Placeholder, the Clone following the pointer once per frame, the Placeholder at the drop target, the drop on the Board and in the DOM, cancel and what starts nothing. AGENTS' rule on what the engine writes on the user's elements; GOTCHAS' drag traps, R-08 among them.",
+     "add": ["pointer"], "arrows": [["pkg", "pointer", ""], ["pointer", "e2e", ""]], "changes": ["drag.ts and landed.ts", "AGENTS, ARCHITECTURE, GOTCHAS"]
+    },
+    {
+     "name": "Scroll", "title": "Auto-scroll",
+     "text": "L8.8: near a scrollable container's edge the drag scrolls it, faster closer, written after the Placeholder.",
+     "add": ["scroll"], "arrows": [["pointer", "scroll", ""]], "changes": ["drag.ts", "a browser test"]
+    },
+    {
+     "name": "Lists", "title": "Lists by a handle",
+     "text": "L8.9: a list pressed by its data-lp-list-handle is dragged among the lists, moveList at the drop.",
+     "add": ["lists"], "arrows": [["pointer", "lists", ""]], "changes": ["drag.ts", "a browser test"]
+    },
+    {
+     "name": "Keyboard", "title": "The keyboard's steps",
+     "text": "L8.10 to L8.12: Space picks a focused card up, the arrows move it in its list and across lists, Space drops, Esc puts it back; a list the same by its handle. Making them focusable and the announcements are M9's.",
+     "add": ["keys"], "arrows": [["pkg", "keys", ""]], "changes": ["keyboard.ts", "browser tests"]
+    },
+    {
+     "name": "Renderer", "title": "A pointer drop left to the renderer",
+     "text": "L8.13: moveElements: false, for a renderer drawing from the Snapshot (React, M10): the drop changes only the Board, and a change removing the dragged item cancels.",
+     "add": ["render"], "arrows": [["pointer", "render", ""]], "changes": ["DragOptions.moveElements", "the README"]
     }
    ]
   }

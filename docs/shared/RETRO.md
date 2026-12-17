@@ -16,7 +16,7 @@ Next id: R-25
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
-| R-08 | GOTCHAS: macOS's automatic scroll bars hide the scrollbar test's difference | docs/GOTCHAS.md | deferred (M8: the engine's first browser test) | list-picker#140 |
+| R-08 | GOTCHAS: macOS's automatic scroll bars hide the scrollbar test's difference | docs/GOTCHAS.md | accepted (2026-12-16) | list-picker#140 |
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
 | R-13 | Test what can break, not what the framework already guarantees | the tdd skill or CONVENTIONS §5 | deferred (M10: React) | list-picker#117 |
 | R-14 | GOTCHAS: a timer moved into a React effect runs on every render; guard the effect | docs/GOTCHAS.md | deferred (M10: React) | list-picker#129 |
