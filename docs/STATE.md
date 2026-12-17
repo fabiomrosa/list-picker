@@ -50,4 +50,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-17, L9.13, a keyboard pick-up follows a redraw:** with `moveElements: false` a step
   changes the Board only; a `MutationObserver` finds the item by id after each redraw and puts the
   pick-up and the focus back; the demo page takes `?moveElements=false`; GOTCHAS.
-- **Next:** L9.15, an outside Board change keeps the pick-up (PLAN).
+- **Next:** L9.15, a Board change from outside keeps a pick-up (PLAN).
