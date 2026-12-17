@@ -246,12 +246,15 @@ describe("createDrag: the Placeholder follows the drop target", () => {
     // Card b spans y 100–140; the engine asks what is under the pointer.
     ctx.card("b").getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
     under = null;
-    document.elementFromPoint = () => under;
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => under);
     drag = createDrag(ctx.root, ctx.board);
     pointer(ctx.card("a"), "pointerdown", 50, 30);
     pointer(ctx.card("a"), "pointermove", 70, 30);
   });
-  afterEach(() => drag.destroy());
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
 
   async function moveTo(target: Element | null, y: number, from: Element = ctx.card("a")) {
     under = target;
@@ -299,6 +302,10 @@ describe("createDrag: the Placeholder follows the drop target", () => {
     pointer(ctx.card("a"), "pointermove", 100, 400);
     await frame();
     expect(order("done")).toEqual(["_"]);
+    // Between them: todo, above the pointer, not done below it.
+    pointer(ctx.card("a"), "pointermove", 100, 150);
+    await frame();
+    expect(order("todo")).toEqual(["b", "_"]);
     // Over done's list element (outside its cards container): done, whatever the x ranges.
     list("done").parentElement?.setAttribute("data-lp-list", "done");
     under = list("done").parentElement;
@@ -342,9 +349,12 @@ describe("createDrag: the Placeholder follows the drop target", () => {
     await settle();
     expect(writes.length).toBeGreaterThan(0);
     writes.length = 0;
-    // ...then nothing outside the lists, or for a pointer still past b's middle.
+    // ...then nothing outside the lists or outside root, or for a pointer still past b's middle.
     await moveTo(ctx.root, 500);
     await moveTo(null, 500);
+    // Outside root, though in done's column.
+    list("done").getBoundingClientRect = () => new DOMRect(0, 0, 220, 100);
+    await moveTo(document.body, 110);
     await moveTo(ctx.card("b"), 131);
     await settle();
     observer.disconnect();
@@ -360,14 +370,15 @@ describe("createDrag: the Placeholder follows the drop target", () => {
     x.getBoundingClientRect = () => new DOMRect(0, 0, 100, 20);
     (solo.querySelector("[data-lp-card=y]") as HTMLElement).getBoundingClientRect = () =>
       new DOMRect(0, 30, 100, 20);
+    const y = solo.querySelector("[data-lp-card=y]") as HTMLElement;
     drag = createDrag(solo, ctx.board);
-    pointer(x, "pointerdown", 5, 5);
-    pointer(x, "pointermove", 5, 15);
-    await moveTo(solo, 200, x);
+    // The last card: its Placeholder is already at the end, the Clone after it.
+    pointer(y, "pointerdown", 5, 35);
+    pointer(y, "pointermove", 5, 45);
     const writes: MutationRecord[] = [];
     const observer = new MutationObserver((records) => writes.push(...records));
     observer.observe(solo, { childList: true });
-    await moveTo(solo, 210, x);
+    await moveTo(solo, 210, y);
     await new Promise((resolve) => setTimeout(resolve));
     observer.disconnect();
     expect(writes).toEqual([]);
