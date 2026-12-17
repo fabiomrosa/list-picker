@@ -31,7 +31,14 @@ framework adapters without the vanilla mount, it splits into its own package the
 
 ## Request flow
 A call on the Board (L7.6 to L7.12) changes the linked lists and their Indexes, then emits its event
-(L7.9); a renderer reads the Snapshot. The drag's flow comes with the engine (M8).
+(L7.9); a renderer reads the Snapshot.
+
+A drag (`packages/vanilla`'s `createDrag`, DEC-38): `pointerdown` on a card captures the pointer;
+past 4 px the card is hidden, its Clone appended to `root` and a Placeholder put in its place.
+Each `pointermove` stores the position; one animation frame reads what is under the pointer, then
+writes the Clone's `translate` and moves the Placeholder to the drop target. The release calls
+`board.moveCard` with the Placeholder's list and next card, which emits the move event, then puts
+the card where the Placeholder was and removes the Clone.
 
 ## Persistence
 None. The library holds the order in memory and reports changes through events; the user persists.

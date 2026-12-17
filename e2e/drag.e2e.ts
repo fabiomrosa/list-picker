@@ -119,3 +119,66 @@ test("a card from Doing, over To do, takes the width inside To do", async ({
   expect((await placeholder.boundingBox())?.width).toBeCloseTo(inside, 0);
   await page.mouse.up();
 });
+
+/** Each list's card ids, in the DOM and on the Board: equal after every drop. */
+async function inStep(page: Page) {
+  return page.evaluate(() => {
+    const { board } = window as unknown as {
+      board: { lists(): Iterable<{ id: string }>; cards(id: string): Iterable<{ id: string }> };
+    };
+    const ids = (cards: Iterable<{ id: string }>) => [...cards].map((card) => card.id);
+    const dom = (id: string) =>
+      [...document.querySelectorAll(`[data-lp-cards="${id}"] > [data-lp-card]`)].map(
+        (card) => card.getAttribute("data-lp-card") ?? "",
+      );
+    return [...board.lists()].map(({ id }) => ({ id, board: ids(board.cards(id)), dom: dom(id) }));
+  });
+}
+
+/** The Board's card ids in list `id`, checked against the DOM. */
+async function dropped(page: Page, id: string) {
+  const lists = await inStep(page);
+  for (const list of lists) expect(list.dom).toEqual(list.board);
+  return lists.find((list) => list.id === id)?.board;
+}
+
+test("drops a card below another in its own list", async ({ page }) => {
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="b"]', 0.75);
+  await page.mouse.up();
+  expect(await dropped(page, "todo")).toEqual(["b", "a", "c", "e", "f", "g"]);
+});
+
+test("drops a card in another list, before its card", async ({ page }) => {
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="d"]', 0.25);
+  await page.mouse.up();
+  expect(await dropped(page, "doing")).toEqual(["a", "d"]);
+});
+
+test("drops a card into an empty list", async ({ page }) => {
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-cards="done"]');
+  await page.mouse.up();
+  expect(await dropped(page, "done")).toEqual(["a"]);
+});
+
+test("drops a card below a short list, in its column, at its end", async ({ page }) => {
+  const doing = await page.locator('[data-lp-cards="doing"]').boundingBox();
+  if (!doing) throw new Error("Doing is not shown");
+  await pickUp(page, "a");
+  // On the board's background, under Doing.
+  await page.mouse.move(doing.x + doing.width / 2, doing.y + doing.height + 40, { steps: 8 });
+  await page.mouse.up();
+  expect(await dropped(page, "doing")).toEqual(["d", "a"]);
+});
+
+test("a release outside the board still ends the drag", async ({ page }) => {
+  await pickUp(page, "a");
+  // Off `root`, at the page's corner: the captured pointer still brings the release back.
+  await page.mouse.move(4, 4, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator("[data-lp-clone], [data-lp-placeholder]")).toHaveCount(0);
+  await expect(page.locator('[data-lp-card="a"]')).toBeVisible();
+  expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+});
