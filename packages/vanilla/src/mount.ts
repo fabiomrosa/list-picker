@@ -71,7 +71,9 @@ function arrange(parent: HTMLElement, items: readonly HTMLElement[], attribute: 
  * `[data-lp-cards]` container of its cards (`[data-lp-card]`), each the Renderer's own element,
  * focusable unless it set a `tabindex`. Then it follows the Board by id: on each change a Renderer
  * runs only for a new list or card, every result checked before anything is written; the DOM
- * writes follow in a microtask (after a drop's own write), moving only what is out of place.
+ * writes follow in a microtask (after a drop's own write), moving only what is out of place. A
+ * Renderer's error reaches the caller of the Board operation, and nothing is written until a later
+ * change renders every item.
  */
 export function mount<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
@@ -156,6 +158,8 @@ export function mount<L extends { id: string }, C extends { id: string }>(
   render();
   write();
   let queued = false;
+  /** A Renderer failed on the latest change: write nothing until a later change renders all. */
+  let failed = false;
   let destroyed = false;
   // The DOM writes wait for the change's own writes (a drop's), once per tick.
   const schedule = () => {
@@ -163,13 +167,15 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     queued = true;
     queueMicrotask(() => {
       queued = false;
-      if (!destroyed) write();
+      if (!destroyed && !failed) write();
     });
   };
   const drag = createDrag(root, board, options);
   // The Renderers run in the listener, so their errors reach the caller of the Board operation.
   const unsubscribe = board.on("change", () => {
+    failed = true;
     render();
+    failed = false;
     schedule();
   });
   return {

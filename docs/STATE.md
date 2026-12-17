@@ -43,13 +43,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`), `mount(root, board, renderer
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.3, Renderer errors:** a Renderer's error reaches the caller of the Board call,
+  and `mount` writes nothing until a later change renders every item (each one in between, a
+  drop's too, throws again); GOTCHAS.
 - **2026-12-17, L9.2, `mount` follows the Board by id:** on `change` the Renderers run for new items
   only, and a microtask write moves only what is out of place (the longest run in order stays);
   after a drop it writes nothing; a property test over random moves.
 - **2026-12-17, L9.1, `mount` draws a Board:** `mount(root, board, renderers, options?)` draws each
   list and card from the Renderers' own elements (checked first), focusable, then `createDrag`;
   the README's example is `mount`'s. M9's first slice.
-- **2026-12-17, L8.13, a pointer drop left to the renderer:** `createDrag`'s `options` and
-  `DragOptions.moveElements`; with `false` a drop changes the Board alone, and a Board change that
-  removes the dragged item or its list cancels the drag. M8's last slice.
-- **Next:** L9.3, Renderer errors (PLAN).
+- **Next:** L9.4, `mount` during a drag (PLAN).

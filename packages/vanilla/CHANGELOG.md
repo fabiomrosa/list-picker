@@ -47,6 +47,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - `mount` follows the Board by id: on each change a Renderer runs only for a new list or card,
   and the DOM follows in a microtask, moving only what is out of place (kept elements are never
   redrawn) and removing what left.
+- A Renderer's error reaches the caller of the Board operation, and `mount` writes nothing until a
+  later change renders every item (each change in between throws again, a drop's too).
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
