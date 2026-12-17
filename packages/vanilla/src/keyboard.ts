@@ -51,6 +51,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   board: Board<L, C>,
   pointerBusy: () => boolean,
   say: Announcer["say"],
+  activate?: (kind: Kind, id: string) => void,
 ): Keyboard {
   let grab: Grab | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
@@ -72,9 +73,17 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const focus = event.target;
     // Only on the card or the handle itself: their controls keep their keys.
     if (!(focus instanceof HTMLElement) || !root.contains(focus)) return;
-    if (event.repeat && event.key === " ") return;
+    if (event.repeat && (event.key === " " || event.key === "Enter")) return;
     if (grab && !grab.focus.isConnected) release(); // removed by other code, or its handle
     const held = grab;
+    if (event.key === "Enter") {
+      // Enter activates (DEC-42); it never picks up or drops (DEC-40, amended).
+      const what = held ? undefined : movable(focus);
+      if (!what || !activate || pointerBusy()) return;
+      activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "");
+      event.preventDefault();
+      return;
+    }
     const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
     const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
     const by = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;

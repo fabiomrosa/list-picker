@@ -6,23 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.9 · Activating a card or a list
-- **Status:** next
-- **Goal:** a click that started no drag, or Enter, on a card or a list's handle calls `onActivate`.
-- **Depends on:** L9.8.
-- **In scope:** `onActivate({ kind, id })`; not on the item's controls; Enter never picks up or
-  drops (DEC-40 amended); none during a press; the README's option.
-- **Out of scope:** the click that ends a drag, and a handle's click under pointer capture (L9.10).
-- **Public API:** `DragOptions.onActivate?`, `Activation`, as 1.0.1.
-- **Acceptance criteria:**
-  1. A click without moving, or Enter, on a card and on a handle calls `onActivate` once with its
-     kind and id; on a control inside, never.
-- **Files:** ~9, about 220 lines: `drag.ts`, `keyboard.ts`, `test/activate.test.ts`, `index.ts`,
-  the README, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.10 (#55); DEC-40, DEC-42.
-
 ### L9.10 · The click that ends a drag
-- **Status:** waiting (L9.9)
+- **Status:** next
 - **Goal:** the click that ends a drag reaches neither the item nor the page, and a list's handle
   pressed with the pointer captured still activates the list.
 - **Depends on:** L9.9.

@@ -77,3 +77,7 @@ createDrag(root, board, {
   },
 });
 ```
+
+`onActivate({ kind, id })` is called on a click on a card or a list's handle that started no
+drag, and on Enter on a focused one, to open your own view of it; never on the controls inside
+them. Enter never picks up or drops: Space does.

@@ -95,7 +95,14 @@ describe("createDrag: a card picked up", () => {
     drag.destroy();
     expect(ctx.root.innerHTML).toBe(before);
     const types = removed.mock.calls.map(([type]) => type).sort();
-    expect(types).toEqual(["keydown", "pointercancel", "pointerdown", "pointermove", "pointerup"]);
+    expect(types).toEqual([
+      "click",
+      "keydown",
+      "pointercancel",
+      "pointerdown",
+      "pointermove",
+      "pointerup",
+    ]);
   });
 
   it("starts nothing from a press outside a card", () => {
