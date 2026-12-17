@@ -16,5 +16,13 @@
       "@list-picker/vanilla": ["./packages/vanilla/src/index.ts"]
     }
   },
-  "include": ["packages/*/src", "packages/*/test", "scripts", "bench", "vitest.config.ts"]
+  "include": [
+    "packages/*/src",
+    "packages/*/test",
+    "scripts",
+    "bench",
+    "e2e",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ]
 }

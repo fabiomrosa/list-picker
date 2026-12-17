@@ -6,30 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L8.2 · Drags in a real browser
-- **Status:** next
-- **Goal:** a card is picked up in Chrome, by Playwright, in the gate; every later drag slice adds
-  its browser test.
-- **Depends on:** L8.1.
-- **In scope:**
-  - Playwright in the installed Chrome (WebKit by hand, `E2E_BROWSER=webkit`), real scrollbars
-    (`--hide-scrollbars` off), against a test page `e2e/board.html` that imports the packages'
-    `dist` through an import map, served from the repository by `python3 -m http.server` (no
-    bundler); `npm run e2e` builds first, and `npm run verify` and CI run it.
-  - The first test: a card pressed and moved is hidden, and shown again at the release.
-- **Out of scope:** the demo page (M9) and the site's (M12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. `npm run verify` runs the browser test, and CI passes.
-  2. A broken pick-up fails it (seen once).
-- **Files:** ~10: `playwright.config.ts`, `e2e/board.html`, `e2e/drag.e2e.ts`, the root
-  `package.json`, `tsconfig.json`, `.gitignore`, CONVENTIONS (§2, §5: the test page), PLAN,
-  HISTORY, STATE.
-- **References:** `list-picker-legacy` L2.6 (#26), its `playwright.config.ts`; GOTCHAS (Vitest's
-  `*.spec.ts`).
-
 ### L8.3 · The Clone and the Placeholder
-- **Status:** waiting (L8.2)
+- **Status:** next
 - **Goal:** a picked-up card shows its Clone, and a Placeholder holds its place.
 - **Depends on:** L8.2.
 - **In scope:**
