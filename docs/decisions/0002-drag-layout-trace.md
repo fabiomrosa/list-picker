@@ -37,11 +37,11 @@ All layouts on the main thread: 15 per run.
 
 - **`pointermove`: zero,** as in legacy (333 – 335 dispatches, 0 and 0). The handlers store the
   pointer; the drag start reads the item's box before it writes.
-- **Animation frames: the auto-scroll drag accounts for 2 layouts and 11 recalcs.** Without it
-  (a run with the other four drags only) the frames force 2 layouts and 13 recalcs, at most about
-  one per drag: consistent with legacy's first-frame read (`elementFromPoint` after the drag start's
-  writes). The scroll write after `place()` needs a fresh layout (GOTCHAS: the write order and scroll
-  anchoring).
+- **Animation frames: the auto-scroll drag accounts for 2 layouts and 11 recalcs.** Without it (a
+  run with the other four drags only) the frames force 2 layouts and 13 recalcs, at most about one
+  per drag: consistent with legacy's first-frame read (`elementFromPoint` after the drag start's
+  writes). The scroll write after `place()` needs a fresh layout (GOTCHAS: the write order and
+  scroll anchoring).
 - **Fewer than legacy's 12 layouts and 34 recalcs** in frames: the demo page's To do list is short
   (it scrolled about 60 px), where legacy's Backlog was tall. It is not a faster engine.
 
