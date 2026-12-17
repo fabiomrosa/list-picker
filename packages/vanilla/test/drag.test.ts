@@ -41,13 +41,18 @@ describe("createDrag: a card picked up", () => {
     ctx = setup();
     drag = createDrag(ctx.root, ctx.board);
   });
-  afterEach(() => drag.destroy());
+  afterEach(() => {
+    drag.destroy();
+    vi.restoreAllMocks();
+  });
 
   it("hides nothing when the press moves 4 px or less", () => {
     const before = ctx.root.innerHTML;
+    const raf = vi.spyOn(window, "requestAnimationFrame");
     pointer(ctx.card("a"), "pointerdown", 50, 30);
     pointer(ctx.card("a"), "pointermove", 54, 30);
     expect(ctx.root.innerHTML).toBe(before);
+    expect(raf).not.toHaveBeenCalled();
     pointer(ctx.card("a"), "pointerup", 54, 30);
     expect(ctx.root.innerHTML).toBe(before);
   });
