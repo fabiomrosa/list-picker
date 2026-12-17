@@ -110,6 +110,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   putting back a failed save's order): it runs inside the keyboard's `keep`, so the moved focused
   card keeps the focus and a pick-up; a write that moves elements outside `keep` ends a pick-up in
   Chrome (its browser test, an outside `moveCard`, catches it).
+- A capture-phase listener must be removed with the capture flag too. In L9.16, a removal without
+  it passed every happy-dom test and failed in Chrome, so the browser test checks a removed
+  listener's effect, not a call to `removeEventListener`.
 - `elementFromPoint` returns the Clone itself unless the Clone has `pointer-events: none`.
 - CSS applies `translate`, `rotate`, `scale`, then `transform`: a `rotate` on an element moved by
   `transform: translate(…)` turns the offset too. The engine writes the `translate` property.

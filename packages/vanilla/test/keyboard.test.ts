@@ -108,6 +108,25 @@ describe("createDrag: a card picked up with the keyboard", () => {
     expect(document.activeElement).toBe(ctx.card("b"));
   });
 
+  it("keeps its Esc from the page's own Esc handlers, and lets any other Esc through", () => {
+    const seen: string[] = [];
+    const onDocument = (event: KeyboardEvent) =>
+      event.key === "Escape" && seen.push(`document ${event.defaultPrevented}`);
+    const onWindow = (event: KeyboardEvent) => event.key === "Escape" && seen.push("window");
+    document.addEventListener("keydown", onDocument);
+    window.addEventListener("keydown", onWindow);
+    try {
+      press("b", " ", "ArrowDown", "Escape"); // the pick-up's Esc
+      expect(boardOrder()).toEqual([["a", "b", "c"], ["d"], []]);
+      expect(seen).toEqual([]);
+      press("b", "Escape"); // nothing picked up
+      expect(seen).toEqual(["document false", "window"]);
+    } finally {
+      document.removeEventListener("keydown", onDocument);
+      window.removeEventListener("keydown", onWindow);
+    }
+  });
+
   it("puts it back at the end on Esc when the card after it has left the list", () => {
     press("b", " ", "ArrowRight");
     ctx.board.moveCard("c", "done", null);

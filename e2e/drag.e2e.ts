@@ -489,3 +489,20 @@ test("a picked-up card that mount moves for an outside change keeps the focus an
   await page.keyboard.press("ArrowUp");
   expect(await dropped(page, "doing")).toEqual(["b", "d"]);
 });
+
+test("the drag's Esc reaches no Esc handler of the page; the next Esc does", async ({ page }) => {
+  await page.evaluate(() => {
+    const target = window as unknown as { escapes: number };
+    target.escapes = 0;
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") target.escapes += 1;
+    });
+  });
+  const escapes = () => page.evaluate(() => (window as unknown as { escapes: number }).escapes);
+  await pickUp(page, "a");
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  expect(await escapes()).toBe(0);
+  await page.keyboard.press("Escape"); // no drag: the page's own
+  expect(await escapes()).toBe(1);
+});

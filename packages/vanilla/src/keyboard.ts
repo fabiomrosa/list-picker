@@ -121,6 +121,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       release();
       say("drop", held.kind, held.item);
     } else if (event.key === "Escape") {
+      event.stopPropagation(); // the engine's alone: no other Esc handler of the page runs
       back(held);
     } else if (horizontal && held.kind === "card") {
       across(held, by);

@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.16 · Esc is the engine's alone
-- **Status:** next
-- **Goal:** the Esc that cancels a drag or a pick-up reaches no other Esc handler of the page (a bug
-  DEC-30 places here).
-- **Depends on:** L9.15.
-- **In scope:** the drag's `document` listener moved to the capture phase, and the keyboard's Esc,
-  call `stopPropagation` and `preventDefault`; any other Esc goes on.
-- **Out of scope:** Esc while nothing is dragged or picked up; a page's `window` capture handler,
-  which runs first.
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A page's own Esc handlers on `document` and `window` (bubble phase) do not run for the
-     engine's Esc, and do for any other.
-- **Files:** ~8, about 120 lines: `drag.ts`, `keyboard.ts`, `test/drag.test.ts`,
-  `test/keyboard.test.ts`, the CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** DEC-30 ("the open items").
-
 ### L9.17 · vanilla's README
-- **Status:** waiting (L9.16)
+- **Status:** next
 - **Goal:** the README documents vanilla as 1.0.1's did, and saving the order.
 - **Depends on:** L9.16.
 - **In scope:** the markup and its attributes, the styling hooks (`data-lp-dragging`, `-grabbed`,
