@@ -358,3 +358,22 @@ test("moves a list with the keyboard by its title, then back with Esc", async ({
   await expect(title).toBeFocused();
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
+
+test("a card removed with its × during a drag leaves the page and the Board in step", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await pickUp(page, "a", 30, 30);
+  await expect(page.locator("[data-lp-clone]")).toHaveCount(1);
+  // The × by keyboard: the pointer is busy dragging.
+  await page.getByRole("button", { name: "remove c" }).press("Enter");
+  // Below d's middle, so the drop goes after it in either browser's layout.
+  await moveOver(page, '[data-lp-card="d"]', 0.9);
+  await page.mouse.up();
+  await expect(page.locator("[data-lp-clone], [data-lp-placeholder]")).toHaveCount(0);
+  await expect(page.locator('[data-lp-card="c"]')).toHaveCount(0);
+  expect(await dropped(page, "doing")).toEqual(["d", "a"]);
+  expect(await dropped(page, "todo")).toEqual(["b", "e", "f", "g"]);
+  expect(errors).toEqual([]);
+});
