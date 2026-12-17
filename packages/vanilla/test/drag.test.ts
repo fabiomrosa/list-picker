@@ -812,6 +812,12 @@ describe("createDrag: lists, by a handle", () => {
     pointer(card, "pointermove", 80, 100);
     expect(card.hasAttribute("data-lp-dragging")).toBe(true);
     expect(list("one").hasAttribute("data-lp-dragging")).toBe(false);
+    pointer(card, "pointerup", 80, 100);
+    // Only the handle drags a list: a press elsewhere in it starts nothing.
+    const cards = root.querySelector('[data-lp-cards="two"]') as HTMLElement;
+    pointer(cards, "pointerdown", 170, 200);
+    pointer(cards, "pointermove", 200, 200);
+    expect(list("two").hasAttribute("data-lp-dragging")).toBe(false);
   });
 
   it("drags from a handle that is itself a button, but not from a button inside a handle", () => {
@@ -830,7 +836,7 @@ describe("createDrag: lists, by a handle", () => {
   });
 
   it("puts a list back when the Board refuses the move, and rethrows", async () => {
-    board.removeList("one");
+    board.removeList("two");
     const before = root.innerHTML;
     const errors: unknown[] = [];
     const onError = (event: ErrorEvent) => {
@@ -839,13 +845,19 @@ describe("createDrag: lists, by a handle", () => {
     };
     window.addEventListener("error", onError);
     try {
-      await dragList("one", 300);
+      await dragList("two", 10);
     } catch (error) {
       errors.push(error);
     }
     window.removeEventListener("error", onError);
     expect(root.innerHTML).toBe(before);
-    expect(String(errors[0])).toContain('unknown id "one"');
+    expect(String(errors[0])).toContain('unknown id "two"');
+  });
+
+  it("drops past a list the Board no longer holds", async () => {
+    board.removeList("one");
+    await dragList("three", 10);
+    expect(boardLists()).toEqual(["three", "two"]);
   });
 
   it("keeps the DOM in step when a listener throws after a list's move", async () => {

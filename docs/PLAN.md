@@ -87,6 +87,8 @@ Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks f
 - A `move` or `change` listener that calls `destroy()` during a drop ends the drag inside
   `moveCard`, so the card never takes the Placeholder's place: the DOM and the Board disagree (in
   legacy too; L8.6's review).
+- A card that is itself a control (`<button data-lp-card>`) starts no drag, and a `root` that is
+  itself a `[data-lp-list]` would hide itself when its handle drags (L8.9's review; legacy too).
 - Bugs for M9: a Board change from outside ends a keyboard pick-up (the focus is lost); Esc during a
   drag also reaches the page's other Esc handlers; the keyboard's two `setTimeout(…, 0)` outlive
   `destroy()`.
