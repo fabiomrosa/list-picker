@@ -117,6 +117,25 @@ describe("createDrag: a card picked up with the keyboard", () => {
     expect(domOrder()).toEqual(boardOrder());
   });
 
+  it("drops the card when the focus leaves it from one of its controls", () => {
+    press("a", " ");
+    (ctx.card("a").querySelector("button") as HTMLElement).focus();
+    expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(true);
+    ctx.card("b").focus();
+    expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(false);
+    press("b", " ", "ArrowDown");
+    expect(boardOrder()).toEqual([["a", "c", "b"], ["d"], []]);
+  });
+
+  it("lets go on Esc, where the card is, when its list has left the page", () => {
+    press("a", " ", "ArrowRight");
+    ctx.root.querySelector('[data-lp-cards="todo"]')?.remove();
+    press("a", "Escape");
+    expect(ctx.card("a").hasAttribute("data-lp-grabbed")).toBe(false);
+    expect([...ctx.board.cards("doing")].map((card) => card.id)).toEqual(["a", "d"]);
+    expect(ctx.card("a").parentElement?.getAttribute("data-lp-cards")).toBe("doing");
+  });
+
   it("drops the card where it is when the focus leaves it", () => {
     press("a", " ", "ArrowDown");
     (document.getElementById("elsewhere") as HTMLElement).focus();

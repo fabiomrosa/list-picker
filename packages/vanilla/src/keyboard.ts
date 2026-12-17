@@ -87,7 +87,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
    * focus going to a control inside it.
    */
   function onFocusOut(event: FocusEvent): void {
-    if (moving || event.target !== grabbed) return;
+    // From the card or from a control inside it: either way the focus leaves through the card.
+    if (moving || !grabbed || !(event.target instanceof Node) || !grabbed.contains(event.target)) {
+      return;
+    }
     if (event.relatedTarget instanceof Node && grabbed.contains(event.relatedTarget)) return;
     release();
   }
