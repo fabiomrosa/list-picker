@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.8 · Announcements for the pointer
-- **Status:** next
-- **Goal:** a pointer pick-up, drop and cancel are announced too.
-- **Depends on:** L9.7.
-- **In scope:** the drag says `pickUp`, `drop` and `cancel` (a throwing listener's drop announced
-  only if the Board moved the item); a user's message that throws leaves a drag Esc still cancels;
-  `mount`'s cancel in its `change` listener wrapped in `try/finally`, so a throwing `cancel`
-  message still lets it render and write (legacy's test).
-- **Out of scope:** announcing each frame (no `move` for the pointer).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. A pointer pick-up, drop and Esc set the region's text.
-  2. In Chrome, a drag's drop is in the live region.
-- **Files:** ~7, about 150 lines: `drag.ts`, `test/announce.test.ts`, `drag.e2e.ts`, the CHANGELOG,
-  PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L4.4 (#48).
-
 ### L9.9 · Activating a card or a list
-- **Status:** waiting (L9.8)
+- **Status:** next
 - **Goal:** a click that started no drag, or Enter, on a card or a list's handle calls `onActivate`.
 - **Depends on:** L9.8.
 - **In scope:** `onActivate({ kind, id })`; not on the item's controls; Enter never picks up or

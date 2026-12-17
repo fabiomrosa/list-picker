@@ -40,3 +40,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.5 | The test page drawn by `mount` | 2026-12-17 | #194 |
 | L9.6 | `mount` draws a changed value | 2026-12-17 | #195 |
 | L9.7 | Announcements for the keyboard | 2026-12-17 | #196 |
+| L9.8 | Announcements for the pointer | 2026-12-17 | #197 |

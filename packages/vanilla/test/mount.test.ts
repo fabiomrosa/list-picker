@@ -455,6 +455,18 @@ describe("mount: during a drag", () => {
     expect(domBoard()).toEqual(board());
   });
 
+  it("still follows the Board when the cancel message of an abandoned drag throws", async () => {
+    mounted.destroy();
+    const cancel = () => {
+      throw new Error("boom");
+    };
+    mounted = mount(ctx.root, ctx.board, ctx.renderers, { messages: { cancel } });
+    await dragA("c");
+    expect(() => ctx.board.removeList("done")).toThrow("boom");
+    await settle();
+    expect(domBoard()).toEqual(board());
+  });
+
   it("cancels the drag when its card leaves the Board, and the release then does nothing", async () => {
     const release = await dragA();
     ctx.board.removeCard("a");

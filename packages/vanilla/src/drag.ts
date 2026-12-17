@@ -18,8 +18,8 @@ export interface DragOptions {
    */
   readonly moveElements?: boolean;
   /**
-   * The live announcements' texts (DEC-41): each replaces one English default; a keyboard pick-up,
-   * move, drop and cancel are announced in an `aria-live` region appended to `body`.
+   * The live announcements' texts (DEC-41): each replaces one English default; each pick-up,
+   * keyboard step, drop and cancel is announced in an `aria-live` region appended to `body`.
    */
   readonly messages?: Partial<Messages>;
 }
@@ -57,6 +57,7 @@ interface Kind {
 }
 const CARD: Kind = { attribute: "data-lp-card", horizontal: false };
 const LIST: Kind = { attribute: "data-lp-list", horizontal: true };
+const name = (kind: Kind) => (kind === LIST ? "list" : "card");
 
 /** A press on a card or a list's handle, which becomes a drag past the threshold. */
 interface Press {
@@ -180,6 +181,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       if (!moveElements) unfollow = board.on("change", cancelIfGone);
       // Only during a drag (AGENTS: no document listener outside one).
       document.addEventListener("keydown", onKeyDown);
+      // Last: a user's message that throws leaves a drag Esc still cancels.
+      announcer.say("pickUp", name(press.kind), press.item);
     }
     // Only store the pointer here; the DOM is written once per frame (no layout thrashing).
     frame ??= requestAnimationFrame(update);
@@ -357,14 +360,21 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
 
   /** Esc abandons the drag: everything goes back, nothing moves. */
   function onKeyDown(event: KeyboardEvent): void {
-    if (event.key === "Escape") end();
+    if (event.key === "Escape") cancel();
+  }
+
+  /** Ends the press or drag without a move, announcing an abandoned drag. */
+  function cancel(): void {
+    const ended = active;
+    end();
+    if (ended) announcer.say("cancel", name(ended.kind), ended.item);
   }
 
   /** The release drops; a cancelled pointer (`pointercancel`) abandons the drag like Esc. */
   function onPointerEnd(event: PointerEvent): void {
     if (!press || event.pointerId !== press.pointerId) return;
     if (event.type !== "pointerup" || !active) {
-      end();
+      cancel();
       return;
     }
     // A move whose frame has not run yet (a quick flick; WebKit can fire the moves and the
@@ -397,14 +407,15 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       else board.moveCard(id, listId, beforeId);
     } catch (error) {
       // A listener may throw after the Board has moved the item: keep the DOM in step anyway.
-      if (moveElements && landed(board, kind === LIST ? "list" : "card", id, listId, beforeId)) {
-        placeholder.replaceWith(item);
-      }
+      const moved = landed(board, name(kind), id, listId, beforeId);
+      if (moved && moveElements) placeholder.replaceWith(item);
       end();
+      announcer.say(moved ? "drop" : "cancel", name(kind), item);
       throw error;
     }
     if (moveElements) placeholder.replaceWith(item);
     end();
+    announcer.say("drop", name(kind), item);
   }
 
   /** `moveElements: false`: a drag whose item, or whose Placeholder's list, left the Board ends. */
@@ -417,7 +428,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       kind === LIST
         ? board.getList(id) !== undefined
         : board.getCard(id) !== undefined && board.getList(listId) !== undefined;
-    if (!there) end();
+    if (!there) cancel();
   }
 
   /** Whether `element` is an item the Board holds (for a card, in list `listId`). */
@@ -461,7 +472,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       root.removeEventListener("pointerdown", onPointerDown);
     },
     dragged: () => active?.item,
-    cancel: end,
+    cancel,
     replace(current, next) {
       keyboard.replace(current, next);
       // A press not yet a drag (`mount` writes until one starts) goes on from the new element.
