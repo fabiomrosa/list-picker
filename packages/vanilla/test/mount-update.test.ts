@@ -128,6 +128,19 @@ describe("mount: a changed value", () => {
     expect(card.hasAttribute("data-lp-grabbed")).toBe(false);
   });
 
+  it("puts a picked-up card back before the redrawn card that was after it, and unmarks the old one", async () => {
+    const old = rendered.get("a") as HTMLElement;
+    old.focus();
+    key(old, " ");
+    key(old, "ArrowDown");
+    board.updateCard({ id: "b", title: "B1" });
+    board.updateCard({ id: "a", title: "A1" });
+    await settle();
+    expect(old.hasAttribute("data-lp-grabbed")).toBe(false);
+    key(rendered.get("a") as HTMLElement, "Escape");
+    expect(texts()).toEqual([["To do", "A1", "B1"], ["Done"]]);
+  });
+
   it("keeps a list's keyboard pick-up when its header is redrawn", async () => {
     const old = rendered.get("todo") as HTMLElement;
     old.focus();

@@ -12,13 +12,13 @@ export interface Renderers<L, C> {
   renderCard(card: C): HTMLElement;
 }
 
-/** A mounted list's two containers: its own (`[data-lp-list]`) and its cards' (`[data-lp-cards]`). */
+/** A mounted list's containers: its own (`[data-lp-list]`) and its cards' (`[data-lp-cards]`). */
 interface ListElements {
   readonly container: HTMLElement;
   readonly cards: HTMLElement;
 }
 
-/** The positions in `sequence` of a longest strictly increasing run of its values that are 0 or more. */
+/** The positions in `sequence` of a longest strictly increasing run of its values 0 or more. */
 function longestIncreasing(sequence: readonly number[]): Set<number> {
   /** `ends[k]`: the position of the smallest value ending a run of length k + 1. */
   const ends: number[] = [];
@@ -70,7 +70,8 @@ function arrange(parent: HTMLElement, items: readonly HTMLElement[], attribute: 
  * DEC-39): per list a `[data-lp-list]` holding its header (`[data-lp-list-handle]`) and a
  * `[data-lp-cards]` container of its cards (`[data-lp-card]`), each the Renderer's own element,
  * focusable unless it set a `tabindex`. Then it follows the Board by id: on each change a Renderer
- * runs only for a new list or card, every result checked before anything is written; the DOM
+ * runs only for a new list or card, or a value that is another object than the one it drew (its new
+ * element takes the old one's place), every result checked before anything is written; the DOM
  * writes follow in a microtask (after a drop's own write), or once an active drag ends (one whose
  * item, or Placeholder's list, leaves the Board is abandoned), moving only what is out of place. A
  * Renderer's error reaches the caller of the Board operation, and nothing is written until a later
@@ -102,7 +103,7 @@ export function mount<L extends { id: string }, C extends { id: string }>(
   /** A newer element for an id (key) and the one the DOM may still hold for it, until a write. */
   const replaced = new Map<HTMLElement, HTMLElement>();
 
-  /** Runs the Renderers for every list and card not rendered yet, before any DOM write. */
+  /** Runs the Renderers for every list and card not drawn yet, or drawn from another value. */
   function render(): void {
     for (const { list, cards: listCards } of board.snapshot().lists) {
       draw(headers, list, renderers.renderList, "data-lp-list-handle", "");
@@ -187,7 +188,7 @@ export function mount<L extends { id: string }, C extends { id: string }>(
   /** A write found a drag active: it runs when the drag ends. */
   let waiting = false;
   let destroyed = false;
-  // The DOM writes wait for the change's own writes (a drop's), once per tick, and for a drag's end.
+  // The writes wait for the change's own writes (a drop's), once per tick, and for a drag's end.
   const schedule = () => {
     if (queued) return;
     queued = true;

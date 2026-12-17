@@ -209,7 +209,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
         const swap = (element: HTMLElement) => (element === current ? next : element);
         const { item, focus, before } = grab;
         grab = { ...grab, item: swap(item), focus: swap(focus), before: before && swap(before) };
-        if (item === current) next.setAttribute("data-lp-grabbed", "");
+        if (item === current) {
+          current.removeAttribute("data-lp-grabbed");
+          next.setAttribute("data-lp-grabbed", "");
+        }
       }
       if (focused) next.focus();
     },
