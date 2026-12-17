@@ -60,7 +60,7 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
     if (control && item.contains(control)) return;
     press = { item, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
     // Captured from the press, so the release comes back here even outside `root`; the browser
-    // releases it at the release.
+    // releases it at the release, `end()` before it.
     try {
       item.setPointerCapture(event.pointerId);
     } catch {
@@ -260,6 +260,10 @@ export function createDrag<L extends { id: string }, C extends { id: string }>(
       active.placeholder.remove();
       active.item.style.display = active.display;
       active.item.removeAttribute("data-lp-dragging");
+    }
+    // Esc and `destroy()` end it before the release, which would give the capture back.
+    if (press?.item.hasPointerCapture(press.pointerId)) {
+      press.item.releasePointerCapture(press.pointerId);
     }
     press = undefined;
     active = undefined;

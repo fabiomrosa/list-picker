@@ -183,9 +183,14 @@ test("a release outside the board still ends the drag", async ({ page }) => {
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
 
-test("a click without moving changes nothing", async ({ page }) => {
+test("a click that moves 4 px or less changes nothing", async ({ page }) => {
   const before = await page.locator("#root").innerHTML();
-  await page.locator('[data-lp-card="a"]').click({ position: { x: 10, y: 10 } });
+  const box = await page.locator('[data-lp-card="a"]').boundingBox();
+  if (!box) throw new Error("card a is not shown");
+  await page.mouse.move(box.x + 10, box.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 12, box.y + 12);
+  await page.mouse.up();
   expect(await page.locator("#root").innerHTML()).toBe(before);
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
 });
@@ -198,6 +203,9 @@ test("Esc during a drag puts everything back, and the release then drops nothing
   await expect.poll(() => order(page, "doing")).toEqual(["_", "d"]);
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-lp-clone], [data-lp-placeholder]")).toHaveCount(0);
+  // The capture is given back at once: the page's other elements get the pointer again.
+  const card = page.locator('[data-lp-card="a"]');
+  expect(await card.evaluate((element) => element.hasPointerCapture(1))).toBe(false);
   await page.mouse.up();
   expect(await dropped(page, "doing")).toEqual(["d"]);
   expect(await dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);

@@ -605,3 +605,18 @@ describe("createDrag: cancel, and what starts nothing", () => {
     expect(ctx.card("a").hasAttribute("data-lp-dragging")).toBe(true);
   });
 });
+
+describe("createDrag: a board inside a control", () => {
+  it("still drags its cards: only a control inside the card stops a press", () => {
+    const ctx = setup();
+    const host = document.createElement("div");
+    host.setAttribute("contenteditable", "");
+    document.body.append(host);
+    host.append(ctx.root);
+    const drag = createDrag(ctx.root, ctx.board);
+    pointer(ctx.card("b"), "pointerdown", 50, 120);
+    pointer(ctx.card("b"), "pointermove", 70, 120);
+    expect(ctx.card("b").hasAttribute("data-lp-dragging")).toBe(true);
+    drag.destroy();
+  });
+});

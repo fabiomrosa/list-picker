@@ -27,7 +27,7 @@
      "text": "M8: @list-picker/vanilla's createDrag ported test-first from list-picker-legacy: a card picked up, the Clone and the Placeholder in the flow, the drop, cancel, auto-scroll, lists by a handle, the keyboard's steps, and a pointer drop left to the renderer. Browser tests start here.",
      "add": ["engine"], "arrows": [["core", "engine", ""]],
      "changes": ["packages/vanilla, test-first", "browser tests in Chrome", "AGENTS: what the engine writes and restores"],
-     "status": "next", "opens": "engine"
+     "status": "doing", "opens": "engine"
     },
     {
      "name": "Vanilla", "title": "The vanilla adapter",
@@ -123,19 +123,22 @@
      "text": "L8.1: @list-picker/vanilla in the workspace, at npm's 1.0.1, and createDrag hiding a card pressed past 4 px until the release. Imports by name resolve to each package's src.",
      "add": ["legacy", "pkg"], "arrows": [["legacy", "pkg", "read, not copied"]],
      "changes": ["packages/vanilla", "vitest and tsconfig aliases"],
-     "decision": "About 14 files and 370 lines, above SESSION §0's two-thirds (a package start counts every build file), under the limit: yours to accept as planned."
+     "decision": "About 14 files and 370 lines, above SESSION §0's two-thirds (a package start counts every build file), under the limit: yours to accept as planned.",
+     "status": "done"
     },
     {
      "name": "Browser", "title": "Drags in Chrome",
      "text": "L8.2: Playwright in the installed Chrome, on a test page that imports the built packages, served by python3 -m http.server, in npm run verify and CI. Every later drag slice adds its browser test.",
      "add": ["e2e"], "arrows": [["pkg", "e2e", "picks up for real"]],
      "changes": ["playwright.config.ts, e2e/", "CONVENTIONS §2 and §5"],
-     "decision": "A test page instead of CONVENTIONS' demo page, until M9's demo: yours."
+     "decision": "A test page instead of CONVENTIONS' demo page, until M9's demo: yours.",
+     "status": "done"
     },
     {
      "name": "Pointer", "title": "The pointer drag",
      "text": "L8.3 to L8.7: the Clone and the Placeholder, the Clone following the pointer once per frame, the Placeholder at the drop target, the drop on the Board and in the DOM, cancel and what starts nothing. AGENTS' rule on what the engine writes on the user's elements; GOTCHAS' drag traps, R-08 among them.",
-     "add": ["pointer"], "arrows": [["pkg", "pointer", ""], ["pointer", "e2e", ""]], "changes": ["drag.ts and landed.ts", "AGENTS, ARCHITECTURE, GOTCHAS"]
+     "add": ["pointer"], "arrows": [["pkg", "pointer", ""], ["pointer", "e2e", ""]], "changes": ["drag.ts and landed.ts", "AGENTS, ARCHITECTURE, GOTCHAS"],
+     "status": "done"
     },
     {
      "name": "Scroll", "title": "Auto-scroll",
