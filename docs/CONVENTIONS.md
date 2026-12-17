@@ -24,7 +24,7 @@ package.json           private; type module; engines.node; workspaces packages/*
                        scripts verify (the gate: lint, typecheck, test:coverage, build,
                        node scripts/check-pack.ts, then the browser tests and the site's
                        tests (`npm run e2e -w site`)), format, lint,
-                       typecheck, test, test:coverage, build, e2e, bench
+                       typecheck, test, test:coverage, build, e2e, bench, trace
 biome.json             recommended rules; **/*.md, .claude, .agents, docs/plan and keel.json
                        excluded (its formatter rewrites keel's JSON and the plan viewer); for
                        site/**/*.astro, noUnusedVariables and noUnusedImports off (GOTCHAS)
@@ -49,7 +49,8 @@ packages/<name>/
   test/
     <thing>.test.ts
 vitest.config.ts       aliases each package to its src (GOTCHAS)
-bench/                 the benchmarks, `npm run bench` (decision records cite them, §5)
+bench/                 the benchmarks, `npm run bench`, and the drag's trace, `npm run trace`
+                       (decision records cite them, §5)
   run.ts               the runner: fresh fixtures untimed, warm-up, alternating order, median
   <thing>.test.ts      in the gate: both sides of a comparison do the same work
 playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit), real scrollbars,

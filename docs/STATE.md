@@ -45,10 +45,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-17, L9.18, the drag's trace and record 0002:** `npm run trace` counts forced layouts
+  in five drags on the demo page: none in `pointermove`; record 0002 compares it with legacy.
 - **2026-12-17, L9.17, vanilla's README:** the markup and styling hooks, styling a board, the
   keyboard and saving the order, each `ts` block type-checked by check-pack.
 - **2026-12-17, L9.16, Esc is the engine's alone:** the drag's Esc is caught in the capture phase
   and the keyboard's stopped, so the page's own Esc handlers don't run; GOTCHAS (capture removal).
-- **2026-12-17, L9.15, a Board change from outside keeps a pick-up:** `mount`'s write moves
-  elements inside the keyboard's `keep`, which keeps the focus and a pick-up; GOTCHAS.
-- **Next:** L9.18, the drag's trace and record 0002 (PLAN).
+- **Next:** M9's close (SESSION §7).
