@@ -20,8 +20,7 @@ function setup() {
   board.addCard("todo", { id: "b" }, null);
   const root = document.getElementById("root") as HTMLElement;
   const card = (id: string) => root.querySelector(`[data-lp-card="${id}"]`) as HTMLElement;
-  // The author's own inline display, which a drag must restore (set by script, so the style
-  // attribute serializes the same before and after).
+  // The author's own inline display, which a drag restores.
   card("a").style.display = "flex";
   return { root, board, card };
 }

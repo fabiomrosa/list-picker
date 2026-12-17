@@ -12,18 +12,7 @@ zero: what works so far is in the [CHANGELOG](CHANGELOG.md).
 npm install @list-picker/core @list-picker/vanilla
 ```
 
-ES modules only; the types need TypeScript 5 or later.
-
 ## Example
-
-```html
-<div id="board">
-  <ul data-lp-cards="todo">
-    <li data-lp-card="a">Write the README</li>
-    <li data-lp-card="b">Publish</li>
-  </ul>
-</div>
-```
 
 ```ts
 import { Board } from "@list-picker/core";
@@ -41,7 +30,3 @@ window.addEventListener("pagehide", () => drag.destroy());
 
 Cards are `[data-lp-card="<id>"]` elements in a list container `[data-lp-cards="<listId>"]`, with
 the Board's ids. A card pressed and moved past 4 px is picked up until the release.
-
-## License
-
-MIT
