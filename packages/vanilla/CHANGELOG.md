@@ -37,6 +37,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   it back where it was picked up, and the focus leaving it (not to its own controls) drops it.
 - A list moves the same way by its focused `[data-lp-list-handle]`: Space, ← →, Space or Esc, with
   `board.moveList` and `data-lp-grabbed` on the list.
+- `createDrag(root, board, options?)` and `DragOptions`: `moveElements: false` leaves a pointer
+  drop to a renderer that draws from the Snapshot (the Board changes, the element stays), and a
+  Board change that removes the dragged item, or its Placeholder's list, cancels the drag.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

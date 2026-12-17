@@ -161,7 +161,8 @@
     {
      "name": "Renderer", "title": "A pointer drop left to the renderer",
      "text": "L8.13: moveElements: false, for a renderer drawing from the Snapshot (React, M10): the drop changes only the Board, and a change removing the dragged item cancels.",
-     "add": ["render"], "arrows": [["pointer", "render", ""]], "changes": ["DragOptions.moveElements", "the README"]
+     "add": ["render"], "arrows": [["pointer", "render", ""]], "changes": ["DragOptions.moveElements", "the README"],
+     "status": "done"
     }
    ]
   }
