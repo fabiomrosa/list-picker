@@ -155,7 +155,8 @@
     {
      "name": "Keyboard", "title": "The keyboard's steps",
      "text": "L8.10 to L8.12: Space picks a focused card up, the arrows move it in its list and across lists, Space drops, Esc puts it back; a list the same by its handle. Making them focusable and the announcements are M9's.",
-     "add": ["keys"], "arrows": [["pkg", "keys", ""]], "changes": ["keyboard.ts", "browser tests"]
+     "add": ["keys"], "arrows": [["pkg", "keys", ""]], "changes": ["keyboard.ts", "browser tests"],
+     "status": "done"
     },
     {
      "name": "Renderer", "title": "A pointer drop left to the renderer",

@@ -31,3 +31,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L8.9 | Drag lists by a handle | 2026-12-17 | #182 |
 | L8.10 | A card picked up with the keyboard | 2026-12-17 | #183 |
 | L8.11 | The keyboard across lists, and Esc | 2026-12-17 | #184 |
+| L8.12 | A list moved with the keyboard | 2026-12-17 | #185 |
