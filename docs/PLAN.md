@@ -6,27 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L9.2 · `mount` follows the Board by id
-- **Status:** next
-- **Goal:** each Board change shows in the page, kept elements moved, never redrawn.
-- **Depends on:** L9.1.
-- **In scope:** on `change`, the Renderers run for new lists and cards only; the DOM writes follow
-  in a microtask, once per tick (after a drop's own write), moving only what is out of order (the
-  longest run in order stays), removing what left; a card removed and added back before the write
-  keeps its element if the value is the same object; GOTCHAS: `mount` writes in a microtask, and
-  `MutationObserver` records.
-- **Out of scope:** Renderer errors (L9.3); a change during a drag (L9.4); a changed value (L9.6).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. After adds, removes, moves and swaps the DOM equals the Snapshot, and a kept element is the
-     same element (its focus and input state kept).
-  2. After a drop `mount` writes nothing (the engine already moved the element).
-- **Files:** ~7, about 250 lines: `mount.ts`, `test/mount.test.ts`, the CHANGELOG, GOTCHAS, PLAN,
-  HISTORY, STATE.
-- **References:** `list-picker-legacy` L3.2 (#37); DEC-39.
-
 ### L9.3 · Renderer errors
-- **Status:** waiting (L9.2)
+- **Status:** next
 - **Goal:** a Renderer that throws makes the Board call throw and writes nothing.
 - **Depends on:** L9.2.
 - **In scope:** the Renderers run inside the `change` listener, before any write, so their error

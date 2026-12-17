@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { Board } from "@list-picker/core";
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type Mount, mount } from "../src/index.ts";
 
@@ -24,16 +25,19 @@ function setup() {
   board.addCard("done", { id: "c", title: "C" }, null);
   const root = document.getElementById("root") as HTMLElement;
   const rendered = new Map<string, HTMLElement>();
+  const renders = new Map<string, number>();
   const element = (tag: string) => (item: Entity) => {
     const el = document.createElement(tag);
     el.textContent = item.title;
     rendered.set(item.id, el);
+    renders.set(item.id, (renders.get(item.id) ?? 0) + 1);
     return el;
   };
   return {
     root,
     board,
     rendered,
+    renders,
     renderers: { renderList: element("h2"), renderCard: element("article") },
   };
 }
@@ -151,4 +155,154 @@ describe("mount", () => {
     pointer(a, "pointermove", 70, 30);
     expect(document.querySelector("[data-lp-clone]")).toBeNull();
   });
+});
+
+describe("mount: following the Board", () => {
+  let ctx: ReturnType<typeof setup>;
+  let mounted: Mount;
+  /** Lets the write, queued after a change, run. */
+  const settle = () => new Promise((resolve) => setTimeout(resolve));
+  /** The Board as the DOM shows it: list ids, each with its card ids. */
+  const domBoard = () =>
+    [...ctx.root.querySelectorAll("[data-lp-list]")].map((list) => [
+      list.getAttribute("data-lp-list"),
+      [...list.querySelectorAll("[data-lp-card]")].map((card) => card.getAttribute("data-lp-card")),
+    ]);
+  const board = () =>
+    [...ctx.board.lists()].map((list) => [
+      list.id,
+      [...ctx.board.cards(list.id)].map((card) => card.id),
+    ]);
+  /** Counts the DOM writes that move elements while `act` runs and its write settles. */
+  async function writesDuring(act: () => void) {
+    const spies = (["after", "before", "append"] as const).map((name) =>
+      vi.spyOn(Element.prototype, name),
+    );
+    act();
+    await settle();
+    const calls = spies.flatMap((spy) => spy.mock.calls);
+    for (const spy of spies) spy.mockRestore();
+    return calls.length;
+  }
+  beforeEach(() => {
+    ctx = setup();
+    mounted = mount(ctx.root, ctx.board, ctx.renderers);
+  });
+  afterEach(() => {
+    mounted.destroy();
+    vi.restoreAllMocks();
+  });
+
+  it("follows every Board operation, rendering each list and card once and keeping its element", async () => {
+    const a = ctx.rendered.get("a");
+    const todo = ctx.rendered.get("todo");
+    ctx.board.addCard("todo", { id: "d", title: "D" }, "a");
+    ctx.board.addList({ id: "doing", title: "Doing" }, "done");
+    await settle();
+    expect(domBoard()).toEqual(board());
+    expect(ctx.rendered.get("d")?.getAttribute("tabindex")).toBe("0");
+    ctx.board.moveCard("a", "done", null);
+    ctx.board.moveCard("c", "doing", null);
+    ctx.board.moveList("done", "todo");
+    ctx.board.removeCard("b");
+    ctx.board.swapCards("a", "d");
+    await settle();
+    expect(domBoard()).toEqual(board());
+    ctx.board.removeList("doing");
+    ctx.board.moveList("todo", "done");
+    await settle();
+    expect(domBoard()).toEqual(board());
+    expect(ctx.rendered.get("a")).toBe(a);
+    expect(ctx.root.contains(a ?? null)).toBe(true);
+    expect(ctx.root.contains(todo ?? null)).toBe(true);
+    expect([...ctx.renders.values()].every((count) => count === 1)).toBe(true);
+    expect(ctx.root.querySelector("[data-lp-card='b']")).toBeNull();
+    expect(ctx.root.firstElementChild?.textContent).toBe("kept");
+  });
+
+  it("keeps the element of a card removed and added back with the same value", async () => {
+    const b = ctx.rendered.get("b");
+    const value = ctx.board.getCard("b") as Entity;
+    ctx.board.removeCard("b");
+    ctx.board.addCard("done", value, null);
+    await settle();
+    expect(domBoard()).toEqual(board());
+    expect(ctx.root.querySelector("[data-lp-card='b']")).toBe(b);
+    expect(ctx.renders.get("b")).toBe(1);
+  });
+
+  it("writes nothing after a drag and drop: the engine has already moved the card", async () => {
+    const a = ctx.rendered.get("a") as HTMLElement;
+    const b = ctx.rendered.get("b") as HTMLElement;
+    a.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    b.getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => b);
+    pointer(a, "pointerdown", 50, 30);
+    pointer(a, "pointermove", 70, 30);
+    pointer(a, "pointermove", 60, 130);
+    await frame();
+    // The engine puts the card in place with `replaceWith`; `mount` would move it with these.
+    expect(await writesDuring(() => pointer(a, "pointerup", 60, 130))).toBe(0);
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("moves only the element out of place, for a list or a card moved to the end", async () => {
+    for (const id of ["x", "y", "z"]) ctx.board.addCard("todo", { id, title: id }, null);
+    ctx.board.addList({ id: "later", title: "Later" }, null);
+    await settle();
+    const count = await writesDuring(() => {
+      ctx.board.moveCard("a", "todo", null);
+      ctx.board.moveList("todo", null);
+    });
+    expect(count).toBe(2);
+    expect(domBoard()).toEqual(board());
+  });
+
+  it("touches nothing after destroy, even for a change made just before it", async () => {
+    ctx.board.addCard("todo", { id: "d", title: "D" }, null);
+    mounted.destroy();
+    await settle();
+    expect(ctx.root.innerHTML).toBe("<p>kept</p>");
+    ctx.board.addCard("todo", { id: "e", title: "E" }, null);
+    await settle();
+    expect(ctx.root.innerHTML).toBe("<p>kept</p>");
+    expect(ctx.renders.has("e")).toBe(false);
+  });
+
+  it("matches the Board after any sequence of moves", async () => {
+    let reached = 0;
+    await fc.assert(
+      fc.asyncProperty(
+        fc.array(fc.tuple(fc.nat(9), fc.nat(9), fc.nat(9)), { minLength: 1, maxLength: 12 }),
+        async (moves) => {
+          mounted.destroy();
+          ctx = setup();
+          const lists = ["todo", "done", "l2", "l3"];
+          for (const id of lists.slice(2)) ctx.board.addList({ id, title: id }, null);
+          for (const id of "defghij") ctx.board.addCard("l2", { id, title: id }, null);
+          mounted = mount(ctx.root, ctx.board, ctx.renderers);
+          const ids = [...ctx.board.lists()].flatMap((list) => [...ctx.board.cards(list.id)]);
+          for (const [what, to, before] of moves) {
+            if (what === 0) {
+              const others = lists.filter((id) => id !== lists[to % 4]);
+              ctx.board.moveList(
+                lists[to % 4] as string,
+                before % 4 === 3 ? null : (others[before % 3] as string),
+              );
+            } else {
+              const card = ids[what % ids.length]?.id as string;
+              const list = lists[to % 4] as string;
+              const inList = [...ctx.board.cards(list)].filter((c) => c.id !== card);
+              ctx.board.moveCard(card, list, inList[before % (inList.length + 1)]?.id ?? null);
+            }
+          }
+          await settle();
+          if (moves.length > 3) reached++;
+          expect(domBoard()).toEqual(board());
+        },
+      ),
+      { numRuns: 200, interruptAfterTimeLimit: 25_000, markInterruptAsFailure: true },
+    );
+    expect(reached).toBeGreaterThan(50);
+  }, 30_000);
 });

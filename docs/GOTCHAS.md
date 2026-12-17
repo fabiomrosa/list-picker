@@ -70,7 +70,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `pointermove` keeps going to the hidden card until the button is released.
 - On a drop the engine calls `board.moveCard` (which emits `move` and `change` synchronously)
   before it moves the card into the Placeholder's place: a listener that writes the DOM at once
-  races the engine.
+  races the engine, so `mount` writes in a microtask (its Renderers run in the listener itself).
+- A `MutationObserver` with a callback hands its records to the callback in a microtask, so
+  `takeRecords()` after an `await` returns nothing even when the DOM changed: a test counting
+  `mount`'s writes spies on `after`, `before` and `append` instead (from `list-picker-legacy`).
 - Writing `scrollTop` or `scrollLeft` needs an up-to-date layout, so the engine's scroll write after
   the Placeholder's move forces one layout per auto-scroll frame. Scrolling first avoids it but
   breaks upward auto-scroll: the Placeholder then moves above the scroll anchor after the write, and
