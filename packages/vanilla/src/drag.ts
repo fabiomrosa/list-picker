@@ -200,6 +200,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       }
       active = start(press.kind, press.item);
       dragged = true;
+      // A drag's press activates nothing, even if no click follows to clear it (Chrome sends none).
+      pressedOn = undefined;
       // No renderer of ours follows the Board here: the engine does, during the drag.
       if (!moveElements) unfollow = board.on("change", cancelIfGone);
       // Only during a drag (AGENTS: no document listener outside one).

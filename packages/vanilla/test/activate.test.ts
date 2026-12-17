@@ -106,6 +106,33 @@ describe("createDrag: activating a card or a list", () => {
     expect(own).toEqual(["card", "page"]);
   });
 
+  it("swallows the click after a drag without `onActivate` too, preventing its default", () => {
+    drag?.destroy();
+    drag = createDrag(root, board);
+    const own: string[] = [];
+    card("a").addEventListener("click", () => own.push("card"));
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 80, 30);
+    pointer(card("a"), "pointerup", 80, 30);
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+    expect(card("a").dispatchEvent(event)).toBe(false);
+    expect(own).toEqual([]);
+  });
+
+  it("activates nothing for a list's press that became a drag, with no click after it", () => {
+    const list = root.querySelector("[data-lp-list]") as HTMLElement;
+    list.getBoundingClientRect = () => new DOMRect(0, 0, 200, 300);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(handle(), "pointerdown", 50, 10);
+    pointer(list, "pointermove", 80, 10);
+    pointer(list, "pointerup", 80, 10);
+    // No click followed the drag (Chrome sends none); a later click from code is not the press's.
+    list.click();
+    expect(activated).toEqual([]);
+  });
+
   it("never swallows a keyboard's click (detail 0) after a drag", () => {
     const own: string[] = [];
     card("a").addEventListener("click", () => own.push("card"));
