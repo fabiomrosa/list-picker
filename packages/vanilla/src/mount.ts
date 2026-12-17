@@ -12,12 +12,66 @@ export interface Renderers<L, C> {
   renderCard(card: C): HTMLElement;
 }
 
+/** A mounted list's two containers: its own (`[data-lp-list]`) and its cards' (`[data-lp-cards]`). */
+interface ListElements {
+  readonly container: HTMLElement;
+  readonly cards: HTMLElement;
+}
+
+/** The positions in `sequence` of a longest strictly increasing run of its values that are 0 or more. */
+function longestIncreasing(sequence: readonly number[]): Set<number> {
+  /** `ends[k]`: the position of the smallest value ending a run of length k + 1. */
+  const ends: number[] = [];
+  const before = new Map<number, number>();
+  sequence.forEach((value, position) => {
+    if (value < 0) return;
+    let low = 0;
+    let high = ends.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if ((sequence[ends[middle] as number] as number) < value) low = middle + 1;
+      else high = middle;
+    }
+    if (low > 0) before.set(position, ends[low - 1] as number);
+    ends[low] = position;
+  });
+  const run = new Set<number>();
+  for (let position = ends.at(-1); position !== undefined; position = before.get(position)) {
+    run.add(position);
+  }
+  return run;
+}
+
+/**
+ * Puts `items` in this order among the children of `parent` that carry `attribute`, keeping the
+ * longest run already in order and moving only the rest; other children (the user's, the Clone,
+ * the Placeholder) stay put.
+ */
+function arrange(parent: HTMLElement, items: readonly HTMLElement[], attribute: string): void {
+  const current = new Map<Element, number>();
+  for (const child of parent.children) {
+    if (child.hasAttribute(attribute)) current.set(child, current.size);
+  }
+  const kept = longestIncreasing(items.map((item) => current.get(item) ?? -1));
+  let previous: HTMLElement | null = null;
+  for (const [position, item] of items.entries()) {
+    if (!kept.has(position)) {
+      const first = parent.querySelector(`:scope > [${attribute}]`);
+      if (previous) previous.after(item);
+      else if (first) first.before(item);
+      else parent.append(item);
+    }
+    previous = item;
+  }
+}
+
 /**
  * Draws `board` into `root` from the user's Renderers, in the markup the drag engine reads (DEC-38,
  * DEC-39): per list a `[data-lp-list]` holding its header (`[data-lp-list-handle]`) and a
  * `[data-lp-cards]` container of its cards (`[data-lp-card]`), each the Renderer's own element,
- * focusable unless it set a `tabindex`. Every Renderer runs, and its result is checked, before
- * anything is written: one that fails writes nothing. Then the Board is dragged (`createDrag`).
+ * focusable unless it set a `tabindex`. Then it follows the Board by id: on each change a Renderer
+ * runs only for a new list or card, every result checked before anything is written; the DOM
+ * writes follow in a microtask (after a drop's own write), moving only what is out of place.
  */
 export function mount<L extends { id: string }, C extends { id: string }>(
   root: HTMLElement,
@@ -36,37 +90,94 @@ export function mount<L extends { id: string }, C extends { id: string }>(
     seen.add(element);
     return element;
   };
+  /** The Renderers' elements by id, kept as soon as rendered so none renders twice. */
+  const headers = new Map<string, HTMLElement>();
+  const cards = new Map<string, HTMLElement>();
+  const lists = new Map<string, ListElements>();
 
-  const drawn = board.snapshot().lists.map(({ list, cards }) => ({
-    id: list.id,
-    header: checked(renderers.renderList(list), list.id),
-    cards: cards.map((card) => ({
-      id: card.id,
-      element: checked(renderers.renderCard(card), card.id),
-    })),
-  }));
-  const containers = drawn.map(({ id, header, cards }) => {
-    header.setAttribute("data-lp-list-handle", "");
-    // Focusable, for moving with the keyboard (DEC-40).
-    if (!header.hasAttribute("tabindex")) header.tabIndex = 0;
-    const container = document.createElement("div");
-    container.setAttribute("data-lp-list", id);
-    const cardsContainer = document.createElement("div");
-    cardsContainer.setAttribute("data-lp-cards", id);
-    for (const { id: cardId, element } of cards) {
-      element.setAttribute("data-lp-card", cardId);
-      if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
-      cardsContainer.append(element);
+  /** Runs the Renderers for every list and card not rendered yet, before any DOM write. */
+  function render(): void {
+    for (const { list, cards: listCards } of board.snapshot().lists) {
+      if (!headers.has(list.id)) headers.set(list.id, checked(renderers.renderList(list), list.id));
+      for (const card of listCards) {
+        if (cards.has(card.id)) continue;
+        const element = checked(renderers.renderCard(card), card.id);
+        // Detached still: marking it is no write to the document.
+        element.setAttribute("data-lp-card", card.id);
+        // Focusable, for moving with the keyboard (DEC-40).
+        if (!element.hasAttribute("tabindex")) element.tabIndex = 0;
+        cards.set(card.id, element);
+      }
     }
-    container.append(header, cardsContainer);
-    return container;
-  });
-  root.append(...containers);
+  }
+
+  /** Brings the DOM in line with the Board's Snapshot, writing only what differs. */
+  function write(): void {
+    const snapshot = board.snapshot().lists;
+    const listIds = new Set(snapshot.map(({ list }) => list.id));
+    const cardIds = new Set(snapshot.flatMap((entry) => entry.cards.map((card) => card.id)));
+    for (const id of headers.keys()) {
+      if (listIds.has(id)) continue;
+      lists.get(id)?.container.remove();
+      lists.delete(id);
+      headers.delete(id);
+    }
+    for (const [id, element] of cards) {
+      if (cardIds.has(id)) continue;
+      element.remove();
+      cards.delete(id);
+    }
+    for (const { list } of snapshot) {
+      if (!lists.has(list.id)) {
+        const header = headers.get(list.id) as HTMLElement;
+        header.setAttribute("data-lp-list-handle", "");
+        // Focusable, for moving with the keyboard (DEC-40).
+        if (!header.hasAttribute("tabindex")) header.tabIndex = 0;
+        const container = document.createElement("div");
+        container.setAttribute("data-lp-list", list.id);
+        const cardsContainer = document.createElement("div");
+        cardsContainer.setAttribute("data-lp-cards", list.id);
+        container.append(header, cardsContainer);
+        lists.set(list.id, { container, cards: cardsContainer });
+      }
+    }
+    const elementsOf = (id: string) => lists.get(id) as ListElements;
+    arrange(
+      root,
+      snapshot.map(({ list }) => elementsOf(list.id).container),
+      "data-lp-list",
+    );
+    for (const { list, cards: listCards } of snapshot) {
+      const elements = listCards.map((card) => cards.get(card.id) as HTMLElement);
+      arrange(elementsOf(list.id).cards, elements, "data-lp-card");
+    }
+  }
+
+  render();
+  write();
+  let queued = false;
+  let destroyed = false;
+  // The DOM writes wait for the change's own writes (a drop's), once per tick.
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      if (!destroyed) write();
+    });
+  };
   const drag = createDrag(root, board, options);
+  // The Renderers run in the listener, so their errors reach the caller of the Board operation.
+  const unsubscribe = board.on("change", () => {
+    render();
+    schedule();
+  });
   return {
     destroy() {
+      destroyed = true;
+      unsubscribe();
       drag.destroy();
-      for (const container of containers) container.remove();
+      for (const { container } of lists.values()) container.remove();
     },
   };
 }

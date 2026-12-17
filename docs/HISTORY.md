@@ -34,3 +34,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L8.12 | A list moved with the keyboard | 2026-12-17 | #185 |
 | L8.13 | A pointer drop left to the renderer | 2026-12-17 | #186 |
 | L9.1 | `mount` draws a Board | 2026-12-17 | #190 |
+| L9.2 | `mount` follows the Board by id | 2026-12-17 | #191 |

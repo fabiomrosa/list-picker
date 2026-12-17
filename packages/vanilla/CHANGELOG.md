@@ -44,6 +44,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   from the Renderers' own elements in the engine's markup (headers and cards focusable), each result
   checked before anything is written, then dragged; `destroy()` removes the containers, with the
   elements, and every listener.
+- `mount` follows the Board by id: on each change a Renderer runs only for a new list or card,
+  and the DOM follows in a microtask, moving only what is out of place (kept elements are never
+  redrawn) and removing what left.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.
