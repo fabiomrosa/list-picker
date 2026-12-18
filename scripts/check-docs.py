@@ -3,9 +3,10 @@
 
 docs/STATE.md is a snapshot: its "Last session" keeps the three newest entries (each a top-level
 `- **…:**` bullet; `- **Next:**` is not one); older ones are dropped, since git log and the merged
-pull requests keep them. docs/PLAN.md holds only what is still to do: each entry's status is
-`next` (one at most), `waiting (<ids>)`, `waiting: owner (<what>)` or `paused (<why>)`; a done slice
-moves to docs/HISTORY.md in its own pull request.
+pull requests keep them. Fewer than three fail once docs/HISTORY.md's table has three slices: a
+slice that dropped the oldest entry without adding its own. docs/PLAN.md holds only what is still
+to do: each entry's status is `next` (one at most), `waiting (<ids>)`, `waiting: owner (<what>)` or
+`paused (<why>)`; a done slice moves to docs/HISTORY.md in its own pull request.
 """
 import re
 import sys
@@ -27,6 +28,12 @@ def section(text, title):
     return match.group(1) if match else None
 
 
+def slices_done():
+    """The rows of docs/HISTORY.md's first table, past its header row and separator; 0 without it."""
+    table = re.search(r"^\|.*\n\|[-:| ]+\|\n((?:\|.*(?:\n|$))*)", read("docs/HISTORY.md") or "", re.M)
+    return len(table.group(1).splitlines()) if table else 0
+
+
 def check_state(errors):
     state = read("docs/STATE.md")
     if state is None:
@@ -37,6 +44,9 @@ def check_state(errors):
     sessions = [line for line in re.findall(r"^- \*\*(.*)", last, re.M) if not line.startswith("Next:")]
     if len(sessions) > MAX_SESSIONS:
         errors.append(f"docs/STATE.md: {len(sessions)} entries in 'Last session'; keep the {MAX_SESSIONS} newest")
+    elif len(sessions) < MAX_SESSIONS <= slices_done():
+        errors.append(f"docs/STATE.md: {len(sessions)} entries in 'Last session'; HISTORY has "
+                      f"{MAX_SESSIONS} slices or more, so keep the {MAX_SESSIONS} newest: add this slice's")
 
 
 def check_plan(errors):

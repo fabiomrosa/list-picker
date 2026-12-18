@@ -8,8 +8,8 @@ description: The list-picker review checklist. Use when about to open any list-p
 Review as a reader who did not write the change. If your agent can start a subagent, start one with
 a fresh context (not a fork of this conversation) and give it this skill, the slice entry and the
 diff, without your summary of the change, and tell it to leave the working tree as it found it: it
-removes only the files it creates, and reverts any change it tries. Otherwise ask for a new session
-to review it (SESSION §3.5).
+removes only the files it creates, and tries a change only on a copy (Tests). Otherwise ask for a
+new session to review it (SESSION §3.5).
 
 Run `git diff main...HEAD --stat` and read every changed file. Answer each item with yes/no + file
 reference. Any "no" is fixed before the pull request (or explicitly listed as a deviation in it).
@@ -43,7 +43,7 @@ reference. Any "no" is fixed before the pull request (or explicitly listed as a 
 ## Tests
 - [ ] Every acceptance criterion has a test that was seen red (test-first, or the rule broken once).
 - [ ] Each test exercises what runs, not a declaration the runtime may ignore (break the code once
-      if unsure).
+      if unsure, on a copy: never `git checkout` or `git restore` over uncommitted work).
 - [ ] A mistake this review keeps finding is proposed as a check in the retro.
 
 ## Output

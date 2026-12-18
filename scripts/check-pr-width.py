@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Fails a pull request that adds a Markdown line over 100 characters (CONVENTIONS). Usage:
-scripts/check-pr-width.py <base branch>
+"""Fails a pull request that adds a Markdown line, or a TypeScript comment line, over 100 characters
+(CONVENTIONS). Usage: scripts/check-pr-width.py <base branch>
 
 Only the lines the pull request adds count, so text already on the base is never flagged, and a
 renamed file counts only the lines it changed. Table rows, headings, fenced code, the frontmatter
 and a line of one word (a long URL) may run over; so may the shared skills adapted from upstream,
-kept word for word. CI skips it for an update from keel (`chore(keel)`): keel's text comes with
-names filled in, which can lengthen a line keel already checked.
+kept word for word. In `.ts` and `.tsx` files only the comment lines count (`//`, `/*`, `{/*`, `*`):
+the formatter wraps code but leaves comments alone; a comment of one word may run over too. A
+trailing comment after code is not read, and a template string's line that starts like a comment is
+read as one. CI skips it for an update from keel (`chore(keel)`): keel's text comes with names
+filled in, which can lengthen a line keel already checked.
 """
 import re
 import subprocess
@@ -15,6 +18,8 @@ import sys
 MAX = 100
 UPSTREAM = {"tdd", "diagnosing-bugs", "retro", "grilling", "writing-for-agents"}
 MARK = re.compile(r"^\s*([-*>]|\d+\.)\s")  # a list or quote marker before the one word
+COMMENT = re.compile(r"^\s*(//|\{?/\*+|\*(?=\s|/|$))")  # a TypeScript comment line, and its marker
+CLOSE = re.compile(r"\*/\}?\s*$")  # the end of a block comment on that line
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 HEADING = re.compile(r"^\s{0,3}#{1,6}(\s|$)")
 HUNK = re.compile(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@")
@@ -54,9 +59,10 @@ def exempt(lines):
 
 
 def added_lines(base):
-    """{path: the line numbers the pull request adds}, for the Markdown files it adds or changes."""
+    """{path: the line numbers the pull request adds}, for the files it adds or changes it checks."""
     found, path = {}, None
-    for line in git("diff", "-U0", "-M", base, "HEAD", "--", "*.md")[1].split("\n"):
+    diff = git("diff", "-U0", "-M", base, "HEAD", "--", "*.md", "*.ts", "*.tsx")[1]
+    for line in diff.split("\n"):
         if line.startswith("+++ "):
             path = line[6:].rstrip("\t") if line.startswith("+++ b/") else None  # a tab ends a name with spaces
         elif path and (hunk := HUNK.match(line)):
@@ -73,12 +79,15 @@ def main():
         if parts[:2] == [".agents", "skills"] and len(parts) > 2 and parts[2] in UPSTREAM:
             continue
         lines = git("show", f"HEAD:{path}")[1].splitlines()
-        skip = exempt(lines)
+        if path.endswith(".md"):
+            skip, marker = exempt(lines), MARK
+        else:
+            skip, marker = {n for n, line in enumerate(lines, 1) if not COMMENT.match(line)}, COMMENT
         too_long += [f"{path}:{n}: {len(lines[n - 1])} characters" for n in sorted(added - skip)
                      if n <= len(lines) and len(lines[n - 1]) > MAX
-                     and len(MARK.sub("", lines[n - 1]).split()) > 1]
+                     and len(CLOSE.sub("", marker.sub("", lines[n - 1])).split()) > 1]
     if too_long:
-        print(f"Markdown lines over {MAX} characters; wrap them (tables, headings and code may run over):")
+        print(f"Lines over {MAX} characters; wrap them (Markdown prose, TypeScript comments):")
         print("\n".join(too_long))
         sys.exit(1)
     print(f"width: ok (at most {MAX})")
