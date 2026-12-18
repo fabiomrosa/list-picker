@@ -7,10 +7,12 @@ Rules are checked by the review (`list-picker-code-review`) unless tagged with t
 enforces them (**[lint]**, **[test]**). A rule gets a mechanical check only when a real mistake
 shows it is needed (DEC-03).
 
-Markdown wraps its prose at 100 characters **[ci]**: the lines a pull request adds, apart from
-table rows, headings, fenced code, frontmatter, a line of one word (a long URL) and the shared
-skills kept as adapted from upstream. keel's text can pass 100 once the names fill it; a pull
-request that edits such a line rewraps it, and the next update from keel may conflict there.
+Markdown wraps its prose at 100 characters **[ci]**: the lines a pull request adds, apart from table
+rows, headings, fenced code, frontmatter, a line of one word (a long URL) and the shared skills kept
+as adapted from upstream. So do the comment lines a pull request adds to `.ts` and `.tsx` files,
+which the formatter leaves alone (a comment of one word may run over too). keel's text can pass 100
+once the names fill it; a pull request that edits such a line rewraps it, and the next update from
+keel may conflict there.
 
 ## 1. One role per file
 - One exported class or function family per file, named after it.
@@ -40,7 +42,7 @@ packages/<name>/
                        files [dist]
   CHANGELOG.md         `## Unreleased`, then the releases (§7)
   LICENSE, README.md   a copy of the root's license, and the package's page; check-pack.ts
-                       requires both and type-checks the README's first ts block
+                       requires both and type-checks the README's ts blocks
   tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration;
                        paths {}; types [] (a browser package's build sees no Node: GOTCHAS)
   src/

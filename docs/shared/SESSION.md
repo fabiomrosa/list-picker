@@ -97,16 +97,17 @@ owner to confirm.
 5. Review in a fresh context: a reviewer that did not write the slice (a fresh subagent, not a fork,
    given the entry and the diff without your summary; or a new session) runs the repository's
    `list-picker-code-review` skill. Fix what it finds, or list it under "Deviations and proposals".
-   Record who reviewed and the findings in the pull request's Review section; CI checks it
+   Fixes that add more than about 50 lines of code get a second fresh reviewer: nobody else has read
+   them. Record who reviewed and the findings in the pull request's Review section; CI checks it
    (`scripts/check-pr-review.py`).
 6. Run the `retro` skill; its proposals go in the pull request, never applied without the owner.
    The moment the owner accepts one, it gets a line in the hub's `docs/shared/RETRO.md`: in this
    pull request when it is open in the hub, otherwise in a `docs/retro` pull request in the hub
    right after.
-7. Update the docs on the branch: `docs/STATE.md` (what exists, known issues, and the "Last
-   session" handoff: this slice's entry on top, the oldest dropped past three), `docs/PLAN.md`
-   (this slice's entry removed, the next one flipped to `next`, "Later"), `docs/HISTORY.md` (this
-   slice's line), `docs/GOTCHAS.md` (new traps).
+7. Update the docs on the branch: `docs/STATE.md` (what exists, known issues, and the "Last session"
+   handoff: this slice's entry on top, the oldest dropped past three, never fewer than three once
+   HISTORY has three slices), `docs/PLAN.md` (this slice's entry removed, the next one flipped to
+   `next`, "Later"), `docs/HISTORY.md` (this slice's line), `docs/GOTCHAS.md` (new traps).
 
 ## 4. Pull request and merge
 Nothing reaches `main` except a squash-merged pull request (DEC-04). Its title becomes the commit on
