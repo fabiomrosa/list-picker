@@ -2,8 +2,8 @@
 
 A snapshot of what exists in this repository now, not a history: the code wins over this file (if
 they disagree, fix this file), and `git log` keeps the history. Every slice's pull request updates
-it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fourth
-(`scripts/check-docs.py`).
+it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fourth,
+and fewer than three once `docs/HISTORY.md` has three slices (`scripts/check-docs.py`).
 
 ## Capabilities
 An npm workspace with `packages/core` and `packages/vanilla`, with core 1.0.0's whole API
@@ -48,7 +48,8 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 ## Last session
 - **2026-12-18, the update from keel fa3c824:** keel's K11 brings M9's two lessons:
   `check-pr-width.py` reads the comment lines a pull request adds to `.ts`/`.tsx` (R-26), and
-  `check-docs.py` fails a handoff below three sessions (R-27); RETRO's two lines gone.
+  `check-docs.py` fails a handoff below three sessions (R-27); RETRO's two lines gone. K6.8 too:
+  a second fresh review past ~50 lines of fixes, and code broken only on a copy.
 - **2026-12-17, L9.18, the drag's trace and record 0002:** `npm run trace` counts forced layouts
   in five drags on the demo page: none in `pointermove`; record 0002 compares it with legacy.
 - **2026-12-17, L9.17, vanilla's README:** the markup and styling hooks, styling a board, the
