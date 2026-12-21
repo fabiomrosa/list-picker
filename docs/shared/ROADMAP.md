@@ -62,6 +62,18 @@ record 0002. The site's demos stay M12's.
 |---|---|
 | `list-picker` | L9.1 → L9.2 → … → L9.18 |
 
+## M10 · The React adapter
+`@list-picker/react`, hooks over core and the engine (DEC-43), ported test-first from legacy's M5
+(L5.3 to L5.7, L5.14): the package and `useBoard` (the Board's Snapshot as React state),
+`useListPicker` (a root ref and the attribute getters, the engine with `moveElements: false`, the
+options of the latest render), activation, messages and StrictMode, a React board in Chrome on a
+test page bundled by esbuild (the pointer, then the keyboard), and the README. vanilla already has
+what DEC-43 asked of the engine (M8, M9); the versions are M11's. The site's React demos stay M12's.
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L10.1 → L10.2 → … → L10.6 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
@@ -69,16 +81,16 @@ record 0002. The site's demos stay M12's.
 - **P4** · The publish of core, vanilla and react from the rewrite. Needed by M11.
 
 ## Later milestones (split when they start)
-- **M10 · The React adapter:** the old M5's `@list-picker/react`.
 - **M11 · The release:** each package's changelog, a check in real Safari and Firefox, and the
-  owner's publish (P4) continuing each package's version.
+  owner's publish (P4) continuing each package's version: vanilla 1.1.0 (`moveElements: false`),
+  react 1.0.0 depending on vanilla `^1.1.0` (1.0.1 lacks the option React needs).
 - **M12 · The site:** keel's Astro template with the look of `wip/site-adjustments`, the demos and
   the Pages workflow back.
 - **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
-L9.18 in order, then M10 to M13 in order.
+L9.18 in order, then L10.1 to L10.6 in order, then M11 to M13 in order.
 
 ## Open decisions (see DECISIONS.md)
 None: DEC-30, what carries over, is accepted (owner, 2026-12-15).

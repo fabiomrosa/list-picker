@@ -54,4 +54,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   in five drags on the demo page: none in `pointermove`; record 0002 compares it with legacy.
 - **2026-12-17, L9.17, vanilla's README:** the markup and styling hooks, styling a board, the
   keyboard and saving the order, each `ts` block type-checked by check-pack.
-- **Next:** M10's plan, the React adapter (SESSION §7).
+- **Next:** L10.1, the React package and `useBoard`, once the owner says ok to M10's plan.
