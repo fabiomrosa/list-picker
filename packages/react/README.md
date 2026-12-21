@@ -18,7 +18,7 @@ React 18.3 or 19 is a peer dependency.
 
 ```tsx
 import { Board } from "@list-picker/core";
-import { useBoard } from "@list-picker/react";
+import { useBoard, useListPicker } from "@list-picker/react";
 
 type List = { id: string; title: string };
 type Card = { id: string; text: string };
@@ -27,17 +27,27 @@ type Card = { id: string; text: string };
 const board = new Board<List, Card>();
 board.addList({ id: "todo", title: "To do" }, null);
 board.addCard("todo", { id: "a", text: "Write the README" }, null);
+board.addCard("todo", { id: "b", text: "Publish" }, null);
 
 export function Lists() {
   const { lists } = useBoard(board);
-  return lists.map(({ list, cards }) => (
-    <section key={list.id}>
-      <h2>{list.title}</h2>
-      {cards.map((card) => (
-        <p key={card.id}>{card.text}</p>
+  const picker = useListPicker(board);
+  return (
+    <div ref={picker.ref} className="board">
+      {lists.map(({ list, cards }) => (
+        <section key={list.id} {...picker.list(list.id)}>
+          <h2 {...picker.listHandle(list.id)}>{list.title}</h2>
+          <div {...picker.cards(list.id)}>
+            {cards.map((card) => (
+              <p key={card.id} {...picker.card(card.id)}>
+                {card.text}
+              </p>
+            ))}
+          </div>
+        </section>
       ))}
-    </section>
-  ));
+    </div>
+  );
 }
 ```
 
@@ -46,3 +56,20 @@ export function Lists() {
 `useBoard(board)` returns the Board's Snapshot (`{ lists: [{ list, cards }] }`, frozen) as React
 state: the component renders again after each change of the Board, and the Snapshot is the same
 object until then. A server render draws the current Snapshot.
+
+`useListPicker(board, options?)` drags the lists and cards your component draws, and moves them
+with the keyboard. It returns the root's callback `ref` and the attributes of each part, to spread
+on your elements:
+
+| Getter | On | Gives |
+|---|---|---|
+| `ref` | the element holding the lists | starts the engine on it |
+| `list(id)` | a list's element | `data-lp-list` |
+| `listHandle(id)` | the element a list is dragged by | `data-lp-list-handle`, `tabIndex: 0` |
+| `cards(listId)` | the element holding a list's cards | `data-lp-cards` |
+| `card(id)` | a card's element | `data-lp-card`, `tabIndex: 0` |
+
+A drop or a keyboard step changes only the Board: `useBoard` renders the move, and the focus and a
+keyboard pick-up follow the item to its new element. The options are vanilla's (`messages`,
+`onActivate`, `canMove`), without `moveElements`; the engine calls the latest render's. It stops
+when the component unmounts.

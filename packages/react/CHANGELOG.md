@@ -8,3 +8,10 @@ All notable changes to `@list-picker/react` are documented here, in the
 - `useBoard(board)` rewritten from zero, test-first: the Board's Snapshot as React state, a
   component rendering again after each change of the Board (and not for another Board's), the
   subscription ended on unmount; a server render draws the current Snapshot.
+- `useListPicker(board, options?)`: the callback `ref` of the root and the getters `list`,
+  `listHandle`, `cards` and `card`, the attributes the engine finds each part by (a handle and a
+  card focusable); the engine runs on the root with `moveElements: false`, so a pointer drop or a
+  keyboard step changes only the Board and React draws it, a keyboard pick-up and the focus
+  following React's new element; its callbacks call the latest render's options, the drag going on
+  through a render; the engine stops on unmount. `Activation`, `Announcement`, `Messages` and
+  `ProposedMove` are re-exported from vanilla.
