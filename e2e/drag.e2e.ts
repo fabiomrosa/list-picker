@@ -1,24 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
+import { dropped, moveOver, pickUp } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/e2e/board.html");
 });
-
-/** Presses card `id` on its text (not its button), then moves the pointer by (dx, dy). */
-async function pickUp(page: Page, id: string, dx = 20, dy = 0) {
-  const box = await page.locator(`[data-lp-card="${id}"]`).boundingBox();
-  if (!box) throw new Error(`card ${id} is not shown`);
-  await page.mouse.move(box.x + 10, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x + 10 + dx, box.y + box.height / 2 + dy, { steps: 4 });
-}
-
-/** Moves the pressed pointer over `selector`'s box, at `fraction` of its height. */
-async function moveOver(page: Page, selector: string, fraction = 0.5) {
-  const box = await page.locator(selector).boundingBox();
-  if (!box) throw new Error(`${selector} is not shown`);
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height * fraction, { steps: 8 });
-}
 
 /** The ids of a list's children, "_" for the Placeholder, the hidden card skipped. */
 async function order(page: Page, listId: string) {
@@ -111,28 +96,6 @@ test("a card from Doing, over To do, takes the width inside To do", async ({ pag
   expect((await placeholder.boundingBox())?.width).toBeCloseTo(inside, 0);
   await page.mouse.up();
 });
-
-/** Each list's card ids, in the DOM and on the Board: equal after every drop. */
-async function inStep(page: Page) {
-  return page.evaluate(() => {
-    const { board } = window as unknown as {
-      board: { lists(): Iterable<{ id: string }>; cards(id: string): Iterable<{ id: string }> };
-    };
-    const ids = (cards: Iterable<{ id: string }>) => [...cards].map((card) => card.id);
-    const dom = (id: string) =>
-      [...document.querySelectorAll(`[data-lp-cards="${id}"] > [data-lp-card]`)].map(
-        (card) => card.getAttribute("data-lp-card") ?? "",
-      );
-    return [...board.lists()].map(({ id }) => ({ id, board: ids(board.cards(id)), dom: dom(id) }));
-  });
-}
-
-/** The Board's card ids in list `id`, checked against the DOM. */
-async function dropped(page: Page, id: string) {
-  const lists = await inStep(page);
-  for (const list of lists) expect(list.dom).toEqual(list.board);
-  return lists.find((list) => list.id === id)?.board;
-}
 
 test("drops a card below another in its own list", async ({ page }) => {
   await pickUp(page, "a");

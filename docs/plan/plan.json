@@ -252,14 +252,14 @@
     },
     {
      "name": "Pointer", "title": "A React board in Chrome: the pointer",
-     "text": "L10.4: a test page drawn by React, bundled by esbuild from the packages' dist (React ships CommonJS, which the import map can't load) in Playwright's webServer: drags across lists, a list by its handle, a refused drop, no page error, no mount in the bundle.",
-     "add": ["chrome"], "arrows": [["options", "chrome", ""]], "changes": ["e2e/react.html and react-board.tsx", "e2e/react.e2e.ts", "esbuild, a dev dependency"],
+     "text": "L10.4: a test page drawn by React, bundled by esbuild from the packages' dist (React ships CommonJS, which the import map can't load) in Playwright's webServer: drags across lists, a list by its handle, a refused drop, no page error (the bundle, inspected once, holds no mount).",
+     "add": ["chrome"], "arrows": [["options", "chrome", ""]], "changes": ["e2e/react.html and react-board.tsx", "e2e/react.e2e.ts and helpers.ts", "esbuild, a dev dependency"], "status": "done",
      "decision": "A React page in Chrome in M10, bundled by esbuild, rather than waiting for M12's site: yours."
     },
     {
      "name": "Keyboard", "title": "A React board in Chrome: the keyboard",
      "text": "L10.5: keyboard steps of a card and a list, the focus and the pick-up following React's commits, Esc, a Board change from outside during a pick-up, Enter.",
-     "touch": ["chrome"], "arrows": [], "changes": ["e2e/react.e2e.ts", "e2e/helpers.ts, shared with drag.e2e.ts"]
+     "touch": ["chrome"], "arrows": [], "changes": ["e2e/react.e2e.ts", "e2e/react-board.tsx"]
     },
     {
      "name": "README", "title": "React's README",
