@@ -30,9 +30,9 @@ Board's Snapshot as React state (`useBoard`); it is 1.0.0, unpublished.
 (`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), `mount` (`mount.ts`), its keyboard
 (`keyboard.ts`), `createAnnouncer` (`announce.ts`) and `landed` (`landed.ts`). Tests and types
 resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`).
-`packages/react`: `useBoard` (`use-board.ts`). `bench/` times the Board against an array board (`npm
-run bench`, record 0001), and traces drags on the demo page in Chrome (`npm run trace`, record
-0002).
+`packages/react`: `useBoard` (`use-board.ts`). `bench/` times the Board against an array board
+(`npm run bench`, record 0001), and traces drags on the demo page in Chrome (`npm run trace`,
+record 0002).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
