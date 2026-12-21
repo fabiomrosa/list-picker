@@ -13,5 +13,5 @@ All notable changes to `@list-picker/react` are documented here, in the
   card focusable); the engine runs on the root with `moveElements: false`, so a pointer drop or a
   keyboard step changes only the Board and React draws it, a keyboard pick-up and the focus
   following React's new element; an `onActivate` or `canMove` given at the engine's start is called
-  as the latest render has it, the drag going on through a render; the engine stops on unmount. `Activation`, `Announcement`, `Messages` and
-  `ProposedMove` are re-exported from vanilla.
+  as the latest render has it, the drag going on through a render; the engine stops on unmount.
+  `Activation`, `Announcement`, `Messages` and `ProposedMove` are re-exported from vanilla.
