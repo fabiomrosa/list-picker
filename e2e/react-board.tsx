@@ -39,7 +39,7 @@ function App() {
           <h2 {...picker.listHandle(list.id)}>{list.id}</h2>
           <div {...picker.cards(list.id)}>
             {cards.map((card) => (
-              <div key={card.id} {...picker.card(card.id)}>
+              <div key={card.id} className="card" {...picker.card(card.id)}>
                 {card.id.toUpperCase()}{" "}
                 <button type="button" onClick={() => board.removeCard(card.id)}>
                   remove {card.id}

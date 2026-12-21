@@ -153,3 +153,13 @@ test("Enter activates a focused card, and a list by its title", async ({ page })
   await page.keyboard.press("Enter");
   expect(await page.evaluate(() => window.activated)).toEqual(["card:b", "list:doing"]);
 });
+
+test("the Clone keeps the card's look: its own class, white on the React page", async ({
+  page,
+}) => {
+  await pickUp(page, "a", 30, 30);
+  const clone = page.locator("[data-lp-clone]");
+  await expect(clone).toHaveClass("card");
+  await expect(clone).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await page.mouse.up();
+});
