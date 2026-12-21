@@ -98,6 +98,12 @@ rather than the page).
 contract, used by several public methods (core's `Emitter`), may have its own test too, imported
 from its file; the public behaviour it serves is still tested through the API.
 
+**What can break:** a test guards what our code can get wrong (an effect's cleanup, a dependency
+list, a ref read when the engine calls it), not what React or the browser already guarantee (that a
+state update renders again, that a `key` keeps an element). A test that still passes with our code
+removed guards nothing: break that code once and watch it fail (R-13; legacy's StrictMode tests in
+#117 couldn't fail, since the engine started from an update StrictMode doesn't run twice).
+
 **Property tests** assert that they reached their interesting outcomes (a minimum count of each),
 so a weak generator fails instead of passing blind. A new operation dilutes the others' counts:
 after adding one, print the counts over a few runs and raise the runs (or lower the floor) until

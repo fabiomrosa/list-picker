@@ -120,6 +120,17 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   animation frame (Chrome paces each step to a frame): code that writes on `requestAnimationFrame`
   sees the release before its frame. The engine runs a pending frame at the release.
 
+## React
+- A behaviour moved from an imperative timer or listener into an effect runs again on every render
+  unless its dependencies say when: list only what it must follow, and guard anything "only when X
+  changes" inside it (R-14; legacy's React Player, #129, ran its end-of-track effect on every
+  render).
+- `useListPicker` restarts the engine when `onActivate` or `canMove` is given or removed: the engine
+  decides at its start whether Enter activates and whether moves are asked. A wrapper always
+  passed would make Enter `preventDefault` with no `onActivate` (L10.3).
+- React 18's types make a `RefObject`'s `current` nullable, React 19's don't: a helper typed with
+  `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
+
 ## Publishing
 From list-picker's first releases:
 - A version number is published once: npm never takes it again, even after an unpublish (and a

@@ -2,6 +2,7 @@
 import { Board } from "@list-picker/core";
 import { type ListPickerOptions, useBoard, useListPicker } from "@list-picker/react";
 import { act, cleanup, render } from "@testing-library/react";
+import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 type Entity = { id: string };
@@ -43,10 +44,11 @@ function pointer(target: Element, type: string, x: number, y: number) {
   );
 }
 
+/** A keydown on the focused element; the event, to read `defaultPrevented`. */
 function key(name: string) {
-  (document.activeElement ?? document.body).dispatchEvent(
-    new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true }),
-  );
+  const event = new KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true });
+  (document.activeElement ?? document.body).dispatchEvent(event);
+  return event;
 }
 
 const element = (selector: string) => document.querySelector(selector) as HTMLElement;
@@ -142,5 +144,52 @@ describe("useListPicker", () => {
     expect(removed).toHaveBeenCalled();
     pointer(document.body, "pointerup", 60, 300);
     expect([...board.cards("done")]).toEqual([]);
+  });
+});
+
+describe("useListPicker: options of a later render", () => {
+  let board: Board<Entity, Entity>;
+  beforeEach(() => {
+    board = makeBoard();
+  });
+  afterEach(cleanup);
+
+  it("activates on Enter once a render gives onActivate, and leaves Enter alone again without it", () => {
+    const activated: string[] = [];
+    const onActivate = ({ id }: { id: string }) => activated.push(id);
+    const { rerender } = render(<Lists board={board} />);
+    act(() => card("a").focus());
+    expect(key("Enter").defaultPrevented).toBe(false);
+    rerender(<Lists board={board} options={{ onActivate }} />);
+    act(() => card("a").focus());
+    expect(key("Enter").defaultPrevented).toBe(true);
+    expect(activated).toEqual(["a"]);
+    rerender(<Lists board={board} />);
+    act(() => card("a").focus());
+    expect(key("Enter").defaultPrevented).toBe(false);
+    expect(activated).toEqual(["a"]);
+  });
+
+  it("speaks the messages of the latest render", () => {
+    const { rerender } = render(<Lists board={board} />);
+    rerender(
+      <Lists board={board} options={{ messages: { pickUp: ({ label }) => `Got ${label}` } }} />,
+    );
+    act(() => card("a").focus());
+    act(() => key(" "));
+    expect(element("[data-lp-live]").textContent).toBe("Got a");
+    act(() => key("Escape"));
+  });
+
+  it("runs one engine under StrictMode, and none after the unmount", () => {
+    const { unmount } = render(
+      <StrictMode>
+        <Lists board={board} />
+      </StrictMode>,
+    );
+    // Each engine adds one live region, and removes it when destroyed.
+    expect(document.querySelectorAll("[data-lp-live]")).toHaveLength(1);
+    unmount();
+    expect(document.querySelectorAll("[data-lp-live]")).toHaveLength(0);
   });
 });
