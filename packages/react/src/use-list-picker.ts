@@ -1,5 +1,5 @@
 import type { Board } from "@list-picker/core";
-import { createDrag, type DragOptions } from "@list-picker/vanilla";
+import { createDrag, type DragOptions, type Messages } from "@list-picker/vanilla";
 import { useEffect, useRef, useState } from "react";
 
 /** `useListPicker`'s options: vanilla's, except `moveElements`: React draws every move (DEC-43). */
@@ -24,12 +24,32 @@ const getters: Omit<ListPicker, "ref"> = {
   card: (id) => ({ "data-lp-card": id, tabIndex: 0 }),
 };
 
+/** Each message's name, checked against `Messages`. */
+const MESSAGES = Object.keys({ pickUp: 0, move: 0, drop: 0, cancel: 0 } satisfies Record<
+  keyof Messages,
+  0
+>) as (keyof Messages)[];
+
+/**
+ * The messages of the latest render, read per announcement. Getters, since one may be `undefined`
+ * (the default then speaks), which `Partial<Messages>` doesn't allow under
+ * `exactOptionalPropertyTypes`.
+ */
+function latestMessages(latest: { readonly current: ListPickerOptions }): Partial<Messages> {
+  const messages: Partial<Messages> = {};
+  for (const name of MESSAGES) {
+    Object.defineProperty(messages, name, { get: () => latest.current.messages?.[name] });
+  }
+  return messages;
+}
+
 /**
  * Drags and moves with the keyboard the lists and cards a component draws from `board`'s Snapshot
  * (DEC-43): the engine runs on the element given to `ref`, with `moveElements: false`, so a drop or
- * a keyboard step changes only the Board and React draws it. The options are read at its start; an
- * `onActivate` or `canMove` given then is called as the latest render has it. The engine stops on
- * unmount, and restarts when the root or the Board changes.
+ * a keyboard step changes only the Board and React draws it. Its callbacks and messages are the
+ * latest render's. The engine stops on unmount, and restarts when the root or the Board changes, or
+ * when `onActivate` is given or removed: it decides at its start whether Enter activates (a drag in
+ * progress then ends).
  */
 export function useListPicker<L extends { id: string }, C extends { id: string }>(
   board: Board<L, C>,
@@ -41,16 +61,18 @@ export function useListPicker<L extends { id: string }, C extends { id: string }
   useEffect(() => {
     latest.current = options;
   });
+  // `!= null`: a plain-JS caller's `null` gives no `onActivate` either.
+  const activates = options.onActivate != null;
   useEffect(() => {
     if (!root) return;
-    const { messages, onActivate, canMove } = latest.current;
     const drag = createDrag(root, board, {
       moveElements: false,
-      ...(messages && { messages }),
-      ...(onActivate && { onActivate: (item) => latest.current.onActivate?.(item) }),
-      ...(canMove && { canMove: (move) => latest.current.canMove?.(move) ?? true }),
+      messages: latestMessages(latest),
+      ...(activates && { onActivate: (item) => latest.current.onActivate?.(item) }),
+      // Always: a `canMove` allowing every move is the engine's own default.
+      canMove: (move) => latest.current.canMove?.(move) ?? true,
     });
     return () => drag.destroy();
-  }, [root, board]);
+  }, [root, board, activates]);
   return { ref, ...getters };
 }

@@ -6,32 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L10.3 · Activation, messages and StrictMode
-- **Status:** next
-- **Goal:** every option works from any render, and StrictMode runs one engine.
-- **Depends on:** L10.2.
-- **In scope:** giving or removing `onActivate` or `canMove` restarts the engine, which decides at
-  its start whether Enter activates and whether moves are asked (the README says a drag in
-  progress ends); `messages` read per announcement from the latest render (getters built with
-  `Object.defineProperties`, since a getter that may return `undefined` is no `Partial<Messages>`
-  under `exactOptionalPropertyTypes`); StrictMode's double effects; React 18.3, the peer range's
-  floor, checked once by hand in a copy (the pull request says how); R-13 in CONVENTIONS §5 (test
-  what can break, not what React guarantees) and R-14 in GOTCHAS (a timer in an effect runs on
-  every render), their RETRO lines removed.
-- **Out of scope:** real Chrome (L10.4, L10.5).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. `onActivate` given in a later render makes Enter activate; without it, Enter reaches the
-     card's own handler.
-  2. A `messages` from a later render speaks the next announcement.
-  3. Under StrictMode one engine runs after the mount and none after the unmount; the test fails
-     if the effect's cleanup is removed.
-- **Files:** ~10, about 230 lines: `src/use-list-picker.ts`, its test, the README, the CHANGELOG,
-  CONVENTIONS, GOTCHAS, RETRO, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L5.5 (#116), #117's and #129's retros; DEC-43.
-
 ### L10.4 · A React board in Chrome: the pointer
-- **Status:** waiting (L10.3)
+- **Status:** next
 - **Goal:** the React adapter is checked in a real browser, as vanilla is.
 - **Depends on:** L10.3.
 - **In scope:** a test page, `e2e/react.html`, drawing a board with `useBoard` and `useListPicker`
@@ -76,7 +52,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **In scope:** the install, a full `tsx` example (type-checked by `check-pack`), the markup,
   keyboard and announcements pointing to vanilla's README, saving the order (the Board made at
   module level, not in an effect, which StrictMode runs twice), the API (`useBoard`, the getters'
-  table, the restart on `onActivate` or `canMove`, a card's local state lost when it moves to
+  table, the restart on `onActivate`, a card's local state lost when it moves to
   another list); the root README's packages.
 - **Out of scope:** the site's pages (M12).
 - **Public API:** none.

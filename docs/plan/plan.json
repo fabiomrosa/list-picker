@@ -246,8 +246,8 @@
     },
     {
      "name": "Options", "title": "Activation, messages and StrictMode",
-     "text": "L10.3: giving or removing onActivate or canMove restarts the engine; messages read per announcement; StrictMode's double effects; React 18.3 checked once; R-13 and R-14 applied.",
-     "add": ["options"], "arrows": [["picker", "options", ""]], "changes": ["use-list-picker.ts", "CONVENTIONS §5 (R-13)", "GOTCHAS (R-14)"],
+     "text": "L10.3: giving or removing onActivate restarts the engine (canMove's wrapper is always passed: allowing every move is the engine's default); messages read per announcement; StrictMode's double effects; React 18.3 checked once; R-13 and R-14 applied.",
+     "add": ["options"], "arrows": [["picker", "options", ""]], "changes": ["use-list-picker.ts", "CONVENTIONS §5 (R-13)", "GOTCHAS (R-14)"], "status": "done",
      "decision": "R-13 and R-14 applied inside L10.3, the slice they are about, not as pull requests of their own (SESSION §7): yours."
     },
     {

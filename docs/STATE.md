@@ -51,14 +51,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-21, L10.3, activation, messages and StrictMode:** every option from the latest render,
+  `onActivate` or `canMove` given or removed restarting the engine; one engine under StrictMode;
+  React 18.3 checked once; R-13 (CONVENTIONS §5) and R-14 (GOTCHAS' React section) applied.
 - **2026-12-21, L10.2, `useListPicker`:** the root's ref and the getters; the engine on React's
   markup with `moveElements: false`, a pick-up following React's new element, the latest render's
   options with the drag going on; ARCHITECTURE's React flow.
 - **2026-12-21, L10.1, the React package and `useBoard`:** `@list-picker/react` 1.0.0
   (unpublished) with `useBoard(board)`, the Snapshot as React state, a server snapshot too; the
   workspaces in build order; React, react-dom and Testing Library as pinned dev dependencies.
-- **2026-12-18, the update from keel fa3c824:** keel's K11 brings M9's two lessons:
-  `check-pr-width.py` reads the comment lines a pull request adds to `.ts`/`.tsx` (R-26), and
-  `check-docs.py` fails a handoff below three sessions (R-27); RETRO's two lines gone. K6.8 too:
-  a second fresh review past ~50 lines of fixes, and code broken only on a copy.
-- **Next:** L10.3, activation, messages and StrictMode.
+- **Next:** L10.4, a React board in Chrome: the pointer.

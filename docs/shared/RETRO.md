@@ -17,5 +17,3 @@ Next id: R-29
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
-| R-13 | Test what can break, not what the framework already guarantees | the tdd skill or CONVENTIONS §5 | accepted (2026-12-21) | list-picker#117 |
-| R-14 | GOTCHAS: a timer moved into a React effect runs on every render; guard the effect | docs/GOTCHAS.md | accepted (2026-12-21) | list-picker#129 |
