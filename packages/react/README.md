@@ -87,11 +87,11 @@ activates: a drag in progress then ends. Changing it, or `canMove` and `messages
 
 ## Saving the order
 
-Make the Board once, at module level, and load it there, before the first render: not in an effect,
-which React's StrictMode runs twice (adding every card twice throws on the duplicate id). Then save
-each `move` event as "Saving the order" in [vanilla's README][vanilla] does, and put the backend's
-order back on the Board if a save fails: `useBoard` draws it, and a focused card keeps its focus and
-a keyboard pick-up.
+Make the Board once, at module level, and fill it before the first render: not in an effect, which
+React's StrictMode runs twice (adding it all twice throws on the first duplicate id). Then save each
+`move` event, and put the backend's order back on the Board if a save fails, as "Saving the order"
+in [vanilla's README][vanilla] does: `useBoard` draws it, and a focused card keeps its focus and a
+keyboard pick-up.
 
 ```tsx
 import { Board } from "@list-picker/core";
@@ -100,27 +100,38 @@ import { createRoot } from "react-dom/client";
 
 type List = { id: string; title: string };
 type Card = { id: string; text: string };
+type Saved = { lists: { list: List; cards: Card[] }[] };
 
-const response = await fetch("/api/board");
-const saved: { lists: { list: List; cards: Card[] }[] } = await response.json();
-const board = new Board<List, Card>();
-for (const { list, cards } of saved.lists) {
-  board.addList(list, null);
-  for (const card of cards) board.addCard(list.id, card, null);
+async function load(): Promise<Saved> {
+  const response = await fetch("/api/board");
+  if (!response.ok) throw new Error(`GET /api/board: ${response.status}`);
+  return response.json();
 }
-board.on("move", ({ kind, id, toListId, prevId, nextId }) => {
-  fetch(`/api/${kind}s/${id}`, {
+
+const board = new Board<List, Card>();
+board.on("move", async ({ kind, id, toListId, prevId, nextId }) => {
+  const response = await fetch(`/api/${kind}s/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ toListId, prevId, nextId }),
-  });
+  }).catch(() => undefined);
+  if (!response?.ok) {
+    // Not saved: put the backend's order back, as vanilla's README does.
+  }
 });
 
 function App() {
   const { lists } = useBoard(board);
   return <p>{lists.length} lists</p>;
 }
-createRoot(document.getElementById("app") as HTMLElement).render(<App />);
+
+load().then(({ lists }) => {
+  for (const { list, cards } of lists) {
+    board.addList(list, null);
+    for (const card of cards) board.addCard(list.id, card, null);
+  }
+  createRoot(document.getElementById("app") as HTMLElement).render(<App />);
+});
 ```
 
 ## API
