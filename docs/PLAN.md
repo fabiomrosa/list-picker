@@ -6,38 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L10.1 · The package and `useBoard`
-- **Status:** next
-- **Goal:** `@list-picker/react` exists, and `useBoard(board)` gives a component the Board's
-  Snapshot as React state.
-- **Depends on:** L9.18; DEC-43.
-- **In scope:** `packages/react` as core's and vanilla's (ESM, `sideEffects: false`, `exports`,
-  `files`, LICENSE, CHANGELOG, README with the install and `useBoard`), `version` 1.0.0
-  (unpublished: M11 publishes it, DEC-43), core and vanilla as dependencies at the workspace's
-  versions, `react` `^18.3.0 || ^19.0.0` as a peer; the root's `workspaces` listed in build order
-  (npm builds a glob alphabetically, so react would build before vanilla's `dist` exists); `jsx:
-  react-jsx` and the package's `paths` in the root tsconfig, its alias in Vitest; react, react-dom,
-  their types, `@testing-library/react` and its peer `@testing-library/dom` as pinned dev
-  dependencies; `useBoard` over `useSyncExternalStore`, the Snapshot the same object until the Board
-  changes, the server snapshot the current one; CONVENTIONS' layout, build order and test row.
-- **Out of scope:** the engine (L10.2); ARCHITECTURE's React section (L10.2); the README's full
-  example (L10.6).
-- **Public API:** `useBoard(board): Snapshot` (a new package).
-- **Acceptance criteria:**
-  1. A component using `useBoard` renders again after each Board change, with the new Snapshot,
-     and not for another Board's change.
-  2. After an unmount, a Board change reaches no listener of it.
-  3. A server render (`renderToString`) draws the current Snapshot.
-  4. From a clean clone, `npm run verify` builds every package; `check-pack` packs react and
-     type-checks its README's `tsx` block against the tarball.
-- **Files:** 15, about 300 lines (the lockfile excluded): `packages/react/{package.json,
-  tsconfig.json, LICENSE, README.md, CHANGELOG.md, src/index.ts, src/use-board.ts,
-  test/use-board.test.tsx}`, the root's `package.json`, `tsconfig.json` and `vitest.config.ts`,
-  CONVENTIONS, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L5.3 (#114); DEC-43.
-
 ### L10.2 · `useListPicker`: the engine on React's markup
-- **Status:** waiting (L10.1)
+- **Status:** next
 - **Goal:** a React board drags and moves with the keyboard, React drawing every change.
 - **Depends on:** L10.1.
 - **In scope:** `useListPicker(board, options?)` returns a callback `ref` for the root and the
@@ -45,7 +15,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
   (`tabIndex: 0` on a handle and a card); the engine starts once the root is set, with
   `moveElements: false`, and is destroyed on unmount or when the root or the Board changes; its
   callbacks read the options of the latest render (a ref set in an effect, never during render);
-  vanilla's option types re-exported; ARCHITECTURE's React section.
+  vanilla's option types re-exported; vanilla as a dependency (the workspace's version, built
+  before react); ARCHITECTURE's React section.
 - **Out of scope:** `onActivate` or `canMove` given or removed later, `messages`, StrictMode
   (L10.3); real Chrome (L10.4, L10.5).
 - **Public API:** `useListPicker(board, options?)`, `ListPicker`, `ListPickerOptions` (vanilla's
@@ -58,7 +29,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
      and the next arrow steps it.
   3. A `canMove` from a later render decides the next move, with the same engine.
   4. An unmount during a drag leaves no Clone, Placeholder or listener.
-- **Files:** ~9, about 280 lines: `src/use-list-picker.ts`, `src/index.ts`,
+- **Files:** ~10, about 290 lines: `package.json`, `src/use-list-picker.ts`, `src/index.ts`,
   `test/use-list-picker.test.tsx`, the README, the CHANGELOG, ARCHITECTURE, PLAN, HISTORY, STATE.
 - **References:** `list-picker-legacy` L5.4 (#115), L5.5 (#116); DEC-43.
 

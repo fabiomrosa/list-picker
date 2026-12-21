@@ -11,9 +11,11 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node"],
+    "jsx": "react-jsx",
     "paths": {
       "@list-picker/core": ["./packages/core/src/index.ts"],
-      "@list-picker/vanilla": ["./packages/vanilla/src/index.ts"]
+      "@list-picker/vanilla": ["./packages/vanilla/src/index.ts"],
+      "@list-picker/react": ["./packages/react/src/index.ts"]
     }
   },
   "include": [
