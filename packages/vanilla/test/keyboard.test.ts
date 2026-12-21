@@ -534,6 +534,17 @@ describe.each(["sync", "microtask"] as const)(
       expect([grabbed(), document.activeElement]).toEqual([["a"], ctx.card("a")]);
     });
 
+    it("an item the app removes from the Board ends its pick-up; added back, it takes no focus", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      ctx.board.removeCard("a");
+      await settle();
+      ctx.board.addCard("done", { id: "a" }, null);
+      await settle();
+      expect(grabbed()).toEqual([]);
+      expect(document.activeElement).not.toBe(ctx.card("a"));
+    });
+
     it("the focus really leaving drops it; then a redraw neither marks nor focuses it", async () => {
       ctx.card("a").focus();
       key(ctx.card("a"), " ");
