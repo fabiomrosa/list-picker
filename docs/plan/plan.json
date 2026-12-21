@@ -242,7 +242,7 @@
     {
      "name": "Engine", "title": "useListPicker: the engine on React's markup",
      "text": "L10.2: a root ref and the attribute getters; the engine with moveElements: false, so a drop or a keyboard step changes only the Board and React draws it; a pick-up follows React's new element; the options of the latest render.",
-     "add": ["picker"], "arrows": [["board", "picker", ""]], "changes": ["use-list-picker.ts", "ARCHITECTURE"]
+     "add": ["picker"], "arrows": [["board", "picker", ""]], "changes": ["use-list-picker.ts", "ARCHITECTURE"], "status": "done"
     },
     {
      "name": "Options", "title": "Activation, messages and StrictMode",

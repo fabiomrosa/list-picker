@@ -6,35 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L10.2 · `useListPicker`: the engine on React's markup
-- **Status:** next
-- **Goal:** a React board drags and moves with the keyboard, React drawing every change.
-- **Depends on:** L10.1.
-- **In scope:** `useListPicker(board, options?)` returns a callback `ref` for the root and the
-  getters `list(id)`, `listHandle(id)`, `cards(listId)` and `card(id)`, the engine's attributes
-  (`tabIndex: 0` on a handle and a card); the engine starts once the root is set, with
-  `moveElements: false`, and is destroyed on unmount or when the root or the Board changes; its
-  callbacks read the options of the latest render (a ref set in an effect, never during render);
-  vanilla's option types re-exported; vanilla as a dependency (the workspace's version, built
-  before react); ARCHITECTURE's React section.
-- **Out of scope:** `onActivate` or `canMove` given or removed later, `messages`, StrictMode
-  (L10.3); real Chrome (L10.4, L10.5).
-- **Public API:** `useListPicker(board, options?)`, `ListPicker`, `ListPickerOptions` (vanilla's
-  `DragOptions` without `moveElements`), and `Activation`, `Announcement`, `Messages`,
-  `ProposedMove` re-exported.
-- **Acceptance criteria:**
-  1. A pointer drop across lists and a keyboard step change only the Board; React draws the item
-     in its new place, with no error in the commit (the test fails with `moveElements: true`).
-  2. A keyboard pick-up follows React's new element: the focus and `data-lp-grabbed` move to it,
-     and the next arrow steps it.
-  3. A `canMove` from a later render decides the next move, with the same engine.
-  4. An unmount during a drag leaves no Clone, Placeholder or listener.
-- **Files:** ~10, about 290 lines: `package.json`, `src/use-list-picker.ts`, `src/index.ts`,
-  `test/use-list-picker.test.tsx`, the README, the CHANGELOG, ARCHITECTURE, PLAN, HISTORY, STATE.
-- **References:** `list-picker-legacy` L5.4 (#115), L5.5 (#116); DEC-43.
-
 ### L10.3 · Activation, messages and StrictMode
-- **Status:** waiting (L10.2)
+- **Status:** next
 - **Goal:** every option works from any render, and StrictMode runs one engine.
 - **Depends on:** L10.2.
 - **In scope:** giving or removing `onActivate` or `canMove` restarts the engine, which decides at

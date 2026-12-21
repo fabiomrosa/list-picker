@@ -12,7 +12,8 @@ Exact versions are pinned in the root `package.json`.
   every package's `src` and `test`, `scripts/`, `bench/`, `e2e/` and the tools' configs; each
   package's `tsconfig.json` extends it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage. `fast-check` for the model's property tests (L7.5),
-  `happy-dom` for the engine (M8), and Playwright for the browser tests (L8.2).
+  `happy-dom` for the engine (M8), `@testing-library/react` in `happy-dom` for the React hooks
+  (M10), and Playwright for the browser tests (L8.2).
 - **Format and lint:** Biome 2.
 - **Build:** `tsc` per package, to ESM plus type declarations in `dist/`.
 - **Site:** keel's Astro template in `site/`, outside the workspace until M12.
@@ -43,6 +44,12 @@ whose edge the pointer is near; frames go on while it rests there. The release c
 `board.moveCard` with the Placeholder's list and next card, which emits the move event, then puts
 the card where the Placeholder was and removes the Clone. Esc and `pointercancel` end the drag
 with nothing moved, the pointer capture given back.
+
+A React board (`packages/react`, DEC-43): `useBoard` subscribes the component to the Board's
+`change` and returns the Snapshot; the component draws it with the attributes `useListPicker`'s
+getters give, and its root's ref starts `createDrag` with `moveElements: false`. A drop or a
+keyboard step then only changes the Board; React draws the move in its commit, and the engine finds
+a picked-up item's new element by id (a `MutationObserver` on `root`) to put the focus back on it.
 
 ## Persistence
 None. The library holds the order in memory and reports changes through events; the user persists.
