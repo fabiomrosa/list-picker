@@ -22,8 +22,9 @@ keel may conflict there.
 ## 2. Layout
 One npm workspace. Slice 0.1 builds this skeleton with the tools' current versions; keel ships none.
 ```
-package.json           private; type module; engines.node; workspaces packages/* and site;
-                       scripts verify (the gate: lint, typecheck, test:coverage, build,
+package.json           private; type module; engines.node; workspaces core, vanilla, react in
+                       build order (npm builds a glob alphabetically) and site; scripts
+                       verify (the gate: lint, typecheck, test:coverage, build,
                        node scripts/check-pack.ts, then the browser tests and the site's
                        tests (`npm run e2e -w site`)), format, lint,
                        typecheck, test, test:coverage, build, e2e, bench, trace
@@ -35,8 +36,8 @@ LICENSE                the license each package.json names (§7); the site's foo
 scripts/check-pack.ts  the packages as npm ships them, from keel
 tsconfig.json          strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
                        verbatimModuleSyntax, module nodenext, rewriteRelativeImportExtensions;
-                       types ["node"] (@types/node in the root's devDependencies); noEmit;
-                       paths map each package to its src (GOTCHAS)
+                       types ["node"] (@types/node in the root's devDependencies); jsx
+                       react-jsx; noEmit; paths map each package to its src (GOTCHAS)
 packages/<name>/
   package.json         name @<scope>/<name>; type module; exports "." (types, default) to dist/;
                        files [dist]
@@ -49,7 +50,7 @@ packages/<name>/
     index.ts           public API
     <thing>.ts
   test/
-    <thing>.test.ts
+    <thing>.test.ts    .test.tsx in react
 vitest.config.ts       aliases each package to its src (GOTCHAS)
 bench/                 the benchmarks, `npm run bench`, and the drag's trace, `npm run trace`
                        (decision records cite them, §5)
@@ -85,6 +86,7 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | A model behaviour | the `core` public API | `packages/core/test/<thing>.test.ts`, `it('<does what> when <case>')` |
 | A PRODUCT invariant | the `core` public API, random inputs | property test beside the unit tests |
 | An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
+| A hook's behaviour | a component using it, rendered by `@testing-library/react` in `happy-dom` | `packages/react/test/<thing>.test.tsx` |
 | A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome | `e2e/<flow>.e2e.ts` |
 
 **Browser tests** are seen red against the bug they guard, not only without the feature: the pull

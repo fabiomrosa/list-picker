@@ -6,32 +6,33 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 and fewer than three once `docs/HISTORY.md` has three slices (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core` and `packages/vanilla`, with core 1.0.0's whole API
-rewritten: the linked list and
-its Index, the Board's lists and cards (added, changed, moved, swapped and removed), its events and
-the Snapshot. `@list-picker/core` is ready to publish again at 1.0.0's next version (M11). It
-builds, and `npm run verify` (Biome, `tsc`, Vitest with the 80% line floor, the build, and
-`scripts/check-pack.ts` on the packed package) is CI's `gate` job; lint and types run before each
-commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the Astro
-site template in `site/`, outside the workspace until M12. The published packages
-(`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code; the rewrite
-continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8):
-so far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
-a list or the board near its edges), its Clone following the pointer and a Placeholder at the drop
-target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`), or
-abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard (Space,
-the arrows, Space or Esc); both are announced in a live region; checked in Chrome by Playwright
-(`e2e/`) as the last step of `npm run verify`, on a demo page whose Board `mount` draws. `mount`
-draws a Board from the user's Renderers in that markup and follows its changes by id, redrawing a
-changed value.
+An npm workspace with `packages/core`, `packages/vanilla` and `packages/react`, with core 1.0.0's
+whole API rewritten: the linked list and its Index, the Board's lists and cards (added, changed,
+moved, swapped and removed), its events and the Snapshot. `@list-picker/core` is ready to publish
+again at 1.0.0's next version (M11). It builds, and `npm run verify` (Biome, `tsc`, Vitest with the
+80% line floor, the build, and `scripts/check-pack.ts` on the packed package) is CI's `gate` job;
+lint and types run before each commit (`.agents/gate.json`). Besides it, keel's docs, skills, hooks
+and CI checks, and the Astro site template in `site/`, outside the workspace until M12. The
+published packages (`@list-picker/core` 1.0.0, `@list-picker/vanilla` 1.0.1) come from the old code;
+the rewrite continues their versions (REWRITE.md §4). `packages/vanilla` holds the drag engine's
+rewrite (M8): so far a card is dragged by pointer to any list, and a list by its handle among the
+lists (scrolling a list or the board near its edges), its Clone following the pointer and a
+Placeholder at the drop target, dropped on the Board and in the DOM (or on the Board alone,
+`moveElements: false`), or abandoned with Esc; a focused card, or a list by its focused handle,
+moves with the keyboard (Space, the arrows, Space or Esc); both are announced in a live region;
+checked in Chrome by Playwright (`e2e/`) as the last step of `npm run verify`, on a demo page whose
+Board `mount` draws. `mount` draws a Board from the user's Renderers in that markup and follows its
+changes by id, redrawing a changed value. `packages/react` (M10) so far gives a component the
+Board's Snapshot as React state (`useBoard`); it is 1.0.0, unpublished.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
 (`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), `mount` (`mount.ts`), its keyboard
 (`keyboard.ts`), `createAnnouncer` (`announce.ts`) and `landed` (`landed.ts`). Tests and types
 resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`).
-`bench/` times the Board against an array board (`npm run bench`, record 0001), and traces drags on
-the demo page in Chrome (`npm run trace`, record 0002).
+`packages/react`: `useBoard` (`use-board.ts`). `bench/` times the Board against an array board (`npm
+run bench`, record 0001), and traces drags on the demo page in Chrome (`npm run trace`, record
+0002).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
@@ -39,19 +40,20 @@ the demo page in Chrome (`npm run trace`, record 0002).
 `MoveEvent`, `BoardEvents` and `Snapshot`; `@list-picker/vanilla`: `createDrag(root, board,
 options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `canMove`),
 `Activation`, `ProposedMove`, `Messages`, `Announcement`, `mount(root, board, renderers, options?)`,
-`Mount`, `Renderers`.
+`Mount`, `Renderers`; `@list-picker/react`: `useBoard(board)`.
 
 ## Known issues
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-21, L10.1, the React package and `useBoard`:** `@list-picker/react` 1.0.0
+  (unpublished) with `useBoard(board)`, the Snapshot as React state, a server snapshot too; the
+  workspaces in build order; React, react-dom and Testing Library as pinned dev dependencies.
 - **2026-12-18, the update from keel fa3c824:** keel's K11 brings M9's two lessons:
   `check-pr-width.py` reads the comment lines a pull request adds to `.ts`/`.tsx` (R-26), and
   `check-docs.py` fails a handoff below three sessions (R-27); RETRO's two lines gone. K6.8 too:
   a second fresh review past ~50 lines of fixes, and code broken only on a copy.
 - **2026-12-17, L9.18, the drag's trace and record 0002:** `npm run trace` counts forced layouts
   in five drags on the demo page: none in `pointermove`; record 0002 compares it with legacy.
-- **2026-12-17, L9.17, vanilla's README:** the markup and styling hooks, styling a board, the
-  keyboard and saving the order, each `ts` block type-checked by check-pack.
-- **Next:** L10.1, the React package and `useBoard`, once the owner says ok to M10's plan.
+- **Next:** L10.2, `useListPicker`: the engine on React's markup.

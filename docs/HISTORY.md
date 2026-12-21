@@ -51,3 +51,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L9.16 | Esc is the engine's alone | 2026-12-17 | #205 |
 | L9.17 | vanilla's README | 2026-12-17 | #206 |
 | L9.18 | The drag's trace and record 0002 | 2026-12-17 | #207 |
+| L10.1 | The React package and `useBoard` | 2026-12-21 | #212 |

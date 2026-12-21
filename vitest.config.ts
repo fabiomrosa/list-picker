@@ -11,6 +11,7 @@ export default defineConfig({
     alias: {
       "@list-picker/core": source("core"),
       "@list-picker/vanilla": source("vanilla"),
+      "@list-picker/react": source("react"),
     },
   },
 });
