@@ -84,3 +84,72 @@ test("a drop canMove refuses moves nothing", async ({ page }) => {
   expect(await dropped(page, "doing")).toEqual(["d"]);
   await ended(page, '[data-lp-card="a"]');
 });
+
+test("a card stepped across lists keeps the focus and the pick-up on React's new element", async ({
+  page,
+}) => {
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => dropped(page, "doing")).toEqual(["d", "b"]);
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => dropped(page, "done")).toEqual(["b"]);
+  await expect(card).toBeFocused();
+  await page.keyboard.press(" ");
+  await expect(card).not.toHaveAttribute("data-lp-grabbed");
+  await expect(card).toBeFocused();
+});
+
+test("Esc puts a stepped card back, and the focus on it", async ({ page }) => {
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => dropped(page, "doing")).toEqual(["d", "b"]);
+  await page.keyboard.press("Escape");
+  await expect.poll(() => dropped(page, "todo")).toEqual(["a", "b", "c", "e", "f", "g"]);
+  await expect(card).toBeFocused();
+  await expect(card).not.toHaveAttribute("data-lp-grabbed");
+});
+
+test("a list moves with the keyboard by its title, and back with Esc", async ({ page }) => {
+  const title = page.locator('[data-lp-list="todo"] [data-lp-list-handle]');
+  await title.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  const moved = ["doing", "todo", "done"];
+  await expect.poll(() => lists(page)).toEqual({ dom: moved, board: moved });
+  await expect(title).toBeFocused();
+  await expect(page.locator('[data-lp-list="todo"]')).toHaveAttribute("data-lp-grabbed", "");
+  await page.keyboard.press("Escape");
+  const back = ["todo", "doing", "done"];
+  await expect.poll(() => lists(page)).toEqual({ dom: back, board: back });
+  await expect(title).toBeFocused();
+});
+
+test("a picked-up card React moves for an outside change keeps the focus and the pick-up", async ({
+  page,
+}) => {
+  const card = page.locator('[data-lp-card="b"]');
+  await card.focus();
+  await page.keyboard.press(" ");
+  // An app putting back a failed save's order: a Board change the engine did not make.
+  await page.evaluate(() => window.board.moveCard("b", "doing", null));
+  await expect.poll(() => dropped(page, "doing")).toEqual(["d", "b"]);
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-lp-grabbed", "");
+  await page.keyboard.press("ArrowUp");
+  await expect.poll(() => dropped(page, "doing")).toEqual(["b", "d"]);
+  await expect(card).toBeFocused();
+});
+
+test("Enter activates a focused card, and a list by its title", async ({ page }) => {
+  await page.locator('[data-lp-card="b"]').focus();
+  await page.keyboard.press("Enter");
+  await page.locator('[data-lp-list="doing"] [data-lp-list-handle]').focus();
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.activated)).toEqual(["card:b", "list:doing"]);
+});

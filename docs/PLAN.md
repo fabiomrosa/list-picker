@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L10.5 · A React board in Chrome: the keyboard
-- **Status:** next
-- **Goal:** a keyboard move survives React's commits in a real browser.
-- **Depends on:** L10.4.
-- **In scope:** browser tests on L10.4's page: keyboard steps of a card and of a list, the focus
-  and the pick-up following each commit, Esc putting the item back and the focus on it, a Board
-  change from outside during a pick-up, Enter activating (the helpers are already in
-  `e2e/helpers.ts`, L10.4).
-- **Out of scope:** the site's React demos (M12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. In Chrome, each step leaves the focus and `data-lp-grabbed` on React's element for the item.
-  2. Esc and an outside Board change end as in vanilla's browser tests, with no page error.
-- **Files:** ~5, about 200 lines: `e2e/react.e2e.ts`, `e2e/react-board.tsx`, PLAN, HISTORY,
-  STATE.
-- **References:** `list-picker-legacy` L5.6 (#117), L5.2's fix (#113); DEC-43.
-
 ### L10.6 · React's README
-- **Status:** waiting (L10.5)
+- **Status:** next
 - **Goal:** a React user can build a board from the README alone.
 - **Depends on:** L10.5.
 - **In scope:** the install, a full `tsx` example (type-checked by `check-pack`), the markup,

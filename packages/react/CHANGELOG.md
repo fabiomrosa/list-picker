@@ -19,3 +19,6 @@ All notable changes to `@list-picker/react` are documented here, in the
   a `canMove` given later is asked, and giving or removing `onActivate` restarts the engine, so
   Enter activates only with an `onActivate` (a drag in progress ends). One engine runs under
   StrictMode. Checked once with React 18.3, the peer range's floor.
+- Checked in Chrome on a React test page: drops across lists and of a list, a refused drop,
+  keyboard steps of a card and a list, Esc, a Board change from outside during a pick-up (the
+  focus stays), Enter activating; no page error or React warning.

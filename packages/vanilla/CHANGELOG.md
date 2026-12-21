@@ -81,6 +81,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   handlers (a dialog's); any other Esc does.
 - The README documents the markup and styling hooks, styling a board, the keyboard and saving
   the order, as 1.0.1's did.
+- With `moveElements: false`, a picked-up item a renderer draws anew for a Board change made
+  outside the engine (React's commit) keeps the focus, as well as the pick-up.
+- With `moveElements: false`, a picked-up item removed from the Board by the app ends the pick-up,
+  also where the browser fires no `focusout` for it (WebKit): added back, it takes no focus.
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

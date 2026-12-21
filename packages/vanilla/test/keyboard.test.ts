@@ -520,6 +520,31 @@ describe.each(["sync", "microtask"] as const)(
       expect(disconnect).toHaveBeenCalledTimes(2);
     });
 
+    it("a Board change from outside that redraws the picked-up item keeps the pick-up and the focus", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      // An app putting back a failed save's order: the renderer draws the item anew.
+      ctx.board.moveCard("a", "done", null);
+      await settle();
+      expect([grabbed(), document.activeElement]).toEqual([["a"], ctx.card("a")]);
+      key(ctx.card("a"), "ArrowLeft");
+      await settle();
+      // The same position in the list before: the first.
+      expect(boardOrder()).toEqual([["b", "c"], ["a", "d"], []]);
+      expect([grabbed(), document.activeElement]).toEqual([["a"], ctx.card("a")]);
+    });
+
+    it("an item the app removes from the Board ends its pick-up; added back, it takes no focus", async () => {
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      ctx.board.removeCard("a");
+      await settle();
+      ctx.board.addCard("done", { id: "a" }, null);
+      await settle();
+      expect(grabbed()).toEqual([]);
+      expect(document.activeElement).not.toBe(ctx.card("a"));
+    });
+
     it("the focus really leaving drops it; then a redraw neither marks nor focuses it", async () => {
       ctx.card("a").focus();
       key(ctx.card("a"), " ");

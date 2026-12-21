@@ -173,14 +173,22 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   function follow(): void {
     if (!grab) return;
     const { item, focus } = drawn(grab.kind, grab.id);
-    if (!item?.parentElement || !focus) return; // not drawn (yet): the next redraw may
+    if (!item?.parentElement || !focus) {
+      // Gone from the Board, and from the page (WebKit fires no `focusout` for a removal): the
+      // pick-up ends, so the item added back later takes no focus. Not drawn yet: a redraw may.
+      const { kind, id } = grab;
+      const kept = kind === "card" ? board.getCard(id) : board.getList(id);
+      if (!grab.focus.isConnected && kept === undefined) release();
+      return;
+    }
     if (item !== grab.item) {
       grab.item.removeAttribute("data-lp-grabbed");
       item.setAttribute("data-lp-grabbed", "");
     }
-    // Taken back only from body right after our own step (a redraw's blur); body otherwise is a
-    // click away, which drops the item, and a control inside it keeps its focus.
-    const lost = stepped && document.activeElement === document.body;
+    // Taken back only from body, after our own step or once the element that held it is gone (a
+    // redraw, ours or a Board change from outside); body otherwise is a click away, which drops
+    // the item, and a control inside it keeps its focus.
+    const lost = document.activeElement === document.body && (stepped || !grab.focus.isConnected);
     grab = { ...grab, item, focus };
     if (lost && document.activeElement !== focus) focus.focus();
     if (document.activeElement === focus) stepped = false; // back on it: the redraw is over
