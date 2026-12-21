@@ -58,11 +58,16 @@ bench/                 the benchmarks, `npm run bench`, and the drag's trace, `n
   <thing>.test.ts      in the gate: both sides of a comparison do the same work
   drag-trace.ts        `npm run trace`: five drags on the demo page, forced layouts counted
 playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit), real scrollbars,
-                       the repository served by `python3 -m http.server` on port 5180
+                       the repository served by `python3 -m http.server` on port 5180, after
+                       esbuild bundles the React page
 e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos
                        are M12's), the packages' `dist` through an import map (`npm run e2e`
                        builds first)
-e2e/<flow>.e2e.ts      Playwright, against the demo page
+e2e/react.html         the React test page: the same Board drawn by React from `useBoard` and
+                       `useListPicker`, in `e2e/react-board.tsx`, bundled by esbuild from the
+                       packages' `dist` into the ignored `e2e/dist/`
+e2e/helpers.ts         what the browser tests share (a press and a move, the Board against the DOM)
+e2e/<flow>.e2e.ts      Playwright, against the demo page or the React page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
                        with its own tsconfig (the root tsconfig excludes site)
   src/site.config.ts   its name, line, repository and packages; the rest reads it
@@ -88,6 +93,7 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
 | A hook's behaviour | a component using it, rendered by `@testing-library/react` in `happy-dom` | `packages/react/test/<thing>.test.tsx` |
 | A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome | `e2e/<flow>.e2e.ts` |
+| A real interaction through React | the React page (`e2e/react.html`), with no page error or React warning | `e2e/react.e2e.ts` |
 
 **Browser tests** are seen red against the bug they guard, not only without the feature: the pull
 request's "Seen red" breaks that code once, on a copy, and names the break. In M8 three passed with

@@ -25,7 +25,8 @@ Board `mount` draws. `mount` draws a Board from the user's Renderers in that mar
 changes by id, redrawing a changed value. `packages/react` (M10) so far gives a component the
 Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
 (`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the Board and React
-draws it; it is 1.0.0, unpublished.
+draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is
+1.0.0, unpublished.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -51,13 +52,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-21, L10.4, a React board in Chrome: the pointer:** `e2e/react.html`, drawn by React
+  and bundled by esbuild from the packages' `dist`; drops across lists, a list by its title and a
+  refused drop, with no page error; the browser tests' helpers in `e2e/helpers.ts`.
 - **2026-12-21, L10.3, activation, messages and StrictMode:** every option from the latest render,
   `onActivate` or `canMove` given or removed restarting the engine; one engine under StrictMode;
   React 18.3 checked once; R-13 (CONVENTIONS §5) and R-14 (GOTCHAS' React section) applied.
 - **2026-12-21, L10.2, `useListPicker`:** the root's ref and the getters; the engine on React's
   markup with `moveElements: false`, a pick-up following React's new element, the latest render's
   options with the drag going on; ARCHITECTURE's React flow.
-- **2026-12-21, L10.1, the React package and `useBoard`:** `@list-picker/react` 1.0.0
-  (unpublished) with `useBoard(board)`, the Snapshot as React state, a server snapshot too; the
-  workspaces in build order; React, react-dom and Testing Library as pinned dev dependencies.
-- **Next:** L10.4, a React board in Chrome: the pointer.
+- **Next:** L10.5, a React board in Chrome: the keyboard.

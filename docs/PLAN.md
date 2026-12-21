@@ -6,43 +6,21 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L10.4 · A React board in Chrome: the pointer
-- **Status:** next
-- **Goal:** the React adapter is checked in a real browser, as vanilla is.
-- **Depends on:** L10.3.
-- **In scope:** a test page, `e2e/react.html`, drawing a board with `useBoard` and `useListPicker`
-  from `e2e/react-board.tsx`, bundled by esbuild (a pinned dev dependency: React ships CommonJS,
-  which the import map can't load) from the packages' `dist`, as `board.html` imports them, with
-  `NODE_ENV` set to development (React's warnings reach the page's console); the bundle is built
-  by Playwright's `webServer` command, so `verify`, `e2e` and a bare `playwright test` all get it,
-  into an ignored file; browser tests: a card dragged across lists, a list by its handle, a drop
-  `canMove` refuses, no error on the page; the bundle holds no `mount` (DEC-43's `sideEffects`);
-  CONVENTIONS' scripts and layout.
-- **Out of scope:** the keyboard (L10.5); the site's React demos (M12).
-- **Public API:** none.
-- **Acceptance criteria:**
-  1. In Chrome, after each drag, the DOM equals the Board and the page logged no error.
-  2. The bundle has none of `mount`'s code.
-- **Files:** ~10, about 280 lines: `e2e/react.html`, `e2e/react-board.tsx`, `e2e/react.e2e.ts`,
-  the root's `package.json`, `.gitignore`, `playwright.config.ts`, CONVENTIONS, PLAN, HISTORY,
-  STATE.
-- **References:** `list-picker-legacy` L5.6 (#117); DEC-43.
-
 ### L10.5 · A React board in Chrome: the keyboard
-- **Status:** waiting (L10.4)
+- **Status:** next
 - **Goal:** a keyboard move survives React's commits in a real browser.
 - **Depends on:** L10.4.
 - **In scope:** browser tests on L10.4's page: keyboard steps of a card and of a list, the focus
   and the pick-up following each commit, Esc putting the item back and the focus on it, a Board
-  change from outside during a pick-up, Enter activating; the helpers `drag.e2e.ts` shares with
-  them, in a module of their own.
+  change from outside during a pick-up, Enter activating (the helpers are already in
+  `e2e/helpers.ts`, L10.4).
 - **Out of scope:** the site's React demos (M12).
 - **Public API:** none.
 - **Acceptance criteria:**
   1. In Chrome, each step leaves the focus and `data-lp-grabbed` on React's element for the item.
   2. Esc and an outside Board change end as in vanilla's browser tests, with no page error.
-- **Files:** ~7, about 250 lines: `e2e/react.e2e.ts`, `e2e/helpers.ts`, `e2e/drag.e2e.ts`,
-  `e2e/react-board.tsx`, PLAN, HISTORY, STATE.
+- **Files:** ~5, about 200 lines: `e2e/react.e2e.ts`, `e2e/react-board.tsx`, PLAN, HISTORY,
+  STATE.
 - **References:** `list-picker-legacy` L5.6 (#117), L5.2's fix (#113); DEC-43.
 
 ### L10.6 · React's README

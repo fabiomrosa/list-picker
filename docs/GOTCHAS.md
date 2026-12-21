@@ -129,6 +129,11 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   its start whether Enter activates, and a wrapper always passed would make Enter `preventDefault`
   with no `onActivate`. `canMove`'s wrapper is always passed: one allowing every move is the
   engine's default (L10.3).
+- esbuild follows the nearest `tsconfig.json`'s `paths`, so the React page's bundle would take the
+  packages' `src`, not the built `dist` the demo page imports: `--tsconfig-raw={}` turns that off
+  (L10.4). React's CommonJS also reads `process.env.NODE_ENV`, which the bundle `--define`s.
+- A test collecting the page's console errors also catches the browser's 404 for `/favicon.ico`:
+  the React page links an empty icon (`data:,`) (L10.4).
 - React 18's types make a `RefObject`'s `current` nullable, React 19's don't: a helper typed with
   `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
 
