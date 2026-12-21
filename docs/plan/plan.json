@@ -38,7 +38,7 @@
     },
     {
      "name": "React", "title": "The React adapter", "text": "M10: @list-picker/react, hooks over core and the engine.", "add": ["react"],
-     "arrows": [["engine", "react", ""]], "status": "next"
+     "arrows": [["engine", "react", ""]], "status": "next", "opens": "react"
     },
     {
      "name": "Release", "title": "The release",
@@ -214,6 +214,49 @@
      "name": "Trace", "title": "The drag's trace",
      "text": "L9.18: npm run trace counts forced layouts in real drags on the test page; record 0002 with today's numbers.",
      "add": ["trace"], "arrows": [["page", "trace", ""]], "changes": ["bench/drag-trace.ts", "docs/decisions/0002"], "status": "done"
+    }
+   ]
+  },
+  {
+   "key": "react",
+   "name": "M10 · The React adapter",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "legacy": {"kind": "data", "x": 40, "y": 160, "title": "list-picker-legacy", "caption": "L5.3–L5.7 · L5.14"},
+    "board": {"kind": "service", "x": 280, "y": 40, "title": "useBoard", "caption": "L10.1 · the package"},
+    "picker": {"kind": "service", "x": 280, "y": 160, "title": "useListPicker", "caption": "L10.2 · the engine"},
+    "options": {"kind": "service", "x": 280, "y": 280, "title": "options", "caption": "L10.3 · StrictMode"},
+    "chrome": {"kind": "external", "x": 520, "y": 100, "title": "React in Chrome", "caption": "L10.4 · esbuild"},
+    "readme": {"kind": "data", "x": 520, "y": 240, "title": "the README", "caption": "L10.5"}
+   },
+   "steps": [
+    {
+     "name": "Package", "title": "The package and useBoard",
+     "text": "L10.1: @list-picker/react in the workspace, React as a peer, and useBoard(board) giving a component the Board's Snapshot as React state (useSyncExternalStore).",
+     "add": ["legacy", "board"], "arrows": [["legacy", "board", "read, not copied"]],
+     "changes": ["packages/react", "the root's tsconfig, Vitest and dev dependencies"]
+    },
+    {
+     "name": "Engine", "title": "useListPicker: the engine on React's markup",
+     "text": "L10.2: a root ref and the attribute getters; the engine with moveElements: false, so a drop or a keyboard step changes only the Board and React draws it; a pick-up follows React's new element.",
+     "add": ["picker"], "arrows": [["board", "picker", ""]], "changes": ["use-list-picker.ts"]
+    },
+    {
+     "name": "Options", "title": "Options from the latest render, and StrictMode",
+     "text": "L10.3: canMove, onActivate and messages read from the latest render without ending a drag; giving or removing onActivate or canMove restarts the engine; StrictMode's double effects; R-13 and R-14 applied.",
+     "add": ["options"], "arrows": [["picker", "options", ""]], "changes": ["use-list-picker.ts", "CONVENTIONS §5 (R-13)", "GOTCHAS (R-14)"]
+    },
+    {
+     "name": "Chrome", "title": "A React board in Chrome",
+     "text": "L10.4: a test page drawn by React, bundled by esbuild (React ships CommonJS, which the import map can't load): drags, keyboard steps and Esc through React's commits, a Board change from outside, Enter, no page error.",
+     "add": ["chrome"], "arrows": [["options", "chrome", ""]], "changes": ["e2e/react.html and react-board.tsx", "e2e/react.e2e.ts", "esbuild, a dev dependency"],
+     "decision": "A React page in Chrome in M10, bundled by esbuild, rather than waiting for M12's site: yours."
+    },
+    {
+     "name": "README", "title": "React's README",
+     "text": "L10.5: the install, a full tsx example type-checked by check-pack, saving the order (the Board made at module level), the API and its restart note; the root README's packages.",
+     "add": ["readme"], "arrows": [["chrome", "readme", ""]], "changes": ["packages/react/README.md", "README.md"]
     }
    ]
   }
