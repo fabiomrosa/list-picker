@@ -123,8 +123,8 @@ describe("useListPicker", () => {
     expect(card("a").hasAttribute("data-lp-grabbed")).toBe(false);
   });
 
-  it("asks the latest render's canMove, the drag going on through the render", async () => {
-    const { rerender } = render(<Lists board={board} options={{ canMove: () => true }} />);
+  it("asks a canMove given in a later render, the drag going on through the render", async () => {
+    const { rerender } = render(<Lists board={board} />);
     pickUpA();
     rerender(<Lists board={board} options={{ canMove: ({ toListId }) => toListId !== "done" }} />);
     await dragAToDone(true);
@@ -172,6 +172,10 @@ describe("useListPicker: options of a later render", () => {
 
   it("speaks the messages of the latest render", () => {
     const { rerender } = render(<Lists board={board} />);
+    act(() => card("a").focus());
+    act(() => key(" "));
+    expect(element("[data-lp-live]").textContent).toBe("Picked up a. todo, position 1 of 2.");
+    act(() => key("Escape"));
     rerender(
       <Lists board={board} options={{ messages: { pickUp: ({ label }) => `Got ${label}` } }} />,
     );

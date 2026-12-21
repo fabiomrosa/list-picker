@@ -16,6 +16,6 @@ All notable changes to `@list-picker/react` are documented here, in the
   as the latest render has it, the drag going on through a render; the engine stops on unmount.
   `Activation`, `Announcement`, `Messages` and `ProposedMove` are re-exported from vanilla.
 - `useListPicker`'s options all come from the latest render: `messages` are read per announcement,
-  and giving or removing `onActivate` or `canMove` restarts the engine, so Enter activates only
-  with an `onActivate` (a drag in progress ends). One engine runs under StrictMode. Checked once
-  with React 18.3, the peer range's floor.
+  a `canMove` given later is asked, and giving or removing `onActivate` restarts the engine, so
+  Enter activates only with an `onActivate` (a drag in progress ends). One engine runs under
+  StrictMode. Checked once with React 18.3, the peer range's floor.

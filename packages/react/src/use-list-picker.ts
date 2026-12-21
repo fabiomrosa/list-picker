@@ -48,8 +48,8 @@ function latestMessages(latest: { readonly current: ListPickerOptions }): Partia
  * (DEC-43): the engine runs on the element given to `ref`, with `moveElements: false`, so a drop or
  * a keyboard step changes only the Board and React draws it. Its callbacks and messages are the
  * latest render's. The engine stops on unmount, and restarts when the root or the Board changes, or
- * when `onActivate` or `canMove` is given or removed: it decides at its start whether Enter
- * activates and whether moves are asked (a drag in progress then ends).
+ * when `onActivate` is given or removed: it decides at its start whether Enter activates (a drag in
+ * progress then ends).
  */
 export function useListPicker<L extends { id: string }, C extends { id: string }>(
   board: Board<L, C>,
@@ -61,17 +61,18 @@ export function useListPicker<L extends { id: string }, C extends { id: string }
   useEffect(() => {
     latest.current = options;
   });
-  const activates = options.onActivate !== undefined;
-  const asks = options.canMove !== undefined;
+  // `!= null`: a plain-JS caller's `null` gives no `onActivate` either.
+  const activates = options.onActivate != null;
   useEffect(() => {
     if (!root) return;
     const drag = createDrag(root, board, {
       moveElements: false,
       messages: latestMessages(latest),
       ...(activates && { onActivate: (item) => latest.current.onActivate?.(item) }),
-      ...(asks && { canMove: (move) => latest.current.canMove?.(move) ?? true }),
+      // Always: a `canMove` allowing every move is the engine's own default.
+      canMove: (move) => latest.current.canMove?.(move) ?? true,
     });
     return () => drag.destroy();
-  }, [root, board, activates, asks]);
+  }, [root, board, activates]);
   return { ref, ...getters };
 }

@@ -72,6 +72,5 @@ on your elements:
 A drop or a keyboard step changes only the Board: `useBoard` renders the move, and the focus and a
 keyboard pick-up follow the item to its new element. The options are vanilla's (`messages`,
 `onActivate`, `canMove`), without `moveElements`; the engine calls the latest render's. Giving or
-removing `onActivate` or `canMove` restarts it, since it decides at its start whether Enter
-activates and whether moves are asked: a drag in progress then ends. It stops when the component
-unmounts, and runs once under StrictMode.
+removing `onActivate` restarts it, since it decides at its start whether Enter activates: a drag
+in progress then ends. It stops when the component unmounts, and runs once under StrictMode.

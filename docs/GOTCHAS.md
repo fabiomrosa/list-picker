@@ -125,9 +125,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   unless its dependencies say when: list only what it must follow, and guard anything "only when X
   changes" inside it (R-14; legacy's React Player, #129, ran its end-of-track effect on every
   render).
-- `useListPicker` restarts the engine when `onActivate` or `canMove` is given or removed: the engine
-  decides at its start whether Enter activates and whether moves are asked. A wrapper always
-  passed would make Enter `preventDefault` with no `onActivate` (L10.3).
+- `useListPicker` restarts the engine when `onActivate` is given or removed: the engine decides at
+  its start whether Enter activates, and a wrapper always passed would make Enter `preventDefault`
+  with no `onActivate`. `canMove`'s wrapper is always passed: one allowing every move is the
+  engine's default (L10.3).
 - React 18's types make a `RefObject`'s `current` nullable, React 19's don't: a helper typed with
   `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
 

@@ -52,7 +52,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **In scope:** the install, a full `tsx` example (type-checked by `check-pack`), the markup,
   keyboard and announcements pointing to vanilla's README, saving the order (the Board made at
   module level, not in an effect, which StrictMode runs twice), the API (`useBoard`, the getters'
-  table, the restart on `onActivate` or `canMove`, a card's local state lost when it moves to
+  table, the restart on `onActivate`, a card's local state lost when it moves to
   another list); the root README's packages.
 - **Out of scope:** the site's pages (M12).
 - **Public API:** none.
