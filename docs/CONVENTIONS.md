@@ -63,9 +63,9 @@ playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit)
 e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos
                        are M12's), the packages' `dist` through an import map (`npm run e2e`
                        builds first)
-e2e/react.html         the React test page: the same Board drawn by React from
-  react-board.tsx      `useBoard` and `useListPicker`, bundled by esbuild from the packages'
-                       `dist` into the ignored `e2e/dist/`
+e2e/react.html         the React test page: the same Board drawn by React from `useBoard` and
+                       `useListPicker`, in `e2e/react-board.tsx`, bundled by esbuild from the
+                       packages' `dist` into the ignored `e2e/dist/`
 e2e/helpers.ts         what the browser tests share (a press and a move, the Board against the DOM)
 e2e/<flow>.e2e.ts      Playwright, against the demo page or the React page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace

@@ -25,7 +25,7 @@ export default defineConfig({
   // `paths` to `src`); React ships CommonJS, which an import map can't load.
   webServer: {
     command:
-      "esbuild e2e/react-board.tsx --bundle --format=esm --jsx=automatic --tsconfig-raw={} " +
+      "npx esbuild e2e/react-board.tsx --bundle --format=esm --jsx=automatic --tsconfig-raw={} " +
       `--define:process.env.NODE_ENV='"development"' --outfile=e2e/dist/react-board.js && ` +
       "python3 -m http.server 5180 --bind 127.0.0.1",
     url: `${url}/e2e/board.html`,
