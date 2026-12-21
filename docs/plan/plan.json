@@ -264,7 +264,7 @@
     {
      "name": "README", "title": "React's README",
      "text": "L10.6: the install, a full tsx example type-checked by check-pack, saving the order (the Board made at module level), the API and its restart note; the root README's packages.",
-     "add": ["readme"], "arrows": [["chrome", "readme", ""]], "changes": ["packages/react/README.md", "README.md"]
+     "add": ["readme"], "arrows": [["chrome", "readme", ""]], "changes": ["packages/react/README.md", "README.md"], "status": "done"
     }
    ]
   }

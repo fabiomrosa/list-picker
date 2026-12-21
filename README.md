@@ -14,7 +14,8 @@ Being redone from zero on keel. Until the rewrite ships, the published packages 
 ([`@list-picker/core`](https://www.npmjs.com/package/@list-picker/core),
 [`@list-picker/vanilla`](https://www.npmjs.com/package/@list-picker/vanilla)) and documented on
 [the site](https://fabiomrosa.github.io/list-picker/); their code is in this repository's history
-before L7.1.
+before L7.1. The rewrite adds [`@list-picker/react`](packages/react), React hooks over the same
+engine, unpublished until the release (M11).
 
 <!-- What it is, in one sentence, and where it lives. Environment badges here once deployed:
 [![production][PRD__BADGE]][PRD__URL] -->

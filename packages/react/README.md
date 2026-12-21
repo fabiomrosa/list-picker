@@ -51,6 +51,78 @@ export function Lists() {
 }
 ```
 
+## Markup, styling and keyboard
+
+The getters give your elements the attributes of vanilla's markup, and cards and list handles move
+with the same keys and are announced the same way: see "Markup and styling hooks", "Styling a board"
+and "Keyboard" in [vanilla's README][vanilla]. Give each list and card its id as React's `key`: a
+card moved to another list is a new component there, so its local state (an open menu, a draft)
+doesn't travel with it; keep what must travel in the card's value or your own store.
+
+## Options
+
+`useListPicker` takes vanilla's options but `moveElements`: `messages` replaces the announcements'
+texts, `onActivate({ kind, id })` opens your view of a card or list on a click or Enter, and
+`canMove({ kind, id, toListId, beforeId })` refuses a place (see "Options" in
+[vanilla's README][vanilla]).
+The engine calls the latest render's, so they may close over state:
+
+```tsx
+function Planner({ limit }: { limit: number }) {
+  const { lists } = useBoard(board);
+  const picker = useListPicker(board, {
+    onActivate: ({ kind, id }) => console.log(`open ${kind} ${id}`),
+    // A list holds at most `limit` cards, its own moves aside.
+    canMove: ({ kind, id, toListId }) =>
+      kind === "list" ||
+      board.listOf(id)?.id === toListId ||
+      [...board.cards(toListId ?? "")].length < limit,
+  });
+  return <div ref={picker.ref}>{lists.length} lists</div>;
+}
+```
+
+Giving or removing `onActivate` restarts the engine, since it decides at its start whether Enter
+activates: a drag in progress then ends. Changing it, or `canMove` and `messages`, doesn't.
+
+## Saving the order
+
+Make the Board once, at module level, and load it there, before the first render: not in an effect,
+which React's StrictMode runs twice (adding every card twice throws on the duplicate id). Then save
+each `move` event as "Saving the order" in [vanilla's README][vanilla] does, and put the backend's
+order back on the Board if a save fails: `useBoard` draws it, and a focused card keeps its focus and
+a keyboard pick-up.
+
+```tsx
+import { Board } from "@list-picker/core";
+import { useBoard } from "@list-picker/react";
+import { createRoot } from "react-dom/client";
+
+type List = { id: string; title: string };
+type Card = { id: string; text: string };
+
+const response = await fetch("/api/board");
+const saved: { lists: { list: List; cards: Card[] }[] } = await response.json();
+const board = new Board<List, Card>();
+for (const { list, cards } of saved.lists) {
+  board.addList(list, null);
+  for (const card of cards) board.addCard(list.id, card, null);
+}
+board.on("move", ({ kind, id, toListId, prevId, nextId }) => {
+  fetch(`/api/${kind}s/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ toListId, prevId, nextId }),
+  });
+});
+
+function App() {
+  const { lists } = useBoard(board);
+  return <p>{lists.length} lists</p>;
+}
+createRoot(document.getElementById("app") as HTMLElement).render(<App />);
+```
+
 ## API
 
 `useBoard(board)` returns the Board's Snapshot (`{ lists: [{ list, cards }] }`, frozen) as React
@@ -70,7 +142,10 @@ on your elements:
 | `card(id)` | a card's element | `data-lp-card`, `tabIndex: 0` |
 
 A drop or a keyboard step changes only the Board: `useBoard` renders the move, and the focus and a
-keyboard pick-up follow the item to its new element. The options are vanilla's (`messages`,
-`onActivate`, `canMove`), without `moveElements`; the engine calls the latest render's. Giving or
-removing `onActivate` restarts it, since it decides at its start whether Enter activates: a drag
-in progress then ends. It stops when the component unmounts, and runs once under StrictMode.
+keyboard pick-up follow the item to its new element. Its options are above. The engine stops when
+the component unmounts, restarts on another root or Board, and runs once under StrictMode.
+
+The package also exports the types `ListPicker` and `ListPickerOptions`, and re-exports vanilla's
+`Activation`, `Announcement`, `Messages` and `ProposedMove`.
+
+[vanilla]: https://github.com/fabiomrosa/list-picker/tree/main/packages/vanilla

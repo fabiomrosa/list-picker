@@ -22,3 +22,6 @@ All notable changes to `@list-picker/react` are documented here, in the
 - Checked in Chrome on a React test page: drops across lists and of a list, a refused drop,
   keyboard steps of a card and a list, Esc, a Board change from outside during a pick-up (the
   focus stays), Enter activating; no page error or React warning.
+- The README: the install, a full example, the markup, styling and keyboard as vanilla's, the
+  options from the latest render (and the restart on `onActivate`), saving the order with the Board
+  made at module level, and the API; each `tsx` block type-checked against the packed packages.
