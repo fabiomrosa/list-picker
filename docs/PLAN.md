@@ -24,6 +24,9 @@ Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks f
 - A `move` or `change` listener that calls `destroy()` during a drop ends the drag inside
   `moveCard`, so the card never takes the Placeholder's place: the DOM and the Board disagree (in
   legacy too; L8.6's review).
+- `onActivate` given or removed during a pointer drag restarts React's engine, which ends the drag;
+  the release's click may then activate the card, since the new engine never saw the drag (a
+  hypothesis from L10.3's review, not shown).
 - A card that is itself a control (`<button data-lp-card>`) starts no drag, and a `root` that is
   itself a `[data-lp-list]` would hide itself when its handle drags, or move itself with the
   keyboard (L8.9's and L8.12's reviews; legacy too).

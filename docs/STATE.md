@@ -61,4 +61,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-21, L10.4, a React board in Chrome: the pointer:** `e2e/react.html`, drawn by React
   and bundled by esbuild from the packages' `dist`; drops across lists, a list by its title and a
   refused drop, with no page error; the browser tests' helpers in `e2e/helpers.ts`.
-- **Next:** M10's close (SESSION §7).
+- **Next:** M11's plan, the release (SESSION §7).
