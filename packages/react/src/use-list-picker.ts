@@ -27,8 +27,9 @@ const getters: Omit<ListPicker, "ref"> = {
 /**
  * Drags and moves with the keyboard the lists and cards a component draws from `board`'s Snapshot
  * (DEC-43): the engine runs on the element given to `ref`, with `moveElements: false`, so a drop or
- * a keyboard step changes only the Board and React draws it. Its callbacks call the options of the
- * latest render. The engine stops on unmount, and restarts when the root or the Board changes.
+ * a keyboard step changes only the Board and React draws it. The options are read at its start; an
+ * `onActivate` or `canMove` given then is called as the latest render has it. The engine stops on
+ * unmount, and restarts when the root or the Board changes.
  */
 export function useListPicker<L extends { id: string }, C extends { id: string }>(
   board: Board<L, C>,

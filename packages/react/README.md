@@ -71,5 +71,5 @@ on your elements:
 
 A drop or a keyboard step changes only the Board: `useBoard` renders the move, and the focus and a
 keyboard pick-up follow the item to its new element. The options are vanilla's (`messages`,
-`onActivate`, `canMove`), without `moveElements`; the engine calls the latest render's. It stops
-when the component unmounts.
+`onActivate`, `canMove`), without `moveElements`, read when the engine starts; an `onActivate` or
+`canMove` given then is called as the latest render has it. It stops when the component unmounts.
