@@ -52,13 +52,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-21, hotfix, the Clone's look on the test pages:** both pages painted their cards by
+  `[data-lp-card]`, which the engine strips from the Clone, so a drag showed a bare, transparent
+  copy; the cards now take the class `card` (as the README advises), with a test on each page.
 - **2026-12-21, L10.6, React's README:** a full example, the markup and keyboard as vanilla's,
   the options and the restart on `onActivate`, saving the order with the Board at module level, the
   API; the root README names the package. M10's last slice.
 - **2026-12-21, L10.5, a React board in Chrome: the keyboard:** steps, Esc, Enter and a Board
   change from outside through React's commits; the last lost the focus, now fixed in the engine
   (refocused from body once the focused element is gone).
-- **2026-12-21, L10.4, a React board in Chrome: the pointer:** `e2e/react.html`, drawn by React
-  and bundled by esbuild from the packages' `dist`; drops across lists, a list by its title and a
-  refused drop, with no page error; the browser tests' helpers in `e2e/helpers.ts`.
 - **Next:** M10's close (SESSION §7).
