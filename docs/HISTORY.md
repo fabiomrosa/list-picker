@@ -55,3 +55,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L10.2 | `useListPicker`: the engine on React's markup | 2026-12-21 | #213 |
 | L10.3 | Activation, messages and StrictMode | 2026-12-21 | #214 |
 | L10.4 | A React board in Chrome: the pointer | 2026-12-21 | #215 |
+| L10.5 | A React board in Chrome: the keyboard | 2026-12-21 | #216 |

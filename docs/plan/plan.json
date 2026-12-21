@@ -258,8 +258,8 @@
     },
     {
      "name": "Keyboard", "title": "A React board in Chrome: the keyboard",
-     "text": "L10.5: keyboard steps of a card and a list, the focus and the pick-up following React's commits, Esc, a Board change from outside during a pick-up, Enter.",
-     "touch": ["chrome"], "arrows": [], "changes": ["e2e/react.e2e.ts", "e2e/react-board.tsx"]
+     "text": "L10.5: keyboard steps of a card and a list, the focus and the pick-up following React's commits, Esc, a Board change from outside during a pick-up (its lost focus fixed in the engine), Enter.",
+     "touch": ["chrome"], "arrows": [], "changes": ["e2e/react.e2e.ts", "keyboard.ts: the focus back after an outside redraw"], "status": "done"
     },
     {
      "name": "README", "title": "React's README",

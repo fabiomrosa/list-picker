@@ -102,10 +102,12 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `document` still see that click.
 - After a redraw blurs a focused element, the focus is on `body`, exactly as after a click on a
   blank part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard
-  takes the focus back from `body` only right after its own step. Chrome fires `focusout` when a
-  focused element is moved (`mount`'s keyed write), not when it is removed (`replaceChildren`), so
-  for the first, `focusout` must not drop the item before `follow` refocuses; its browser test
-  (`?moveElements=false` on the demo page) fails every run if it does.
+  takes the focus back from `body` only right after its own step, or once the element that held it
+  is gone: a click away leaves it in the page, a redraw (React's after a Board change from outside,
+  L10.5) doesn't. Chrome fires `focusout` when a focused element is moved (`mount`'s keyed write),
+  not when it is removed (`replaceChildren`), so for the first, `focusout` must not drop the item
+  before `follow` refocuses; its browser test (`?moveElements=false` on the demo page) fails every
+  run if it does.
 - `mount`'s write moves elements for any Board change, also one made outside the engine (an app
   putting back a failed save's order): it runs inside the keyboard's `keep`, so the moved focused
   card keeps the focus and a pick-up; a write that moves elements outside `keep` ends a pick-up in
