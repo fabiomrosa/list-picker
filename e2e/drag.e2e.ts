@@ -469,3 +469,11 @@ test("the drag's Esc reaches no Esc handler of the page; the next Esc does", asy
   await page.keyboard.press("Escape"); // no drag: the page's own
   expect(await escapes()).toBe(1);
 });
+
+test("the Clone keeps the card's look: its own class, white on the demo page", async ({ page }) => {
+  await pickUp(page, "a", 30, 30);
+  const clone = page.locator("[data-lp-clone]");
+  await expect(clone).toHaveClass("card");
+  await expect(clone).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await page.mouse.up();
+});
