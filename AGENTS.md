@@ -72,7 +72,8 @@ The rewrite follows `docs/shared/REWRITE.md`.
 - Every listener, observer and animation the library adds is removed by `destroy()`; no listener on
   `window` or `document` outside an active Drag.
 - The engine writes on the user's elements only during a press, a Drag or a keyboard pick-up (the
-  pointer capture from the press; an inline `display` and `data-lp-dragging` from the Drag;
+  pointer capture and an inline `user-select: none` from the press, for Firefox (GOTCHAS); an
+  inline `display` and `data-lp-dragging` from the Drag;
   `data-lp-grabbed` from the pick-up) and restores each at its end and on `destroy()`; the Clone and
   the Placeholder are its own elements, removed then too. `mount` marks the Renderers' elements
   (`data-lp-list-handle`, `data-lp-card`, a `tabindex` unless set) while they are mounted (DEC-39);

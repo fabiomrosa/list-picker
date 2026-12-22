@@ -95,6 +95,26 @@ interface Press {
   readonly pointerId: number;
   readonly x: number;
   readonly y: number;
+  /** The item's own inline `user-select`, and whether it had a `style`, restored at the end. */
+  readonly userSelect: string;
+  readonly styled: boolean;
+}
+
+/**
+ * Keeps a press on `item` from selecting text, before the press's own selection starts: in Firefox,
+ * once a renderer replaces the item within the release, that selection keeps the next press on a
+ * list that scrolls (GOTCHAS). Returns what `selectable` gives back.
+ */
+function unselectable(item: HTMLElement): Pick<Press, "userSelect" | "styled"> {
+  const own = { userSelect: item.style.userSelect, styled: item.hasAttribute("style") };
+  item.style.userSelect = "none";
+  return own;
+}
+
+/** Gives `item` back its own inline `user-select`, and no `style` attribute if it had none. */
+function selectable(item: HTMLElement, own: Pick<Press, "userSelect" | "styled">): void {
+  item.style.userSelect = own.userSelect;
+  if (!own.styled && item.getAttribute("style") === "") item.removeAttribute("style");
 }
 
 /** A place among the items of `container`: before an item, or at the end (`before: null`). */
@@ -199,7 +219,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const what = pressed(event.target);
     if (!what) return;
     const { item } = what;
-    press = { ...what, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    const { clientX: x, clientY: y, pointerId } = event;
+    press = { ...what, pointerId, x, y, ...unselectable(item) };
     // Captured from the press, so the release comes back here even outside `root`; the browser
     // releases it at the release, `end()` before it.
     try {
@@ -547,6 +568,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (press?.item.hasPointerCapture(press.pointerId)) {
       press.item.releasePointerCapture(press.pointerId);
     }
+    if (press) selectable(press.item, press);
     const ended = active;
     press = undefined;
     active = undefined;
@@ -604,7 +626,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       keyboard.replace(current, next);
       // A press not yet a drag (`mount` writes until one starts) goes on from the new element.
       if (press?.item !== current) return;
-      press = { ...press, item: next };
+      selectable(current, press);
+      press = { ...press, item: next, ...unselectable(next) };
       try {
         next.setPointerCapture(press.pointerId);
       } catch {

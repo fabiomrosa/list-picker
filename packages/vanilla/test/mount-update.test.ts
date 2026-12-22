@@ -216,4 +216,16 @@ describe("mount: a changed value", () => {
     pointer(card, "pointerup", 80, 30);
     expect(root.querySelector("[data-lp-clone]")).toBeNull();
   });
+
+  it("moves the press's user-select none to a card redrawn during the press", async () => {
+    const old = rendered.get("a") as HTMLElement;
+    pointer(old, "pointerdown", 50, 30);
+    board.updateCard({ id: "a", title: "A1" });
+    await settle();
+    const card = rendered.get("a") as HTMLElement;
+    expect(old.style.userSelect).toBe("");
+    expect(card.style.userSelect).toBe("none");
+    pointer(card, "pointerup", 50, 30);
+    expect(card.style.userSelect).toBe("");
+  });
 });

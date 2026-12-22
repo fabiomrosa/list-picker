@@ -73,9 +73,12 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   that list, its release and its click to that list, when the renderer replaced the dropped card
   within the release (React does, before the release's `mouseup`; `mount` moves the same element).
   That `mouseup` then never fires, so the text selection the press started keeps the mouse on the
-  scrolling list; only that one press is lost. `user-select: none` on cards and handles (the
-  README's rule 1) or a `pointerdown` or `mousedown` `preventDefault` avoids it; a `selectstart`
-  `preventDefault` or clearing the selection at the drop doesn't (L11.2).
+  scrolling list; only that one press is lost. `user-select: none` on the item avoids it, so the
+  engine puts it inline from the press to its end (L11.2b); a `pointerdown` or `mousedown`
+  `preventDefault` also would, but the press would no longer focus the card; a `selectstart`
+  `preventDefault` or clearing the selection at the drop doesn't (L11.2). Restoring an inline style
+  leaves `style=""` on an element that had none: remove it (happy-dom does it by itself, so only a
+  browser test sees it).
 - `setPointerCapture` keeps `pointermove` and `pointerup` coming when the pointer leaves `root` (or
   the window): without it, a release outside `root` never ends the drag and the Clone stays. Only
   the release gives the capture back: a drag ended by Esc releases it itself, or every

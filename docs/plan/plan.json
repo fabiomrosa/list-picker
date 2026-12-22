@@ -294,6 +294,12 @@
      "touch": ["browsers"], "arrows": [], "changes": ["user-select: none on both test pages", "vanilla's README: rule 1", "GOTCHAS"], "status": "done"
     },
     {
+     "name": "Engine", "title": "The press selects no text",
+     "text": "L11.2b: the engine puts an inline user-select: none on the pressed item until the press ends, so Firefox's press after a React drop works without the README's CSS; AGENTS' list of the engine's writes names it.",
+     "touch": ["browsers"], "arrows": [], "changes": ["drag.ts", "AGENTS, GOTCHAS", "both READMEs and changelogs", "the test pages lose their user-select"], "status": "done",
+     "decision": "The fix in the engine as well as the docs, amending AGENTS' non-negotiable list: yours (2026-12-22)."
+    },
+    {
      "name": "Changelogs", "title": "The changelogs and READMEs, for npm's users",
      "text": "L11.3: each Unreleased rewritten against what npm has (core as 1.0.0, vanilla's moveElements and fixes against 1.0.1, react's first release); the READMEs lose \"being rewritten\", vanilla's gets back 1.0.1's API and License.",
      "add": ["changelogs"], "arrows": [["browsers", "changelogs", "the fixes"]], "changes": ["packages/*/CHANGELOG.md", "packages/*/README.md", "README.md"]
