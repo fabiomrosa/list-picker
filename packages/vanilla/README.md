@@ -268,7 +268,8 @@ The engine alone, for markup you draw yourself and keep in line with the Board:
 
 Cards are direct children of their `[data-lp-cards]`, and lists direct children of one parent.
 Returns a `Drag`: its `destroy()` removes every listener, the live region, and anything a press, a
-drag or a keyboard pick-up in progress added. A drop moves the item on the Board, then its element (unless `moveElements: false`).
+drag or a keyboard pick-up in progress added. A drop moves the item on the Board, then its element
+(unless `moveElements: false`).
 
 Both take the [options](#options). The package also exports the types `Mount`, `Renderers`, `Drag`,
 `DragOptions`, `Activation`, `ProposedMove`, `Messages` and `Announcement`.
