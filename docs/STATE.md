@@ -20,7 +20,8 @@ lists (scrolling a list or the board near its edges), its Clone following the po
 Placeholder at the drop target, dropped on the Board and in the DOM (or on the Board alone,
 `moveElements: false`), or abandoned with Esc; a focused card, or a list by its focused handle,
 moves with the keyboard (Space, the arrows, Space or Esc); both are announced in a live region;
-checked in Chrome by Playwright (`e2e/`) as the last step of `npm run verify`, on a demo page whose
+checked in Chrome by Playwright (`e2e/`) as the last step of `npm run verify` (in WebKit and
+Firefox by hand), on a demo page whose
 Board `mount` draws. `mount` draws a Board from the user's Renderers in that markup and follows its
 changes by id, redrawing a changed value. `packages/react` (M10) so far gives a component the
 Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
@@ -52,13 +53,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L11.1, Firefox in the browser suite:** `E2E_BROWSER=firefox` runs the suite in
+  Playwright's Firefox by hand, as WebKit; 39 pass, the Placeholder's width test is skipped there
+  (headless Firefox's scrollbars take no room) and the React drag-back waits for L11.2.
 - **2026-12-21, hotfix, the Clone's look on the test pages:** both pages painted their cards by
   `[data-lp-card]`, which the engine strips from the Clone, so a drag showed a bare, transparent
   copy; the cards now take the class `card` (as the README advises), with a test on each page.
 - **2026-12-21, L10.6, React's README:** a full example, the markup and keyboard as vanilla's,
   the options and the restart on `onActivate`, saving the order with the Board at module level, the
   API; the root README names the package. M10's last slice.
-- **2026-12-21, L10.5, a React board in Chrome: the keyboard:** steps, Esc, Enter and a Board
-  change from outside through React's commits; the last lost the focus, now fixed in the engine
-  (refocused from body once the focused element is gone).
-- **Next:** L11.1, Firefox and the browser suite in three engines.
+- **Next:** L11.2, the React drag-back in Firefox.

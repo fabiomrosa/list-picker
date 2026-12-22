@@ -11,10 +11,10 @@ export default defineConfig({
   // A committed `test.only` would silently skip the rest of the suite.
   forbidOnly: true,
   use: {
-    // `E2E_BROWSER=webkit npm run e2e`: the same suite in WebKit, by hand (once:
-    // `npx playwright install webkit`).
-    ...(process.env.E2E_BROWSER === "webkit"
-      ? { browserName: "webkit" as const }
+    // `E2E_BROWSER=webkit npm run e2e` or `E2E_BROWSER=firefox npm run e2e`: the same suite in
+    // Playwright's WebKit or Firefox, by hand (once: `npx playwright install webkit firefox`).
+    ...(process.env.E2E_BROWSER === "webkit" || process.env.E2E_BROWSER === "firefox"
+      ? { browserName: process.env.E2E_BROWSER }
       : { channel: "chrome" }),
     baseURL: url,
     // Real scrollbars take room, as for users (headless Chrome hides them by default).

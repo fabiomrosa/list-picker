@@ -79,7 +79,9 @@ cd list-picker
 npm ci
 npm test            # the tests once
 npm run format      # format and apply safe lint fixes
-npm run e2e         # build, then the browser tests in Chrome (e2e/board.html)
+npm run e2e         # build, then the browser tests in Chrome (e2e/board.html, e2e/react.html)
+E2E_BROWSER=webkit npm run e2e    # the same in Playwright's WebKit, or firefox (by hand, not CI;
+                                  # once: npx playwright install webkit firefox)
 ```
 
 Check everything CI checks (lint and format, types, tests with the coverage floor, build, the

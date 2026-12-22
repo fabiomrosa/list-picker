@@ -24,7 +24,9 @@ test("a card pressed and moved is hidden, and shown again at the release", async
 
 test("the Placeholder takes the width inside its list, by the list's scrollbar", async ({
   page,
+  browserName,
 }) => {
+  test.skip(browserName === "firefox", "headless Firefox's scrollbars take no room (GOTCHAS)");
   const list = page.locator('[data-lp-cards="todo"]');
   // To do scrolls: inside, it is narrower than its box by its scrollbar (and its 8 px paddings).
   const { inside, outside } = await list.evaluate((element) => ({

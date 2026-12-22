@@ -44,7 +44,7 @@
      "name": "Release", "title": "The release",
      "text": "M11: core 1.0.1, vanilla 1.1.0 and react 1.0.0 on npm, continuing each package's version: Firefox in the browser suite, the changelogs, the release check and yours in real Safari and Firefox, your publish.",
      "add": ["npm"], "arrows": [["core", "npm", ""], ["vanilla", "npm", ""], ["react", "npm", ""]], "decision": "The publish is yours.",
-     "status": "next", "opens": "release"
+     "status": "doing", "opens": "release"
     },
     {
      "name": "Site", "title": "The site",
@@ -285,7 +285,7 @@
     {
      "name": "Firefox", "title": "Firefox in the browser suite",
      "text": "L11.1: E2E_BROWSER=firefox beside WebKit's; the Placeholder's width test, whose list has no scroll bar that takes room in Firefox, diagnosed and skipped there with its reason; R-30 names Firefox too.",
-     "add": ["browsers"], "arrows": [], "changes": ["playwright.config.ts", "e2e tests", "CONVENTIONS, GOTCHAS, README"],
+     "add": ["browsers"], "arrows": [], "changes": ["playwright.config.ts", "e2e tests", "CONVENTIONS, GOTCHAS, README"], "status": "done",
      "decision": "Firefox and WebKit by hand, as WebKit is today; CI stays Chrome's (keel's ci.yml, a browser download per run): yours."
     },
     {
