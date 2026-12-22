@@ -64,4 +64,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   what changed against npm's version (core's code rewritten, vanilla's against 1.0.1, react's first
   release); vanilla's README has 1.0.1's API, Announcements and License sections back, react's a
   License, and no README says it is unfinished.
-- **Next:** M11's close (SESSION §7), then M12, the site.
+- **Next:** M12's plan, the site.
