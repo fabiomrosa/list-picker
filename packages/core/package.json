@@ -1,6 +1,6 @@
 {
   "name": "@list-picker/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The model of lists people reorder (kanban boards, playlists): doubly linked lists with an id index.",
   "license": "MIT",
   "repository": {

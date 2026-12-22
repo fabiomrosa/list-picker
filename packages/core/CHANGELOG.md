@@ -5,6 +5,8 @@ All notable changes to `@list-picker/core` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.0.1 - 2026-12-22
 ### Changed
 - The code is rewritten from zero, test-first. The API, its errors and its events are 1.0.0's;
   only the doc comments in the type declarations differ. The README links to `@list-picker/vanilla`

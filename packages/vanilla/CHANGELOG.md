@@ -5,6 +5,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.1.0 - 2026-12-22
 The code is rewritten from zero, test-first; the API is 1.0.1's, with one option added.
 
 ### Added
