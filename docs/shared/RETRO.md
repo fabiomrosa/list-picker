@@ -17,4 +17,3 @@ Next id: R-31
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
 | R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
-| R-30 | A slice fixing the engine because of a browser test runs that test in WebKit too, before the review | `docs/CONVENTIONS.md` §5 | accepted (2026-12-22) | list-picker#218 |
