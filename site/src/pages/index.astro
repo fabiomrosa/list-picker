@@ -12,10 +12,23 @@ const about = own.find((p) => p.name === "about");
 const demos = own.find((p) => p.name === "demos");
 /** The board's skins (src/styles/skins.css): the same board, the user's look. */
 const SKINS = ["Cards", "Terminal", "Pop"];
+/** The idea, each card with a small picture of it (the old site's). */
 const IDEA = [
-  { title: "<first idea>", text: "<one sentence>" },
-  { title: "<second idea>", text: "<one sentence>" },
-  { title: "<third idea>", text: "<one sentence>" },
+  {
+    title: "Headless",
+    text: "You render every list and card; list-picker owns the containers, the order and the moves. It ships no styles.",
+    picture: "headless",
+  },
+  {
+    title: "Every input",
+    text: "Mouse, touch, pen or keyboard, and each move announced to screen readers.",
+    picture: "inputs",
+  },
+  {
+    title: "Linked lists",
+    text: "A move names its new neighbours, never an index, so your backend saves it as is.",
+    picture: "linked",
+  },
 ];
 ---
 
@@ -58,7 +71,11 @@ const IDEA = [
   <div class="ideas">
     {IDEA.map((card) => (
       <article class="idea">
-        <div class="idea-picture" aria-hidden="true"></div>
+        <div class={`idea-picture ${card.picture}`} aria-hidden="true">
+          {card.picture === "headless" && <><span class="your">&lt;your-card&gt;</span><span /><span /></>}
+          {card.picture === "inputs" && <><span class="chip">drag</span><kbd>Space</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><span class="chip">“Moved to Done”</span></>}
+          {card.picture === "linked" && <><span>a</span><i>⇄</i><span>b</span><i>⇄</i><span>c</span></>}
+        </div>
         <h3>{card.title}</h3>
         <p>{card.text}</p>
       </article>
