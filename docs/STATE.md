@@ -52,13 +52,14 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L11.2, the React drag-back in Firefox:** after a drop out of a list that scrolls,
+  Firefox sent the next press to that list once the renderer replaced the card (its text selection
+  holds the mouse); `user-select: none` on cards and handles, already in the README's CSS, avoids
+  it: now the README's rule 1 and on both test pages. Firefox passes 40, one skipped.
 - **2026-12-22, L11.1, Firefox in the browser suite:** `E2E_BROWSER=firefox` runs the suite in
   Playwright's Firefox by hand, as WebKit; 39 pass, the Placeholder's width test is skipped there
   (headless Firefox's scrollbars take no room) and the React drag-back waits for L11.2.
 - **2026-12-21, hotfix, the Clone's look on the test pages:** both pages painted their cards by
   `[data-lp-card]`, which the engine strips from the Clone, so a drag showed a bare, transparent
   copy; the cards now take the class `card` (as the README advises), with a test on each page.
-- **2026-12-21, L10.6, React's README:** a full example, the markup and keyboard as vanilla's,
-  the options and the restart on `onActivate`, saving the order with the Board at module level, the
-  API; the root README names the package. M10's last slice.
-- **Next:** L11.2, the React drag-back in Firefox.
+- **Next:** L11.3, the changelogs and READMEs for npm's users.

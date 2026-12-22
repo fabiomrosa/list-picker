@@ -69,6 +69,13 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   (Firefox ignores `::-webkit-scrollbar`; `scrollbar-gutter: stable` reserves nothing) and the
   `ui.useOverlayScrollbars: 0` pref; headed, on macOS, they take 15 px. The Placeholder's width test
   is skipped in Firefox; it passed there headed, once (L11.1).
+- Firefox, after a drag out of a list that scrolls (`overflow: auto`), sends the next press, its
+  release and its click to that list rather than to what is under the pointer, once the renderer
+  replaced the dropped card's element (React does; `mount` moves the same one). A press on text
+  starts Firefox's selection, which keeps the mouse on the scrolling list; the item hidden during
+  the drag gets no `mouseup` to end it. `user-select: none` on cards and handles (the README's
+  rule 1) or a `mousedown` `preventDefault` avoids it; a `selectstart` `preventDefault` doesn't
+  (L11.2).
 - `setPointerCapture` keeps `pointermove` and `pointerup` coming when the pointer leaves `root` (or
   the window): without it, a release outside `root` never ends the drag and the Clone stays. Only
   the release gives the capture back: a drag ended by Esc releases it itself, or every

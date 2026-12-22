@@ -290,8 +290,8 @@
     },
     {
      "name": "Drag-back", "title": "The React drag-back in Firefox",
-     "text": "L11.2: on the React page in Firefox, a card dropped into an empty list doesn't drag back, every run; diagnosed and fixed where the fault is, then run in the three engines before the review.",
-     "touch": ["browsers"], "arrows": [], "changes": ["the faulty file and its unit test", "e2e/react.e2e.ts", "GOTCHAS"]
+     "text": "L11.2: on the React page in Firefox, a card dropped into an empty list doesn't drag back, every run; Firefox's text selection held the mouse on the old list; user-select: none, the README's rule 1, avoids it.",
+     "touch": ["browsers"], "arrows": [], "changes": ["user-select: none on both test pages", "vanilla's README: rule 1", "GOTCHAS"], "status": "done"
     },
     {
      "name": "Changelogs", "title": "The changelogs and READMEs, for npm's users",

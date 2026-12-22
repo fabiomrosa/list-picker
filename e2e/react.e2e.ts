@@ -45,11 +45,7 @@ test("React draws a card dropped in another list, before its card", async ({ pag
   await ended(page, '[data-lp-card="a"]');
 });
 
-test("React draws a card dropped into an empty list, then dragged back", async ({
-  page,
-  browserName,
-}) => {
-  test.fixme(browserName === "firefox", "the drag back doesn't land in Firefox (L11.2)");
+test("React draws a card dropped into an empty list, then dragged back", async ({ page }) => {
   await pickUp(page, "a");
   await moveOver(page, '[data-lp-cards="done"]');
   await page.mouse.up();
