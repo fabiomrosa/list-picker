@@ -32,7 +32,7 @@ const MANAGERS = ["npm install", "yarn add", "pnpm add"];
     <div class="install-for" data-framework={f.name} data-ready={f.ready} hidden={i > 0}>
       {f.ready ? (
         <div class="code-block">
-          <pre><code><span class="manager">npm install</span> {f.names.join(" ")}</code></pre>
+          <pre><code><span class="manager">npm install</span>{f.names.map((name) => <> <span class="pkg">{name}</span></>)}</code></pre>
           <button type="button" class="copy" aria-label="Copy the install command">Copy</button>
         </div>
       ) : (
