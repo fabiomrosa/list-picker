@@ -62,7 +62,7 @@ record 0002. The site's demos stay M12's.
 |---|---|
 | `list-picker` | L9.1 → L9.2 → … → L9.18 |
 
-## M10 · The React adapter
+## M10 · The React adapter · done (2026-12-21)
 `@list-picker/react`, hooks over core and the engine (DEC-43), ported test-first from legacy's M5
 (L5.3 to L5.7, L5.14): the package and `useBoard` (the Board's Snapshot as React state),
 `useListPicker` (a root ref and the attribute getters, the engine with `moveElements: false`, the

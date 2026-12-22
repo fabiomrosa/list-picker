@@ -38,7 +38,7 @@
     },
     {
      "name": "React", "title": "The React adapter", "text": "M10: @list-picker/react, hooks over core and the engine.", "add": ["react"],
-     "arrows": [["engine", "react", ""]], "status": "doing", "opens": "react"
+     "arrows": [["engine", "react", ""]], "status": "done", "opens": "react"
     },
     {
      "name": "Release", "title": "The release",
