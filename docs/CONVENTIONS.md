@@ -125,6 +125,10 @@ measured by the gate over `packages/*/src` (tests and configuration excluded). I
 coverage grows past it and lowered only with the owner's ok. A floor proves tests exist, not that
 they came first: the "Seen red" line of the pull request does that.
 
+**A new workspace or dependency:** the slice that adds one runs `npm ci` and the gate in a clean
+clone of its branch before the review. The local gate can pass with a stale lockfile, through the
+Vitest alias and the tsconfig `paths`, while CI's `npm ci` fails (L10.1).
+
 ## 6. Formatting and style
 Biome's formatter and its recommended lint rules, configured in `biome.json` **[lint]**. Markdown,
 `.claude/`, `.agents/`, `docs/plan` and `keel.json` are outside Biome (§2). No `any` without a
