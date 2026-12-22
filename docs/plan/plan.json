@@ -42,9 +42,9 @@
     },
     {
      "name": "Release", "title": "The release",
-     "text": "M11: each package's changelog, a check in real Safari and Firefox, and the owner's publish, continuing core 1.0.0 and vanilla 1.0.1.",
+     "text": "M11: core 1.0.1, vanilla 1.1.0 and react 1.0.0 on npm, continuing each package's version: Firefox in the browser suite, the changelogs, the release check and yours in real Safari and Firefox, your publish.",
      "add": ["npm"], "arrows": [["core", "npm", ""], ["vanilla", "npm", ""], ["react", "npm", ""]], "decision": "The publish is yours.",
-     "status": "next"
+     "status": "next", "opens": "release"
     },
     {
      "name": "Site", "title": "The site",
@@ -265,6 +265,50 @@
      "name": "README", "title": "React's README",
      "text": "L10.6: the install, a full tsx example type-checked by check-pack, saving the order (the Board made at module level), the API and its restart note; the root README's packages.",
      "add": ["readme"], "arrows": [["chrome", "readme", ""]], "changes": ["packages/react/README.md", "README.md"], "status": "done"
+    }
+   ]
+  },
+  {
+   "key": "release",
+   "name": "M11 · The release",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "browsers": {"kind": "external", "x": 40, "y": 40, "title": "Firefox · WebKit", "caption": "L11.1 · by hand"},
+    "changelogs": {"kind": "data", "x": 280, "y": 30, "title": "the changelogs", "caption": "L11.2"},
+    "owner": {"kind": "user", "x": 80, "y": 190, "title": "you", "caption": "real Safari · Firefox"},
+    "release": {"kind": "service", "x": 270, "y": 200, "title": "the release", "caption": "L11.3 · the versions"},
+    "npm": {"kind": "external", "x": 520, "y": 40, "title": "npm", "caption": "P4 · your publish"},
+    "tags": {"kind": "data", "x": 535, "y": 190, "title": "the tags", "caption": "L11.4 · from npm"}
+   },
+   "steps": [
+    {
+     "name": "Firefox", "title": "Firefox, and the browser suite in three engines",
+     "text": "L11.1: E2E_BROWSER=firefox beside WebKit's; the two tests failing in Firefox today diagnosed and fixed (a card dragged back on the React page; the width test's scroll bar); the suite passes in Chrome, WebKit and Firefox.",
+     "add": ["browsers"], "arrows": [], "changes": ["playwright.config.ts", "e2e tests, and the engine if the fault is there", "GOTCHAS, CONVENTIONS"],
+     "decision": "Firefox and WebKit by hand, as WebKit is today, not in CI (keel's ci.yml, a browser download per run): yours."
+    },
+    {
+     "name": "Changelogs", "title": "The changelogs, for npm's users",
+     "text": "L11.2: each Unreleased rewritten against what npm has: core as 1.0.0 (the published types differ only in comments), vanilla's moveElements and fixes against 1.0.1, react's first release.",
+     "add": ["changelogs"], "arrows": [["browsers", "changelogs", "its fixes"]], "changes": ["packages/*/CHANGELOG.md"]
+    },
+    {
+     "name": "Release", "title": "The release",
+     "text": "L11.3: the versions and dated headings; the release check (verify, WebKit and Firefox, the bench against record 0001, check-pack on the tarballs); your check in real Safari and Firefox; the publish commands.",
+     "add": ["release", "owner"], "arrows": [["changelogs", "release", ""], ["owner", "release", "checks"]], "changes": ["packages/*/package.json", "packages/*/CHANGELOG.md", "RETRO (R-09)"],
+     "decision": "core 1.0.1, vanilla 1.1.0, react 1.0.0 on vanilla ^1.1.0: yours. Its pull request waits for your review.", "review": "owner"
+    },
+    {
+     "name": "Publish", "title": "Your publish (P4)",
+     "text": "You publish core, vanilla and react, in that order, with the commands of L11.3's pull request. Nothing is published by an agent.",
+     "add": ["npm"], "arrows": [["release", "npm", "you publish"]],
+     "decision": "The publish is yours."
+    },
+    {
+     "name": "From npm", "title": "After the publish",
+     "text": "L11.4: the three installed from npm in a clean folder, their README programs type-checked; the tags core-v1.0.1, vanilla-v1.1.0 and react-v1.0.0 pushed; STATE and ROADMAP say what npm has.",
+     "add": ["tags"], "arrows": [["npm", "tags", "checked"]], "changes": ["STATE", "ROADMAP (P4 done)"]
     }
    ]
   }
