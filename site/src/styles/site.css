@@ -11,7 +11,7 @@
   --code: light-dark(#ebe7de, #24211d); /* inline code */
   --accent: light-dark(#b83c0c, #ff7a45); /* 5.2:1 and 7.2:1 on --bg, 4.6:1 and 6.2:1 on --code */
   --term: light-dark(#1b1a17, #0c0b0a); /* code blocks and chosen segments, in both themes */
-  --term-text: #ece8df; /* 14:1 on --term */
+  --term-text: #ece8df; /* 14:1 on --term; the accent there (the install's $) is decorative */
   --sans: system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --width: 64rem;
@@ -35,9 +35,16 @@ h3,
   font-family: var(--mono);
   letter-spacing: -0.02em;
 }
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.35rem;
+}
 h2::before {
   content: "## " / ""; /* Markdown's mark, not read aloud */
   color: var(--accent);
+}
+.site-footer h2::before {
+  content: none;
 }
 a {
   color: var(--accent);
@@ -423,7 +430,7 @@ td {
   top: 0.6rem;
   right: 0.6rem;
   padding: 0.2rem 0.6rem;
-  border: 1px solid #3d444d;
+  border: 1px solid color-mix(in srgb, var(--term-text) 40%, transparent);
   border-radius: 6px;
   background: none;
   color: var(--term-text);
@@ -506,8 +513,8 @@ td {
 }
 .demos-switch a[aria-current] {
   border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
+  background: var(--term);
+  color: var(--term-text);
 }
 .demos-switch small {
   color: var(--accent);

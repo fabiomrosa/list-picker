@@ -13,7 +13,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 - **In scope:** the hero's words (legacy's "The lists' behaviour." and its lede); the board,
   rewritten on today's API from legacy's `home.ts`; the Cards skin (legacy's `home.css`), cards
   styled by a class, not `[data-lp-card]`, which the Clone loses (#219); visible focus and reduced
-  motion; a site test.
+  motion; the install command's package names kept whole at 375px (they break at their hyphen:
+  each name in a span, in keel's `Install.astro`, upstream); a site test.
 - **Out of scope:** the other skins and the chooser (L12.4); the idea (L12.5).
 - **Public API:** None.
 - **Acceptance criteria:**
