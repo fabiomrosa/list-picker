@@ -12,8 +12,15 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 /** What a tarball must hold, and what it may. */
-const REQUIRED = ["package.json", "LICENSE", "README.md", "dist/index.js", "dist/index.d.ts"];
-const ALLOWED = /^(package\.json|LICENSE|README\.md|dist\/[\w-]+\.(js|d\.ts))$/;
+const REQUIRED = [
+  "package.json",
+  "LICENSE",
+  "README.md",
+  "CHANGELOG.md",
+  "dist/index.js",
+  "dist/index.d.ts",
+];
+const ALLOWED = /^(package\.json|LICENSE|README\.md|CHANGELOG\.md|dist\/[\w-]+\.(js|d\.ts))$/;
 
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const run = (command: string, args: string[], cwd: string) => {

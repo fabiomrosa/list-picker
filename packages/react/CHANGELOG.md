@@ -5,6 +5,8 @@ All notable changes to `@list-picker/react` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.0.0 - 2026-12-22
 The first release.
 
 ### Added
