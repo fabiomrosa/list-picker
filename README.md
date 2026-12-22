@@ -10,12 +10,17 @@
 
 # list-picker
 
-Being redone from zero on keel. Until the rewrite ships, the published packages are on npm
-([`@list-picker/core`](https://www.npmjs.com/package/@list-picker/core),
-[`@list-picker/vanilla`](https://www.npmjs.com/package/@list-picker/vanilla)) and documented on
-[the site](https://fabiomrosa.github.io/list-picker/); their code is in this repository's history
-before L7.1. The rewrite adds [`@list-picker/react`](packages/react), React hooks over the same
-engine, unpublished until the release (M11).
+A headless TypeScript library for lists people reorder (a kanban board, a playlist), by pointer and
+keyboard, in your own markup. Three packages on npm:
+- [`@list-picker/core`](packages/core): the model, ordered lists of ordered cards, as doubly linked
+  lists with an id index; no DOM.
+- [`@list-picker/vanilla`](packages/vanilla): the drag engine, and `mount`, which draws a Board
+  from your Renderers.
+- [`@list-picker/react`](packages/react): React hooks over the same engine.
+
+Redone from zero on keel; the code before the rewrite is in this repository's history before L7.1.
+[The site](https://fabiomrosa.github.io/list-picker/) still documents the versions before it, until
+M12.
 
 <!-- What it is, in one sentence, and where it lives. Environment badges here once deployed:
 [![production][PRD__BADGE]][PRD__URL] -->
@@ -71,7 +76,7 @@ The record explains its method and what it does not cover; numbers vary by machi
 
 ## Running locally
 
-The packages build and test, in Node and in Chrome; nothing else runs yet.
+The packages build and test in Node, and in Chrome, WebKit and Firefox.
 
 ```sh
 git clone git@github.com:fabiomrosa/list-picker.git

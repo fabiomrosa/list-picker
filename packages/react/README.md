@@ -3,8 +3,8 @@
 React hooks for a
 [`@list-picker/core`](https://github.com/fabiomrosa/list-picker/tree/main/packages/core) Board:
 your components render its lists and cards, and the hooks keep them current. It is headless: you
-write each card and list, and it ships no styles. Being rewritten from zero: what works so far is
-in the [CHANGELOG](CHANGELOG.md).
+write each card and list, and it ships no styles. What changed in each version is in the
+[CHANGELOG](CHANGELOG.md).
 
 ## Install
 
@@ -12,7 +12,7 @@ in the [CHANGELOG](CHANGELOG.md).
 npm install @list-picker/core @list-picker/react
 ```
 
-React 18.3 or 19 is a peer dependency.
+React 18.3 or 19 is a peer dependency. ES modules only; the types need TypeScript 5 or later.
 
 ## Example
 
@@ -158,5 +158,9 @@ the component unmounts, restarts on another root or Board, and runs once under S
 
 The package also exports the types `ListPicker` and `ListPickerOptions`, and re-exports vanilla's
 `Activation`, `Announcement`, `Messages` and `ProposedMove`.
+
+## License
+
+MIT
 
 [vanilla]: https://github.com/fabiomrosa/list-picker/tree/main/packages/vanilla

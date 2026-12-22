@@ -3,14 +3,16 @@
 Lets people reorder the cards of a
 [`@list-picker/core`](https://github.com/fabiomrosa/list-picker/tree/main/packages/core) Board in
 your own markup, by pointer (mouse, touch, pen) and keyboard. It is headless: you write each card
-and list, and it ships no styles. No framework, no runtime dependencies besides the core. Being
-rewritten from zero: what works so far is in the [CHANGELOG](CHANGELOG.md).
+and list, and it ships no styles. No framework, no runtime dependencies besides the core. What
+changed in each version is in the [CHANGELOG](CHANGELOG.md).
 
 ## Install
 
 ```sh
 npm install @list-picker/core @list-picker/vanilla
 ```
+
+ES modules only; the types need TypeScript 5 or later.
 
 ## Example
 
@@ -139,10 +141,26 @@ keyboard pick-up and its focus follow the item's id to the element the renderer 
 change that removes the dragged card or list, or the list it would drop into, then cancels the drag.
 The default, `true`, moves the element itself.
 
+`messages` replaces the announcements' texts: see [Announcements](#announcements).
+
+`onActivate({ kind, id })` is called on a click on a card or a list's handle that started no
+drag, and on Enter on a focused one, to open your own view of it; never on the controls inside
+them. Enter never picks up or drops: Space does.
+
+`canMove({ kind, id, toListId, beforeId })` lets your app refuse a place, such as a full list: a
+pointer drag never shows its Placeholder there, and is asked again at the drop (a refused drop
+cancels); a keyboard step skips to the next place it allows, or does nothing. `toListId` is `null`
+for a list; `beforeId` is `null` for the end. Where the item was picked up is always shown as
+allowed; a drop there is asked like any other (a refused one moves nothing either way). It is asked
+often, so keep it synchronous and cheap.
+
+## Announcements
+
 Each pick-up, keyboard step, drop and cancel, by keyboard or pointer, is announced to screen readers
 in a live region (`aria-live`) appended to `body`, in English: "Picked up Write the README. To do,
 position 1 of 2." The item's label is its `aria-label`, else its text, else its id (a list's from
-its handle). `messages` replaces any of the four texts:
+its handle): set an `aria-label` on a card or header whose text is long or holds controls.
+`messages` replaces any of the four texts, for another language for example:
 
 ```ts
 import { Board } from "@list-picker/core";
@@ -158,16 +176,9 @@ createDrag(root, board, {
 });
 ```
 
-`onActivate({ kind, id })` is called on a click on a card or a list's handle that started no
-drag, and on Enter on a focused one, to open your own view of it; never on the controls inside
-them. Enter never picks up or drops: Space does.
-
-`canMove({ kind, id, toListId, beforeId })` lets your app refuse a place, such as a full list: a
-pointer drag never shows its Placeholder there, and is asked again at the drop (a refused drop
-cancels); a keyboard step skips to the next place it allows, or does nothing. `toListId` is `null`
-for a list; `beforeId` is `null` for the end. Where the item was picked up is always shown as
-allowed; a drop there is asked like any other (a refused one moves nothing either way). It is asked
-often, so keep it synchronous and cheap.
+Each message (`pickUp`, `move`, `drop`, `cancel`) receives an `Announcement`:
+`{ kind: "card" | "list", label, listLabel, position, count }`, where `listLabel` is a card's list
+(`null` for a list) and `position` is 1-based among the cards of that list, or among the lists.
 
 ## Saving the order
 
@@ -221,3 +232,48 @@ board.on("move", async ({ kind, id, toListId, prevId, nextId }) => {
 A sketch: it assumes the page and the backend hold the same ids (`moveCard` throws on an unknown
 one). A move made while the backend's order is being fetched can be lost on the page: wait until
 no save is in flight before putting the order back, and load again if a move was made meanwhile.
+
+## API
+
+### `mount(root, board, renderers, options?)`
+
+Draws `board` into `root` (its other children stay where they are) and makes it draggable. Returns a
+`Mount`: its `destroy()` removes the containers, with your elements, and every listener.
+
+- `renderers.renderList(list)` returns the list's header, people drag the list by it;
+  `renderers.renderCard(card)` returns the card. Each returns a new `HTMLElement`, not in the
+  document and not returned before; anything else is an error, thrown as a Renderer's own.
+- A Renderer runs again for a list or card whose value is another object than the one it drew
+  (`board.updateCard({ ...card, text })`): its new element takes the old one's place, with the focus
+  and a keyboard pick-up. Changing the same object draws nothing.
+- A Renderer's error is thrown from `mount` itself (which then adds nothing) or from the Board
+  operation that needed it; after a failed change nothing is drawn until a later change renders
+  every item.
+- A list or card removed from the Board while it is dragged ends that drag.
+
+### `createDrag(root, board, options?)`
+
+The engine alone, for markup you draw yourself and keep in line with the Board:
+
+```html
+<div id="board">
+  <section data-lp-list="todo">
+    <h2 data-lp-list-handle tabindex="0">To do</h2>
+    <ul data-lp-cards="todo">
+      <li data-lp-card="a" tabindex="0">Write the README</li>
+    </ul>
+  </section>
+</div>
+```
+
+Cards are direct children of their `[data-lp-cards]`, and lists direct children of one parent.
+Returns a `Drag`: its `destroy()` removes every listener, the live region, and anything a press, a
+drag or a keyboard pick-up in progress added. A drop moves the item on the Board, then its element
+(unless `moveElements: false`).
+
+Both take the [options](#options). The package also exports the types `Mount`, `Renderers`, `Drag`,
+`DragOptions`, `Activation`, `ProposedMove`, `Messages` and `Announcement`.
+
+## License
+
+MIT

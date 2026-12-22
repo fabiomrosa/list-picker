@@ -52,6 +52,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L11.3, the changelogs and READMEs for npm's users:** each `## Unreleased` now says
+  what changed against npm's version (core's code rewritten, vanilla's against 1.0.1, react's first
+  release); vanilla's README has 1.0.1's API, Announcements and License sections back, react's a
+  License, and no README says it is unfinished.
 - **2026-12-22, L11.2b, the press selects no text:** the engine puts an inline `user-select: none`
   on the pressed item until the press ends (the owner's ok, AGENTS' list amended), so Firefox's
   press after a React drop works without the README's CSS; the test pages dropped that CSS, and a
@@ -60,7 +64,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   Firefox sent the next press to that list once the renderer replaced the card (its text selection
   holds the mouse); `user-select: none` on cards and handles, already in the README's CSS, avoids
   it (moved into the engine by L11.2b). Firefox passes 40, one skipped.
-- **2026-12-22, L11.1, Firefox in the browser suite:** `E2E_BROWSER=firefox` runs the suite in
-  Playwright's Firefox by hand, as WebKit; 39 pass, the Placeholder's width test is skipped there
-  (headless Firefox's scrollbars take no room) and the React drag-back waits for L11.2.
-- **Next:** L11.3, the changelogs and READMEs for npm's users.
+- **Next:** L11.4, the release (its pull request waits for the owner's review).

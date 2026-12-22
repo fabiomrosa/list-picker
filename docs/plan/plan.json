@@ -302,7 +302,7 @@
     {
      "name": "Changelogs", "title": "The changelogs and READMEs, for npm's users",
      "text": "L11.3: each Unreleased rewritten against what npm has (core as 1.0.0, vanilla's moveElements and fixes against 1.0.1, react's first release); the READMEs lose \"being rewritten\", vanilla's gets back 1.0.1's API and License.",
-     "add": ["changelogs"], "arrows": [["browsers", "changelogs", "the fixes"]], "changes": ["packages/*/CHANGELOG.md", "packages/*/README.md", "README.md"]
+     "add": ["changelogs"], "arrows": [["browsers", "changelogs", "the fixes"]], "changes": ["packages/*/CHANGELOG.md", "packages/*/README.md", "README.md"], "status": "done"
     },
     {
      "name": "Release", "title": "The release",

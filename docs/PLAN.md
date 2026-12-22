@@ -6,39 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L11.3 · The changelogs and READMEs, for npm's users
-- **Status:** next
-- **Goal:** what npm will show, each package's README and changelog, is written for someone who
-  installs it or upgrades from npm's version.
-- **Depends on:** L11.2 (its fix goes in).
-- **In scope:**
-  - each `## Unreleased`: the slice-by-slice lines replaced by entries grouped Added, Changed and
-    Fixed (Keep a Changelog), against what npm has:
-    - core, against 1.0.0: one line, the code rewritten with 1.0.0's API and behaviour (the
-      published types differ only in doc comments). It is published only so npm ships the
-      rewritten code;
-    - vanilla, against 1.0.1: `moveElements` added, and what users see changed or fixed (DEC-30's
-      bugs: a Board change from outside, Esc reaching the page, timers outliving `destroy()`; a
-      keyboard pick-up surviving a redraw), checked against 1.0.1's tarball and README;
-    - react: its first release, what it gives;
-  - the READMEs: vanilla's and react's lose "Being rewritten from zero"; vanilla's gets back 1.0.1's
-    API, Announcements and License sections; react's gets a License section; the root README says
-    what is on npm, not "being redone".
-- **Out of scope:** the version headings and dates (L11.4).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Every difference between vanilla's packed types and 1.0.1's tarball has a changelog line, and
-     every behaviour 1.0.1's README describes that the rewrite changes; no line names something a
-     user can't see (core's one line excepted).
-  2. No README says it is unfinished; vanilla's has what 1.0.1's had (API, Announcements, License),
-     and check-pack still type-checks every README program.
-- **Files:** 10, about 250 lines: the three CHANGELOGs, vanilla's, react's and the root READMEs,
-  core's README if it says the same, PLAN, HISTORY, STATE.
-- **References:** CONVENTIONS §7; REWRITE §4; DEC-30; the tarballs of `@list-picker/core@1.0.0`
-  and `@list-picker/vanilla@1.0.1`.
-
 ### L11.4 · The release
-- **Status:** waiting (L11.3)
+- **Status:** next
 - **Goal:** `main` holds core 1.0.1, vanilla 1.1.0 and react 1.0.0, checked and ready for the
   owner's publish.
 - **Depends on:** L11.3.
