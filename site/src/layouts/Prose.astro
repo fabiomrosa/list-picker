@@ -1,7 +1,8 @@
 ---
 // A page of reading (docs/SITE.md §1.7): the about page, when the library has a long text. It is
 // `src/pages/about.md`, with `layout: ../layouts/Prose.astro`, its `title` and its `lede` in the
-// frontmatter; the header and the footer then link to it.
+// frontmatter, or `src/pages/about.astro` passing them, for a README's section; the header and the
+// footer then link to it.
 import Page from "./Page.astro";
 
 type Props = { frontmatter: { title: string; lede: string } };

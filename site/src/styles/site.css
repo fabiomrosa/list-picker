@@ -517,6 +517,9 @@ td {
   padding: 0.35rem 0.75rem;
   font-size: 1rem;
 }
+.ideas-more {
+  margin-top: 1rem;
+}
 .idea-picture.linked i {
   font-style: normal;
   color: var(--accent);

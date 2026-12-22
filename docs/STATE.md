@@ -55,8 +55,8 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 ## Last session
 - **2026-12-22, L12.5, the idea and the about page:** the home's three idea cards (Headless,
   Every input, Linked lists) with the old site's pictures, then "Read more about it"; the about
-  page renders the root README's "The lab's question" (one source), its links to GitHub; the
-  owner's local test of the look, the home and the about page (checkpoint 1).
+  page renders the root README's "The lab's question" (one source), its links to GitHub; merged
+  after the owner's local test of the look, the home and the about page (checkpoint 1).
 - **2026-12-22, L12.4, the other skins and the chooser:** the hero's board also comes in the old
   Terminal and Pop skins, chosen in a segmented control above it ("Same board, your look:"); only
   the board's `data-skin` changes, the Board and its elements stay.

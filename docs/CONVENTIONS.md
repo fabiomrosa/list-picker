@@ -186,8 +186,9 @@ the first publish. A phone gets no section index.
 The home (`src/pages/index.astro`) is the library's to fill: its words, the library running in the
 hero, each idea's picture; `site.config.ts`'s `install` names each framework's packages (a framework
 not all on npm shows "Coming soon"). The about page, when there is a long text, is
-`src/pages/about.md` with `layout: ../layouts/Prose.astro`, a `title` and a `lede`; the header and
-footer link it then.
+`src/pages/about.md` with `layout: ../layouts/Prose.astro`, a `title` and a `lede`, or
+`src/pages/about.astro` in `Prose` when the text is a README's section (list-picker's: its root
+README's "The lab's question", one source); the header and footer link it then.
 
 A demo is `src/demos/<demo>/<framework>/Demo.astro` (the framework one of `install`'s, in lower
 case) with the scripts it runs beside it, which its page shows as its code (each page loads only its

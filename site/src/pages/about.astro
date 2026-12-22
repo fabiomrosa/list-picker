@@ -10,8 +10,11 @@ const HEADING = "## The lab's question\n";
 const start = readme.indexOf(HEADING);
 if (start < 0) throw new Error(`site: README.md has no "${HEADING.trim()}"`);
 const rest = readme.slice(start + HEADING.length);
-const section = rest.slice(0, rest.search(/^## /m) >>> 0);
+const next = rest.search(/^## /m); // the next section, or none: the rest of the file
+const section = next < 0 ? rest : rest.slice(0, next);
 
+// The section links only to files of the repository (relative) and to the web (absolute): the
+// relative ones go to the file on GitHub. Images and anchors would need readme.ts's `link()`.
 const marked = new Marked({
   walkTokens(token) {
     if (token.type === "link" && !/^([a-z][a-z+.-]*:|#)/i.test(token.href))
