@@ -59,7 +59,7 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-22, L11.2, the React drag-back in Firefox:** after a drop out of a list that scrolls,
   Firefox sent the next press to that list once the renderer replaced the card (its text selection
   holds the mouse); `user-select: none` on cards and handles, already in the README's CSS, avoids
-  it: now the README's rule 1 and on both test pages. Firefox passes 40, one skipped.
+  it (moved into the engine by L11.2b). Firefox passes 40, one skipped.
 - **2026-12-22, L11.1, Firefox in the browser suite:** `E2E_BROWSER=firefox` runs the suite in
   Playwright's Firefox by hand, as WebKit; 39 pass, the Placeholder's width test is skipped there
   (headless Firefox's scrollbars take no room) and the React drag-back waits for L11.2.
