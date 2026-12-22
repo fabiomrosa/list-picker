@@ -16,4 +16,3 @@ Next id: R-32
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
-| R-31 | CONVENTIONS §7's release procedure ends with what comes after the publish: `npm whoami` before it, `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once the 404s are over, the `<package>-v<version>` tags on `gitHead` | `docs/CONVENTIONS.md` | accepted (2026-12-22) | list-picker#228 |
