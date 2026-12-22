@@ -314,12 +314,13 @@
      "name": "Publish", "title": "Your publish (P4)",
      "text": "You publish core, vanilla and react, in that order, from main at the release commit, with the commands of L11.4's pull request. Nothing is published by an agent.",
      "add": ["npm"], "arrows": [["release", "npm", "you publish"]],
-     "decision": "The publish is yours."
+     "decision": "The publish is yours.", "status": "done"
     },
     {
      "name": "From npm", "title": "After the publish",
      "text": "L11.5: check-pack run against npm's packages (a new mode); the tags core-v1.0.1, vanilla-v1.1.0 and react-v1.0.0 on each version's gitHead; STATE and ROADMAP say what npm has.",
-     "add": ["tags"], "arrows": [["npm", "tags", "checked"]], "changes": ["scripts/check-pack.ts", "STATE", "ROADMAP (P4 done)"]
+     "add": ["tags"], "arrows": [["npm", "tags", "checked"]], "changes": ["scripts/check-pack.ts", "STATE", "ROADMAP (P4 done)"],
+     "status": "done"
     }
    ]
   }
