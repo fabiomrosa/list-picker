@@ -48,8 +48,8 @@
     },
     {
      "name": "Site", "title": "The site",
-     "text": "M12: keel's Astro template with the look of wip/site-adjustments, the demos, and the Pages workflow back.", "add": ["site"],
-     "arrows": [["npm", "site", "documents what npm has"]], "status": "next"
+     "text": "M12: keel's Astro template with the old site's look and demos, rewritten on today's API: the home and the about page, the Board and Player demos in vanilla and React, the playground, then the Pages workflow back.", "add": ["site"],
+     "arrows": [["npm", "site", "documents what npm has"]], "status": "doing", "opens": "site"
     },
     {
      "name": "Angular", "title": "The Angular adapter", "text": "M13.", "add": ["angular"], "arrows": [["engine", "angular", ""]],
@@ -321,6 +321,76 @@
      "text": "L11.5: check-pack run against npm's packages (a new mode); the tags core-v1.0.1, vanilla-v1.1.0 and react-v1.0.0 on each version's gitHead; STATE and ROADMAP say what npm has.",
      "add": ["tags"], "arrows": [["npm", "tags", "checked"]], "changes": ["scripts/check-pack.ts", "STATE", "ROADMAP (P4 done)"],
      "status": "done"
+    }
+   ]
+  },
+  {
+   "key": "site",
+   "name": "M12 · The site",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "legacy": {"kind": "data", "x": 40, "y": 40, "title": "the old site", "caption": "list-picker-legacy · its look and demos"},
+    "site": {"kind": "service", "x": 300, "y": 40, "title": "site/", "caption": "L12.1 · keel's Astro template"},
+    "home": {"kind": "service", "x": 560, "y": 40, "title": "the home · about", "caption": "L12.2–L12.4"},
+    "board": {"kind": "service", "x": 300, "y": 190, "title": "Board demo", "caption": "L12.5–L12.7 · vanilla · React"},
+    "player": {"kind": "service", "x": 560, "y": 190, "title": "Player demo", "caption": "L12.8–L12.10 · vanilla · React"},
+    "playground": {"kind": "service", "x": 300, "y": 330, "title": "the playground", "caption": "L12.11–L12.12"},
+    "owner": {"kind": "user", "x": 40, "y": 260, "title": "you", "caption": "a local test at 3 checkpoints"},
+    "pages": {"kind": "external", "x": 560, "y": 330, "title": "GitHub Pages", "caption": "L12.13 · the live site"}
+   },
+   "steps": [
+    {
+     "name": "Workspace", "title": "The site in the workspace and the gate",
+     "text": "L12.1: site joins the workspace, last; site.config.ts filled (three packages, Vanilla and React); the package pages from the READMEs; the site's tests in npm run verify, in CI.",
+     "add": ["site"], "arrows": [], "changes": ["package.json", "site.config.ts", "site's Playwright config"], "status": "next"
+    },
+    {
+     "name": "Look", "title": "The look",
+     "text": "L12.2: the old site's colours light and dark, its type, logo and favicons, from wip/site-adjustments, in place of the template's neutral tokens.",
+     "add": ["legacy"], "arrows": [["legacy", "site", "the look"]], "changes": ["site.css", "Page.astro", "site/public/"],
+     "decision": "The old look, not SITE §4's design brief: yours."
+    },
+    {
+     "name": "Hero", "title": "The home's board",
+     "text": "L12.3: the hero's words and a board drawn by mount, in the old skins (styled by class: the Clone loses data-lp-card, #219), with a skin chooser.",
+     "add": ["home"], "arrows": [["site", "home", ""]], "changes": ["index.astro", "the hero's script", "the skins' CSS"]
+    },
+    {
+     "name": "About", "title": "The idea and the about page",
+     "text": "L12.4: the three cards (Headless, Every input, Linked lists) with their pictures; about.md with record 0001's numbers. Then your local test of the look, the home and the about page.",
+     "touch": ["home"], "add": ["owner"], "arrows": [["owner", "home", "checkpoint 1"]], "changes": ["index.astro", "about.md"], "review": "owner"
+    },
+    {
+     "name": "Board", "title": "The Board demo, vanilla, saving",
+     "text": "L12.5, L12.6: the Board drawn by mount, in the skins, a list of at most 3 cards (canMove), onActivate; then the round trip to a pretend server: each move saved, a failed save put back.",
+     "add": ["board"], "arrows": [["site", "board", ""]], "changes": ["src/demos/board/vanilla/", "saving.ts", "fake-server.ts"]
+    },
+    {
+     "name": "Board React", "title": "The Board demo, React",
+     "text": "L12.7: the same Board from useBoard and useListPicker, saving the same way; how the shared files show under both frameworks is decided in the slice (a keel question if the template's reader changes).",
+     "touch": ["board"], "arrows": [], "changes": ["src/demos/board/react/", "React in the site"]
+    },
+    {
+     "name": "Player", "title": "The Player demo, vanilla",
+     "text": "L12.8, L12.9: a playlist drawn by mount, tracks moved by drag and keyboard, played by a click or Enter; then previous and next from neighbours, and two ticked tracks swapped (swapCards).",
+     "add": ["player"], "arrows": [["site", "player", ""]], "changes": ["src/demos/player/vanilla/", "the player's CSS"]
+    },
+    {
+     "name": "Player React", "title": "The Player demo, React",
+     "text": "L12.10: the same player in React. Then your local test of the four demos.",
+     "touch": ["player", "owner"], "arrows": [["owner", "player", "checkpoint 2"]], "changes": ["src/demos/player/react/"], "review": "owner"
+    },
+    {
+     "name": "Playground", "title": "The playground",
+     "text": "L12.11, L12.12: a Board drawn by mount with a log of its events, then the forms that add, rename, move and remove lists and cards.",
+     "add": ["playground"], "arrows": [["site", "playground", ""]], "changes": ["src/pages/playground.astro", "its script"]
+    },
+    {
+     "name": "Deploy", "title": "The deploy",
+     "text": "L12.13: pages.yml back from keel's template (Node 26); your local test of the whole site, then the merge, which replaces the old site at fabiomrosa.github.io/list-picker.",
+     "add": ["pages"], "arrows": [["site", "pages", "deployed on merge"], ["owner", "pages", "checkpoint 3"]], "changes": [".github/workflows/pages.yml", "README.md", "STATE"],
+     "review": "owner", "decision": "Replacing the live site is your merge."
     }
    ]
   }
