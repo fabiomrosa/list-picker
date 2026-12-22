@@ -5,9 +5,9 @@
 // outside the packages, and their peerDependencies (react…), are installed at the root's
 // devDependencies versions, with their @types. Runs after the build, in the gate:
 // `node scripts/check-pack.ts` (from curvesel's check-pack and list-picker's).
-// After a publish, `CHECK_PACK_FROM=npm node scripts/check-pack.ts` runs the same checks on what npm
-// has: each package's tarball at its package.json version, from the registry, installed by name so
-// its dependencies come from npm too, and each installed at that version only. The READMEs are
+// After a publish, `CHECK_PACK_FROM=npm node scripts/check-pack.ts` runs the same checks on what
+// npm has: each package's tarball at its package.json version, from the registry, installed by name
+// so its dependencies come from npm too, and each installed at that version only. The READMEs are
 // still the repository's.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
