@@ -12,8 +12,7 @@
     background: #eee; }
   /* The look by the cards' own class, which the Clone keeps (the engine strips its data-lp-card). */
   .card { margin: 4px 0; padding: 8px; background: #fff; border: 1px solid #999; }
-  /* As the README asks: without user-select, Firefox sends the press after a drop to a scrolling
-     list the dropped card left, once a renderer replaces the card (React does; GOTCHAS). */
+  /* As the README asks (its rule 1). */
   [data-lp-card] { touch-action: none; user-select: none; }
   /* A list that scrolls, so it is narrower inside by its scrollbar; a flex column that doesn't
      stretch its cards, so a card is only as wide as its text. */

@@ -25,3 +25,5 @@ All notable changes to `@list-picker/react` are documented here, in the
 - The README: the install, a full example, the markup, styling and keyboard as vanilla's, the
   options from the latest render (and the restart on `onActivate`), saving the order with the Board
   made at module level, and the API; each `tsx` block type-checked against the packed packages.
+- The README asks for `user-select: none` on cards and handles (vanilla's styling rule 1): without
+  it, Firefox loses the press after a drop out of a list that scrolls.

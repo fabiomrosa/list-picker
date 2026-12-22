@@ -55,7 +55,9 @@ export function Lists() {
 
 The getters give your elements the attributes of vanilla's markup, and cards and list handles move
 with the same keys and are announced the same way: see "Markup and styling hooks", "Styling a board"
-and "Keyboard" in [vanilla's README][vanilla]. Give each list and card its id as React's `key`: a
+and "Keyboard" in [vanilla's README][vanilla]. Its styling rule 1 matters most here: cards and
+handles need `user-select: none`, or Firefox loses the press after a drop out of a list that
+scrolls, since React replaces the dropped card. Give each list and card its id as React's `key`: a
 card moved to another list is a new component there, so its local state (an open menu, a draft)
 doesn't travel with it; keep what must travel in the card's value or your own store.
 
