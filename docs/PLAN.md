@@ -6,39 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.1 · The site in the workspace and the gate
-- **Status:** next
-- **Goal:** `site/` builds the three package pages from their READMEs, and the gate lints,
-  type-checks and tests it, in CI.
-- **Depends on:** M11 (the packages on npm: the pages show npm's versions).
-- **In scope:**
-  - `site` joins the root workspaces, last (CONVENTIONS §2; R-29: `npm ci` and the gate in a clean
-    clone); `site.config.ts` filled (the line, the repository, the packages core, vanilla and
-    react, `install` Vanilla and React);
-  - Biome on `site/` (`biome.json` drops `!site`, with CONVENTIONS §2's override for `.astro`
-    files); a type check of the site in `verify` (`astro check` or `tsc -p site`, the slice
-    picks the one that runs in CI);
-  - `verify` runs `npm run e2e -w site` after the browser tests, without building the site twice;
-  - the site's Playwright on the installed Chrome, as the root's (`channel: "chrome"`): CI
-    downloads no Playwright browser. The file is keel's: the change gets an `upstream (keel)`
-    line in RETRO, so keel's template takes it (the owner's decision at the plan);
-  - ARCHITECTURE's and STATE's "outside the workspace" lines.
-- **Out of scope:** the look (L12.2), the home's content (L12.3 to L12.5), the demos, the deploy
-  (L12.16: until then the live site stays the old one).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `npm run build` builds the packages, then the site: a page per package, its version npm's.
-  2. `npm run verify` lints and type-checks the site and runs its tests (links, 320–1400px, the
-     header, the skip link, the theme), green locally and in CI; a type error in a site file fails
-     it (seen red).
-- **Files:** about 11, 60 lines (the lockfile excluded): `package.json`, `biome.json`,
-  `site/package.json`, `site/src/site.config.ts`, `site/playwright.config.ts`, ARCHITECTURE,
-  RETRO, STATE, PLAN, HISTORY, `docs/plan/plan.json`.
-- **References:** `docs/SITE.md`; CONVENTIONS §2, §8; REWRITE §6; GOTCHAS (the site imports each
-  package from its `src`).
-
 ### L12.2 · The look
-- **Status:** waiting (L12.1)
+- **Status:** next
 - **Goal:** the site has the old site's look: its colours light and dark, its type, its logo and
   favicons.
 - **Depends on:** L12.1.
