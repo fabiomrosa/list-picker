@@ -69,7 +69,8 @@ e2e/react.html         the React test page: the same Board drawn by React from `
 e2e/helpers.ts         what the browser tests share (a press and a move, the Board against the DOM)
 e2e/<flow>.e2e.ts      Playwright, against the demo page or the React page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
-                       with its own tsconfig (the root tsconfig excludes site)
+                       with its own tsconfig (the root tsconfig excludes site), which the root
+                       `typecheck` runs too (`npm run typecheck -w site`: `astro sync`, then tsc)
   src/site.config.ts   its name, line, repository and packages; the rest reads it
 ```
 

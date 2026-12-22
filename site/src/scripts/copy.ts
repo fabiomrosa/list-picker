@@ -26,3 +26,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(".code-block >
     }, 1500);
   });
 }
+
+// A module, so its names stay its own: tsc reads a file with no import or export as a global
+// script, where `status` is `window.status`.
+export {};

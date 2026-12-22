@@ -16,7 +16,8 @@ Exact versions are pinned in the root `package.json`.
   (M10), and Playwright for the browser tests (L8.2).
 - **Format and lint:** Biome 2.
 - **Build:** `tsc` per package, to ESM plus type declarations in `dist/`.
-- **Site:** keel's Astro template in `site/`, outside the workspace until M12.
+- **Site:** keel's Astro template in `site/`, the workspace's last (M12); its own tsconfig, checked
+  by `tsc` after `astro sync` (the `.astro` files' frontmatter is not: GOTCHAS).
 
 ## Modules
 | Package | Owns | May depend on |

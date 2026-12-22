@@ -9,24 +9,25 @@ and fewer than three once `docs/HISTORY.md` has three slices (`scripts/check-doc
 An npm workspace with `packages/core`, `packages/vanilla` and `packages/react`, with core 1.0.0's
 whole API rewritten: the linked list and its Index, the Board's lists and cards (added, changed,
 moved, swapped and removed), its events and the Snapshot. It builds, and `npm run verify` (Biome,
-`tsc`, Vitest with the 80% line floor, the build, and `scripts/check-pack.ts` on the packed package)
-is CI's `gate` job; lint and types run before each commit (`.agents/gate.json`). Besides it, keel's
-docs, skills, hooks and CI checks, and the Astro site template in `site/`, outside the workspace
-until M12. npm has the rewrite since M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.0
-and `@list-picker/react` 1.0.0, each tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.0`,
-`react-v1.0.0`); the versions before them came from the old code (REWRITE.md §4). `packages/vanilla`
-holds the drag engine's rewrite (M8): so far a card is dragged by pointer to any list, and a list by
-its handle among the lists (scrolling a list or the board near its edges), its Clone following the
-pointer and a Placeholder at the drop target, dropped on the Board and in the DOM (or on the Board
-alone, `moveElements: false`), or abandoned with Esc; a focused card, or a list by its focused
-handle, moves with the keyboard (Space, the arrows, Space or Esc); both are announced in a live
-region; checked in Chrome by Playwright (`e2e/`) as the last step of `npm run verify` (in WebKit and
-Firefox by hand), on a demo page whose Board `mount` draws. `mount` draws a Board from the user's
-Renderers in that markup and follows its changes by id, redrawing a changed value. `packages/react`
-(M10) so far gives a component the Board's Snapshot as React state (`useBoard`) and runs the engine
-on the markup it draws (`useListPicker`, `moveElements: false`): a drop or a keyboard step changes
-the Board and React draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by
-esbuild); it is 1.0.0 on npm.
+`tsc`, Vitest with the 80% line floor, the build, `scripts/check-pack.ts` on the packed packages,
+the browser tests, then the site's) is CI's `gate` job; lint and types run before each commit
+(`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the documentation
+site in `site/`, keel's Astro template, the workspace's last: its package pages come from the
+READMEs, and M12 fills the rest. npm has the rewrite since M11: `@list-picker/core` 1.0.1,
+`@list-picker/vanilla` 1.1.0 and `@list-picker/react` 1.0.0, each tagged at its release commit
+(`core-v1.0.1`, `vanilla-v1.1.0`, `react-v1.0.0`); the versions before them came from the old code
+(REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
+by pointer to any list, and a list by its handle among the lists (scrolling a list or the board near
+its edges), its Clone following the pointer and a Placeholder at the drop target, dropped on the
+Board and in the DOM (or on the Board alone, `moveElements: false`), or abandoned with Esc; a
+focused card, or a list by its focused handle, moves with the keyboard (Space, the arrows, Space or
+Esc); both are announced in a live region; checked in Chrome by Playwright (`e2e/`) in `npm run
+verify` (in WebKit and Firefox by hand), on a demo page whose Board `mount` draws. `mount` draws a
+Board from the user's Renderers in that markup and follows its changes by id, redrawing a changed
+value. `packages/react` (M10) so far gives a component the Board's Snapshot as React state
+(`useBoard`) and runs the engine on the markup it draws (`useListPicker`, `moveElements: false`): a
+drop or a keyboard step changes the Board and React draws it, checked in Chrome on a React test page
+(`e2e/react.html`, bundled by esbuild); it is 1.0.0 on npm.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -52,6 +53,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L12.1, the site in the workspace and the gate:** `site` is the workspace's last;
+  `site.config.ts` names the three packages and the Vanilla and React installs; `verify` lints the
+  site, type-checks it (`astro sync`, then tsc) and runs its tests, on the installed Chrome, in CI.
+  Two keel template files changed first (R-32, R-33, upstream).
 - **2026-12-22, L11.5, after the publish:** the owner published core 1.0.1, vanilla 1.1.0 and react
   1.0.0 (P4); `CHECK_PACK_FROM=npm node scripts/check-pack.ts` ran check-pack's checks on npm's
   tarballs, installed by name from npm, and passed; the three tags are pushed, each on its version's
@@ -60,8 +65,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   `^1.1.0`), each changelog dated; the release check passed (the gate, the suite in Chrome, WebKit
   and Firefox, the bench against record 0001, check-pack on the tarballs, React 18.3), and the
   owner checked real Safari and Firefox before the merge. Waiting for the owner's publish (P4).
-- **2026-12-22, L11.3, the changelogs and READMEs for npm's users:** each `## Unreleased` now says
-  what changed against npm's version (core's code rewritten, vanilla's against 1.0.1, react's first
-  release); vanilla's README has 1.0.1's API, Announcements and License sections back, react's a
-  License, and no README says it is unfinished.
-- **Next:** L12.1, the site in the workspace and the gate (M12, the site).
+- **Next:** L12.2, the look.
