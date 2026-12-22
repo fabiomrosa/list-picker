@@ -91,15 +91,16 @@ tagged.
 The documentation site on keel's Astro template (`docs/SITE.md`), with the old site's look and
 demos, rewritten on today's API: the site in the workspace and the gate; the look of
 `list-picker-legacy`'s `wip/site-adjustments` (its colours, type, logo), in place of SITE §4's
-design brief (the owner's decision); the home (the hero's board in its skins, the idea's three
-cards) and the about page; the Board demo in vanilla and React, saving to a pretend server; the
-Player demo in vanilla and React; the playground; then the Pages workflow back, which replaces the
-live site. The owner tests the site locally at three checkpoints (after the home, after the demos,
-before the deploy).
+design brief (the owner's decision); the home (the hero's board in its three skins, the idea's
+three cards) and the about page; the Board demo in vanilla and React, saving to a pretend server;
+the Player demo in vanilla and React; the playground; a pass over the whole site; then the Pages
+workflow back, which replaces the live site. The owner tests the site locally at three checkpoints
+(after the home, after the demos, the whole site before the deploy). Two keel template files change
+here first and go upstream (`site/playwright.config.ts`, `site/src/demos.ts`).
 
 | Repository | Slices |
 |---|---|
-| `list-picker` | L12.1 → L12.2 → … → L12.13 |
+| `list-picker` | L12.1 → L12.2 → … → L12.16 |
 
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
@@ -113,7 +114,7 @@ before the deploy).
 
 ## Recommended order (one session at a time)
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
-L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then L12.1 to L12.13
+L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then L12.1 to L12.16
 in order, then M13.
 
 ## Open decisions (see DECISIONS.md)
