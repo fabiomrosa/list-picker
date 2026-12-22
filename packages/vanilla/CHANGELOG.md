@@ -23,6 +23,7 @@ The code is rewritten from zero, test-first; the API is 1.0.1's, with one option
   the card drops it, as before.
 - At a drop where the item never left its place, `canMove` gets the item's own id as `beforeId`
   (it got the next item's). Either way nothing moves.
+- The package ships its CHANGELOG.
 
 ### Fixed
 - The Esc that cancels a drag or a keyboard pick-up no longer reaches the page's own Esc handlers

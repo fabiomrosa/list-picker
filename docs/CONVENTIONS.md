@@ -40,8 +40,8 @@ tsconfig.json          strict, noUncheckedIndexedAccess, exactOptionalPropertyTy
                        react-jsx; noEmit; paths map each package to its src (GOTCHAS)
 packages/<name>/
   package.json         name @<scope>/<name>; type module; exports "." (types, default) to dist/;
-                       files [dist]
-  CHANGELOG.md         `## Unreleased`, then the releases (§7)
+                       files [dist, CHANGELOG.md] (npm 11 adds no changelog by itself)
+  CHANGELOG.md         `## Unreleased`, then the releases (§7); check-pack.ts requires it
   LICENSE, README.md   a copy of the root's license, and the package's page; check-pack.ts
                        requires both and type-checks the README's ts blocks
   tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration;
