@@ -443,6 +443,10 @@ td {
 .install pre {
   overflow-wrap: normal; /* a package's name wraps whole */
 }
+/* A package's name stays whole: it may scroll in its box at a phone's width, not break at "-". */
+.install .pkg {
+  white-space: nowrap;
+}
 /* A prompt before the command, not copied (the copy reads the code's text) nor read aloud. */
 .install pre code::before {
   content: "$ " / "";

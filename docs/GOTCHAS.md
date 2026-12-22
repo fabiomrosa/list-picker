@@ -27,9 +27,9 @@ Playwright):
   (CI) lacks, though it passes locally over a stale one. list-picker and curvesel point the tests
   and the type check at the source (`vitest.config.ts` aliases, `paths` in the root
   `tsconfig.json`; each package's build keeps `paths: {}`), as CONVENTIONS §2 does; tilespace
-  builds first. The site's `astro.config.mjs` aliases each package to its `src` too, for Vite only:
-  `site/tsconfig.json` has no `paths` yet, so the first site file that imports a package adds them,
-  or the type check reads `dist/` (absent in CI, where `typecheck` runs before `build`).
+  builds first. The site's `astro.config.mjs` aliases each package to its `src` too, for Vite;
+  for tsc, `site/tsconfig.json`'s `paths` do (L12.3), or its type check reads `dist/`, absent in
+  CI, where `typecheck` runs before `build`.
 - A synchronous loop that never ends hangs Vitest: its timeout cannot interrupt the thread.
 - The clipboard's promise (`navigator.clipboard.writeText`) doesn't settle under Playwright's fake
   clock (`page.clock`), so a browser test of a copy button passed against the bug; real time (about

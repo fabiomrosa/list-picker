@@ -6,28 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.3 · The home's board, in one skin
-- **Status:** next
-- **Goal:** the hero runs the library: a small board drawn by `mount`, in the old site's Cards skin.
-- **Depends on:** L12.2.
-- **In scope:** the hero's words (legacy's "The lists' behaviour." and its lede); the board,
-  rewritten on today's API from legacy's `home.ts`; the Cards skin (legacy's `home.css`), cards
-  styled by a class, not `[data-lp-card]`, which the Clone loses (#219); visible focus and reduced
-  motion; the install command's package names kept whole at 375px (they break at their hyphen:
-  each name in a span, in keel's `Install.astro`, upstream); a site test.
-- **Out of scope:** the other skins and the chooser (L12.4); the idea (L12.5).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. On the home, a card drags to another list and moves with the keyboard, and the Clone keeps
-     the skin's look.
-  2. Its focus is visible at AA; with reduced motion, nothing animates.
-- **Files:** about 7, 260 lines: `index.astro`, the hero's script, the skins' CSS, a site test,
-  STATE, PLAN, HISTORY.
-- **References:** SITE §1.3, §2 (accessible); legacy `site/home.ts`, `site/home.css` (1–92, the
-  Cards skin); #219.
-
 ### L12.4 · The other skins and the chooser
-- **Status:** waiting (L12.3)
+- **Status:** next
 - **Goal:** the hero's board shows that the look is the user's: the same board in the Terminal and
   Pop skins too, chosen in a segmented control.
 - **Depends on:** L12.3.

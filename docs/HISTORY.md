@@ -65,3 +65,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L11.5 | After the publish | 2026-12-22 | #228 |
 | L12.1 | The site in the workspace and the gate | 2026-12-22 | #232 |
 | L12.2 | The look | 2026-12-22 | #233 |
+| L12.3 | The home's board, in one skin | 2026-12-22 | #234 |
