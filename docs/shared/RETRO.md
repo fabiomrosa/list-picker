@@ -12,7 +12,9 @@ removes the line. Declined proposals never get one; `git log` keeps the ones don
 - **From:** the pull request that proposed it, `<repo>#<n>`.
 - **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
 
-Next id: R-32
+Next id: R-34
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
+| R-32 | The template site's Playwright runs the installed Chrome (`channel: "chrome"`), as the root's tests: CI downloads no Playwright browser | `site/playwright.config.ts` | upstream (keel) | list-picker#232 |
+| R-33 | The template's `site/src/scripts/copy.ts` ends with `export {};`: without it tsc reads it as a global script, and its `status` collides with `window.status` | `site/src/scripts/copy.ts` | upstream (keel) | list-picker#232 |

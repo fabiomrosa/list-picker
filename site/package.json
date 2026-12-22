@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "typecheck": "astro sync && tsc -p tsconfig.json",
     "e2e": "astro build && playwright test"
   },
   "devDependencies": {

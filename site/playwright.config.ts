@@ -9,7 +9,8 @@ export default defineConfig({
   testDir: "e2e",
   testMatch: "*.e2e.ts",
   use: { baseURL: url },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // The installed Chrome, as the root tests: CI downloads no Playwright browser.
+  projects: [{ name: "chrome", use: { ...devices["Desktop Chrome"], channel: "chrome" } }],
   // In the foreground: Astro moves its preview server to the background when an agent runs it.
   // Waited for by its port: its root answers 404, the site being under the base path.
   webServer: {

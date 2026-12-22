@@ -26,7 +26,8 @@ package.json           private; type module; engines.node; workspaces core, vani
                        build order (npm builds a glob alphabetically) and site; scripts
                        verify (the gate: lint, typecheck, test:coverage, build,
                        node scripts/check-pack.ts, then the browser tests and the site's
-                       tests (`npm run e2e -w site`)), format, lint,
+                       tests on the site that build wrote (`npm exec -w site -- playwright
+                       test`; `npm run e2e -w site` builds it first)), format, lint,
                        typecheck, test, test:coverage, build, e2e, bench, trace
 biome.json             recommended rules; **/*.md, .claude, .agents, docs/plan and keel.json
                        excluded (its formatter rewrites keel's JSON and the plan viewer); for
@@ -69,7 +70,8 @@ e2e/react.html         the React test page: the same Board drawn by React from `
 e2e/helpers.ts         what the browser tests share (a press and a move, the Board against the DOM)
 e2e/<flow>.e2e.ts      Playwright, against the demo page or the React page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
-                       with its own tsconfig (the root tsconfig excludes site)
+                       with its own tsconfig (the root tsconfig excludes site), which the root
+                       `typecheck` runs too (`npm run typecheck -w site`: `astro sync`, then tsc)
   src/site.config.ts   its name, line, repository and packages; the rest reads it
 ```
 
