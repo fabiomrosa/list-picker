@@ -92,6 +92,7 @@ tagged.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
 - **P3** · The license: MIT. Done (2026-11-23).
 - **P4** · The publish of core, vanilla and react from the rewrite: after L11.4, before L11.5.
+  Done (2026-12-22).
 
 ## Later milestones (split when they start)
 - **M12 · The site:** keel's Astro template with the look of `wip/site-adjustments`, the demos and

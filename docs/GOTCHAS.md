@@ -164,3 +164,5 @@ From list-picker's first releases:
   wait): `npm publish --otp=<code>` with the authenticator's current code, a new code per package.
 - A `!` command keeps its working directory for the next one: give each `npm publish` the full path.
 - A newly published package answers 404 on the registry for about two minutes.
+- An expired npm login makes `npm publish` of a scoped package answer 404, not 401: run `npm
+  whoami` before publishing, and `npm login` in your own terminal if it fails (L11.5).
