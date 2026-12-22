@@ -5,12 +5,17 @@
 // outside the packages, and their peerDependencies (react…), are installed at the root's
 // devDependencies versions, with their @types. Runs after the build, in the gate:
 // `node scripts/check-pack.ts` (from curvesel's check-pack and list-picker's).
+// After a publish, `CHECK_PACK_FROM=npm node scripts/check-pack.ts` runs the same checks on what npm
+// has: each package's tarball at its package.json version, from the registry, installed by name so
+// its dependencies come from npm too, and each installed at that version only. The READMEs are
+// still the repository's.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
+const fromNpm = process.env.CHECK_PACK_FROM === "npm";
 /** What a tarball must hold, and what it may. */
 const REQUIRED = [
   "package.json",
@@ -45,22 +50,25 @@ const packages = readdirSync(join(root, "packages"))
   .filter((dir) => existsSync(join(root, dir, "package.json")));
 const manifests = packages.map((dir) => json(join(root, dir, "package.json")));
 const names = new Set(manifests.map((manifest) => manifest.name));
+const published = manifests.map((manifest) => `${manifest.name}@${manifest.version}`);
 const scratch = mkdtempSync(join(tmpdir(), "check-pack-"));
 try {
   const packed: { filename: string; files: { path: string }[] }[] = JSON.parse(
-    run(
-      "npm",
-      // The gate has built: no prepack script, whose output would break the JSON.
-      [
-        "pack",
-        "--json",
-        "--ignore-scripts",
-        "--pack-destination",
-        scratch,
-        ...packages.flatMap((p) => ["-w", p]),
-      ],
-      root,
-    ),
+    fromNpm
+      ? run("npm", ["pack", "--json", "--prefer-online", ...published], scratch)
+      : run(
+          "npm",
+          // The gate has built: no prepack script, whose output would break the JSON.
+          [
+            "pack",
+            "--json",
+            "--ignore-scripts",
+            "--pack-destination",
+            scratch,
+            ...packages.flatMap((p) => ["-w", p]),
+          ],
+          root,
+        ),
   );
   for (const { filename, files } of packed) {
     const paths = files.map((file) => file.path);
@@ -112,12 +120,25 @@ try {
       "install",
       "--no-audit",
       "--no-fund",
-      "--prefer-offline",
-      ...packed.map((p) => `./${p.filename}`),
+      fromNpm ? "--prefer-online" : "--prefer-offline",
+      ...(fromNpm ? published : packed.map((p) => `./${p.filename}`)),
       ...extras.map((name) => `${name}@${dev[name]}`),
     ],
     scratch,
   );
+  if (fromNpm) {
+    type Tree = { version?: string; dependencies?: Record<string, Tree> };
+    const installed = (tree: Tree): string[] =>
+      Object.entries(tree.dependencies ?? {}).flatMap(([name, dep]) => [
+        `${name}@${dep.version}`,
+        ...installed(dep),
+      ]);
+    const tree: Tree = JSON.parse(run("npm", ["ls", "--all", "--json"], scratch));
+    const wrong = installed(tree).filter(
+      (spec) => names.has(spec.slice(0, spec.lastIndexOf("@"))) && !published.includes(spec),
+    );
+    if (wrong.length) throw new Error(`check-pack: installed from npm ${wrong.join(", ")}`);
+  }
   writeFileSync(
     join(scratch, "tsconfig.json"),
     JSON.stringify({
@@ -134,7 +155,7 @@ try {
   );
   run(join(root, "node_modules/.bin/tsc"), ["-p", "tsconfig.json"], scratch);
   console.log(
-    `check-pack: ${packed.map((p) => p.filename).join(", ")}; ${files.length} README programs type-check` +
+    `check-pack${fromNpm ? " (from npm)" : ""}: ${packed.map((p) => p.filename).join(", ")}; ${files.length} README programs type-check` +
       (unshown.length ? `; no ts block in the README of ${unshown.join(", ")}` : ""),
   );
 } finally {
