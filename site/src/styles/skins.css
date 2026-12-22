@@ -147,10 +147,15 @@
   background: #b8f5b0;
   color: #0d0f0d;
 }
+/* What a focused or picked-up item holds takes its inverted colour; the "> " prefix by a rule of
+   its own, since a pseudo-element can't sit in :is() (legacy's rule dropped it). */
 [data-skin="terminal"]
   :is(.hb-card, [data-lp-list-handle]):is(:focus-visible, [data-lp-grabbed])
-  :is(.hb-tag, .hb-count, .hb-text::before),
+  :is(.hb-tag, .hb-count),
 [data-skin="terminal"] [data-lp-grabbed] [data-lp-list-handle] .hb-count {
+  color: inherit;
+}
+[data-skin="terminal"] :is(.hb-card):is(:focus-visible, [data-lp-grabbed]) .hb-text::before {
   color: inherit;
 }
 [data-skin="terminal"] [data-lp-list][data-lp-grabbed] {

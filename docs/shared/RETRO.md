@@ -12,7 +12,7 @@ removes the line. Declined proposals never get one; `git log` keeps the ones don
 - **From:** the pull request that proposed it, `<repo>#<n>`.
 - **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
 
-Next id: R-36
+Next id: R-37
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
@@ -20,3 +20,4 @@ Next id: R-36
 | R-33 | The template's `site/src/scripts/copy.ts` ends with `export {};`: without it tsc reads it as a global script, and its `status` collides with `window.status` | `site/src/scripts/copy.ts` | upstream (keel) | list-picker#232 |
 | R-34 | The template's Install puts each package's name in a `.pkg` span, `white-space: nowrap`: a name broke at its hyphen at 375px, against the comment that it wraps whole | `site/src/components/Install.astro`, `site/src/styles/site.css` | upstream (keel) | list-picker#234 |
 | R-35 | The template's `site/tsconfig.json` maps each package to its `src` (`paths`), as `astro.config.mjs` does for Vite: without it a site file importing a package is type-checked against `dist/`, which CI lacks | `site/tsconfig.json` | upstream (keel) | list-picker#234 |
+| R-36 | The template's Install shows the radios a browser restores on coming back (`pageshow`), not only those of the first run: Chrome restores them after the page's scripts ran, so a chosen yarn showed `npm install` | `site/src/components/Install.astro` | upstream (keel) | list-picker#L12.4 |

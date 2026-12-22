@@ -67,15 +67,13 @@ if (root) {
   );
   showCounts();
   board.on("change", showCounts);
-}
 
-// The skin chooser changes only the board's `data-skin`: the Board and its elements stay.
-const skins = document.querySelectorAll<HTMLInputElement>("input[name=skin]");
-if (root) {
-  // A browser may restore the checked radio on a reload: start from it.
-  root.dataset.skin = [...skins].find((input) => input.checked)?.value ?? "cards";
-  for (const input of skins)
-    input.addEventListener("change", () => {
-      root.dataset.skin = input.value;
-    });
+  // The skin chooser changes only the board's `data-skin`: the Board and its elements stay. A
+  // browser restores the checked radio on coming back after this script ran, before `pageshow`.
+  const skins = document.querySelectorAll<HTMLInputElement>("input[name=skin]");
+  const showSkin = () => {
+    root.dataset.skin = [...skins].find((input) => input.checked)?.value ?? "cards";
+  };
+  for (const input of skins) input.addEventListener("change", showSkin);
+  addEventListener("pageshow", showSkin);
 }
