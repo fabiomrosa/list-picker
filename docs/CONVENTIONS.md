@@ -99,6 +99,9 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 request's "Seen red" breaks that code once, on a copy, and names the break. In M8 three passed with
 their bug in (a width a block list already gave, a click that never moved, Space scrolling a list
 rather than the page).
+A slice that changes the engine because of a browser test also runs that test in WebKit
+(`E2E_BROWSER=webkit npm run e2e`) before the review: L10.5's engine fix regressed only there, and
+only the review found it.
 
 **Internal helpers:** a test goes through the package's public API. An internal helper with its own
 contract, used by several public methods (core's `Emitter`), may have its own test too, imported
