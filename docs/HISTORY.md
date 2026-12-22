@@ -63,3 +63,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L11.3 | The changelogs and READMEs, for npm's users | 2026-12-22 | #226 |
 | L11.4 | The release | 2026-12-22 | #227 |
 | L11.5 | After the publish | 2026-12-22 | #228 |
+| L12.1 | The site in the workspace and the gate | 2026-12-22 | #232 |
