@@ -16,16 +16,15 @@ The code is rewritten from zero, test-first; the API is 1.0.1's, with one option
 
 ### Changed
 - A press puts an inline `user-select: none` on the pressed item until it ends, then gives back
-  the item's own (in Firefox, the press after a drop could otherwise go to the list the card left).
+  the item's own, so a press selects no text.
 - The focus moving from a picked-up card into one of its own controls keeps the pick-up; leaving
   the card drops it, as before.
 - At a drop where the item never left its place, `canMove` gets the item's own id as `beforeId`
   (it got the next item's). Either way nothing moves.
-- The Esc that cancels a pointer drag is `preventDefault`ed, as the keyboard's already was.
 
 ### Fixed
 - The Esc that cancels a drag or a keyboard pick-up no longer reaches the page's own Esc handlers
-  (a dialog around the board closed too).
+  (a dialog around the board closed too); a pointer drag's is also `preventDefault`ed.
 - A Board change made outside the engine (a failed save put back) no longer loses the focus of the
   card `mount` moves, nor ends a keyboard pick-up; the page scrolls to the card, as for any focus.
 - A `canMove` that throws cancels the drag, then rethrows (the drag stayed stuck).

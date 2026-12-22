@@ -7,7 +7,8 @@ All notable changes to `@list-picker/core` are documented here, in the
 ## Unreleased
 ### Changed
 - The code is rewritten from zero, test-first. The API, its errors and its events are 1.0.0's;
-  only the doc comments in the type declarations differ.
+  only the doc comments in the type declarations differ. The README links to `@list-picker/vanilla`
+  on npm.
 
 ## 1.0.0 - 2026-11-24
 - The first release, from the code before the rewrite (`list-picker-legacy`, tag `v1.0.0`):
