@@ -74,7 +74,7 @@ what DEC-43 asked of the engine (M8, M9); the versions are M11's. The site's Rea
 |---|---|
 | `list-picker` | L10.1 → L10.2 → … → L10.6 |
 
-## M11 · The release
+## M11 · The release · done (2026-12-22)
 `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.0 (`moveElements`) and `@list-picker/react`
 1.0.0 on vanilla `^1.1.0` (1.0.1 lacks the option React needs), continuing each package's version
 (REWRITE §4, DEC-43): the browser suite in Firefox too, by hand like WebKit's (CI stays Chrome's),

@@ -44,7 +44,7 @@
      "name": "Release", "title": "The release",
      "text": "M11: core 1.0.1, vanilla 1.1.0 and react 1.0.0 on npm, continuing each package's version: Firefox in the browser suite, the changelogs, the release check and yours in real Safari and Firefox, your publish.",
      "add": ["npm"], "arrows": [["core", "npm", ""], ["vanilla", "npm", ""], ["react", "npm", ""]], "decision": "The publish is yours.",
-     "status": "doing", "opens": "release"
+     "status": "done", "opens": "release"
     },
     {
      "name": "Site", "title": "The site",
