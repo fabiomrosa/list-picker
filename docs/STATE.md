@@ -20,13 +20,13 @@ lists (scrolling a list or the board near its edges), its Clone following the po
 Placeholder at the drop target, dropped on the Board and in the DOM (or on the Board alone,
 `moveElements: false`), or abandoned with Esc; a focused card, or a list by its focused handle,
 moves with the keyboard (Space, the arrows, Space or Esc); both are announced in a live region;
-checked in Chrome by Playwright (`e2e/`) as the last step of `npm run verify` (in WebKit and
-Firefox by hand), on a demo page whose Board `mount` draws. `mount` draws a Board from the user's Renderers in that markup and follows its
-changes by id, redrawing a changed value. `packages/react` (M10) so far gives a component the
-Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
-(`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the Board and React
-draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is
-1.0.0, unpublished.
+checked in Chrome by Playwright (`e2e/`) as the last step of `npm run verify` (in WebKit and Firefox
+by hand), on a demo page whose Board `mount` draws. `mount` draws a Board from the user's Renderers
+in that markup and follows its changes by id, redrawing a changed value. `packages/react` (M10) so
+far gives a component the Board's Snapshot as React state (`useBoard`) and runs the engine on the
+markup it draws (`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the
+Board and React draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by
+esbuild); it is 1.0.0, unpublished.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`

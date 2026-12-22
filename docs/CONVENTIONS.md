@@ -58,8 +58,8 @@ bench/                 the benchmarks, `npm run bench`, and the drag's trace, `n
   <thing>.test.ts      in the gate: both sides of a comparison do the same work
   drag-trace.ts        `npm run trace`: five drags on the demo page, forced layouts counted
 playwright.config.ts   the installed Chrome with real scrollbars (WebKit or Firefox by hand:
-                       E2E_BROWSER=webkit|firefox), the repository served by `python3 -m http.server` on port 5180, after
-                       esbuild bundles the React page
+                       E2E_BROWSER=webkit|firefox), the repository served by
+                       `python3 -m http.server` on port 5180, after esbuild bundles the React page
 e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos
                        are M12's), the packages' `dist` through an import map (`npm run e2e`
                        builds first)
