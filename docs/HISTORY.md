@@ -60,3 +60,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L11.1 | Firefox in the browser suite | 2026-12-22 | #223 |
 | L11.2 | The React drag-back in Firefox | 2026-12-22 | #224 |
 | L11.2b | The press selects no text | 2026-12-22 | #225 |
+| L11.3 | The changelogs and READMEs, for npm's users | 2026-12-22 | #226 |
