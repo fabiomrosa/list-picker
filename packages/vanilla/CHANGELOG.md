@@ -85,9 +85,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   outside the engine (React's commit) keeps the focus, as well as the pick-up.
 - With `moveElements: false`, a picked-up item removed from the Board by the app ends the pick-up,
   also where the browser fires no `focusout` for it (WebKit): added back, it takes no focus.
-- The README's rule 1 adds `user-select: none` on cards and list headers: without it, in Firefox,
-  the press after a drop out of a list that scrolls goes to that list when the renderer replaced
-  the card (React does).
+- A press puts an inline `user-select: none` on the pressed item until it ends, then gives back the
+  item's own: in Firefox, a press after a drop out of a list that scrolls went to that list when
+  the renderer replaced the dropped card (React does).
 
 ## 1.0.1 - 2026-11-25
 - The Clone is `inert` and hidden from assistive technology.

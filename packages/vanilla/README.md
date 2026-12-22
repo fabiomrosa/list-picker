@@ -75,7 +75,8 @@ the arrows and Space (Esc puts it back).
 ## Styling a board
 
 The package ships no styles: your Renderers' elements keep your classes, and the engine adds only
-the attributes above, a `tabindex="0"` where your element has none, and an inline `display: none` on
+the attributes above, a `tabindex="0"` where your element has none, an inline `user-select: none` on
+the pressed item until the release (so the press selects no text), and an inline `display: none` on
 the item while it is dragged. A starting point:
 
 ```css
@@ -92,10 +93,8 @@ the item while it is dragged. A starting point:
 
 The rules that are easy to miss:
 
-1. **What is dragged needs `touch-action: none` and `user-select: none`** (cards and list headers).
-   Without the first, the browser takes a touch for a scroll and cancels the drag. Without the
-   second, in Firefox, once your renderer replaces a card dropped out of a list that scrolls (React
-   does), the next press outside that list goes to that list, so it neither drags nor clicks.
+1. **What is dragged needs `touch-action: none`** (cards and list headers), or the browser takes a
+   touch for a scroll and cancels the drag.
 2. **The Clone loses its `data-lp-card` or `data-lp-list`** (and every `id`). It is a copy of the
    item with your classes, plus `data-lp-clone`: style a card's Clone by its class (`.card`), and a
    list's by what it holds (`[data-lp-clone]:has(> [data-lp-cards])`).

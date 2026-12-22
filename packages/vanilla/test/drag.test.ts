@@ -53,10 +53,24 @@ describe("createDrag: a card picked up", () => {
     const raf = vi.spyOn(window, "requestAnimationFrame");
     pointer(ctx.card("a"), "pointerdown", 50, 30);
     pointer(ctx.card("a"), "pointermove", 54, 30);
-    expect(ctx.root.innerHTML).toBe(before);
+    expect(ctx.card("a").style.display).toBe("flex");
+    expect(ctx.root.querySelector("[data-lp-dragging], [data-lp-clone]")).toBeNull();
     expect(raf).not.toHaveBeenCalled();
     pointer(ctx.card("a"), "pointerup", 54, 30);
     expect(ctx.root.innerHTML).toBe(before);
+  });
+
+  it("keeps the press from selecting text (Firefox, GOTCHAS), then gives back the item's own", () => {
+    ctx.card("a").style.userSelect = "text";
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    expect(ctx.card("a").style.userSelect).toBe("none");
+    pointer(ctx.card("a"), "pointermove", 80, 30);
+    expect(ctx.card("a").style.userSelect).toBe("none");
+    pointer(ctx.card("a"), "pointerup", 80, 30);
+    expect(ctx.card("a").style.userSelect).toBe("text");
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    drag.destroy();
+    expect(ctx.card("a").style.userSelect).toBe("text");
   });
 
   it("hides and marks the card when the press moves past 4 px", () => {
