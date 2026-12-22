@@ -52,6 +52,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L11.4, the release:** core 1.0.1, vanilla 1.1.0 and react 1.0.0 (on vanilla
+  `^1.1.0`), each changelog dated; the release check passed (the gate, the suite in Chrome, WebKit
+  and Firefox, the bench against record 0001, check-pack on the tarballs, React 18.3), and the
+  owner checked real Safari and Firefox before the merge. Waiting for the owner's publish (P4).
 - **2026-12-22, L11.3, the changelogs and READMEs for npm's users:** each `## Unreleased` now says
   what changed against npm's version (core's code rewritten, vanilla's against 1.0.1, react's first
   release); vanilla's README has 1.0.1's API, Announcements and License sections back, react's a
@@ -60,8 +64,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   on the pressed item until the press ends (the owner's ok, AGENTS' list amended), so Firefox's
   press after a React drop works without the README's CSS; the test pages dropped that CSS, and a
   press now leaves no empty `style` behind.
-- **2026-12-22, L11.2, the React drag-back in Firefox:** after a drop out of a list that scrolls,
-  Firefox sent the next press to that list once the renderer replaced the card (its text selection
-  holds the mouse); `user-select: none` on cards and handles, already in the README's CSS, avoids
-  it (moved into the engine by L11.2b). Firefox passes 40, one skipped.
-- **Next:** L11.4, the release (its pull request waits for the owner's review).
+- **Next:** the owner's publish (P4), then L11.5: the packages checked from npm, and tagged.

@@ -307,7 +307,7 @@
     {
      "name": "Release", "title": "The release",
      "text": "L11.4: the versions and dated headings; the release check (verify, WebKit and Firefox, the bench against record 0001, check-pack, React 18.3); your check in real Safari and Firefox; the publish commands.",
-     "add": ["release", "owner"], "arrows": [["changelogs", "release", ""], ["owner", "release", "checks"]], "changes": ["packages/*/package.json", "packages/*/CHANGELOG.md", "RETRO (R-09)"],
+     "add": ["release", "owner"], "arrows": [["changelogs", "release", ""], ["owner", "release", "checks"]], "changes": ["packages/*/package.json", "packages/*/CHANGELOG.md", "RETRO (R-09)"], "status": "done",
      "decision": "core 1.0.1, vanilla 1.1.0, react 1.0.0 on vanilla ^1.1.0: yours. Its pull request waits for your review.", "review": "owner"
     },
     {

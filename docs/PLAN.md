@@ -6,38 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L11.4 · The release
-- **Status:** next
-- **Goal:** `main` holds core 1.0.1, vanilla 1.1.0 and react 1.0.0, checked and ready for the
-  owner's publish.
-- **Depends on:** L11.3.
-- **In scope:**
-  - the versions, then react's vanilla range `^1.1.0` (1.0.1 lacks `moveElements`); vanilla's and
-    react's core range stays `^1.0.0` (core's types are 1.0.0's); the lockfile, its
-    `@list-picker/*` still links to `packages/`;
-  - each changelog's entries moved under `## <version> - <date>`, an empty `## Unreleased` kept
-    above (`check-changelog.py`);
-  - the release check, recorded in the pull request: `npm run verify`; the browser suite in WebKit
-    and Firefox; `npm run bench` three times against record 0001, on its machine and Node (R-09,
-    whose line leaves RETRO); check-pack on the three tarballs; the hook tests on React 18.3 once,
-    in a copy, as L10.3 did;
-  - the owner's check in real Safari and Firefox: a script in the pull request (not committed, as
-    each level's test script) that builds, bundles and serves both test pages, with what to try;
-  - the publish commands in the pull request: `git switch main && git pull`, a check that `HEAD`
-    is the release commit, then core, vanilla and react (GOTCHAS, "Publishing").
-- **Out of scope:** the publish (P4, the owner's); the tags (L11.5).
-- **Public API:** None (the versions).
-- **Acceptance criteria:**
-  1. `npm pack` gives core 1.0.1, vanilla 1.1.0 and react 1.0.0; react's tarball depends on
-     vanilla `^1.1.0`; check-pack passes on the three.
-  2. The bench's medians are within record 0001's spread, or the pull request says which moved and
-     why (R-09).
-  3. The owner's check in real Safari and Firefox passes (their answer in the pull request).
-- **Files:** about 10, 60 lines (the lockfile excluded): the three `package.json` and CHANGELOGs,
-  RETRO, PLAN, HISTORY, STATE.
-- **References:** CONVENTIONS §7; DEC-43; `docs/decisions/0001`; GOTCHAS "Publishing".
-- **Review:** owner (versions npm keeps forever; the check in real Safari and Firefox).
-
 ### L11.5 · After the publish
 - **Status:** waiting (L11.4, P4)
 - **Goal:** what npm has is checked from npm itself, tagged and written down.
