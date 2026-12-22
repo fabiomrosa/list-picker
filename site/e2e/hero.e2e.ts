@@ -84,3 +84,27 @@ test("the install command keeps each package's name on one line at 320px", async
   for (const name of await names.all())
     expect(await name.evaluate((element) => element.getClientRects().length)).toBe(1);
 });
+
+test("the skin chooser restyles the same board, by keyboard too", async ({ page }) => {
+  const chooser = page.getByRole("radiogroup", { name: "Same board, your look:" });
+  const board = page.locator("#hero-board");
+  await chooser.getByRole("radio", { name: "Cards" }).focus();
+  await page.keyboard.press("ArrowRight"); // a radio group moves with the arrows
+  await expect(chooser.getByRole("radio", { name: "Terminal" })).toBeChecked();
+  await expect(board).toHaveAttribute("data-skin", "terminal");
+  await expect(board).toHaveCSS("background-color", "rgb(13, 15, 13)");
+  let release = await dragTo(page, card(page, "a"), cardsOf(page, "done"));
+  await expect(page.locator("#hero-board [data-lp-clone]")).toHaveCSS(
+    "background-color",
+    "rgb(24, 33, 24)",
+  );
+  await release();
+
+  await chooser.getByRole("radio", { name: "Pop" }).check();
+  await expect(board).toHaveCSS("background-color", "rgb(255, 225, 77)");
+  release = await dragTo(page, card(page, "b"), cardsOf(page, "done"));
+  await expect(page.locator("#hero-board [data-lp-clone]")).toHaveCSS("rotate", "-3deg");
+  await release();
+  // The Board and its elements stayed: only the look changed.
+  await expect.poll(() => lists(page)).toMatchObject({ todo: ["c"], done: ["f", "a", "b"] });
+});

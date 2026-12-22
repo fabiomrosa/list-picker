@@ -95,6 +95,149 @@
   outline-offset: 2px;
 }
 
+/* Terminal: monospace on black, lines instead of boxes. */
+[data-skin="terminal"] {
+  background: #0d0f0d;
+  color: #b8f5b0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+[data-skin="terminal"] [data-lp-list],
+[data-skin="terminal"] [data-lp-clone]:has(> [data-lp-cards]) {
+  padding: 0.5rem;
+  border: 1px dashed #2f4a2c;
+}
+[data-skin="terminal"] .hb-title::before {
+  content: "[ ";
+}
+[data-skin="terminal"] .hb-title::after {
+  content: " ]";
+}
+[data-skin="terminal"] .hb-count {
+  color: #5f8f59;
+}
+[data-skin="terminal"] .hb-card {
+  padding: 0.4rem 0.5rem;
+  border-left: 2px solid #2f4a2c;
+  background: #0d0f0d;
+}
+[data-skin="terminal"] .hb-text::before {
+  content: "> ";
+  color: #f2c14e;
+}
+[data-skin="terminal"] .hb-tag {
+  color: #f2c14e;
+}
+[data-skin="terminal"] .hb-tag::before {
+  content: "#";
+}
+[data-skin="terminal"] [data-lp-clone].hb-card {
+  border-left-color: #f2c14e;
+  background: #182118;
+  rotate: none;
+}
+[data-skin="terminal"] [data-lp-placeholder] {
+  border: 1px dashed #5f8f59;
+}
+/* Focus and a keyboard pick up invert a card or a list's title; a picked-up list (the engine
+   marks the whole list) gets a solid border instead, so its cards stay readable. */
+[data-skin="terminal"] :is(.hb-card, [data-lp-list-handle]):is(:focus-visible, [data-lp-grabbed]),
+[data-skin="terminal"] [data-lp-grabbed] [data-lp-list-handle] {
+  outline: none;
+  background: #b8f5b0;
+  color: #0d0f0d;
+}
+[data-skin="terminal"]
+  :is(.hb-card, [data-lp-list-handle]):is(:focus-visible, [data-lp-grabbed])
+  :is(.hb-tag, .hb-count, .hb-text::before),
+[data-skin="terminal"] [data-lp-grabbed] [data-lp-list-handle] .hb-count {
+  color: inherit;
+}
+[data-skin="terminal"] [data-lp-list][data-lp-grabbed] {
+  border: 1px solid #b8f5b0;
+}
+
+/* Pop: loud colours, thick borders, hard shadows. */
+[data-skin="pop"] {
+  background: #ffe14d;
+  color: #111;
+}
+[data-skin="pop"] [data-lp-list],
+[data-skin="pop"] [data-lp-clone]:has(> [data-lp-cards]) {
+  padding: 0.75rem;
+  border: 3px solid #111;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #111;
+}
+/* A list's Clone is not among the lists, so it has no colour of its own. */
+[data-skin="pop"] [data-lp-clone]:has(> [data-lp-cards]) {
+  background: #fff;
+}
+[data-skin="pop"] [data-lp-list]:nth-child(3n + 1 of [data-lp-list]) {
+  background: #ff8fab;
+}
+[data-skin="pop"] [data-lp-list]:nth-child(3n + 2 of [data-lp-list]) {
+  background: #7bdff2;
+}
+[data-skin="pop"] [data-lp-list]:nth-child(3n of [data-lp-list]) {
+  background: #b9fbc0;
+}
+[data-skin="pop"] .hb-title {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+[data-skin="pop"] .hb-count {
+  padding: 0 0.5rem;
+  border: 2px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+}
+[data-skin="pop"] .hb-card {
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #111;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 3px 3px 0 #111;
+  font-weight: 600;
+}
+[data-skin="pop"] .hb-tag {
+  padding: 0 0.35rem;
+  background: #111;
+  color: #ffe14d;
+}
+[data-skin="pop"] [data-lp-clone],
+[data-skin="pop"] [data-lp-clone]:has(> [data-lp-cards]) {
+  box-shadow: 8px 8px 0 #111;
+  rotate: -3deg;
+}
+[data-skin="pop"] [data-lp-placeholder] {
+  border: 2px dashed #111;
+  border-radius: 4px;
+}
+[data-skin="pop"] :focus-visible,
+[data-skin="pop"] [data-lp-grabbed] {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+/* The skin chooser above the board: a segmented control (docs/SITE.md §1), its label beside it. */
+.skins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.skins > span {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.skins .chooser {
+  margin: 0;
+}
+
 /* Under the board: how to move it. */
 .hint {
   font-size: 0.9rem;

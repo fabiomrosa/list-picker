@@ -1,6 +1,6 @@
 ---
 // The home (docs/SITE.md §1.3): the hero, Install, the idea in three cards. The hero runs the
-// library: a board drawn by `mount` (src/scripts/hero.ts), in the old site's Cards skin.
+// library: a board drawn by `mount` (src/scripts/hero.ts), in the old site's three skins.
 import "../styles/skins.css";
 import Install from "../components/Install.astro";
 import Page from "../layouts/Page.astro";
@@ -10,6 +10,8 @@ import { site } from "../site.config.ts";
 
 const about = own.find((p) => p.name === "about");
 const demos = own.find((p) => p.name === "demos");
+/** The board's skins (src/styles/skins.css): the same board, the user's look. */
+const SKINS = ["Cards", "Terminal", "Pop"];
 const IDEA = [
   { title: "<first idea>", text: "<one sentence>" },
   { title: "<second idea>", text: "<one sentence>" },
@@ -34,6 +36,14 @@ const IDEA = [
     </p>
   </header>
   <section class="showcase" aria-label="A live board">
+    <div class="skins">
+      <span id="skins-label">Same board, your look:</span>
+      <div class="chooser" role="radiogroup" aria-labelledby="skins-label">
+        {SKINS.map((skin, i) => (
+          <label><input type="radio" name="skin" value={skin.toLowerCase()} checked={i === 0} />{skin}</label>
+        ))}
+      </div>
+    </div>
     <div id="hero-board" data-skin="cards"></div>
     <p class="hint">
       Drag a card or a list title. Or focus a card, press <kbd>Space</kbd>, move it with the arrows
