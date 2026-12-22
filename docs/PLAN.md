@@ -6,34 +6,15 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.2 · The look
-- **Status:** next
-- **Goal:** the site has the old site's look: its colours light and dark, its type, its logo and
-  favicons.
-- **Depends on:** L12.1.
-- **In scope:** the tokens, fonts and code colours of the old site as left in
-  `list-picker-legacy`'s `wip/site-adjustments` working tree (`site/style.css`), in place of the
-  template's neutral ones (`site/src/styles/site.css`); the logo in the header and the favicons
-  (`site/public/`).
-- **Out of scope:** the boards' skins (L12.3, L12.4); a new design (SITE §4's brief: skipped, the
-  owner's decision at the plan); any structure SITE §1 doesn't have.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The header, the footer and a package page take the old site's colours, type and logo, at 1280
-     and 375px, light and dark (screenshots of both sites in the pull request).
-  2. The structure tests stay green; text and focus keep AA contrast in both themes.
-- **Files:** about 8, 150 lines: `site.css`, `Page.astro`, three images in `site/public/`, STATE,
-  PLAN, HISTORY.
-- **References:** SITE §1, §4; legacy `site/style.css`, `site/public/`.
-
 ### L12.3 · The home's board, in one skin
-- **Status:** waiting (L12.2)
+- **Status:** next
 - **Goal:** the hero runs the library: a small board drawn by `mount`, in the old site's Cards skin.
 - **Depends on:** L12.2.
 - **In scope:** the hero's words (legacy's "The lists' behaviour." and its lede); the board,
   rewritten on today's API from legacy's `home.ts`; the Cards skin (legacy's `home.css`), cards
   styled by a class, not `[data-lp-card]`, which the Clone loses (#219); visible focus and reduced
-  motion; a site test.
+  motion; the install command's package names kept whole at 375px (they break at their hyphen:
+  each name in a span, in keel's `Install.astro`, upstream); a site test.
 - **Out of scope:** the other skins and the chooser (L12.4); the idea (L12.5).
 - **Public API:** None.
 - **Acceptance criteria:**

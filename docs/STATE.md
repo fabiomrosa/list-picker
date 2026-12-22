@@ -53,6 +53,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L12.2, the look:** the site takes the old site's look (the owner's decision, in
+  place of SITE §4's brief): its warm palette light and dark, monospace headings with Markdown's
+  `##`, the brand's drawn-list mark and favicons, dark code blocks, its buttons and badges.
 - **2026-12-22, L12.1, the site in the workspace and the gate:** `site` is the workspace's last;
   `site.config.ts` names the three packages and the Vanilla and React installs; `verify` lints the
   site, type-checks it (`astro sync`, then tsc) and runs its tests, on the installed Chrome, in CI.
@@ -61,8 +64,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   1.0.0 (P4); `CHECK_PACK_FROM=npm node scripts/check-pack.ts` ran check-pack's checks on npm's
   tarballs, installed by name from npm, and passed; the three tags are pushed, each on its version's
   `gitHead`, the release commit.
-- **2026-12-22, L11.4, the release:** core 1.0.1, vanilla 1.1.0 and react 1.0.0 (on vanilla
-  `^1.1.0`), each changelog dated; the release check passed (the gate, the suite in Chrome, WebKit
-  and Firefox, the bench against record 0001, check-pack on the tarballs, React 18.3), and the
-  owner checked real Safari and Firefox before the merge. Waiting for the owner's publish (P4).
-- **Next:** L12.2, the look.
+- **Next:** L12.3, the home's board, in one skin.

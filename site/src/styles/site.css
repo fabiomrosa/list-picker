@@ -1,15 +1,19 @@
-/* The template's neutral look (docs/SITE.md §4): system fonts and a few colour tokens, the same for
-   every library until its design replaces them. The structure's rules below stay. */
+/* list-picker's look: the old site's (list-picker-legacy's wip/site-adjustments), in place of
+   docs/SITE.md §4's design brief (the owner's decision, M12): warm paper, a rust accent, monospace
+   headings, dark code. The structure's rules below are the template's. */
 :root {
   /* Light, dark, or the system's: the theme button sets data-theme, light-dark() picks the colour. */
   color-scheme: light dark;
-  --bg: light-dark(#fafafa, #131316);
-  --text: light-dark(#18181b, #ececf0);
-  --muted: light-dark(#5f5f6b, #a1a1ad); /* 6.0:1 and 7.3:1 on --bg (AA) */
-  --line: light-dark(#e4e4e7, #2c2c33);
-  --accent: light-dark(#2b59c3, #8fb0ff); /* 6.1:1 and 8.7:1 on --bg (AA) */
+  --bg: light-dark(#f6f4ef, #141311);
+  --text: light-dark(#1b1a17, #ece8df);
+  --muted: light-dark(#6b675e, #a29d92); /* 5.1:1 and 6.9:1 on --bg (AA) */
+  --line: light-dark(#e2ddd2, #2a2723);
+  --code: light-dark(#ebe7de, #24211d); /* inline code */
+  --accent: light-dark(#b83c0c, #ff7a45); /* 5.2:1 and 7.2:1 on --bg, 4.6:1 and 6.2:1 on --code */
+  --term: light-dark(#1b1a17, #0c0b0a); /* code blocks and chosen segments, in both themes */
+  --term-text: #ece8df; /* 14:1 on --term; the accent there (the install's $) is decorative */
   --sans: system-ui, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --width: 64rem;
 }
 :root[data-theme="light"] {
@@ -29,6 +33,18 @@ h2,
 h3,
 .site-header nav {
   font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.35rem;
+}
+h2::before {
+  content: "## " / ""; /* Markdown's mark, not read aloud */
+  color: var(--accent);
+}
+.site-footer h2::before {
+  content: none;
 }
 a {
   color: var(--accent);
@@ -90,11 +106,33 @@ main {
   font-size: 0.9rem;
 }
 .site-header nav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   margin-right: auto;
   color: var(--text);
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
+}
+/* The brand's mark: a drawn list (a box, three lines), centred on the name's letters (a font glyph
+   would sit on the baseline). Decorative: no text for screen readers. */
+.site-header nav .brand::before {
+  content: "";
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  translate: 0 -0.025em;
+  background: var(--accent);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='2'/%3E%3Cpath d='M4.5 5.5h7M4.5 8h7M4.5 10.5h7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+/* High contrast forces backgrounds to the page's colour: the mark takes the text's. */
+@media (forced-colors: active) {
+  .site-header nav .brand::before {
+    background: CanvasText;
+  }
 }
 .nav-group {
   display: flex;
@@ -270,6 +308,9 @@ code {
   font-family: var(--mono);
 }
 :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--code);
   font-size: 0.9em;
 }
 /* Code blocks are dark in both themes and wrap rather than scroll sideways. */
@@ -282,6 +323,9 @@ pre {
   overflow-wrap: anywhere;
   font-size: 0.85rem;
   line-height: 1.5;
+  /* biome-ignore lint/complexity/noImportantStyles: over Shiki's inline background */
+  background-color: var(--term) !important;
+  color: var(--term-text);
 }
 .table-scroll {
   overflow-x: auto;
@@ -302,13 +346,18 @@ td {
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
+  gap: 0.25rem 0.5rem;
   font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+/* A dot between the badges, not read aloud. */
+.badges span + span::before {
+  content: "· " / "";
 }
 .hero h1 {
-  font-size: clamp(2rem, 8vw, 3.2rem);
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
   line-height: 1.1;
 }
 .actions {
@@ -319,10 +368,21 @@ td {
 .button {
   display: inline-block;
   padding: 0.55rem 1.1rem;
+  border: 2px solid var(--text);
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--text);
   color: var(--bg);
+  font-family: var(--mono);
+  font-weight: 700;
   text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 /* Choosers are segmented controls (§1): the radio hidden, its label the segment. */
 .chooser {
@@ -352,8 +412,8 @@ td {
 }
 .chooser label:has(:checked) {
   border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
+  background: var(--term);
+  color: var(--term-text);
 }
 .chooser label:has(:focus-visible) {
   outline: 2px solid var(--accent);
@@ -364,26 +424,29 @@ td {
 .code-block pre {
   margin: 0 0 0.75rem;
   padding-right: 5rem; /* the copy button never covers the code */
-  background: #0d1117;
-  color: #e6edf3;
 }
 .copy {
   position: absolute;
   top: 0.6rem;
   right: 0.6rem;
   padding: 0.2rem 0.6rem;
-  border: 1px solid #3d444d;
+  border: 1px solid color-mix(in srgb, var(--term-text) 40%, transparent);
   border-radius: 6px;
   background: none;
-  color: #e6edf3;
+  color: var(--term-text);
   font: 0.8rem var(--mono);
   cursor: pointer;
 }
 .copy:focus-visible {
-  outline-color: #e6edf3; /* on the code's dark, in both themes */
+  outline-color: var(--term-text); /* on the code's dark, in both themes */
 }
 .install pre {
   overflow-wrap: normal; /* a package's name wraps whole */
+}
+/* A prompt before the command, not copied (the copy reads the code's text) nor read aloud. */
+.install pre code::before {
+  content: "$ " / "";
+  color: var(--accent);
 }
 .soon {
   color: var(--muted);
@@ -406,9 +469,12 @@ td {
   color: var(--muted);
 }
 .button.ghost {
-  border: 1px solid var(--accent);
   background: none;
-  color: var(--accent);
+  color: var(--text);
+}
+.button.ghost:hover {
+  background: var(--accent);
+  color: var(--bg);
 }
 /* A demo's page: the demo × framework switcher, the demo, its code (§1.5). */
 .demos-switch {
@@ -447,8 +513,8 @@ td {
 }
 .demos-switch a[aria-current] {
   border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
+  background: var(--term);
+  color: var(--term-text);
 }
 .demos-switch small {
   color: var(--accent);
@@ -510,4 +576,11 @@ td {
   margin-bottom: 0.5rem;
   font-family: var(--mono);
   font-weight: 700;
+}
+
+/* Reduced motion: no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }
