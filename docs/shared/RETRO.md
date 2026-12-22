@@ -16,4 +16,4 @@ Next id: R-31
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
-| R-09 | The release check runs `npm run bench` against record 0001 | ROADMAP M11's release slice | deferred (M11: the release) | list-picker#161 |
+| R-09 | The release check runs `npm run bench` against record 0001 | L11.3, the release check | accepted (2026-12-22) | list-picker#161 |

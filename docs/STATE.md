@@ -61,4 +61,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-21, L10.5, a React board in Chrome: the keyboard:** steps, Esc, Enter and a Board
   change from outside through React's commits; the last lost the focus, now fixed in the engine
   (refocused from body once the focused element is gone).
-- **Next:** M11's plan, the release (SESSION §7).
+- **Next:** L11.1, Firefox and the browser suite in three engines.

@@ -74,23 +74,34 @@ what DEC-43 asked of the engine (M8, M9); the versions are M11's. The site's Rea
 |---|---|
 | `list-picker` | L10.1 → L10.2 → … → L10.6 |
 
+## M11 · The release
+`@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.0 (`moveElements`) and `@list-picker/react`
+1.0.0 on vanilla `^1.1.0` (1.0.1 lacks the option React needs), continuing each package's version
+(REWRITE §4, DEC-43): the browser suite in Firefox too, by hand like WebKit's (CI stays Chrome's),
+and its failures fixed; each changelog and README written for npm's users; the release check (the
+suite in three engines, the bench against record 0001, the packed tarballs) and the owner's check
+in real Safari and Firefox; the owner's publish (P4); then the packages checked from npm, and
+tagged.
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L11.1 → L11.2 → L11.3 → L11.4 → (P4) → L11.5 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
 - **P3** · The license: MIT. Done (2026-11-23).
-- **P4** · The publish of core, vanilla and react from the rewrite. Needed by M11.
+- **P4** · The publish of core, vanilla and react from the rewrite: after L11.4, before L11.5.
 
 ## Later milestones (split when they start)
-- **M11 · The release:** each package's changelog, a check in real Safari and Firefox, and the
-  owner's publish (P4) continuing each package's version: vanilla 1.1.0 (`moveElements: false`),
-  react 1.0.0 depending on vanilla `^1.1.0` (1.0.1 lacks the option React needs).
 - **M12 · The site:** keel's Astro template with the look of `wip/site-adjustments`, the demos and
   the Pages workflow back.
 - **M13 · The Angular adapter.**
 
 ## Recommended order (one session at a time)
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
-L9.18 in order, then L10.1 to L10.6 in order, then M11 to M13 in order.
+L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then M12 and M13 in
+order.
 
 ## Open decisions (see DECISIONS.md)
 None: DEC-30, what carries over, is accepted (owner, 2026-12-15).
