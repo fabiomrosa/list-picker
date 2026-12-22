@@ -6,28 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L11.2 · The React drag-back in Firefox
-- **Status:** next
-- **Goal:** on the React page in Firefox, a card dropped into an empty list drags back, as in
-  Chrome and WebKit.
-- **Depends on:** L11.1.
-- **In scope:** the failure diagnosed (`diagnosing-bugs`: the first drop lands, the second drag
-  doesn't, every run) and fixed where the fault is: the engine, the hook, the page or the test; a
-  unit test at the right seam if the fault is in a package, with its CHANGELOG line; the fix run
-  in Chrome, WebKit and Firefox before the review (R-30); GOTCHAS if Firefox behaves differently.
-- **Out of scope:** other Firefox differences (none fails after L11.1).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The React drag-back passes in Firefox three runs in a row, its `test.fixme` gone, and fails
-     without the fix (seen red).
-  2. The whole suite passes in Chrome, WebKit and Firefox.
-- **Files:** about 7, 120 lines: the faulty file, its unit test, its package's CHANGELOG,
-  `e2e/react.e2e.ts`, GOTCHAS, PLAN, HISTORY, STATE (if the fault is the test's, 5). A fix over
-  about 150 lines stops the slice for the owner (a split).
-- **References:** GOTCHAS' focus and pointer facts; L10.5's engine fixes.
-
 ### L11.3 · The changelogs and READMEs, for npm's users
-- **Status:** waiting (L11.2)
+- **Status:** next
 - **Goal:** what npm will show, each package's README and changelog, is written for someone who
   installs it or upgrades from npm's version.
 - **Depends on:** L11.2 (its fix goes in).

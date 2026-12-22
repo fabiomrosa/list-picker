@@ -58,3 +58,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L10.5 | A React board in Chrome: the keyboard | 2026-12-21 | #216 |
 | L10.6 | React's README | 2026-12-21 | #217 |
 | L11.1 | Firefox in the browser suite | 2026-12-22 | #223 |
+| L11.2 | The React drag-back in Firefox | 2026-12-22 | #224 |
