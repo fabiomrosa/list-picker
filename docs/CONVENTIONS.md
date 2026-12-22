@@ -26,7 +26,8 @@ package.json           private; type module; engines.node; workspaces core, vani
                        build order (npm builds a glob alphabetically) and site; scripts
                        verify (the gate: lint, typecheck, test:coverage, build,
                        node scripts/check-pack.ts, then the browser tests and the site's
-                       tests (`npm run e2e -w site`)), format, lint,
+                       tests on the site that build wrote (`npm exec -w site -- playwright
+                       test`; `npm run e2e -w site` builds it first)), format, lint,
                        typecheck, test, test:coverage, build, e2e, bench, trace
 biome.json             recommended rules; **/*.md, .claude, .agents, docs/plan and keel.json
                        excluded (its formatter rewrites keel's JSON and the plan viewer); for

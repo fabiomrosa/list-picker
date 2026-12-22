@@ -12,7 +12,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "verify": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && node scripts/check-pack.ts && playwright test && npm run e2e -w site",
+    "verify": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && node scripts/check-pack.ts && playwright test && npm exec -w site -- playwright test",
     "bench": "node bench/run.ts",
     "trace": "npm run build && node bench/drag-trace.ts",
     "format": "biome check --write .",
