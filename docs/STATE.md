@@ -53,6 +53,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L12.4, the other skins and the chooser:** the hero's board also comes in the old
+  Terminal and Pop skins, chosen in a segmented control above it ("Same board, your look:"); only
+  the board's `data-skin` changes, the Board and its elements stay.
 - **2026-12-22, L12.3, the home's board, in one skin:** the hero says the old site's words and runs
   a board drawn by `mount` in the Cards skin (`src/styles/skins.css`, styled by class so the Clone
   keeps it), Doing capped at 3; the install command keeps each package's name whole; the site's
@@ -60,8 +63,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-22, L12.2, the look:** the site takes the old site's look (the owner's decision, in
   place of SITE §4's brief): its warm palette light and dark, monospace headings with Markdown's
   `##`, the brand's drawn-list mark and favicons, dark code blocks, its buttons and badges.
-- **2026-12-22, L12.1, the site in the workspace and the gate:** `site` is the workspace's last;
-  `site.config.ts` names the three packages and the Vanilla and React installs; `verify` lints the
-  site, type-checks it (`astro sync`, then tsc) and runs its tests, on the installed Chrome, in CI.
-  Two keel template files changed first (R-32, R-33, upstream).
-- **Next:** L12.4, the other skins and the chooser.
+- **Next:** L12.5, the idea and the about page (then checkpoint 1, the owner's local test).

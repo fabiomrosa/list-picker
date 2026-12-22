@@ -1,5 +1,6 @@
 // The home's hero board: one Board drawn by `mount`, its look the board's `data-skin` styles
-// (`src/styles/skins.css`). Doing holds 3 cards (`canMove`); each list's header counts its cards.
+// (`src/styles/skins.css`), chosen above it. Doing holds 3 cards (`canMove`); each list's header
+// counts its cards.
 import { Board } from "@list-picker/core";
 import { mount } from "@list-picker/vanilla";
 
@@ -66,4 +67,13 @@ if (root) {
   );
   showCounts();
   board.on("change", showCounts);
+
+  // The skin chooser changes only the board's `data-skin`: the Board and its elements stay. A
+  // browser restores the checked radio on coming back after this script ran, before `pageshow`.
+  const skins = document.querySelectorAll<HTMLInputElement>("input[name=skin]");
+  const showSkin = () => {
+    root.dataset.skin = [...skins].find((input) => input.checked)?.value ?? "cards";
+  };
+  for (const input of skins) input.addEventListener("change", showSkin);
+  addEventListener("pageshow", showSkin);
 }

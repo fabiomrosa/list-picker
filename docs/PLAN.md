@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.4 · The other skins and the chooser
-- **Status:** next
-- **Goal:** the hero's board shows that the look is the user's: the same board in the Terminal and
-  Pop skins too, chosen in a segmented control.
-- **Depends on:** L12.3.
-- **In scope:** legacy's Terminal and Pop skins; the skin chooser; each skin's contrast and focus
-  at AA; a site test.
-- **Out of scope:** the idea (L12.5).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Each skin restyles the same board; a drag in each keeps the skin on the Clone.
-  2. The chooser works with the keyboard; each skin passes AA for text and focus.
-- **Files:** about 5, 240 lines: the skins' CSS, `index.astro`, the hero's script, a site test,
-  PLAN, HISTORY.
-- **References:** SITE §1.3 ("the site shows that the look belongs to the user"); legacy
-  `site/home.css`, `site/board.html` (the chooser).
-
 ### L12.5 · The idea and the about page
-- **Status:** waiting (L12.4)
+- **Status:** next
 - **Goal:** the home explains the library in three cards, and the about page tells the lab's
   question and its answer.
 - **Depends on:** L12.4.

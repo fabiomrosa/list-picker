@@ -1,5 +1,6 @@
-// The home's hero: a live board drawn by `mount`, in the Cards skin, its Doing list capped at 3
-// (`canMove`); and the install command, whose package names never break at a phone's width.
+// The home's hero: a live board drawn by `mount`, in three skins chosen above it, its Doing list
+// capped at 3 (`canMove`); and the install command, whose package names never break at a phone's
+// width.
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -83,4 +84,47 @@ test("the install command keeps each package's name on one line at 320px", async
   await expect(names).not.toHaveCount(0);
   for (const name of await names.all())
     expect(await name.evaluate((element) => element.getClientRects().length)).toBe(1);
+});
+
+test("the skin chooser restyles the same board, by keyboard too", async ({ page }) => {
+  const chooser = page.getByRole("radiogroup", { name: "Same board, your look:" });
+  const board = page.locator("#hero-board");
+  await chooser.getByRole("radio", { name: "Cards" }).focus();
+  await page.keyboard.press("ArrowRight"); // a radio group moves with the arrows
+  await expect(chooser.getByRole("radio", { name: "Terminal" })).toBeChecked();
+  await expect(board).toHaveAttribute("data-skin", "terminal");
+  await expect(board).toHaveCSS("background-color", "rgb(13, 15, 13)");
+  await card(page, "c").focus(); // Terminal inverts a focused card
+  await expect(card(page, "c")).toHaveCSS("background-color", "rgb(184, 245, 176)");
+  const prompt = await card(page, "c")
+    .locator(".hb-text")
+    .evaluate((text) => getComputedStyle(text, "::before").color);
+  expect(prompt).toBe("rgb(13, 15, 13)"); // its "> " inverted too, not yellow on green
+  let release = await dragTo(page, card(page, "a"), cardsOf(page, "done"));
+  await expect(page.locator("#hero-board [data-lp-clone]")).toHaveCSS(
+    "background-color",
+    "rgb(24, 33, 24)",
+  );
+  await release();
+
+  await chooser.getByRole("radio", { name: "Pop" }).check();
+  await expect(board).toHaveCSS("background-color", "rgb(255, 225, 77)");
+  await page.keyboard.press("Shift"); // after the mouse's drag, a key makes the focus show
+  await card(page, "c").focus(); // Pop outlines it
+  await expect(card(page, "c")).toHaveCSS("outline-style", "solid");
+  release = await dragTo(page, card(page, "b"), cardsOf(page, "done"));
+  await expect(page.locator("#hero-board [data-lp-clone]")).toHaveCSS("rotate", "-3deg");
+  await release();
+  // The Board and its elements stayed: only the look changed.
+  await expect.poll(() => lists(page)).toMatchObject({ todo: ["c"], done: ["f", "a", "b"] });
+});
+
+test("the radios the browser restores on coming back are the page's", async ({ page }) => {
+  await page.getByRole("radio", { name: "Pop" }).check();
+  await page.getByRole("radio", { name: "yarn" }).check();
+  await page.getByRole("link", { name: "core", exact: true }).first().click();
+  await page.goBack(); // the browser restores the radios after the page's scripts ran
+  await expect(page.getByRole("radio", { name: "Pop" })).toBeChecked();
+  await expect(page.locator("#hero-board")).toHaveAttribute("data-skin", "pop");
+  await expect(page.locator(".install-for:not([hidden]) code")).toContainText(/^yarn add /);
 });

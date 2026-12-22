@@ -50,8 +50,9 @@ const MANAGERS = ["npm install", "yarn add", "pnpm add"];
 </div>
 
 <script>
-  // The chosen framework's command, with the chosen package manager's verb; on load too, as a
-  // browser may restore the radios on a reload. No manager to choose for "Coming soon".
+  // The chosen framework's command, with the chosen package manager's verb; on `pageshow` too, as
+  // a browser restores the radios on coming back after this script ran. No manager to choose for
+  // "Coming soon".
   import "../scripts/copy.ts";
   const install = document.querySelector<HTMLElement>(".install");
   const checked = (name: string) =>
@@ -69,5 +70,6 @@ const MANAGERS = ["npm install", "yarn add", "pnpm add"];
     for (const verb of install.querySelectorAll(".manager")) verb.textContent = checked("manager") ?? "";
   }
   install?.addEventListener("change", show);
+  addEventListener("pageshow", show);
   show();
 </script>
