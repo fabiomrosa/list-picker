@@ -57,9 +57,9 @@ bench/                 the benchmarks, `npm run bench`, and the drag's trace, `n
   run.ts               the runner: fresh fixtures untimed, warm-up, alternating order, median
   <thing>.test.ts      in the gate: both sides of a comparison do the same work
   drag-trace.ts        `npm run trace`: five drags on the demo page, forced layouts counted
-playwright.config.ts   the installed Chrome (WebKit by hand: E2E_BROWSER=webkit), real scrollbars,
-                       the repository served by `python3 -m http.server` on port 5180, after
-                       esbuild bundles the React page
+playwright.config.ts   the installed Chrome with real scrollbars (WebKit or Firefox by hand:
+                       E2E_BROWSER=webkit|firefox), the repository served by
+                       `python3 -m http.server` on port 5180, after esbuild bundles the React page
 e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (the site's demos
                        are M12's), the packages' `dist` through an import map (`npm run e2e`
                        builds first)
@@ -92,16 +92,18 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | A PRODUCT invariant | the `core` public API, random inputs | property test beside the unit tests |
 | An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
 | A hook's behaviour | a component using it, rendered by `@testing-library/react` in `happy-dom` | `packages/react/test/<thing>.test.tsx` |
-| A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome | `e2e/<flow>.e2e.ts` |
+| A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome (WebKit and Firefox by hand) | `e2e/<flow>.e2e.ts` |
 | A real interaction through React | the React page (`e2e/react.html`), with no page error or React warning | `e2e/react.e2e.ts` |
 
 **Browser tests** are seen red against the bug they guard, not only without the feature: the pull
 request's "Seen red" breaks that code once, on a copy, and names the break. In M8 three passed with
 their bug in (a width a block list already gave, a click that never moved, Space scrolling a list
 rather than the page).
-A slice that changes the engine because of a browser test also runs that test in WebKit
-(`E2E_BROWSER=webkit npm run e2e`) before the review: L10.5's engine fix regressed only there, and
-only the review found it.
+A slice that changes the engine because of a browser test also runs that test in WebKit and
+Firefox (`E2E_BROWSER=webkit npm run e2e`, then `firefox`) before the review: L10.5's engine fix
+regressed only in WebKit, and only the review found it. A test that can't hold in one engine for a
+reason outside the library is skipped there with its reason (`test.skip(browserName === …)`), not
+weakened for every engine.
 
 **Internal helpers:** a test goes through the package's public API. An internal helper with its own
 contract, used by several public methods (core's `Emitter`), may have its own test too, imported

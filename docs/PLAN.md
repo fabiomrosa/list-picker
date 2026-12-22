@@ -6,34 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L11.1 · Firefox in the browser suite
-- **Status:** next
-- **Goal:** the browser suite runs by hand in Firefox too (`E2E_BROWSER=firefox`), and every test
-  but the React drag-back (L11.2) passes in Chrome, WebKit and Firefox.
-- **Depends on:** L10.6.
-- **In scope:**
-  - `E2E_BROWSER=firefox` in Playwright's config, beside WebKit's (Playwright's own Firefox build,
-    `npx playwright install firefox`);
-  - the Placeholder's width test, which fails in Firefox on its precondition (the list's scroll
-    bar takes no room: 200 against 200), diagnosed (`diagnosing-bugs`). The likely cause is
-    outside the library (Firefox ignores `::-webkit-scrollbar`, and `ui.useOverlayScrollbars: 0`
-    didn't help), so it is skipped in Firefox with its reason, rather than weakened for every
-    browser;
-  - CONVENTIONS: the layout line, the test table, and R-30's line naming Firefox too; GOTCHAS:
-    what Firefox does differently; the root README's browsers.
-- **Out of scope:** the React drag-back (L11.2); Firefox or WebKit in CI (Chrome only, ROADMAP
-  M11); the check in real Safari and Firefox (L11.4).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `E2E_BROWSER=firefox npm run e2e` passes three runs in a row, the React drag-back marked
-     `test.fixme` in Firefox until L11.2; WebKit's passes, and Chrome's in `npm run verify`.
-  2. A test skipped in Firefox says why, and still runs in Chrome and WebKit.
-- **Files:** about 8, 80 lines: `playwright.config.ts`, `e2e/drag.e2e.ts`, `e2e/react.e2e.ts`,
-  CONVENTIONS, GOTCHAS, README, PLAN, HISTORY, STATE (9 at most).
-- **References:** CONVENTIONS §5 (R-30); GOTCHAS' scroll-bar facts; ROADMAP M11.
-
 ### L11.2 · The React drag-back in Firefox
-- **Status:** waiting (L11.1)
+- **Status:** next
 - **Goal:** on the React page in Firefox, a card dropped into an empty list drags back, as in
   Chrome and WebKit.
 - **Depends on:** L11.1.

@@ -65,6 +65,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   (`::-webkit-scrollbar`), which makes it take room whatever the setting.
 - WebKit on macOS shows overlay scrollbars, which take no room, whatever Playwright's launch flags,
   unless the page styles them (`::-webkit-scrollbar`), as the demo page does for To do.
+- Headless Firefox (Playwright's) draws scrollbars that take no room, whatever the page's CSS
+  (Firefox ignores `::-webkit-scrollbar`; `scrollbar-gutter: stable` reserves nothing) and the
+  `ui.useOverlayScrollbars: 0` pref; headed, on macOS, they take 15 px. The Placeholder's width test
+  is skipped in Firefox; it passed there headed, once (L11.1).
 - `setPointerCapture` keeps `pointermove` and `pointerup` coming when the pointer leaves `root` (or
   the window): without it, a release outside `root` never ends the drag and the Clone stays. Only
   the release gives the capture back: a drag ended by Esc releases it itself, or every
