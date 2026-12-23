@@ -1,7 +1,7 @@
 # The site (docs/SITE.md): built from `main` on every merge and deployed to GitHub Pages, at
 # /list-picker/. The READMEs are its source, so a README change shows on the site after the next
-# merge (docs/SITE.md §2). It runs once Pages is on for the repository (SITE.md §4): until then the
-# jobs are skipped.
+# merge (docs/SITE.md §2). It runs once Pages is on for the repository (SITE.md §4): until then
+# the jobs are skipped.
 name: Pages
 
 on:
