@@ -1,26 +1,19 @@
 // The Board demo, in vanilla: one Board drawn by `mount` from two Renderers (a list's header, a
 // card), styled by the page's skins; Doing holds 3 cards (`canMove`), and a click or Enter opens a
-// card or a list (`onActivate`).
+// card or a list (`onActivate`). `keepSaved` (saving.ts) loads it from a server, saves each move.
 import { Board } from "@list-picker/core";
 import { mount } from "@list-picker/vanilla";
-
-type List = { id: string; title: string };
-type Card = { id: string; text: string; tag: string };
+import { type Card, keepSaved, type List, server } from "../saving.ts";
 
 const LIMIT = 3;
 const board = new Board<List, Card>();
-board.addList({ id: "todo", title: "To do" }, null);
-board.addList({ id: "doing", title: "Doing" }, null);
-board.addList({ id: "done", title: "Done" }, null);
-board.addCard("todo", { id: "a", text: "Sketch the onboarding flow", tag: "design" }, null);
-board.addCard("todo", { id: "b", text: "Write the release notes", tag: "docs" }, null);
-board.addCard("todo", { id: "c", text: "Fix the date picker on Safari", tag: "bug" }, null);
-board.addCard("doing", { id: "d", text: "Move cards with the keyboard", tag: "a11y" }, null);
-board.addCard("doing", { id: "e", text: "Profile the drag on a long list", tag: "perf" }, null);
-board.addCard("done", { id: "f", text: "Model lists as linked lists", tag: "core" }, null);
+const saving = keepSaved(board);
 
-const root = document.getElementById("board") as HTMLElement;
-const status = document.getElementById("board-status") as HTMLElement;
+const byId = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+const root = byId("board");
+const status = byId("board-status");
+const failNext = byId<HTMLInputElement>("fail-next");
+const log = byId<HTMLOListElement>("requests");
 
 /** An element of the given tag and class, with its text. */
 function element(tag: string, className: string, text = ""): HTMLElement {
@@ -71,8 +64,32 @@ mount(
     },
   },
 );
-showCounts();
 board.on("change", showCounts);
+
+saving.onNotSaved(() => {
+  status.textContent =
+    "Not saved: the server answered an error, so the board goes back to its order.";
+});
+
+// The panel: the requests as answered, failing the next save, resetting the data.
+const STATUS: Record<number, string> = {
+  200: "200 OK",
+  409: "409 Conflict",
+  500: "500 Server error",
+};
+server.onRequest(({ method, path, body, status: code }) => {
+  const item = document.createElement("li");
+  item.toggleAttribute("data-failed", code !== 200);
+  item.textContent = `${method} ${path}${body ? ` ${JSON.stringify(body)}` : ""} → ${STATUS[code]}`;
+  log.prepend(item);
+  for (const old of log.querySelectorAll("li:nth-child(n + 7)")) old.remove(); // the last six
+  if (code === 500) failNext.checked = false;
+});
+failNext.addEventListener("change", () => server.failNextSave(failNext.checked));
+byId("reset").addEventListener("click", async () => {
+  await saving.reset();
+  status.textContent = "Reset: the starting board.";
+});
 
 // The skin chooser changes only the board's `data-skin`: the Board and its elements stay. A
 // browser restores the checked radio on coming back after this script ran, before `pageshow`.
@@ -82,3 +99,9 @@ const showSkin = () => {
 };
 for (const input of skins) input.addEventListener("change", showSkin);
 addEventListener("pageshow", showSkin);
+
+// On open: the board as the server has it.
+status.textContent = "Loading the board…";
+await saving.open();
+showCounts();
+status.textContent = "";

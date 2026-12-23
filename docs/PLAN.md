@@ -6,31 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.7 · The Board demo saves
-- **Status:** next
-- **Goal:** the Board demo shows the round trip of saving: loaded from a pretend server, each move
-  saved, a failed save put back.
-- **Depends on:** L12.6.
-- **In scope:**
-  - `saving.ts` and `fake-server.ts` from legacy's, on the README's "Saving the order", in
-    `src/demos/board/` (shared by both frameworks), with the requests panel and the server's
-    "fail the next save"; a site test;
-  - the template's reader shows a demo's shared files (`src/demos/<demo>/*.ts`) under each of its
-    frameworks (`site/src/demos.ts`, keel's file: an `upstream (keel)` line in RETRO, the owner's
-    decision at the plan).
-- **Out of scope:** React's (L12.8).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A drop shows its request in the panel; with a failure armed, the board goes back to the
-     server's order and says so.
-  2. The demo's code shows `board.ts`, `saving.ts` and `fake-server.ts`.
-- **Files:** about 9, 330 lines: `saving.ts`, `fake-server.ts`, `demos.ts`, `Demo.astro`,
-  `board.ts`, a site test, RETRO, PLAN, HISTORY.
-- **References:** SITE §1.5; vanilla's README "Saving the order"; legacy `site/saving.ts`,
-  `site/fake-server.ts`, `site/home.css` (311–365, the panel).
-
 ### L12.8 · The Board demo, React
-- **Status:** waiting (L12.7)
+- **Status:** next
 - **Goal:** the same Board demo in React, from `useBoard` and `useListPicker`, saving the same way.
 - **Depends on:** L12.7.
 - **In scope:** `src/demos/board/react/` from legacy's `react-demo.tsx`, on the shared
