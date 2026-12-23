@@ -69,3 +69,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.4 | The other skins and the chooser | 2026-12-22 | #235 |
 | L12.5 | The idea and the about page | 2026-12-22 | #236 |
 | L12.6 | The Board demo, vanilla | 2026-12-23 | #237 |
+| L12.7 | The Board demo saves | 2026-12-23 | #238 |
