@@ -1,0 +1,78 @@
+/* The Player demo, shared by its frameworks (the old site's, L4.25): a playlist in a rounded panel,
+   at a player's width. */
+.player {
+  max-width: 46rem;
+  margin: 1.5rem auto 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+/* The playlist: what `mount` draws, plus the engine's Clone and Placeholder. */
+.playlist-name {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.playlist-name::before {
+  content: none;
+}
+#playlist [data-lp-cards] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.track {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.track[data-playing] {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+/* Not by colour alone: the playing title is bold, and marked in high contrast too. */
+.track[data-playing] .track-title {
+  font-weight: 700;
+}
+.track-number,
+.track-time {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.track-title {
+  overflow-wrap: anywhere;
+}
+/* What is dragged: the tracks (the playlist's own header has nowhere to go). */
+#playlist [data-lp-card] {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+#playlist [data-lp-placeholder] {
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+}
+.player [data-lp-clone] {
+  rotate: 1deg;
+  box-shadow: 0 10px 24px #0003;
+}
+.track:is(:focus-visible, [data-lp-grabbed]) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.track[data-lp-grabbed] {
+  outline-width: 3px;
+}
+.player .hint {
+  min-height: 1.4em;
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}

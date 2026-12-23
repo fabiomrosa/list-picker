@@ -6,24 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.9 · The Player demo, vanilla: the playlist
-- **Status:** next
-- **Goal:** a playlist, one list drawn by `mount`, whose tracks move by drag and keyboard and play
-  by a click or Enter.
-- **Depends on:** L12.8.
-- **In scope:** `src/demos/player/vanilla/` from legacy's `player.ts` (its first half): the
-  playlist, the pretend play (ten times faster, no sound), `onActivate`; the playlist's part of
-  legacy's `player.css`, with visible focus; `site.config.ts`'s `demos.player`; a site test.
-- **Out of scope:** previous and next, the swap, the now-playing bar (L12.10).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A track moves by drag and by keyboard; a click or Enter plays it.
-- **Files:** about 7, 270 lines: `Demo.astro`, `player.ts`, the player's CSS, `site.config.ts`, a
-  site test, PLAN, HISTORY (STATE too).
-- **References:** SITE §1.5; legacy `site/player.ts`, `site/player.css`, `site/player.html`.
-
 ### L12.10 · The Player demo, vanilla: next, previous and the swap
-- **Status:** waiting (L12.9)
+- **Status:** next
 - **Goal:** the player's previous and next follow the playlist's current order, and two ticked
   tracks swap.
 - **Depends on:** L12.9.

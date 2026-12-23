@@ -53,6 +53,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.9, the Player demo, vanilla: the playlist:** `/demos/player/vanilla/` is a
+  playlist, one list drawn by `mount`: tracks move by drag and keyboard, numbered in their order;
+  a click or Enter plays one (`onActivate`, `aria-current`), and the pretend play (ten times
+  faster) goes on to the track below it (`board.neighbours`). The player's CSS is
+  `src/demos/player/player.css`, for both frameworks.
 - **2026-12-23, L12.8, the Board demo, React:** `/demos/board/react/` is the vanilla demo's twin,
   from `useBoard` and `useListPicker`, saving through the same shared files; a client script Vite
   compiles (`site/tsconfig.json`'s `jsx: react-jsx`), no Astro integration. The Board demo's tests
@@ -62,8 +67,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   (`saving.ts`'s `keepSaved`); its panel shows the requests, fails the next save on demand (the
   board goes back to the server's order and says so) and resets the data. The demo's code shows
   the files its frameworks share after its own (`demos.ts`, R-38 upstream).
-- **2026-12-23, L12.6, the Board demo, vanilla:** `/demos/board/vanilla/` runs the Board drawn by
-  `mount` in the home's skins (one `Skins.astro` chooser for both), Doing holding 3 cards
-  (`canMove`), a card or a list opened by a click or Enter (`onActivate`); its code shown under it
-  is `board.ts`. The header, the footer and the home's Demos button now link the demos.
-- **Next:** L12.9, the Player demo, vanilla: the playlist.
+- **Next:** L12.10, the Player demo, vanilla: next, previous and the swap.

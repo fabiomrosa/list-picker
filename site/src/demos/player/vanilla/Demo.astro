@@ -1,0 +1,14 @@
+---
+// The Player demo in vanilla (docs/SITE.md §1.5): the playlist `player.ts` draws, and a status line
+// saying what plays. Its code, shown under it, is `player.ts`.
+import "../player.css";
+---
+
+<section class="player" aria-label="Music player">
+  <div id="playlist"></div>
+  <p class="hint" id="player-status" role="status"></p>
+</section>
+
+<script>
+  import "./player.ts";
+</script>
