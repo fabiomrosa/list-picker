@@ -162,7 +162,8 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - The site's React demos are client scripts Vite compiles (`<script>` importing a `.tsx`), with no
   Astro integration: `site/tsconfig.json` sets `jsx: react-jsx`, or Astro's `preserve` leaves the
   JSX in the bundle. The site's tests run its production build, where React prints no development
-  warning: look for them on `astro dev` (L12.8).
+  warning and StrictMode runs no effect twice: look for both on `astro dev` (L12.8). Astro 7's
+  `astro dev` keeps running after the command returns: `astro dev stop` ends it.
 - React 18's types make a `RefObject`'s `current` nullable, React 19's don't: a helper typed with
   `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
 
