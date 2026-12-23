@@ -10,15 +10,30 @@ const track = (page: Page, title: string) =>
 const titles = (page: Page) => page.locator("#playlist .track-title").allTextContents();
 const status = (page: Page) => page.locator('#player-status[role="status"]');
 
+let problems: string[] = [];
 test.beforeEach(async ({ page }) => {
+  problems = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) problems.push(message.text());
+  });
   await page.goto(`${config.base}demos/player/vanilla/`);
 });
+test.afterEach(() => expect(problems).toEqual([]));
+
+/** Picks up the track by keyboard, steps it with each key, and drops it. */
+async function step(page: Page, title: string, ...keys: string[]) {
+  await track(page, title).focus();
+  for (const key of ["Space", ...keys, "Space"]) await page.keyboard.press(key);
+}
 
 test("a track moves by keyboard and by drag; the numbers follow", async ({ page }) => {
   expect((await titles(page)).slice(0, 3)).toEqual(["Don't Panic", "Shiver", "Spies"]);
   await track(page, "Don't Panic").focus();
-  await expect(track(page, "Don't Panic")).toHaveCSS("outline-style", "solid");
+  // The player's focus, inside the track's border (not the site's, outside it); thicker picked up.
+  await expect(track(page, "Don't Panic")).toHaveCSS("outline-offset", "-2px");
   await page.keyboard.press("Space");
+  await expect(track(page, "Don't Panic")).toHaveCSS("outline-width", "3px");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Space");
   expect((await titles(page)).slice(0, 3)).toEqual(["Shiver", "Don't Panic", "Spies"]);
@@ -48,12 +63,26 @@ test("a click or Enter plays a track, marked for screen readers too", async ({ p
 });
 
 test("play goes on to the track now below, in the playlist's new order", async ({ page }) => {
-  await track(page, "Everything's Not Lost").focus(); // the last, moved under Parachutes
-  await page.keyboard.press("Space");
-  await page.keyboard.press("ArrowUp");
-  await page.keyboard.press("ArrowUp");
-  await page.keyboard.press("Space");
+  await step(page, "Everything's Not Lost", "ArrowUp", "ArrowUp"); // the last, under Parachutes
   await track(page, "Parachutes").focus(); // 0:46, so 4.6 s at ten times
   await page.keyboard.press("Enter");
   await expect(status(page)).toHaveText("Playing Everything's Not Lost", { timeout: 8000 });
+});
+
+test("after the last track, play stops and says so", async ({ page }) => {
+  await step(page, "Parachutes", "ArrowDown", "ArrowDown", "ArrowDown"); // now the last
+  await track(page, "Parachutes").click();
+  await expect(status(page)).toHaveText("End of the playlist.", { timeout: 8000 });
+});
+
+test("the playlist's name is no tab stop, and a press on it drags nothing", async ({ page }) => {
+  const name = page.locator("#playlist .playlist-name");
+  await expect(name).toHaveAttribute("tabindex", "-1");
+  const box = await name.boundingBox();
+  if (!box) throw new Error("not on screen");
+  await page.mouse.move(box.x + 10, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 10, box.y + 200, { steps: 8 });
+  await expect(page.locator("[data-lp-clone]")).toHaveCount(0);
+  await page.mouse.up();
 });

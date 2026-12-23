@@ -41,6 +41,9 @@ Playwright):
 - Vitest's default timeout is 5 s per test, and CI's runner with coverage on is several times
   slower than an M4 Pro: the Board's property test, about 1.4 s here, timed out in CI (#162). A
   property test sets its own timeout (30 s).
+- The site's demos are loaded by `import.meta.glob` (`site/src/demos.ts`), and Astro bundles the
+  CSS they import into every page, the home's too, though each page runs only its own demo: a
+  demo's CSS keeps every rule under its root class (`.player`, `.server`) (L12.9, R-40).
 - `tsc -p site` needs `.astro/types.d.ts` (`import.meta.glob`, `import.meta.env`), which `astro
   sync` writes (gitignored): the site's `typecheck` runs it first. tsc checks the site's `.ts`
   files, not an `.astro` file's frontmatter (`astro check` would, with one more dependency): keep

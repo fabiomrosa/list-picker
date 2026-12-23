@@ -56,8 +56,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 - **2026-12-23, L12.9, the Player demo, vanilla: the playlist:** `/demos/player/vanilla/` is a
   playlist, one list drawn by `mount`: tracks move by drag and keyboard, numbered in their order;
   a click or Enter plays one (`onActivate`, `aria-current`), and the pretend play (ten times
-  faster) goes on to the track below it (`board.neighbours`). The player's CSS is
-  `src/demos/player/player.css`, for both frameworks.
+  faster) goes on to the track below it (`board.neighbours`), then says the playlist ended. The
+  player's CSS is `src/demos/player/player.css`, for both frameworks, under `.player`: Astro puts
+  every demo's CSS on every page (GOTCHAS, R-40).
 - **2026-12-23, L12.8, the Board demo, React:** `/demos/board/react/` is the vanilla demo's twin,
   from `useBoard` and `useListPicker`, saving through the same shared files; a client script Vite
   compiles (`site/tsconfig.json`'s `jsx: react-jsx`), no Astro integration. The Board demo's tests

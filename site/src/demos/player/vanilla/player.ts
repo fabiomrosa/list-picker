@@ -70,8 +70,13 @@ function advance(): void {
   elapsed += STEP * SPEED;
   if (elapsed < seconds(track.time)) return;
   const { next } = board.neighbours(track.id);
-  if (next) play(next.id);
-  else clearInterval(timer);
+  if (next) {
+    play(next.id);
+    return;
+  }
+  clearInterval(timer);
+  timer = undefined;
+  status.textContent = "End of the playlist.";
 }
 
 function play(id: string): void {
@@ -88,7 +93,10 @@ mount(
   board,
   {
     renderList(list) {
-      return element("h2", "playlist-name", list.name);
+      // One playlist, so its name moves nowhere: out of the Tab order (`mount` keeps a tabindex).
+      const name = element("h2", "playlist-name", list.name);
+      name.tabIndex = -1;
+      return name;
     },
     renderCard(track) {
       const row = element("div", "track");

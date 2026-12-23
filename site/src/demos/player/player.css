@@ -1,5 +1,5 @@
 /* The Player demo, shared by its frameworks (the old site's, L4.25): a playlist in a rounded panel,
-   at a player's width. */
+   at a player's width. Every rule is under `.player`: a demo's CSS reaches every page (GOTCHAS). */
 .player {
   max-width: 46rem;
   margin: 1.5rem auto 0;
@@ -9,20 +9,20 @@
 }
 
 /* The playlist: what `mount` draws, plus the engine's Clone and Placeholder. */
-.playlist-name {
+.player .playlist-name {
   margin: 0 0 0.5rem;
   font-size: 0.9rem;
   color: var(--muted);
 }
-.playlist-name::before {
+.player .playlist-name::before {
   content: none;
 }
-#playlist [data-lp-cards] {
+.player [data-lp-cards] {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
 }
-.track {
+.player .track {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr) auto;
   align-items: center;
@@ -32,30 +32,33 @@
   border-radius: 10px;
   background: var(--bg);
 }
-.track[data-playing] {
+.player .track-title {
+  overflow-wrap: anywhere;
+}
+.player .track[data-playing] {
   border-color: var(--accent);
   box-shadow: inset 3px 0 0 var(--accent);
 }
 /* Not by colour alone: the playing title is bold, and marked in high contrast too. */
-.track[data-playing] .track-title {
+.player .track[data-playing] .track-title {
   font-weight: 700;
 }
-.track-number,
-.track-time {
+.player :is(.track-number, .track-time) {
   font-family: var(--mono);
   font-size: 0.85rem;
   color: var(--muted);
 }
-.track-title {
-  overflow-wrap: anywhere;
+/* What is dragged: the tracks. The playlist's name has nowhere to go: a press on it starts no drag
+   (and `player.ts` keeps it out of the Tab order). */
+.player .playlist-name {
+  pointer-events: none;
 }
-/* What is dragged: the tracks (the playlist's own header has nowhere to go). */
-#playlist [data-lp-card] {
+.player [data-lp-card] {
   touch-action: none;
   user-select: none;
   cursor: grab;
 }
-#playlist [data-lp-placeholder] {
+.player [data-lp-placeholder] {
   border: 2px dashed var(--line);
   border-radius: 10px;
 }
@@ -63,11 +66,11 @@
   rotate: 1deg;
   box-shadow: 0 10px 24px #0003;
 }
-.track:is(:focus-visible, [data-lp-grabbed]) {
+.player .track:is(:focus-visible, [data-lp-grabbed]) {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-.track[data-lp-grabbed] {
+.player .track[data-lp-grabbed] {
   outline-width: 3px;
 }
 .player .hint {
