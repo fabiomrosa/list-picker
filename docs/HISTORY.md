@@ -73,3 +73,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.8 | The Board demo, React | 2026-12-23 | #239 |
 | L12.9 | The Player demo, vanilla: the playlist | 2026-12-23 | #240 |
 | L12.10 | The Player demo, vanilla: next, previous and the swap | 2026-12-23 | #241 |
+| L12.11 | The Player demo, React | 2026-12-23 | #242 |
