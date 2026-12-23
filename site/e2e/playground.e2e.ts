@@ -48,14 +48,19 @@ test("the playground moves cards by pointer and keyboard, and lists by their nam
   );
 
   await card(page, "Design the model").focus();
-  for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key);
+  await page.keyboard.press("Space"); // picked up: thicker than focus
+  await expect(card(page, "Design the model")).toHaveCSS("outline-width", "3px");
+  for (const key of ["ArrowRight", "Space"]) await page.keyboard.press(key);
   expect(await lists(page)).toMatchObject({
     "To do": [],
     Doing: ["Design the model", "Linked list"],
   });
 
-  await page.locator('#board [data-lp-list="Done"] [data-lp-list-handle]').focus();
-  for (const key of ["Space", "ArrowLeft", "Space"]) await page.keyboard.press(key);
+  const done = page.locator('#board [data-lp-list="Done"] [data-lp-list-handle]');
+  await done.focus();
+  await page.keyboard.press("Space");
+  await expect(done).toHaveCSS("outline-width", "3px");
+  for (const key of ["ArrowLeft", "Space"]) await page.keyboard.press(key);
   expect(Object.keys(await lists(page))).toEqual(["To do", "Done", "Doing", "Backlog"]);
   await expect(page.locator('#board [data-lp-list="Done"] .count')).toHaveText("1 card");
 });
@@ -81,4 +86,24 @@ test("the Board is on window.board, and a change made there is drawn", async ({ 
     ).board.addCard("Done", { id: "From the console" }, null),
   );
   await expect(card(page, "From the console")).toBeVisible();
+});
+
+test("a card pushed to the Board during a drag shows its neighbours once the drag ends", async ({
+  page,
+}) => {
+  const from = await card(page, "Linked list").boundingBox();
+  if (!from) throw new Error("not on screen");
+  await page.mouse.move(from.x + 20, from.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 20, from.y + 80, { steps: 6 }); // dragging: mount waits
+  await page.evaluate(() =>
+    (
+      window as unknown as { board: { addCard(l: string, c: object, b: null): void } }
+    ).board.addCard("Doing", { id: "Pushed" }, null),
+  );
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(card(page, "Pushed").locator(".neighbours")).toHaveText(
+    "prev: Linked list · next: null",
+  );
 });

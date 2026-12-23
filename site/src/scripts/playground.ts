@@ -27,23 +27,28 @@ function element(tag: string, className: string, text = ""): HTMLElement {
 }
 
 const cardIds = (listId: string) => [...board.cards(listId)].map((card) => card.id);
+const countOf = (id: string) => {
+  const count = cardIds(id).length;
+  return `${count} ${count === 1 ? "card" : "cards"}`;
+};
+const neighboursOf = (id: string) => {
+  const { prev, next } = board.neighbours(id);
+  return `prev: ${prev?.id ?? "null"} · next: ${next?.id ?? "null"}`;
+};
 
-/** What depends on position: each list's count, each card's neighbours. */
+// What depends on position, by id: each list's count, each card's neighbours. The Renderers fill
+// their own (a list or card drawn after a drag, `mount` holding its writes till then, is right at
+// once); `refresh` fills the others after each change.
+const counts = new Map<string, HTMLElement>();
+const neighbours = new Map<string, HTMLElement>();
 function refresh(): void {
-  for (const list of root.querySelectorAll<HTMLElement>("[data-lp-list]")) {
-    const id = list.dataset.lpList as string;
-    // During a drag `mount` writes nothing yet: the DOM may still hold what the Board removed.
-    if (!board.getList(id)) continue;
-    const count = cardIds(id).length;
-    const shown = list.querySelector(".count");
-    if (shown) shown.textContent = `${count} ${count === 1 ? "card" : "cards"}`;
+  for (const [id, shown] of counts) {
+    if (board.getList(id)) shown.textContent = countOf(id);
+    else counts.delete(id);
   }
-  for (const card of root.querySelectorAll<HTMLElement>("[data-lp-card]")) {
-    const id = card.dataset.lpCard as string;
-    const at = board.getCard(id) && board.neighbours(id);
-    const shown = card.querySelector(".neighbours");
-    if (at && shown)
-      shown.textContent = `prev: ${at.prev?.id ?? "null"} · next: ${at.next?.id ?? "null"}`;
+  for (const [id, shown] of neighbours) {
+    if (board.getCard(id)) shown.textContent = neighboursOf(id);
+    else neighbours.delete(id);
   }
 }
 
@@ -52,17 +57,20 @@ mount(root, board, {
     const head = element("header", "list-head");
     // The name announced to screen readers, instead of the header's whole text.
     head.setAttribute("aria-label", list.name ?? list.id);
-    head.append(element("h2", "", list.name ?? list.id), element("small", "count"));
+    const count = element("small", "count", countOf(list.id));
+    counts.set(list.id, count);
+    head.append(element("h2", "", list.name ?? list.id), count);
     return head;
   },
   renderCard(card) {
-    const box = element("div", "card");
+    const box = element("article", "card");
     box.setAttribute("aria-label", card.name ?? card.id);
-    box.append(element("strong", "", card.name ?? card.id), element("small", "neighbours"));
+    const at = element("small", "neighbours", neighboursOf(card.id));
+    neighbours.set(card.id, at);
+    box.append(element("strong", "", card.name ?? card.id), at);
     return box;
   },
 });
-refresh();
 // After every change (a drop too), once `mount` has reconciled (its microtask runs first).
 let queued = false;
 board.on("change", () => {

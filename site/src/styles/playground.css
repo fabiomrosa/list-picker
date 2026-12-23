@@ -75,6 +75,10 @@
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-.playground [data-lp-grabbed] {
-  outline-width: 3px;
+/* Picked up by the keyboard: thicker than focus (the engine marks a list's container, not its
+   handle). */
+.playground .card[data-lp-grabbed],
+.playground [data-lp-grabbed] > [data-lp-list-handle] {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
