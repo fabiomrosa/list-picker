@@ -159,14 +159,16 @@
   font-weight: 700;
 }
 /* The equaliser: three bars, shown on the playing track, moving while it plays. */
+/* Hidden, not gone, on the other tracks: each row keeps its columns, so the times line up. */
 .player .eq {
-  display: none;
+  display: inline-flex;
+  visibility: hidden;
   align-items: flex-end;
   gap: 2px;
   height: 0.9rem;
 }
 .player .track[data-playing] .eq {
-  display: inline-flex;
+  visibility: visible;
 }
 .player .eq i {
   width: 3px;
@@ -228,10 +230,13 @@
     transform: scaleY(1);
   }
 }
-/* High contrast keeps the bars visible. */
+/* High contrast keeps the bars, and the time played, visible. */
 @media (forced-colors: active) {
-  .player .eq i {
+  .player :is(.eq i, #progress-fill) {
     background: CanvasText;
+  }
+  .player .progress-bar {
+    border: 1px solid CanvasText;
   }
 }
 .player .track input {

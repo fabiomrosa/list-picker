@@ -95,11 +95,15 @@ test("previous and next follow the playlist's order after a move", async ({ page
   await expect(page.locator("#now-title")).toHaveText("Don't Panic"); // the first, paused
   await expect(prev).toBeDisabled();
   await step(page, "Yellow", "ArrowUp", "ArrowUp", "ArrowUp"); // now second
-  await next.click();
-  await expect(status(page)).toHaveText("Playing Yellow");
+  await next.click(); // paused: it shows the track, and says so
+  await expect(status(page)).toHaveText("Paused: Yellow");
   await expect(page.locator("#now-title")).toHaveText("Yellow");
+  await expect(page.getByRole("progressbar", { name: "Played" })).toHaveAttribute(
+    "aria-valuetext",
+    "0:00 of 4:29",
+  );
   await prev.click();
-  await expect(status(page)).toHaveText("Playing Don't Panic");
+  await expect(status(page)).toHaveText("Paused: Don't Panic");
   await expect(prev).toBeDisabled();
 });
 
@@ -111,7 +115,9 @@ test("play and pause run the clock", async ({ page }) => {
     "aria-valuenow",
     "0",
   );
+  await expect(status(page)).toHaveText("Playing Don't Panic");
   await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await expect(status(page)).toHaveText("Paused: Don't Panic");
   const time = await page.locator("#now-time").textContent();
   await page.waitForTimeout(600); // two ticks' worth: paused, the clock stands
   await expect(page.locator("#now-time")).toHaveText(time ?? "");
@@ -130,6 +136,15 @@ test("two ticked tracks swap places", async ({ page }) => {
     "Shiver",
   ]);
   await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(0);
+});
+
+test("the times line up, the playing track's as the others'", async ({ page }) => {
+  await track(page, "Shiver").click();
+  const right = (title: string) =>
+    track(page, title)
+      .locator(".track-time")
+      .evaluate((time) => Math.round(time.getBoundingClientRect().right));
+  expect(await right("Shiver")).toBe(await right("Spies"));
 });
 
 test("the equaliser moves while playing, and stands still with reduced motion", async ({

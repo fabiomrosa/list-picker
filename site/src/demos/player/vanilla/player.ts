@@ -91,12 +91,8 @@ function showProgress(): void {
   fill.style.transition = elapsed === 0 ? "none" : "";
   fill.style.transform = `scaleX(${Math.min(elapsed, total) / total})`;
   progress.setAttribute("aria-valuemax", String(total));
-  // Once per shown second, not every tick: some screen readers sound each change.
-  const now = String(Math.floor(elapsed));
-  if (progress.getAttribute("aria-valuenow") !== now) {
-    progress.setAttribute("aria-valuenow", now);
-    progress.setAttribute("aria-valuetext", `${clock(elapsed)} of ${track.time}`);
-  }
+  progress.setAttribute("aria-valuenow", String(Math.floor(elapsed)));
+  progress.setAttribute("aria-valuetext", `${clock(elapsed)} of ${track.time}`);
   nowTime.textContent = `${clock(elapsed)} / ${track.time}`;
 }
 
@@ -128,18 +124,29 @@ function advance(): void {
   status.textContent = "End of the playlist.";
 }
 
+/** Says what plays, or what is paused. */
+function say(): void {
+  const title = board.getCard(playing)?.title;
+  status.textContent = timer === undefined ? `Paused: ${title}` : `Playing ${title}`;
+}
+
+/** Makes `id` the track shown, from its start, playing or paused as the player is. */
 function play(id: string): void {
   playing = id;
   elapsed = 0;
-  status.textContent = `Playing ${board.getCard(id)?.title}`;
+  say();
   show();
 }
 
 toggle.addEventListener("click", () => {
   // At the end of the last track, play starts it over.
   const track = board.getCard(playing);
-  if (timer === undefined && track && elapsed >= seconds(track.time)) elapsed = 0;
+  if (timer === undefined && track && elapsed >= seconds(track.time)) {
+    elapsed = 0;
+    showProgress();
+  }
   run(timer === undefined);
+  say();
 });
 prev.addEventListener("click", () => {
   const { prev: before } = board.neighbours(playing);
@@ -208,8 +215,8 @@ mount(
   {
     onActivate: ({ kind, id }) => {
       if (kind !== "card") return;
-      play(id);
       run(true);
+      play(id);
     },
   },
 );
