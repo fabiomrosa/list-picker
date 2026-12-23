@@ -112,24 +112,32 @@ test("a card pushed to the Board during a drag shows its neighbours once the dra
 
 test("each move is logged as the Board sends it, and the changes counted", async ({ page }) => {
   const log = page.getByRole("list", { name: "Events" });
-  await expect(log.getByRole("listitem")).toHaveCount(0);
+  const empty = page.getByText("No moves yet: drag a card, or move one with the keyboard.");
+  await expect(empty).toBeVisible();
+  await card(page, "Write the tests").focus();
+  for (const key of ["Space", "ArrowUp", "Space"]) await page.keyboard.press(key);
+  await expect(empty).toBeHidden();
   await card(page, "Design the model").focus();
-  for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key);
-  const event = log.getByRole("listitem").first();
+  for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key); // second: Doing's end
+  await expect(log.getByRole("listitem")).toHaveCount(2);
+  const event = log.getByRole("listitem").first(); // the newest
   await expect(event.locator(".event-id")).toHaveText("Design the model");
   await expect(event.locator(".event-fields")).toHaveText(
-    "fromTo dotoDoingafter(start)beforeLinked list",
+    "fromTo dotoDoingafterLinked listbefore(end)",
   );
   await expect(event.locator(".event-json")).toHaveText(
-    '{"kind":"card", "id":"Design the model", "fromListId":"To do", "toListId":"Doing", "prevId":null, "nextId":"Linked list"}',
+    '{"kind":"card", "id":"Design the model", "fromListId":"To do", "toListId":"Doing", "prevId":"Linked list", "nextId":null}',
   );
-  await expect(page.locator("#changes")).toHaveText("· 1 change event");
+  await expect(page.locator("#changes")).toHaveText("· 2 change events");
 });
 
 test("Doing holds 3 cards: a fourth steps past it", async ({ page }) => {
   await push(page, "Doing", "Pushed 1");
   await push(page, "Doing", "Pushed 2"); // the console isn't held to the rule, the user is
   await expect(page.locator('#board [data-lp-list="Doing"] .count')).toHaveText("3 of 3 cards");
+  await card(page, "Linked list").focus(); // a full Doing still reorders its own
+  for (const key of ["Space", "ArrowDown", "Space"]) await page.keyboard.press(key);
+  expect((await lists(page)).Doing).toEqual(["Pushed 1", "Linked list", "Pushed 2"]);
   await card(page, "Write the tests").focus();
   for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key);
   expect((await lists(page)).Done).toEqual(["Write the tests"]);

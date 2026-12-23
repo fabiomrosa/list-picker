@@ -109,9 +109,14 @@
   list-style: none;
   font: 0.85rem / 1.5 var(--mono);
 }
-.events .log:empty::before {
-  content: "No moves yet: drag a card, or move one with the keyboard.";
+/* Said in the page, not by CSS, so every screen reader has it; gone once a move is logged. */
+.events .log-empty {
+  margin: 0;
+  font: 0.85rem / 1.5 var(--mono);
   color: var(--muted);
+}
+.events .log:not(:empty) + .log-empty {
+  display: none;
 }
 .events .event {
   display: grid;
