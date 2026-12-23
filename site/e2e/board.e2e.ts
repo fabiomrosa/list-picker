@@ -17,7 +17,8 @@ async function lists(page: Page): Promise<[string | null, (string | null)[]][]> 
 }
 const ids = async (page: Page) => Object.fromEntries(await lists(page));
 const card = (page: Page, id: string) => page.locator(`#board [data-lp-card="${id}"]`);
-const status = (page: Page) => page.locator("#board-status");
+/** The demo's status line, a live region (the page has another, for "Copied"). */
+const status = (page: Page) => page.locator('#board-status[role="status"]');
 
 test.beforeEach(async ({ page }) => {
   await page.goto(`${config.base}demos/board/vanilla/`);
@@ -73,4 +74,7 @@ test("the skin chooser restyles the demo's board", async ({ page }) => {
   await page.getByRole("radio", { name: "Terminal" }).check();
   await expect(page.locator("#board")).toHaveAttribute("data-skin", "terminal");
   await expect(page.locator("#board")).toHaveCSS("background-color", "rgb(13, 15, 13)");
+  // The board's layout, whatever the skin (skins.css's `[data-skin]`): lists side by side.
+  await expect(page.locator("#board")).toHaveCSS("display", "flex");
+  await expect(page.locator('#board [data-lp-cards="todo"]')).toHaveCSS("flex-direction", "column");
 });
