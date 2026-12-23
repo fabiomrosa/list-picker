@@ -1,7 +1,9 @@
 // The playground: one Board drawn by `mount` in the site's own look, its cards and lists moved by
 // pointer and keyboard, a tall Backlog that scrolls when a drag nears its edge, and the Board on
 // `window.board` for the console; each `move` event logged as it comes, the `change` events
-// counted; Doing holds 3 cards (`canMove`). No page error, no warning.
+// counted; Doing holds 3 cards (`canMove`); forms that add, move and remove through the Board's
+// API, its errors shown; a click or Enter renames a card in a dialog, a list in place
+// (`onActivate`). No page error, no warning.
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -141,4 +143,128 @@ test("Doing holds 3 cards: a fourth steps past it", async ({ page }) => {
   await card(page, "Write the tests").focus();
   for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key);
   expect((await lists(page)).Done).toEqual(["Write the tests"]);
+});
+
+test("the forms add, move and remove through the Board, and show its errors", async ({ page }) => {
+  const addList = page.getByRole("form", { name: "Add list" });
+  await addList.getByRole("textbox", { name: "list id" }).fill("Review");
+  await addList.getByRole("combobox", { name: "before" }).selectOption("Done");
+  await addList.getByRole("button", { name: "Add" }).click();
+  expect(Object.keys(await lists(page))).toEqual(["To do", "Doing", "Review", "Done", "Backlog"]);
+  await expect(page.locator("#status")).toHaveText("addList Review, before Done");
+
+  const addCard = page.getByRole("form", { name: "Add card" });
+  await addCard.getByRole("textbox", { name: "card id" }).fill("Check it");
+  await addCard.getByRole("combobox", { name: "to" }).selectOption("Review");
+  await addCard.getByRole("button", { name: "Add" }).click();
+  await expect(card(page, "Check it")).toBeVisible();
+
+  const move = page.getByRole("form", { name: "Move card" });
+  await move.getByRole("combobox", { name: "card" }).selectOption("Linked list");
+  await move.getByRole("combobox", { name: "to" }).selectOption("Review");
+  await move.getByRole("combobox", { name: "before" }).selectOption("Check it");
+  await move.getByRole("button", { name: "Move" }).click();
+  expect((await lists(page)).Review).toEqual(["Linked list", "Check it"]);
+  await expect(page.getByRole("list", { name: "Events" }).getByRole("listitem")).toHaveCount(1);
+
+  const remove = page.getByRole("form", { name: "Remove" });
+  await remove.getByRole("combobox", { name: "list or card" }).selectOption("Idea 1");
+  await remove.getByRole("button", { name: "Remove" }).click();
+  await expect(card(page, "Idea 1")).toHaveCount(0);
+
+  await addList.getByRole("textbox", { name: "list id" }).fill("Done");
+  await addList.getByRole("button", { name: "Add" }).click();
+  await expect(page.getByRole("alert")).toHaveText('list-picker: duplicate id "Done"');
+});
+
+test("Enter on a card renames it in a dialog, and the card keeps its focus", async ({ page }) => {
+  await card(page, "Linked list").focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("textbox", { name: "Name" }).fill("Doubly linked list");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(card(page, "Linked list")).toHaveAccessibleName("Doubly linked list");
+  await expect(card(page, "Linked list")).toBeFocused();
+});
+
+test("Enter on a list's name edits it in place", async ({ page }) => {
+  const handle = page.locator('#board [data-lp-list="Done"] [data-lp-list-handle]');
+  await handle.focus();
+  await page.keyboard.press("Enter");
+  const name = page.getByRole("textbox", { name: "Name of list Done" });
+  await name.fill("Shipped");
+  await name.press("Enter");
+  await expect(handle.locator("h2")).toHaveText("Shipped");
+});
+
+test("the forms refuse a blank id, keep a card apart from a list of its id, and say an error each time", async ({
+  page,
+}) => {
+  const addList = page.getByRole("form", { name: "Add list" });
+  await addList.getByRole("textbox", { name: "list id" }).fill("   ");
+  await addList.getByRole("button", { name: "Add" }).click();
+  expect(Object.keys(await lists(page))).toEqual(["To do", "Doing", "Done", "Backlog"]);
+
+  await push(page, "To do", "Done"); // a card may share a list's id
+  const remove = page.getByRole("form", { name: "Remove" });
+  await remove.getByRole("combobox", { name: "list or card" }).selectOption("card:Done");
+  await remove.getByRole("button", { name: "Remove" }).click();
+  await expect(card(page, "Done")).toHaveCount(0);
+  expect(Object.keys(await lists(page))).toContain("Done");
+
+  // The alert empties before each error, so the same error twice is announced twice.
+  await page.evaluate(() => {
+    const alert = document.getElementById("error") as HTMLElement;
+    const cleared = { count: 0 };
+    Object.assign(window, { cleared });
+    new MutationObserver(() => {
+      if (alert.textContent === "") cleared.count++;
+    }).observe(alert, { childList: true });
+  });
+  for (let i = 0; i < 2; i++) {
+    await addList.getByRole("textbox", { name: "list id" }).fill("Done");
+    await addList.getByRole("button", { name: "Add" }).click();
+    await expect(page.getByRole("alert")).toHaveText('list-picker: duplicate id "Done"');
+  }
+  expect(
+    await page.evaluate(() => (window as unknown as { cleared: { count: number } }).cleared.count),
+  ).toBe(1);
+});
+
+test("a list's name edit gives way to a change from the Board, and leaving it keeps the focus where it went", async ({
+  page,
+}) => {
+  const handle = page.locator('#board [data-lp-list="Done"] [data-lp-list-handle]');
+  await handle.focus();
+  await page.keyboard.press("Enter");
+  const name = page.getByRole("textbox", { name: "Name of list Done" });
+  await name.fill("Mine");
+  await page.evaluate(() =>
+    (window as unknown as { board: { updateList(l: object): void } }).board.updateList({
+      id: "Done",
+      name: "Server",
+    }),
+  );
+  await expect(handle.locator("h2")).toHaveText("Server");
+  expect(
+    await page.evaluate(
+      () =>
+        (window as unknown as { board: { getList(id: string): { name: string } } }).board.getList(
+          "Done",
+        ).name,
+    ),
+  ).toBe("Server");
+
+  await handle.focus();
+  await page.keyboard.press("Enter"); // unchanged, then left for another field
+  const listId = page.getByRole("textbox", { name: "list id" });
+  await listId.click();
+  await expect(listId).toBeFocused();
+});
+
+test("a long card id keeps the forms within a phone's width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await push(page, "To do", "Write the integration tests");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

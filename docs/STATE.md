@@ -49,10 +49,19 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `ProposedMove`.
 
 ## Known issues
+- `mount` drops a Board change made by a focus or blur listener during its own redraw
+  (`packages/vanilla/src/mount.ts`, `write()`: the loop of `drag.replace` meets the new entry when
+  its old element is already gone, then `replaced.clear()` drops it): the page keeps the earlier
+  value. Found by #245's review, through the playground's name field (its blur saved during the
+  redraw; the playground no longer does). A fix is a vanilla patch release: the owner's call.
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.14, the playground: editing the board:** "Edit the board" adds lists and cards,
+  moves and removes them through the Board's API, saying each call or the library's error; a click
+  or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with
+  its focus.
 - **2026-12-23, L12.13, the playground: the event log and the limit:** the playground logs each
   `move` event as it comes, newest first (what moved, from, to, after, before, and the event as
   sent), and counts the `change` events; its Doing holds 3 cards from the user (`canMove`), not from
@@ -61,9 +70,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   `src/scripts/playground.ts`, `src/styles/playground.css`) draws one Board by `mount` in the
   site's one look: each list counts its cards, each card names its neighbours; a tall Backlog
   scrolls when a drag nears its edge; the Board is on `window.board`. The header links it.
-- **2026-12-23, L12.11, the Player demo, React:** `/demos/player/react/` is the vanilla player's
-  twin, from `useBoard` and `useListPicker`, in the same markup and CSS; the Player's tests run on
-  both frameworks and fail on any page error or console warning. Checked once on `astro dev` for
-  React's development warnings. Merged after the owner's local test of the four demos (checkpoint
-  2).
-- **Next:** L12.14, the playground: editing the board.
+- **Next:** L12.15, the whole site, checked (then checkpoint 3).

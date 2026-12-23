@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.14 · The playground: editing the board
-- **Status:** next
-- **Goal:** the playground's forms add, rename, move and remove lists and cards through the Board's
-  API, and `mount` redraws; a click or Enter opens a card's rename dialog or a list's name in
-  place (`onActivate`).
-- **Depends on:** L12.13.
-- **In scope:** legacy's "Edit the board" forms and its rename dialog on today's API, each call
-  logged; a site test.
-- **Out of scope:** the deploy (L12.16).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Each form changes the Board and the page draws it; a bad id shows the library's error.
-  2. Enter on a card opens its dialog; a rename redraws the card and keeps its focus.
-- **Files:** about 5, 260 lines: `playground.astro`, its script, a site test, PLAN, HISTORY (STATE
-  too).
-- **References:** legacy `playground/main.ts` (301–360, the dialog).
-
 ### L12.15 · The whole site, checked
-- **Status:** waiting (L12.14)
+- **Status:** next
 - **Goal:** every page passes SITE §2 before the deploy: the structure tests, the code equal to its
   files, the keyboard, AA in both themes and every skin, reduced motion.
 - **Depends on:** L12.14.
