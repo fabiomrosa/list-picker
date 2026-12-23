@@ -1,0 +1,15 @@
+---
+// The skin chooser above a board (src/styles/skins.css): a segmented control, its label beside it.
+// The page's script sets the board's `data-skin` from it. The home's hero and the Board demo.
+/** The board's skins: the same board, the user's look. */
+const SKINS = ["Cards", "Terminal", "Pop"];
+---
+
+<div class="skins">
+  <span id="skins-label">Same board, your look:</span>
+  <div class="chooser" role="radiogroup" aria-labelledby="skins-label">
+    {SKINS.map((skin, i) => (
+      <label><input type="radio" name="skin" value={skin.toLowerCase()} checked={i === 0} />{skin}</label>
+    ))}
+  </div>
+</div>
