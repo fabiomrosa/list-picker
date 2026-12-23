@@ -49,7 +49,7 @@
     {
      "name": "Site", "title": "The site",
      "text": "M12: keel's Astro template with the old site's look and demos, rewritten on today's API: the home and the about page, the Board and Player demos in vanilla and React, the playground, then the Pages workflow back.", "add": ["site"],
-     "arrows": [["npm", "site", "documents what npm has"]], "status": "doing", "opens": "site"
+     "arrows": [["npm", "site", "documents what npm has"]], "status": "done", "opens": "site"
     },
     {
      "name": "Angular", "title": "The Angular adapter", "text": "M13.", "add": ["angular"], "arrows": [["engine", "angular", ""]],

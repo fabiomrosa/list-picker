@@ -73,4 +73,5 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   moves and removes them through the Board's API, saying each call or the library's error; a click
   or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with
   its focus.
-- **Next:** M12's close (SESSION §7); then the `mount` fix the owner asked for.
+- **Next:** the `mount` fix the owner asked for (Known issues: a vanilla patch release), then M13's
+  plan.
