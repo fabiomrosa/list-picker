@@ -1,0 +1,80 @@
+/* The playground's board, in the site's one look (docs/SITE.md §1.6: the skins are the home's and
+   the demos'). Lists 13rem wide; a list scrolls past 22rem (the tall Backlog, for auto-scroll);
+   the board scrolls sideways when the window is narrower than its lists. */
+.playground {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+/* The Clone, a card's or a list's, lifted. */
+.playground [data-lp-clone] {
+  rotate: 1deg;
+  box-shadow: 0 10px 24px #0003;
+  cursor: grabbing;
+}
+.playground [data-lp-list],
+.playground [data-lp-clone]:has(> .list-head) {
+  flex: none;
+  width: 13rem;
+  padding: 0.6rem;
+  border-radius: 10px;
+  background: var(--code);
+}
+.playground .list-head h2 {
+  margin: 0 0 0.15rem;
+  font-size: 1rem;
+}
+.playground .list-head h2::before {
+  content: none;
+}
+.playground small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.playground .list-head small {
+  margin-bottom: 0.5rem;
+}
+.playground [data-lp-cards] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 2rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: 2px;
+}
+.playground .card {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.playground .card strong {
+  display: block;
+  font-weight: 600;
+}
+/* What is dragged: the cards and the lists' headers. */
+.playground :is([data-lp-card], [data-lp-list-handle]) {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.playground [data-lp-placeholder] {
+  border: 2px dashed var(--muted);
+  border-radius: 8px;
+}
+/* A card sits in a scrolling list, which clips an outline outside it: drawn inside. */
+.playground :is(.card, [data-lp-list-handle]):is(:focus-visible, [data-lp-grabbed]) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.playground [data-lp-grabbed] {
+  outline-width: 3px;
+}

@@ -53,6 +53,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.12, the playground: its board:** `/playground/` (`src/pages/playground.astro`,
+  `src/scripts/playground.ts`, `src/styles/playground.css`) draws one Board by `mount` in the
+  site's one look: each list counts its cards, each card names its neighbours; a tall Backlog
+  scrolls when a drag nears its edge; the Board is on `window.board`. The header links it.
 - **2026-12-23, L12.11, the Player demo, React:** `/demos/player/react/` is the vanilla player's
   twin, from `useBoard` and `useListPicker`, in the same markup and CSS; the Player's tests run on
   both frameworks and fail on any page error or console warning. Checked once on `astro dev` for
@@ -62,10 +66,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   what plays (the time, a bar) with previous, play or pause and next, which follow the playlist's
   current order (`board.neighbours`); ticking two tracks swaps them (`board.swapCards`); the
   playing track's equaliser moves while it plays and stands still under reduced motion.
-- **2026-12-23, L12.9, the Player demo, vanilla: the playlist:** `/demos/player/vanilla/` is a
-  playlist, one list drawn by `mount`: tracks move by drag and keyboard, numbered in their order;
-  a click or Enter plays one (`onActivate`, `aria-current`), and the pretend play (ten times
-  faster) goes on to the track below it (`board.neighbours`), then says the playlist ended. The
-  player's CSS is `src/demos/player/player.css`, for both frameworks, under `.player`: Astro puts
-  every demo's CSS on every page (GOTCHAS, R-40).
-- **Next:** L12.12, the playground: its board.
+- **Next:** L12.13, the playground: the event log and the limit.
