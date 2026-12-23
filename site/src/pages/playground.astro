@@ -1,7 +1,7 @@
 ---
 // The playground (docs/SITE.md §1.6): a developer's page to try the library freely. One Board
-// drawn by `mount` (src/scripts/playground.ts) in the site's one look, no skins; the Board is on
-// `window.board` for the console.
+// drawn by `mount` (src/scripts/playground.ts) in the site's one look, no skins, then the events
+// it sends; the Board is on `window.board` for the console.
 import "../styles/playground.css";
 import Page from "../layouts/Page.astro";
 import { site } from "../site.config.ts";
@@ -10,10 +10,14 @@ import { site } from "../site.config.ts";
 <Page title={`Playground · ${site.name}`}>
   <h1>Playground</h1>
   <p class="lede">
-    A developer's page to try the library freely: one Board drawn by <code>mount</code>, in the
-    site's plain look, and the same Board in the console as <code>board</code>.
+    A developer's page to try the library freely: one Board drawn by <code>mount</code>, the
+    events it sends as they come, and the same Board in the console as <code>board</code>.
   </p>
   <div class="playground" id="board"></div>
+  <section class="events" aria-labelledby="events-title">
+    <h2><span id="events-title">Events</span> <small id="changes"></small></h2>
+    <ol class="log" id="log" aria-labelledby="events-title"></ol>
+  </section>
 </Page>
 
 <script>

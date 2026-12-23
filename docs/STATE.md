@@ -53,6 +53,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.13, the playground: the event log and the limit:** the playground logs each
+  `move` event as it comes, newest first (what moved, from, to, after, before, and the event as
+  sent), and counts the `change` events; its Doing holds 3 cards from the user (`canMove`), not from
+  code.
 - **2026-12-23, L12.12, the playground: its board:** `/playground/` (`src/pages/playground.astro`,
   `src/scripts/playground.ts`, `src/styles/playground.css`) draws one Board by `mount` in the
   site's one look: each list counts its cards, each card names its neighbours; a tall Backlog
@@ -62,8 +66,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   both frameworks and fail on any page error or console warning. Checked once on `astro dev` for
   React's development warnings. Merged after the owner's local test of the four demos (checkpoint
   2).
-- **2026-12-23, L12.10, the Player demo, vanilla: next, previous and the swap:** the player shows
-  what plays (the time, a bar) with previous, play or pause and next, which follow the playlist's
-  current order (`board.neighbours`); ticking two tracks swaps them (`board.swapCards`); the
-  playing track's equaliser moves while it plays and stands still under reduced motion.
-- **Next:** L12.13, the playground: the event log and the limit.
+- **Next:** L12.14, the playground: editing the board.
