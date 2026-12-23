@@ -6,24 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.8 · The Board demo, React
-- **Status:** next
-- **Goal:** the same Board demo in React, from `useBoard` and `useListPicker`, saving the same way.
-- **Depends on:** L12.7.
-- **In scope:** `src/demos/board/react/` from legacy's `react-demo.tsx`, on the shared
-  `saving.ts` and `fake-server.ts`; React in the site (`@astrojs/react`, or a client script Astro
-  bundles: the slice picks); a site test with no page error or React warning.
-- **Out of scope:** the Player (L12.9 to L12.11).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `/demos/board/react/` does what the vanilla one does, with no page error or React warning.
-  2. The switcher goes between the two frameworks of the Board demo.
-- **Files:** about 8, 260 lines: `Demo.astro`, `board.tsx`, `astro.config.mjs`,
-  `site/package.json`, a site test, PLAN, HISTORY (STATE too).
-- **References:** SITE §1.5; react's README; legacy `site/react-demo.tsx`.
-
 ### L12.9 · The Player demo, vanilla: the playlist
-- **Status:** waiting (L12.8)
+- **Status:** next
 - **Goal:** a playlist, one list drawn by `mount`, whose tracks move by drag and keyboard and play
   by a click or Enter.
 - **Depends on:** L12.8.

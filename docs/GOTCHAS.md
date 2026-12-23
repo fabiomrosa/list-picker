@@ -159,6 +159,11 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   (L10.4). React's CommonJS also reads `process.env.NODE_ENV`, which the bundle `--define`s.
 - A test collecting the page's console errors also catches the browser's 404 for `/favicon.ico`:
   the React page links an empty icon (`data:,`) (L10.4).
+- The site's React demos are client scripts Vite compiles (`<script>` importing a `.tsx`), with no
+  Astro integration: `site/tsconfig.json` sets `jsx: react-jsx`, or Astro's `preserve` leaves the
+  JSX in the bundle. The site's tests run its production build, where React prints no development
+  warning and StrictMode runs no effect twice: look for both on `astro dev` (L12.8). Astro 7's
+  `astro dev` keeps running after the command returns: `astro dev stop` ends it.
 - React 18's types make a `RefObject`'s `current` nullable, React 19's don't: a helper typed with
   `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
 

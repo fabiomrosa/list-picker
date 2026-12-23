@@ -14,7 +14,7 @@ export const site = {
   demos: {
     board: {
       title: "Board",
-      lede: "A kanban board: your Renderers draw each list and card, the adapter keeps them in the Board's order, and the engine moves them by pointer or keyboard.",
+      lede: "A kanban board: you draw each list and card, list-picker keeps them in the Board's order and moves them by pointer or keyboard, then your server saves each move.",
     },
   } as Record<string, { title: string; lede: string }>,
 };
