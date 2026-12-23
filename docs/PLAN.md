@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.10 · The Player demo, vanilla: next, previous and the swap
-- **Status:** next
-- **Goal:** the player's previous and next follow the playlist's current order, and two ticked
-  tracks swap.
-- **Depends on:** L12.9.
-- **In scope:** previous and next from `board.neighbours`; ticking two tracks swaps them
-  (`board.swapCards`); the rest of legacy's `player.css` (the now-playing bar, the equaliser,
-  still under reduced motion); a site test.
-- **Out of scope:** React's (L12.11).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. After a move, next plays the track now below; two ticked tracks swap places.
-  2. With reduced motion, the equaliser stands still.
-- **Files:** about 5, 260 lines: `player.ts`, the player's CSS, `Demo.astro`, a site test, PLAN,
-  HISTORY.
-- **References:** legacy `site/player.ts`, `site/player.css` (283, reduced motion).
-
 ### L12.11 · The Player demo, React
-- **Status:** waiting (L12.10)
+- **Status:** next
 - **Goal:** the same player in React.
 - **Depends on:** L12.10.
 - **In scope:** `src/demos/player/react/` from legacy's `player-react.tsx`, in the player's CSS; a

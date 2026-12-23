@@ -1,14 +1,40 @@
 ---
-// The Player demo in vanilla (docs/SITE.md §1.5): the playlist `player.ts` draws, how to move and
-// play a track, and a status line saying what plays. Its code, shown under it, is `player.ts`.
+// The Player demo in vanilla (docs/SITE.md §1.5): what plays (previous, play or pause, next), the
+// playlist `player.ts` draws, how to move, play and swap tracks, and a status line saying what
+// plays. Its code, shown under it, is `player.ts`.
 import "../player.css";
 ---
 
 <section class="player" aria-label="Music player">
+  <header class="now">
+    <div class="cover" aria-hidden="true"></div>
+    <div class="now-text">
+      <p class="artist">Coldplay</p>
+      <p class="now-title" id="now-title"></p>
+      <div class="progress">
+        <div class="progress-bar" id="progress" role="progressbar" aria-label="Played" aria-valuemin="0">
+          <span id="progress-fill"></span>
+        </div>
+        <span id="now-time"></span>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17 5 12l6-5M19 17l-6-5 6-5" /></svg>
+      </button>
+      <button type="button" id="toggle" aria-label="Play">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+      </button>
+      <button type="button" id="next" aria-label="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 17 6-5-6-5M5 17l6-5-6-5" /></svg>
+      </button>
+    </div>
+  </header>
   <div id="playlist"></div>
   <p class="hint">
-    Drag a track. Or focus one, press <kbd>Space</kbd>, move it with the arrows and press
-    <kbd>Space</kbd> again. A click or <kbd>Enter</kbd> plays it.
+    Drag a track. Or focus one, press <kbd>Space</kbd>, move it with the arrows and
+    press <kbd>Space</kbd> again. A click or <kbd>Enter</kbd> plays it; tick two to swap them.
   </p>
   <p class="hint" id="player-status" role="status"></p>
 </section>

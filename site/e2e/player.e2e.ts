@@ -1,6 +1,8 @@
 // The Player demo in vanilla: a playlist, one list drawn by `mount`, whose tracks move by drag and
 // keyboard, numbered in their order; a click or Enter plays one (`onActivate`), and the pretend
-// play (ten times faster) goes on to the track now below it.
+// play (ten times faster) goes on to the track now below it, as next and previous do
+// (`board.neighbours`); two ticked tracks swap (`board.swapCards`); the equaliser moves while it
+// plays, unless motion is reduced.
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -85,4 +87,72 @@ test("the playlist's name is no tab stop, and a press on it drags nothing", asyn
   await page.mouse.move(box.x + 10, box.y + 200, { steps: 8 });
   await expect(page.locator("[data-lp-clone]")).toHaveCount(0);
   await page.mouse.up();
+});
+
+test("previous and next follow the playlist's order after a move", async ({ page }) => {
+  const prev = page.getByRole("button", { name: "Previous track" });
+  const next = page.getByRole("button", { name: "Next track" });
+  await expect(page.locator("#now-title")).toHaveText("Don't Panic"); // the first, paused
+  await expect(prev).toBeDisabled();
+  await step(page, "Yellow", "ArrowUp", "ArrowUp", "ArrowUp"); // now second
+  await next.click(); // paused: it shows the track, and says so
+  await expect(status(page)).toHaveText("Paused: Yellow");
+  await expect(page.locator("#now-title")).toHaveText("Yellow");
+  await expect(page.getByRole("progressbar", { name: "Played" })).toHaveAttribute(
+    "aria-valuetext",
+    "0:00 of 4:29",
+  );
+  await prev.click();
+  await expect(status(page)).toHaveText("Paused: Don't Panic");
+  await expect(prev).toBeDisabled();
+});
+
+test("play and pause run the clock", async ({ page }) => {
+  const toggle = page.getByRole("button", { name: "Play", exact: true });
+  await toggle.click();
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "Played" })).not.toHaveAttribute(
+    "aria-valuenow",
+    "0",
+  );
+  await expect(status(page)).toHaveText("Playing Don't Panic");
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await expect(status(page)).toHaveText("Paused: Don't Panic");
+  const time = await page.locator("#now-time").textContent();
+  await page.waitForTimeout(600); // two ticks' worth: paused, the clock stands
+  await expect(page.locator("#now-time")).toHaveText(time ?? "");
+});
+
+test("two ticked tracks swap places", async ({ page }) => {
+  await page.getByRole("checkbox", { name: "Pick Shiver to swap" }).check();
+  await expect(status(page)).toHaveText("Picked Shiver: tick another track to swap them");
+  await page.getByRole("checkbox", { name: "Pick Yellow to swap" }).click(); // unticked by the swap
+  await expect(status(page)).toHaveText("Swapped Shiver and Yellow");
+  expect((await titles(page)).slice(0, 5)).toEqual([
+    "Don't Panic",
+    "Yellow",
+    "Spies",
+    "Sparks",
+    "Shiver",
+  ]);
+  await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(0);
+});
+
+test("the times line up, the playing track's as the others'", async ({ page }) => {
+  await track(page, "Shiver").click();
+  const right = (title: string) =>
+    track(page, title)
+      .locator(".track-time")
+      .evaluate((time) => Math.round(time.getBoundingClientRect().right));
+  expect(await right("Shiver")).toBe(await right("Spies"));
+});
+
+test("the equaliser moves while playing, and stands still with reduced motion", async ({
+  page,
+}) => {
+  const bar = track(page, "Don't Panic").locator(".eq i").first();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(bar).toHaveCSS("animation-name", "player-eq-a");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(bar).toHaveCSS("animation-name", "none");
 });

@@ -44,6 +44,9 @@ Playwright):
 - The site's demos are loaded by `import.meta.glob` (`site/src/demos.ts`), and Astro bundles the
   CSS they import into every page, the home's too, though each page runs only its own demo: a
   demo's CSS keeps every rule under its root class (`.player`, `.server`) (L12.9, R-40).
+- In an `.astro` file, a line break right before a tag inside text is dropped, not read as a
+  space: "press⏎<kbd>Space</kbd>" renders "pressSpace". Break the line before the word, not the
+  tag (L12.10).
 - `tsc -p site` needs `.astro/types.d.ts` (`import.meta.glob`, `import.meta.env`), which `astro
   sync` writes (gitignored): the site's `typecheck` runs it first. tsc checks the site's `.ts`
   files, not an `.astro` file's frontmatter (`astro check` would, with one more dependency): keep

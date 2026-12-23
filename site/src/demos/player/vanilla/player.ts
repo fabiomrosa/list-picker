@@ -1,7 +1,7 @@
-// The Player demo, in vanilla: a playlist is one list, drawn by `mount`. A drag or the keyboard
-// moves a track; a click or Enter plays it (`onActivate`), and play goes on to the track below it
-// in the playlist's current order (`board.neighbours`). The play is pretend: ten times faster, no
-// sound.
+// The Player demo, in vanilla: a playlist is one list, drawn by `mount`. Previous and next follow
+// the playlist's current order (`board.neighbours`); ticking two tracks swaps them
+// (`board.swapCards`); a drag or the keyboard moves a track; a click or Enter plays it
+// (`onActivate`). The play is pretend: ten times faster, no sound.
 import { Board } from "@list-picker/core";
 import { mount } from "@list-picker/vanilla";
 
@@ -27,8 +27,17 @@ for (const [i, [title, time]] of TRACKS.entries()) {
   board.addCard("playlist", { id: `t${i + 1}`, title, time }, null);
 }
 
-const root = document.getElementById("playlist") as HTMLElement;
-const status = document.getElementById("player-status") as HTMLElement;
+const byId = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+const root = byId("playlist");
+const status = byId("player-status");
+const nowTitle = byId("now-title");
+const nowTime = byId("now-time");
+const progress = byId("progress");
+const fill = byId("progress-fill");
+const prev = byId<HTMLButtonElement>("prev");
+const toggle = byId<HTMLButtonElement>("toggle");
+const next = byId<HTMLButtonElement>("next");
+const player = root.closest(".player") as HTMLElement;
 
 /** An element of the given tag and class, with its text. */
 function element(tag: string, className: string, text = ""): HTMLElement {
@@ -38,7 +47,7 @@ function element(tag: string, className: string, text = ""): HTMLElement {
   return made;
 }
 
-let playing: string | undefined;
+let playing = "t1"; // shown, paused, until a track is played
 
 /** A pretend play: no sound, the clock ten times faster than real time. */
 const SPEED = 10;
@@ -49,9 +58,19 @@ const seconds = (time: string) => {
   const [m, s] = time.split(":").map(Number);
   return (m ?? 0) * 60 + (s ?? 0);
 };
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+/** The track ticked first, waiting for a second tick to swap with. */
+let picked: string | undefined;
 
-/** Numbers the tracks in their order and marks the playing one. */
+/** Shows the playing track and which way previous and next can go; numbers the tracks. */
 function show(): void {
+  const track = board.getCard(playing);
+  if (!track) return;
+  nowTitle.textContent = track.title;
+  showProgress();
+  const { prev: before, next: after } = board.neighbours(playing);
+  prev.disabled = !before;
+  next.disabled = !after;
   [...board.cards("playlist")].forEach((t, i) => {
     const row = root.querySelector(`[data-lp-card="${CSS.escape(t.id)}"]`);
     if (!row) return;
@@ -63,29 +82,101 @@ function show(): void {
   });
 }
 
+/** The bar and the time played, for the playing track. */
+function showProgress(): void {
+  const track = board.getCard(playing);
+  if (!track) return;
+  const total = seconds(track.time);
+  // Back to the start at once (a new track), sliding only while it plays.
+  fill.style.transition = elapsed === 0 ? "none" : "";
+  fill.style.transform = `scaleX(${Math.min(elapsed, total) / total})`;
+  progress.setAttribute("aria-valuemax", String(total));
+  progress.setAttribute("aria-valuenow", String(Math.floor(elapsed)));
+  progress.setAttribute("aria-valuetext", `${clock(elapsed)} of ${track.time}`);
+  nowTime.textContent = `${clock(elapsed)} / ${track.time}`;
+}
+
+/** Starts or pauses the pretend play. */
+function run(on: boolean): void {
+  clearInterval(timer);
+  timer = on ? setInterval(advance, STEP * 1000) : undefined;
+  player.toggleAttribute("data-running", on);
+  toggle.setAttribute("aria-label", on ? "Pause" : "Play");
+}
+
 /** One clock tick; at the track's end, the next one in the playlist's order, or a stop. */
 function advance(): void {
-  const track = playing && board.getCard(playing);
+  const track = board.getCard(playing);
   if (!track) return;
   elapsed += STEP * SPEED;
-  if (elapsed < seconds(track.time)) return;
-  const { next } = board.neighbours(track.id);
-  if (next) {
-    play(next.id);
+  if (elapsed < seconds(track.time)) {
+    showProgress();
     return;
   }
-  clearInterval(timer);
-  timer = undefined;
+  const { next: after } = board.neighbours(playing);
+  if (after) {
+    play(after.id);
+    return;
+  }
+  elapsed = seconds(track.time);
+  showProgress();
+  run(false);
   status.textContent = "End of the playlist.";
 }
 
+/** Says what plays, or what is paused. */
+function say(): void {
+  const title = board.getCard(playing)?.title;
+  status.textContent = timer === undefined ? `Paused: ${title}` : `Playing ${title}`;
+}
+
+/** Makes `id` the track shown, from its start, playing or paused as the player is. */
 function play(id: string): void {
   playing = id;
   elapsed = 0;
-  clearInterval(timer);
-  timer = setInterval(advance, STEP * 1000);
-  status.textContent = `Playing ${board.getCard(id)?.title}`;
+  say();
   show();
+}
+
+toggle.addEventListener("click", () => {
+  // At the end of the last track, play starts it over.
+  const track = board.getCard(playing);
+  if (timer === undefined && track && elapsed >= seconds(track.time)) {
+    elapsed = 0;
+    showProgress();
+  }
+  run(timer === undefined);
+  say();
+});
+prev.addEventListener("click", () => {
+  const { prev: before } = board.neighbours(playing);
+  if (before) play(before.id);
+});
+next.addEventListener("click", () => {
+  const { next: after } = board.neighbours(playing);
+  if (after) play(after.id);
+});
+
+/** A tick picks a track; a tick on another swaps the two; a tick on the same one unpicks it. */
+function tick(id: string, box: HTMLInputElement): void {
+  if (picked === undefined) {
+    picked = id;
+    status.textContent = `Picked ${board.getCard(id)?.title}: tick another track to swap them`;
+    return;
+  }
+  const first = picked;
+  picked = undefined;
+  box.checked = false;
+  const firstBox = root.querySelector<HTMLInputElement>(
+    `[data-lp-card="${CSS.escape(first)}"] input[type=checkbox]`,
+  );
+  if (firstBox) firstBox.checked = false;
+  if (first === id) {
+    status.textContent = "";
+    return;
+  }
+  board.swapCards(first, id);
+  status.textContent = `Swapped ${board.getCard(first)?.title} and ${board.getCard(id)?.title}`;
 }
 
 mount(
@@ -100,12 +191,22 @@ mount(
     },
     renderCard(track) {
       const row = element("div", "track");
-      // A named group: read as "Shiver, group" when focused.
+      // A named group (its checkbox inside): read as "Shiver, group" when focused.
       row.setAttribute("role", "group");
       row.setAttribute("aria-label", track.title);
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.setAttribute("aria-label", `Pick ${track.title} to swap`);
+      box.addEventListener("change", () => tick(track.id, box));
+      // The playing track's equaliser (moving while it plays; decorative).
+      const eq = element("span", "eq");
+      eq.setAttribute("aria-hidden", "true");
+      eq.append(element("i", ""), element("i", ""), element("i", ""));
       row.append(
+        box,
         element("span", "track-number"),
         element("span", "track-title", track.title),
+        eq,
         element("span", "track-time", track.time),
       );
       return row;
@@ -113,13 +214,15 @@ mount(
   },
   {
     onActivate: ({ kind, id }) => {
-      if (kind === "card") play(id);
+      if (kind !== "card") return;
+      run(true);
+      play(id);
     },
   },
 );
 
-// After every change (a drop): the numbers follow the Board (rows are found by id, so it does not
-// matter whether `mount` has moved them yet).
+// After every change (a swap, a drop): numbers and previous / next follow the Board (rows are
+// found by id, so it does not matter whether `mount` has moved them yet).
 let queued = false;
 board.on("change", () => {
   if (queued) return;
