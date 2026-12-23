@@ -1,9 +1,9 @@
 // The playground: one Board drawn by `mount` in the site's own look, its cards and lists moved by
 // pointer and keyboard, a tall Backlog that scrolls when a drag nears its edge, and the Board on
 // `window.board` for the console; each `move` event logged as it comes, the `change` events
-// counted; Doing holds 3 cards (`canMove`); forms that add, move and remove through the Board's API,
-// its errors shown; a click or Enter renames a card in a dialog, a list in place (`onActivate`).
-// No page error, no warning.
+// counted; Doing holds 3 cards (`canMove`); forms that add, move and remove through the Board's
+// API, its errors shown; a click or Enter renames a card in a dialog, a list in place
+// (`onActivate`). No page error, no warning.
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
