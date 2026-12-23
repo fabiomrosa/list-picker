@@ -53,8 +53,8 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   (`packages/vanilla/src/mount.ts`, `write()`: the loop of `drag.replace` meets the new entry when
   its old element is already gone, then `replaced.clear()` drops it): the page keeps the earlier
   value. Found by #245's review, through the playground's name field (its blur saved during the
-  redraw; the playground no longer does). The owner wants it fixed in a slice after M12 (2026-12-23):
-  a vanilla patch release.
+  redraw; the playground no longer does). The owner wants it fixed in a slice after M12
+  (2026-12-23): a vanilla patch release.
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
