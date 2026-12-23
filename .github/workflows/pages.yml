@@ -1,0 +1,54 @@
+# The site (docs/SITE.md): built from `main` on every merge and deployed to GitHub Pages, at
+# /list-picker/. The READMEs are its source, so a README change shows on the site after the next
+# merge (docs/SITE.md §2). It runs once Pages is on for the repository (SITE.md §4): until then the
+# jobs are skipped.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Build and upload in one job, deploy in another: deploying in the job that uploaded found no
+  # artifact several times ("No artifacts named github-pages"), the upload not yet registered.
+  build:
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26 # the Node of docs/ARCHITECTURE.md, as the gate job's
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

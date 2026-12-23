@@ -6,23 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.16 · The deploy
-- **Status:** next
-- **Goal:** the new site replaces the old one at https://fabiomrosa.github.io/list-picker/, deployed
-  from `main` on every merge.
-- **Depends on:** L12.15.
-- **In scope:** `.github/workflows/pages.yml` from keel's template, Node 26 (the gate job's; it
-  builds only the site, which imports each package from its `src`); STATE's known issue about it
-  removed; the root README's line on the old site removed; the merge, which deploys.
-- **Out of scope:** a custom domain.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. After the merge, the Pages run is green and the live site is the new one (each page answers).
-- **Files:** about 5, 70 lines: `pages.yml`, `README.md`, STATE, PLAN, HISTORY.
-- **References:** SITE §2, §4; REWRITE §6; keel's
-  `template/modules/lib/repo/.github/workflows/pages.yml`.
-- **Review:** owner (the merge replaces the live site).
-
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost

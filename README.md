@@ -19,8 +19,8 @@ keyboard, in your own markup. Three packages on npm:
 - [`@list-picker/react`](packages/react): React hooks over the same engine.
 
 Redone from zero on keel; the code before the rewrite is in this repository's history before L7.1.
-[The site](https://fabiomrosa.github.io/list-picker/) still documents the versions before it, until
-M12.
+[The site](https://fabiomrosa.github.io/list-picker/) has each package's docs, the demos and a
+playground.
 
 <!-- What it is, in one sentence, and where it lives. Environment badges here once deployed:
 [![production][PRD__BADGE]][PRD__URL] -->
