@@ -6,24 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.13 · The playground: the event log and the limit
-- **Status:** next
-- **Goal:** the playground logs the Board's events as they happen, and its Doing list holds at most
-  3 cards.
-- **Depends on:** L12.12.
-- **In scope:** the `move` and `change` events logged (legacy's log and its look); the Doing limit
-  through `canMove`; a site test.
-- **Out of scope:** the forms and the dialog (L12.14).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A drop logs its `move` event (`kind`, `id`, `toListId`, `prevId`, `nextId`); a fourth card in
-     Doing is refused.
-- **Files:** about 5, 220 lines: its script and CSS, `playground.astro`, a site test, PLAN,
-  HISTORY.
-- **References:** legacy `playground/main.ts` (362, the limit), `playground/demo.css` (268–355).
-
 ### L12.14 · The playground: editing the board
-- **Status:** waiting (L12.13)
+- **Status:** next
 - **Goal:** the playground's forms add, rename, move and remove lists and cards through the Board's
   API, and `mount` redraws; a click or Enter opens a card's rename dialog or a list's name in
   place (`onActivate`).

@@ -75,3 +75,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.10 | The Player demo, vanilla: next, previous and the swap | 2026-12-23 | #241 |
 | L12.11 | The Player demo, React | 2026-12-23 | #242 |
 | L12.12 | The playground: its board | 2026-12-23 | #243 |
+| L12.13 | The playground: the event log and the limit | 2026-12-23 | #244 |

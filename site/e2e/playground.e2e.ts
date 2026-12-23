@@ -1,6 +1,7 @@
 // The playground: one Board drawn by `mount` in the site's own look, its cards and lists moved by
 // pointer and keyboard, a tall Backlog that scrolls when a drag nears its edge, and the Board on
-// `window.board` for the console. No page error, no warning.
+// `window.board` for the console; each `move` event logged as it comes, the `change` events
+// counted; Doing holds 3 cards (`canMove`). No page error, no warning.
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -18,6 +19,15 @@ async function lists(page: Page): Promise<Record<string, (string | null)[]>> {
     );
 }
 const card = (page: Page, id: string) => page.locator(`#board [data-lp-card="${id}"]`);
+/** Adds a card from code, as the console or a server push would. */
+const push = (page: Page, list: string, id: string) =>
+  page.evaluate(
+    ([list, id]) =>
+      (
+        window as unknown as { board: { addCard(l: string, c: object, b: null): void } }
+      ).board.addCard(list, { id }, null),
+    [list, id],
+  );
 
 let problems: string[] = [];
 test.beforeEach(async ({ page }) => {
@@ -80,11 +90,7 @@ test("a drag near the tall Backlog's bottom edge scrolls it", async ({ page }) =
 });
 
 test("the Board is on window.board, and a change made there is drawn", async ({ page }) => {
-  await page.evaluate(() =>
-    (
-      window as unknown as { board: { addCard(l: string, c: object, b: null): void } }
-    ).board.addCard("Done", { id: "From the console" }, null),
-  );
+  await push(page, "Done", "From the console");
   await expect(card(page, "From the console")).toBeVisible();
 });
 
@@ -96,14 +102,43 @@ test("a card pushed to the Board during a drag shows its neighbours once the dra
   await page.mouse.move(from.x + 20, from.y + 10);
   await page.mouse.down();
   await page.mouse.move(from.x + 20, from.y + 80, { steps: 6 }); // dragging: mount waits
-  await page.evaluate(() =>
-    (
-      window as unknown as { board: { addCard(l: string, c: object, b: null): void } }
-    ).board.addCard("Doing", { id: "Pushed" }, null),
-  );
+  await push(page, "Doing", "Pushed");
   await page.keyboard.press("Escape");
   await page.mouse.up();
   await expect(card(page, "Pushed").locator(".neighbours")).toHaveText(
     "prev: Linked list · next: null",
   );
+});
+
+test("each move is logged as the Board sends it, and the changes counted", async ({ page }) => {
+  const log = page.getByRole("list", { name: "Events" });
+  const empty = page.getByText("No moves yet: drag a card, or move one with the keyboard.");
+  await expect(empty).toBeVisible();
+  await card(page, "Write the tests").focus();
+  for (const key of ["Space", "ArrowUp", "Space"]) await page.keyboard.press(key);
+  await expect(empty).toBeHidden();
+  await card(page, "Design the model").focus();
+  for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key); // second: Doing's end
+  await expect(log.getByRole("listitem")).toHaveCount(2);
+  const event = log.getByRole("listitem").first(); // the newest
+  await expect(event.locator(".event-id")).toHaveText("Design the model");
+  await expect(event.locator(".event-fields")).toHaveText(
+    "fromTo dotoDoingafterLinked listbefore(end)",
+  );
+  await expect(event.locator(".event-json")).toHaveText(
+    '{"kind":"card", "id":"Design the model", "fromListId":"To do", "toListId":"Doing", "prevId":"Linked list", "nextId":null}',
+  );
+  await expect(page.locator("#changes")).toHaveText("· 2 change events");
+});
+
+test("Doing holds 3 cards: a fourth steps past it", async ({ page }) => {
+  await push(page, "Doing", "Pushed 1");
+  await push(page, "Doing", "Pushed 2"); // the console isn't held to the rule, the user is
+  await expect(page.locator('#board [data-lp-list="Doing"] .count')).toHaveText("3 of 3 cards");
+  await card(page, "Linked list").focus(); // a full Doing still reorders its own
+  for (const key of ["Space", "ArrowDown", "Space"]) await page.keyboard.press(key);
+  expect((await lists(page)).Doing).toEqual(["Pushed 1", "Linked list", "Pushed 2"]);
+  await card(page, "Write the tests").focus();
+  for (const key of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(key);
+  expect((await lists(page)).Done).toEqual(["Write the tests"]);
 });
