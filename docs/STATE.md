@@ -53,6 +53,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.8, the Board demo, React:** `/demos/board/react/` is the vanilla demo's twin,
+  from `useBoard` and `useListPicker`, saving through the same shared files; a client script Vite
+  compiles (`site/tsconfig.json`'s `jsx: react-jsx`), no Astro integration. The Board demo's tests
+  run on both frameworks and fail on any page error or console warning.
 - **2026-12-23, L12.7, the Board demo saves:** the Board demo loads from a pretend server
   (`src/demos/board/fake-server.ts`, in the browser's storage, 400 ms) and saves each move
   (`saving.ts`'s `keepSaved`); its panel shows the requests, fails the next save on demand (the
@@ -62,8 +66,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   `mount` in the home's skins (one `Skins.astro` chooser for both), Doing holding 3 cards
   (`canMove`), a card or a list opened by a click or Enter (`onActivate`); its code shown under it
   is `board.ts`. The header, the footer and the home's Demos button now link the demos.
-- **2026-12-22, L12.5, the idea and the about page:** the home's three idea cards (Headless,
-  Every input, Linked lists) with the old site's pictures, then "Read more about it"; the about
-  page renders the root README's "The lab's question" (one source), its links to GitHub; merged
-  after the owner's local test of the look, the home and the about page (checkpoint 1).
-- **Next:** L12.8, the Board demo, React.
+- **Next:** L12.9, the Player demo, vanilla: the playlist.
