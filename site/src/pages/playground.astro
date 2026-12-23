@@ -1,7 +1,7 @@
 ---
 // The playground (docs/SITE.md §1.6): a developer's page to try the library freely. One Board
-// drawn by `mount` (src/scripts/playground.ts) in the site's one look, no skins, then the events
-// it sends; the Board is on `window.board` for the console.
+// drawn by `mount` (src/scripts/playground.ts) in the site's one look, no skins; forms that change
+// it; the events it sends; a card's rename dialog. The Board is on `window.board` for the console.
 import "../styles/playground.css";
 import Page from "../layouts/Page.astro";
 import { site } from "../site.config.ts";
@@ -10,15 +10,61 @@ import { site } from "../site.config.ts";
 <Page title={`Playground · ${site.name}`}>
   <h1>Playground</h1>
   <p class="lede">
-    A developer's page to try the library freely: one Board drawn by <code>mount</code>, the
-    events it sends as they come, and the same Board in the console as <code>board</code>.
+    A developer's page to try the library freely: one Board drawn by <code>mount</code>, forms
+    that change it, the events it sends, and the same Board in the console as <code>board</code>.
   </p>
   <div class="playground" id="board"></div>
+  <section class="edit" aria-labelledby="edit-title">
+    <h2 id="edit-title">Edit the board</h2>
+    <form id="add-list" aria-label="Add list">
+      <strong class="form-name">Add list</strong>
+      <div class="fields">
+        <input name="id" aria-label="list id" placeholder="list id" autocomplete="off" required />
+        <label>before <select name="before"></select></label>
+        <button type="submit">Add</button>
+      </div>
+    </form>
+    <form id="add-card" aria-label="Add card">
+      <strong class="form-name">Add card</strong>
+      <div class="fields">
+        <input name="id" aria-label="card id" placeholder="card id" autocomplete="off" required />
+        <label>to <select name="list"></select></label>
+        <label>before <select name="before"></select></label>
+        <button type="submit">Add</button>
+      </div>
+    </form>
+    <form id="move-card" aria-label="Move card">
+      <strong class="form-name">Move card</strong>
+      <div class="fields">
+        <select name="card" aria-label="card"></select>
+        <label>to <select name="list"></select></label>
+        <label>before <select name="before"></select></label>
+        <button type="submit">Move</button>
+      </div>
+    </form>
+    <form id="remove" aria-label="Remove">
+      <strong class="form-name">Remove</strong>
+      <div class="fields">
+        <select name="id" aria-label="list or card"></select>
+        <button type="submit">Remove</button>
+      </div>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <p class="error" id="error" role="alert"></p>
+  </section>
   <section class="events" aria-labelledby="events-title">
     <h2><span id="events-title">Events</span> <small id="changes"></small></h2>
     <ol class="log" id="log" aria-labelledby="events-title"></ol>
     <p class="log-empty">No moves yet: drag a card, or move one with the keyboard.</p>
   </section>
+  <dialog id="opened" aria-labelledby="opened-title">
+    <form method="dialog">
+      <p id="opened-title"></p>
+      <label>Name <input name="name" autocomplete="off" /></label>
+      <button type="submit" value="save">Save</button>
+      <button type="submit" value="close">Close</button>
+    </form>
+  </dialog>
 </Page>
 
 <script>
