@@ -6,23 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.11 · The Player demo, React
-- **Status:** next
-- **Goal:** the same player in React.
-- **Depends on:** L12.10.
-- **In scope:** `src/demos/player/react/` from legacy's `player-react.tsx`, in the player's CSS; a
-  site test with no page error or React warning.
-- **Out of scope:** the playground (L12.12).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `/demos/player/react/` does what the vanilla one does, with no page error or React warning.
-- **Files:** about 5, 300 lines: `Demo.astro`, `player.tsx`, a site test, PLAN, HISTORY (STATE
-  too).
-- **References:** legacy `site/player-react.tsx`, `site/player-react.html`.
-- **Review:** the owner's local test of the four demos (checkpoint 2).
-
 ### L12.12 · The playground: its board
-- **Status:** waiting (L12.11)
+- **Status:** next
 - **Goal:** a developer page with a Board drawn by `mount`, in the site's one look, and a tall list
   to try auto-scroll.
 - **Depends on:** L12.11.
