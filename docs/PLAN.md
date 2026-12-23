@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.12 · The playground: its board
-- **Status:** next
-- **Goal:** a developer page with a Board drawn by `mount`, in the site's one look, and a tall list
-  to try auto-scroll.
-- **Depends on:** L12.11.
-- **In scope:** `src/pages/playground.astro` (its title and lede) and its script, from legacy's
-  `playground/`: the board restyled in the site's look (legacy's took the skins, which SITE §1.6
-  keeps off the playground), the tall list, `window.board` for the console; a site test.
-- **Out of scope:** the event log and the limit (L12.13); the forms and the dialog (L12.14).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The playground drags cards and lists; dragging near the tall list's edge scrolls it.
-- **Files:** about 6, 250 lines: `playground.astro`, its script and CSS, a site test, PLAN, HISTORY
-  (STATE too).
-- **References:** SITE §1.6; legacy `playground/main.ts`, `playground/index.html`,
-  `playground/demo.css` (142–268).
-
 ### L12.13 · The playground: the event log and the limit
-- **Status:** waiting (L12.12)
+- **Status:** next
 - **Goal:** the playground logs the Board's events as they happen, and its Doing list holds at most
   3 cards.
 - **Depends on:** L12.12.
