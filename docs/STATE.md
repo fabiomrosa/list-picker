@@ -49,6 +49,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `ProposedMove`.
 
 ## Known issues
+- `mount` drops a Board change made by a focus or blur listener during its own redraw
+  (`packages/vanilla/src/mount.ts`, `write()`: the loop of `drag.replace` meets the new entry when
+  its old element is already gone, then `replaced.clear()` drops it): the page keeps the earlier
+  value. Found by #245's review, through the playground's name field (its blur saved during the
+  redraw; the playground no longer does). A fix is a vanilla patch release: the owner's call.
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 

@@ -264,6 +264,10 @@
   background-size: 5px 5px;
   background-repeat: no-repeat;
 }
+/* A select in a label keeps to the row's width, however long the ids it lists. */
+.edit label select {
+  min-width: 0;
+}
 :is(.edit, #opened) button[type="submit"] {
   border-color: var(--text);
   background: var(--text);
@@ -295,7 +299,7 @@
 .edit .error {
   color: var(--accent);
 }
-/* A card's rename dialog; a list's name field, in place, in the list's colours. */
+/* A card's rename dialog; a list's name field, in place, as wide as the list. */
 #opened {
   max-width: min(24rem, 90vw);
   border: 1px solid var(--line);

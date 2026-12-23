@@ -75,18 +75,19 @@ const field = <E extends Element = HTMLSelectElement>(form: HTMLFormElement, nam
 const listIds = () => [...board.lists()].map((list) => list.id);
 
 /** Runs a Board call from the page and says it, or shows its error if it throws. */
+let errorFrame = 0;
 function attempt(said: string, act: () => void): boolean {
+  cancelAnimationFrame(errorFrame); // a later call wins over an error not shown yet
+  error.textContent = "";
   try {
     act();
     status.textContent = said;
-    error.textContent = "";
     return true;
   } catch (e) {
     // Cleared, then set a frame later: the same error twice is still announced (`role="alert"`).
     status.textContent = "";
-    error.textContent = "";
     const message = (e as Error).message;
-    requestAnimationFrame(() => {
+    errorFrame = requestAnimationFrame(() => {
       error.textContent = message;
     });
     return false;
@@ -110,7 +111,16 @@ function fillForms(): void {
     fill(field(form, "before"), to.value ? cardIds(to.value) : [], "(end)");
   }
   fill(field(forms.move, "card"), cards, null);
-  fill(field(forms.remove, "id"), [...lists, ...cards], null);
+  // Lists and cards apart: a card may share a list's id. Each value says its kind.
+  const remove = field(forms.remove, "id");
+  const chosen = remove.value;
+  const group = (label: string, kind: string, ids: string[]) => {
+    const made = Object.assign(document.createElement("optgroup"), { label });
+    made.append(...ids.map((id) => new Option(id, `${kind}:${id}`)));
+    return made;
+  };
+  remove.replaceChildren(group("Lists", "list", lists), group("Cards", "card", cards));
+  if ([...remove.options].some((option) => option.value === chosen)) remove.value = chosen;
 }
 for (const form of [forms.addCard, forms.move])
   field(form, "list").addEventListener("change", fillForms);
@@ -121,6 +131,8 @@ function submit(form: HTMLFormElement, act: (value: (name: string) => string | n
     event.preventDefault();
     const value = (name: string) => field<HTMLInputElement>(form, name).value.trim() || null;
     const id = form.elements.namedItem("id");
+    // An id of spaces only is none: refused here, not added as `null`.
+    if (id instanceof HTMLInputElement && !value("id")) return;
     if (act(value) && id instanceof HTMLInputElement) id.value = "";
   });
 }
@@ -143,8 +155,8 @@ submit(forms.move, (value) => {
   );
 });
 submit(forms.remove, (value) => {
-  const id = value("id") as string;
-  return board.getList(id)
+  const [kind, id] = (value("id") ?? "").split(/:(.*)/s) as [string, string];
+  return kind === "list"
     ? attempt(`removeList ${id}`, () => board.removeList(id))
     : attempt(`removeCard ${id}`, () => board.removeCard(id));
 });
@@ -157,7 +169,7 @@ let openedCard: string | undefined;
 opened.addEventListener("close", () => {
   const card = openedCard === undefined ? undefined : board.getCard(openedCard);
   const name = nameField.value.trim();
-  if (opened.returnValue === "save" && card && name)
+  if (opened.returnValue === "save" && card && name && name !== (card.name ?? card.id))
     attempt(`updateCard ${card.id}: ${name}`, () => board.updateCard({ ...card, name }));
 });
 
@@ -172,24 +184,25 @@ function editName(id: string): void {
   const input = Object.assign(document.createElement("input"), { value: start.name ?? id });
   input.setAttribute("aria-label", `Name of list ${id}`);
   let done = false;
-  const finish = (save: boolean) => {
-    // Gone already: the Board redrew or removed the list meanwhile, and that change wins.
-    if (done || !input.isConnected) return;
+  /** Saves or cancels; `back` returns the focus to the list (Enter, Esc), not when it left. */
+  const finish = (save: boolean, back: boolean) => {
+    // The Board changed or removed the list meanwhile (its redraw blurs this field before taking
+    // it out): that change wins.
+    if (done || !input.isConnected || board.getList(id) !== start) return;
     done = true;
-    const list = board.getList(id);
     const name = input.value.trim();
-    if (save && list && name && name !== (list.name ?? id)) {
-      attempt(`updateList ${id}: ${name}`, () => board.updateList({ ...list, name }));
+    if (save && name && name !== (start.name ?? id)) {
+      attempt(`updateList ${id}: ${name}`, () => board.updateList({ ...start, name }));
     } else {
       input.replaceWith(title);
-      handle.focus(); // where the keyboard was
+      if (back) handle.focus();
     }
   };
   input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") finish(true);
-    if (event.key === "Escape") finish(false);
+    if (event.key === "Enter") finish(true, true);
+    if (event.key === "Escape") finish(false, true);
   });
-  input.addEventListener("blur", () => finish(true));
+  input.addEventListener("blur", () => finish(true, false));
   title.replaceWith(input);
   input.select();
 }
