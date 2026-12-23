@@ -457,20 +457,72 @@ td {
 }
 .ideas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
 }
 .idea {
-  padding: 1.25rem;
+  padding: 1rem 1.1rem 1.1rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .idea h3 {
-  margin: 0.75rem 0 0.25rem;
+  margin: 0.9rem 0 0.35rem;
+  font-size: 1rem;
 }
 .idea p {
   margin: 0;
   color: var(--muted);
+  font-size: 0.95rem;
+}
+/* Each idea's small picture, drawn from text and borders (the old site's). */
+.idea-picture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 5.5rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--code);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.idea-picture.headless span {
+  width: 4.5rem;
+  height: 2.6rem;
+  border: 1px dashed var(--muted);
+  border-radius: 6px;
+}
+.idea-picture.headless .your {
+  display: grid;
+  place-items: center;
+  width: auto;
+  padding: 0 0.6rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.idea-picture :is(kbd, .chip),
+.idea-picture.linked span {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.idea-picture .chip {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.idea-picture.linked span {
+  padding: 0.35rem 0.75rem;
+  font-size: 1rem;
+}
+.ideas-more {
+  margin-top: 1rem;
+}
+.idea-picture.linked i {
+  font-style: normal;
+  color: var(--accent);
 }
 .button.ghost {
   background: none;

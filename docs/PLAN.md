@@ -6,28 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.5 · The idea and the about page
-- **Status:** next
-- **Goal:** the home explains the library in three cards, and the about page tells the lab's
-  question and its answer.
-- **Depends on:** L12.4.
-- **In scope:** the three cards (Headless, Every input, Linked lists) with legacy's pictures, in
-  CSS; `src/pages/about.md` (`layout: ../layouts/Prose.astro`, a title and a lede), from legacy's
-  `about.html`, with today's numbers (record 0001, the root README); the header and footer link
-  it, and "Read more about it" follows the cards.
-- **Out of scope:** the root README's own section (it stays).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The home shows the three cards with their pictures, and "Read more about it" after them; the
-     header and the footer link the about page.
-  2. The about page's numbers are record 0001's.
-- **Files:** about 6, 160 lines: `index.astro`, `site.css`, `about.md`, STATE, PLAN, HISTORY.
-- **References:** SITE §1.3, §1.7; `docs/decisions/0001`; legacy `site/index.html`,
-  `site/about.html`.
-- **Review:** the owner's local test of the look, the home and the about page (checkpoint 1).
-
 ### L12.6 · The Board demo, vanilla
-- **Status:** waiting (L12.5)
+- **Status:** next
 - **Goal:** the demos page shows the Board drawn by `mount`, in the skins, with its options at work.
 - **Depends on:** L12.5.
 - **In scope:** `src/demos/board/vanilla/` (`Demo.astro` and its script), from legacy's `board.ts`

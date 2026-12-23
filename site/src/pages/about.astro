@@ -1,0 +1,40 @@
+---
+// The about page (docs/SITE.md §1.7): the root README's "The lab's question", the long text, as
+// GitHub's front page shows it (one source); its links to the repository's files go to GitHub.
+import { Marked } from "marked";
+import readme from "../../../README.md?raw";
+import Prose from "../layouts/Prose.astro";
+import { site } from "../site.config.ts";
+
+const HEADING = "## The lab's question\n";
+const start = readme.indexOf(HEADING);
+if (start < 0) throw new Error(`site: README.md has no "${HEADING.trim()}"`);
+const rest = readme.slice(start + HEADING.length);
+const next = rest.search(/^## /m); // the next section, or none: the rest of the file
+const section = next < 0 ? rest : rest.slice(0, next);
+
+// The section links only to files of the repository (relative) and to the web (absolute): the
+// relative ones go to the file on GitHub. Images and anchors would need readme.ts's `link()`.
+const marked = new Marked({
+  walkTokens(token) {
+    if (token.type === "link" && !/^([a-z][a-z+.-]*:|#)/i.test(token.href))
+      token.href = `${site.repository}/blob/main/${token.href.replace(/^\.\//, "")}`;
+  },
+});
+// A wide table scrolls in its box, never the page (the structure's test, from 320px).
+const html = (await marked.parse(section))
+  .replaceAll("<table>", '<div class="table-scroll"><table>')
+  .replaceAll("</table>", "</table></div>");
+const frontmatter = {
+  title: "Linked lists for a board",
+  lede: "list-picker is also an experiment, built to find out whether linked lists are the right model for a board. How it was measured, and what it found.",
+};
+---
+
+<Prose frontmatter={frontmatter}>
+  <Fragment set:html={html} />
+  <p>
+    Every design choice, and why (headless, a Clone and a Placeholder, neighbours instead of
+    indexes): <a href={`${site.repository}/blob/main/docs/shared/DECISIONS.md`}>the design decisions</a> on GitHub.
+  </p>
+</Prose>

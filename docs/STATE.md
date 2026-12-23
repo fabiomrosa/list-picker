@@ -53,6 +53,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-22, L12.5, the idea and the about page:** the home's three idea cards (Headless,
+  Every input, Linked lists) with the old site's pictures, then "Read more about it"; the about
+  page renders the root README's "The lab's question" (one source), its links to GitHub; merged
+  after the owner's local test of the look, the home and the about page (checkpoint 1).
 - **2026-12-22, L12.4, the other skins and the chooser:** the hero's board also comes in the old
   Terminal and Pop skins, chosen in a segmented control above it ("Same board, your look:"); only
   the board's `data-skin` changes, the Board and its elements stay.
@@ -60,7 +64,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   a board drawn by `mount` in the Cards skin (`src/styles/skins.css`, styled by class so the Clone
   keeps it), Doing capped at 3; the install command keeps each package's name whole; the site's
   tsconfig maps the packages to their `src`. Two more keel files go upstream (R-34, R-35).
-- **2026-12-22, L12.2, the look:** the site takes the old site's look (the owner's decision, in
-  place of SITE §4's brief): its warm palette light and dark, monospace headings with Markdown's
-  `##`, the brand's drawn-list mark and favicons, dark code blocks, its buttons and badges.
-- **Next:** L12.5, the idea and the about page (then checkpoint 1, the owner's local test).
+- **Next:** L12.6, the Board demo, vanilla.

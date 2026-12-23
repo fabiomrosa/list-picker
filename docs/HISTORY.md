@@ -67,3 +67,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.2 | The look | 2026-12-22 | #233 |
 | L12.3 | The home's board, in one skin | 2026-12-22 | #234 |
 | L12.4 | The other skins and the chooser | 2026-12-22 | #235 |
+| L12.5 | The idea and the about page | 2026-12-22 | #236 |
