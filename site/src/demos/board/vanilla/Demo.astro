@@ -1,0 +1,21 @@
+---
+// The Board demo in vanilla (docs/SITE.md §1.5): the skin chooser, the board `board.ts` draws, how
+// to move it, and a status line saying what was opened. Its code, shown under it, is `board.ts`.
+import "../../../styles/skins.css";
+import Skins from "../../../components/Skins.astro";
+---
+
+<section class="showcase" aria-label="A live board">
+  <Skins />
+  <div id="board" data-skin="cards"></div>
+  <p class="hint">
+    Drag a card or a list title. Or focus a card, press <kbd>Space</kbd>, move it with the arrows
+    and press <kbd>Space</kbd> again. Doing holds 3 cards; a click or <kbd>Enter</kbd> opens a card
+    or a list.
+  </p>
+  <p class="hint" id="board-status" role="status"></p>
+</section>
+
+<script>
+  import "./board.ts";
+</script>

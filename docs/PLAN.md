@@ -6,24 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.6 · The Board demo, vanilla
-- **Status:** next
-- **Goal:** the demos page shows the Board drawn by `mount`, in the skins, with its options at work.
-- **Depends on:** L12.5.
-- **In scope:** `src/demos/board/vanilla/` (`Demo.astro` and its script), from legacy's `board.ts`
-  on today's API: two Renderers, a list that holds 3 cards (`canMove`), a card or list opened by a
-  click or Enter (`onActivate`), the skin chooser; `site.config.ts`'s `demos.board`; a site test.
-- **Out of scope:** the server (L12.7).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `/demos/board/vanilla/` drags and steps cards and lists; a fourth card is refused by "Doing".
-  2. Its code under it is its files (the template's test).
-- **Files:** about 7, 230 lines: `Demo.astro`, `board.ts`, the skins' CSS shared with the home,
-  `site.config.ts`, a site test, PLAN, HISTORY (STATE too).
-- **References:** SITE §1.5; legacy `site/board.ts`, `site/board.html`.
-
 ### L12.7 · The Board demo saves
-- **Status:** waiting (L12.6)
+- **Status:** next
 - **Goal:** the Board demo shows the round trip of saving: loaded from a pretend server, each move
   saved, a failed save put back.
 - **Depends on:** L12.6.

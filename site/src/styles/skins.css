@@ -2,8 +2,9 @@
    classes its Renderers set (hb-head, hb-title, hb-count, hb-card, hb-tag, hb-text). The engine's
    Clone keeps a card's class, not its `data-lp-card` (#219): the skins style the class. */
 
-/* The board, whatever the skin: what mount draws, and the engine's Clone and Placeholder. */
-#hero-board {
+/* The board, whatever the skin (the home's and the Board demo's): what mount draws, and the
+   engine's Clone and Placeholder. */
+[data-skin] {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
@@ -12,10 +13,10 @@
   overflow-x: auto;
   border-radius: 14px;
 }
-#hero-board [data-lp-list] {
+[data-skin] [data-lp-list] {
   flex: 0 0 16rem;
 }
-#hero-board [data-lp-cards] {
+[data-skin] [data-lp-cards] {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

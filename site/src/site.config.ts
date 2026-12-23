@@ -11,5 +11,10 @@ export const site = {
   /** The home's Install: each framework's packages, by folder (one framework: no chooser). */
   install: { Vanilla: ["core", "vanilla"], React: ["core", "react"] } as Record<string, string[]>,
   /** Each demo's title and lede, by its folder in src/demos (`<demo>/<framework>/Demo.astro`). */
-  demos: {} as Record<string, { title: string; lede: string }>,
+  demos: {
+    board: {
+      title: "Board",
+      lede: "A kanban board: your Renderers draw each list and card, the adapter keeps them in the Board's order, and the engine moves them by pointer or keyboard.",
+    },
+  } as Record<string, { title: string; lede: string }>,
 };
