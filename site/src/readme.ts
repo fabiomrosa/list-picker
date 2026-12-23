@@ -104,8 +104,11 @@ export async function readme(folder: string): Promise<Readme> {
   const lede = first ? marked.parser([first]).replace(/^<p>|<\/p>\n?$/g, "") : "";
   const html = marked
     .parser(body)
-    // A table wider than the page scrolls inside its box, never the page.
-    .replace(/<table>/g, '<div class="table-scroll"><table>')
+    // A table wider than the page scrolls inside its box, never the page; by keyboard too.
+    .replace(
+      /<table>/g,
+      '<div class="table-scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>',
+    )
     .replace(/<\/table>/g, "</table></div>");
   return { lede, html, sections };
 }

@@ -1,9 +1,11 @@
 # @list-picker/core
 
-The model of lists people reorder (a kanban board's tasks, a playlist's tracks): ordered lists of
-ordered cards (a card is any item: a task, a track), kept as doubly linked lists with an index, so
-finding, adding, removing and moving a card or a list is O(1) (removing a list is O(its cards)). No
-DOM, no framework, no runtime dependencies. To draw a Board and drag its cards, add
+The model of lists people reorder, such as a kanban board's tasks or a playlist's tracks: ordered
+lists of cards, kept as doubly linked lists with an index. No DOM, no framework, no runtime
+dependencies.
+
+A card is any item: a task, a track. Finding, adding, removing and moving a card or a list is O(1)
+(removing a list is O(its cards)). To draw a Board and drag its cards, add
 [`@list-picker/vanilla`](https://www.npmjs.com/package/@list-picker/vanilla).
 
 ## Install
@@ -30,7 +32,8 @@ board.addCard("todo", { id: "b", text: "Publish" }, null);
 
 board.on("move", (move) => console.log(move)); // save the new order
 board.moveCard("a", "done", null);
-// { kind: "card", id: "a", fromListId: "todo", toListId: "done", prevId: null, nextId: null }
+// { kind: "card", id: "a", fromListId: "todo", toListId: "done",
+//   prevId: null, nextId: null }
 ```
 
 ## API
@@ -42,7 +45,7 @@ Positions are given by the item to go before (`null` for the end), never by an i
 
 ### `new Board<L, C>()`
 
-| Method | |
+| Method | What it does |
 |---|---|
 | `addList(list, beforeListId)` | Adds a list before another, or at the end (`null`). |
 | `addCard(listId, card, beforeCardId)` | Adds a card to a list. |

@@ -3,8 +3,9 @@
 React hooks for a
 [`@list-picker/core`](https://github.com/fabiomrosa/list-picker/tree/main/packages/core) Board:
 your components render its lists and cards, and the hooks keep them current. It is headless: you
-write each card and list, and it ships no styles. What changed in each version is in the
-[CHANGELOG](CHANGELOG.md).
+write each card and list, and it ships no styles.
+
+What changed in each version is in the [CHANGELOG](CHANGELOG.md).
 
 ## Install
 

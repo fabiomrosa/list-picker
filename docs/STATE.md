@@ -58,11 +58,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
-- **2026-12-23, L12.15, the whole site, checked:** every page against SITE §2: the structure tests
-  and the code test; axe (WCAG A and AA) on all ten pages, light and dark, each skin, no
-  violation; every Tab stop with a visible ring; every transition and animation still under
-  reduced motion. Nothing to fix. Merged after the owner's local test of the whole site
-  (checkpoint 3).
+- **2026-12-23, L12.15, the whole site, checked:** every page against SITE §2, by my pass and an
+  independent one. Fixed: the sticky header hid the focus (`html`'s `scroll-padding-top`, WCAG
+  2.4.11); wide tables scroll by keyboard (R-41); the playground's placeholders (AA) and selects'
+  arrows; the packages' ledes shortened to SITE's 20–35 words (npm shows them at the next
+  release), their code within 80 columns, the tables' headers named; the about page's wording.
+  axe (WCAG A, AA): no violation on any page, 320 and 1280px, light and dark, each skin. Merged
+  after the owner's local test of the whole site (checkpoint 3).
 - **2026-12-23, L12.14, the playground: editing the board:** "Edit the board" adds lists and cards,
   moves and removes them through the Board's API, saying each call or the library's error; a click
   or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with

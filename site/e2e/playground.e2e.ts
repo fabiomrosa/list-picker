@@ -268,3 +268,16 @@ test("a long card id keeps the forms within a phone's width", async ({ page }) =
   await push(page, "To do", "Write the integration tests");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("the forms' placeholders and selects read as such", async ({ page }) => {
+  const id = page.getByRole("textbox", { name: "list id" });
+  // The muted text's colour (AA), not the browser's lighter default.
+  const muted = await page.evaluate(() =>
+    getComputedStyle(document.body).getPropertyValue("--muted").trim(),
+  );
+  const placeholder = await id.evaluate((input) => getComputedStyle(input, "::placeholder").color);
+  expect(placeholder).not.toBe("rgb(117, 117, 117)");
+  expect(muted).not.toBe("");
+  const select = page.getByRole("form", { name: "Add list" }).getByRole("combobox");
+  await expect(select).not.toHaveCSS("background-image", "none"); // its arrow
+});

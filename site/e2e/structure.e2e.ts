@@ -88,3 +88,22 @@ test("the theme button cycles auto, light, dark, and is remembered", async ({ pa
   await expect(button).toHaveAccessibleName("Theme: automatic (switch to light)");
   expect(await background(), "automatic follows the system").toBe(light);
 });
+
+test("the sticky header never hides what has the focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${start}demos/player/vanilla/`);
+  const header = await page.locator(".site-header").boundingBox();
+  const track = page.locator("#playlist [data-lp-card]").nth(3);
+  // The track just below the top of the window, under the header, then focused.
+  await track.evaluate((row) => scrollBy(0, row.getBoundingClientRect().top - 20));
+  await track.focus();
+  expect((await track.boundingBox())?.y).toBeGreaterThanOrEqual(header?.height ?? 0);
+});
+
+test("a table wider than the page scrolls by keyboard too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(`${start}core/`);
+  const table = page.locator(".table-scroll").first();
+  await expect(table).toHaveAttribute("tabindex", "0");
+  await expect(table).toHaveAccessibleName(/./);
+});
