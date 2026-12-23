@@ -1,8 +1,8 @@
-// The Player demo, in vanilla and in React, each the same: a playlist, one list drawn by `mount`, whose tracks move by drag and
-// keyboard, numbered in their order; a click or Enter plays one (`onActivate`), and the pretend
-// play (ten times faster) goes on to the track now below it, as next and previous do
+// The Player demo, in vanilla and in React, each the same: a playlist whose tracks move by drag
+// and keyboard, numbered in their order; a click or Enter plays one (`onActivate`), and the
+// pretend play (ten times faster) goes on to the track now below it, as next and previous do
 // (`board.neighbours`); two ticked tracks swap (`board.swapCards`); the equaliser moves while it
-// plays, unless motion is reduced.
+// plays, unless motion is reduced. No page error, no warning.
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -34,7 +34,8 @@ for (const framework of ["vanilla", "react"])
     test("a track moves by keyboard and by drag; the numbers follow", async ({ page }) => {
       expect((await titles(page)).slice(0, 3)).toEqual(["Don't Panic", "Shiver", "Spies"]);
       await track(page, "Don't Panic").focus();
-      // The player's focus, inside the track's border (not the site's, outside it); thicker picked up.
+      // The player's focus, inside the track's border (not the site's, outside it); thicker
+      // picked up.
       await expect(track(page, "Don't Panic")).toHaveCSS("outline-offset", "-2px");
       await page.keyboard.press("Space");
       await expect(track(page, "Don't Panic")).toHaveCSS("outline-width", "3px");

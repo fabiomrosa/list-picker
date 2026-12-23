@@ -187,8 +187,9 @@ function Player() {
             </h2>
             <div {...picker.cards(list.id)}>
               {tracks.map((t, i) => (
-                // A named group (its checkbox inside): read as "Shiver, group" when focused; a div as
-                // the vanilla player's row (a fieldset lays out its legend and grid its own way).
+                // A named group (its checkbox inside): read as "Shiver, group" when focused; a
+                // div as the vanilla player's row (a fieldset lays out its legend and grid its own
+                // way).
                 // biome-ignore lint/a11y/useSemanticElements: the same row as the vanilla player's
                 <div
                   key={t.id}
