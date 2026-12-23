@@ -192,5 +192,6 @@ README's "The lab's question", one source); the header and footer link it then.
 
 A demo is `src/demos/<demo>/<framework>/Demo.astro` (the framework one of `install`'s, in lower
 case) with the scripts it runs beside it, which its page shows as its code (each page loads only its
-own demo); its title and lede are in `site.config.ts`'s `demos`. The playground, the library's own,
+own demo); the scripts its frameworks share sit in `src/demos/<demo>/` and show under each, after
+the framework's own. Its title and lede are in `site.config.ts`'s `demos`. The playground, the library's own,
 is `src/pages/playground.astro`.

@@ -1,6 +1,7 @@
 // The Board demo in vanilla: a board drawn by `mount`, its cards and lists moved by pointer and
 // keyboard, Doing holding 3 cards (`canMove`), a card or a list opened by a click or Enter
-// (`onActivate`), in the home's skins.
+// (`onActivate`), in the home's skins; loaded from a pretend server that saves each move, its
+// requests shown, a failed save putting the server's order back.
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -20,9 +21,20 @@ const card = (page: Page, id: string) => page.locator(`#board [data-lp-card="${i
 /** The demo's status line, a live region (the page has another, for "Copied"). */
 const status = (page: Page) => page.locator('#board-status[role="status"]');
 
+const requests = (page: Page) => page.getByRole("list", { name: "Requests, newest first" });
+
 test.beforeEach(async ({ page }) => {
   await page.goto(`${config.base}demos/board/vanilla/`);
+  await expect(card(page, "a")).toBeVisible(); // loaded from the server
 });
+
+/** Picks up `id` by keyboard and steps it once with `key`. */
+async function step(page: Page, id: string, key: string) {
+  await card(page, id).focus();
+  await page.keyboard.press("Space");
+  await page.keyboard.press(key);
+  await page.keyboard.press("Space");
+}
 
 test("the Board demo moves cards by pointer and keyboard; Doing refuses a fourth", async ({
   page,
@@ -77,4 +89,52 @@ test("the skin chooser restyles the demo's board", async ({ page }) => {
   // The board's layout, whatever the skin (skins.css's `[data-skin]`): lists side by side.
   await expect(page.locator("#board")).toHaveCSS("display", "flex");
   await expect(page.locator('#board [data-lp-cards="todo"]')).toHaveCSS("flex-direction", "column");
+});
+
+test("each move is saved: its request shows, and a reload keeps the order", async ({ page }) => {
+  await expect(requests(page).getByRole("listitem")).toHaveText(["GET /board → 200 OK"]);
+  await step(page, "b", "ArrowRight"); // to Doing, at the same place: between d and e
+  await expect(requests(page).getByRole("listitem").first()).toHaveText(
+    'PATCH /cards/b {"toListId":"doing","prevId":"d","nextId":"e"} → 200 OK',
+  );
+  await page.reload();
+  await expect(card(page, "a")).toBeVisible();
+  expect(await ids(page)).toMatchObject({ todo: ["a", "c"], doing: ["d", "b", "e"] });
+
+  await page.getByRole("button", { name: "Reset the data" }).click();
+  await expect(status(page)).toHaveText("Reset: the starting board.");
+  await expect.poll(() => ids(page)).toMatchObject({ todo: ["a", "b", "c"], doing: ["d", "e"] });
+});
+
+test("a failed save puts the server's order back, and says so", async ({ page }) => {
+  const fail = page.getByRole("checkbox", { name: "Fail the next save" });
+  await fail.check();
+  await step(page, "a", "ArrowDown");
+  expect(await ids(page)).toMatchObject({ todo: ["b", "a", "c"] }); // shown at once
+  // Newest first: the server's order fetched again, after the failed save.
+  await expect(requests(page).getByRole("listitem")).toHaveText([
+    "GET /board → 200 OK",
+    'PATCH /cards/a {"toListId":"todo","prevId":"b","nextId":"c"} → 500 Server error',
+    "GET /board → 200 OK",
+  ]);
+  await expect(status(page)).toHaveText(
+    "Not saved: the server answered an error, so the board is back to its order.",
+  );
+  await expect.poll(() => ids(page)).toMatchObject({ todo: ["a", "b", "c"] });
+  await expect(fail).not.toBeChecked(); // it failed once
+
+  // Putting the order back saved nothing: the next request is the next move's.
+  await step(page, "d", "ArrowLeft");
+  await expect(requests(page).getByRole("listitem")).toHaveText([
+    'PATCH /cards/d {"toListId":"todo","prevId":null,"nextId":"a"} → 200 OK',
+    "GET /board → 200 OK",
+    'PATCH /cards/a {"toListId":"todo","prevId":"b","nextId":"c"} → 500 Server error',
+    "GET /board → 200 OK",
+  ]);
+});
+
+test("the demo's code is the board, the saving and the server", async ({ page }) => {
+  await expect(page.getByRole("radiogroup", { name: "Files" }).getByRole("radio")).toHaveCount(3);
+  for (const file of ["board.ts", "saving.ts", "fake-server.ts"])
+    await expect(page.getByRole("radio", { name: file, exact: true })).toBeAttached();
 });

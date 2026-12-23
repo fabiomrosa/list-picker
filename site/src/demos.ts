@@ -1,7 +1,8 @@
 // The demos (docs/SITE.md §1.5): src/demos/<demo>/<framework>/Demo.astro, the framework one of
 // site.config.ts's `install` (lower case), the demo's title and lede in its `demos`, in the order
 // of `demos`, then of `install`. The scripts beside a Demo.astro are the code shown under it, read
-// from the files that run. Each page loads only its own demo, so no demo's style reaches another.
+// from the files that run, then those of src/demos/<demo>/ its frameworks share. Each page loads
+// only its own demo, so no demo's style reaches another.
 import { site } from "./site.config.ts";
 
 export type Demo = {
@@ -15,7 +16,7 @@ export type Demo = {
 
 const components = import.meta.glob<{ default: unknown }>("./demos/**/Demo.astro");
 const scripts = import.meta.glob<string>(
-  ["./demos/*/*/*.{ts,tsx,js,jsx}", "!**/*.d.ts", "!**/*.test.*"],
+  ["./demos/*/*/*.{ts,tsx,js,jsx}", "./demos/*/*.{ts,tsx,js,jsx}", "!**/*.d.ts", "!**/*.test.*"],
   { eager: true, query: "?raw", import: "default" },
 );
 
@@ -32,9 +33,11 @@ export const demos: Demo[] = Object.entries(components)
     if (!framework)
       throw new Error(`site: src/demos/${demo}/${folder}: not a framework of install`);
     if (!site.demos[demo]) throw new Error(`site.config.ts: demos has no ${demo} (title, lede)`);
-    const files = Object.entries(scripts)
-      .filter(([file]) => file.startsWith(`./demos/${demo}/${folder}/`))
-      .map(([file, code]) => ({ name: file.split("/").at(-1) ?? file, code }));
+    const of = (prefix: string) =>
+      Object.entries(scripts)
+        .filter(([file]) => file.startsWith(prefix) && !file.slice(prefix.length).includes("/"))
+        .map(([file, code]) => ({ name: file.slice(prefix.length), code }));
+    const files = [...of(`./demos/${demo}/${folder}/`), ...of(`./demos/${demo}/`)];
     const href = `${import.meta.env.BASE_URL}demos/${demo}/${folder}/`;
     return { demo, framework, href, load, files } as Demo;
   })
