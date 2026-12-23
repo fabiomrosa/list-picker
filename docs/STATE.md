@@ -58,6 +58,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.15, the whole site, checked:** every page against SITE §2: the structure tests
+  and the code test; axe (WCAG A and AA) on all ten pages, light and dark, each skin, no
+  violation; every Tab stop with a visible ring; every transition and animation still under
+  reduced motion. Nothing to fix. Merged after the owner's local test of the whole site
+  (checkpoint 3).
 - **2026-12-23, L12.14, the playground: editing the board:** "Edit the board" adds lists and cards,
   moves and removes them through the Board's API, saying each call or the library's error; a click
   or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with
@@ -66,8 +71,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   `move` event as it comes, newest first (what moved, from, to, after, before, and the event as
   sent), and counts the `change` events; its Doing holds 3 cards from the user (`canMove`), not from
   code.
-- **2026-12-23, L12.12, the playground: its board:** `/playground/` (`src/pages/playground.astro`,
-  `src/scripts/playground.ts`, `src/styles/playground.css`) draws one Board by `mount` in the
-  site's one look: each list counts its cards, each card names its neighbours; a tall Backlog
-  scrolls when a drag nears its edge; the Board is on `window.board`. The header links it.
-- **Next:** L12.15, the whole site, checked (then checkpoint 3).
+- **Next:** L12.16, the deploy.
