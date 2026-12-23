@@ -18,7 +18,7 @@ export const site = {
     },
     player: {
       title: "Player",
-      lede: "One list instead of a board: a playlist. Move its tracks by drag or keyboard, play one with a click or Enter, and play goes on in the new order.",
+      lede: "One list instead of a board: a playlist. Drag or move tracks with the keyboard, tick two to swap them, and play goes on in the new order.",
     },
   } as Record<string, { title: string; lede: string }>,
 };

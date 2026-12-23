@@ -53,6 +53,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.10, the Player demo, vanilla: next, previous and the swap:** the player shows
+  what plays (the time, a bar) with previous, play or pause and next, which follow the playlist's
+  current order (`board.neighbours`); ticking two tracks swaps them (`board.swapCards`); the
+  playing track's equaliser moves while it plays and stands still under reduced motion.
 - **2026-12-23, L12.9, the Player demo, vanilla: the playlist:** `/demos/player/vanilla/` is a
   playlist, one list drawn by `mount`: tracks move by drag and keyboard, numbered in their order;
   a click or Enter plays one (`onActivate`, `aria-current`), and the pretend play (ten times
@@ -63,9 +67,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   from `useBoard` and `useListPicker`, saving through the same shared files; a client script Vite
   compiles (`site/tsconfig.json`'s `jsx: react-jsx`), no Astro integration. The Board demo's tests
   run on both frameworks and fail on any page error or console warning.
-- **2026-12-23, L12.7, the Board demo saves:** the Board demo loads from a pretend server
-  (`src/demos/board/fake-server.ts`, in the browser's storage, 400 ms) and saves each move
-  (`saving.ts`'s `keepSaved`); its panel shows the requests, fails the next save on demand (the
-  board goes back to the server's order and says so) and resets the data. The demo's code shows
-  the files its frameworks share after its own (`demos.ts`, R-38 upstream).
-- **Next:** L12.10, the Player demo, vanilla: next, previous and the swap.
+- **Next:** L12.11, the Player demo, React (then checkpoint 2, the four demos).
