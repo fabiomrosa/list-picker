@@ -68,7 +68,7 @@ board.on("change", showCounts);
 
 saving.onNotSaved(() => {
   status.textContent =
-    "Not saved: the server answered an error, so the board is back to its order.";
+    "Not saved: the server answered an error, so the board goes back to its order.";
 });
 
 // The panel: the requests as answered, failing the next save, resetting the data.
@@ -87,8 +87,8 @@ server.onRequest(({ method, path, body, status: code }) => {
 });
 failNext.addEventListener("change", () => server.failNextSave(failNext.checked));
 byId("reset").addEventListener("click", async () => {
-  status.textContent = "Reset: the starting board.";
   await saving.reset();
+  status.textContent = "Reset: the starting board.";
 });
 
 // The skin chooser changes only the board's `data-skin`: the Board and its elements stay. A

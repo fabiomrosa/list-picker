@@ -118,7 +118,7 @@ test("a failed save puts the server's order back, and says so", async ({ page })
     "GET /board → 200 OK",
   ]);
   await expect(status(page)).toHaveText(
-    "Not saved: the server answered an error, so the board is back to its order.",
+    "Not saved: the server answered an error, so the board goes back to its order.",
   );
   await expect.poll(() => ids(page)).toMatchObject({ todo: ["a", "b", "c"] });
   await expect(fail).not.toBeChecked(); // it failed once
@@ -128,6 +128,46 @@ test("a failed save puts the server's order back, and says so", async ({ page })
   await expect(requests(page).getByRole("listitem")).toHaveText([
     'PATCH /cards/d {"toListId":"todo","prevId":null,"nextId":"a"} → 200 OK',
     "GET /board → 200 OK",
+    'PATCH /cards/a {"toListId":"todo","prevId":"b","nextId":"c"} → 500 Server error',
+    "GET /board → 200 OK",
+  ]);
+});
+
+test("a move made while the server's order is fetched is kept, then saved", async ({ page }) => {
+  await page.getByRole("checkbox", { name: "Fail the next save" }).check();
+  await step(page, "a", "ArrowDown");
+  // The 500 is in: the server's order is now being fetched, for 400 ms. Seen at the next frame
+  // (expect's own polling can take longer than that).
+  await page.waitForFunction(
+    () => document.querySelector("#requests li")?.textContent?.endsWith("500 Server error"),
+    null,
+    { polling: "raf" },
+  );
+  await step(page, "d", "ArrowLeft"); // during that fetch: the order isn't put back over it
+  await expect(requests(page).getByRole("listitem")).toHaveText([
+    "GET /board → 200 OK", // fetched again once d was saved, and put back
+    'PATCH /cards/d {"toListId":"todo","prevId":null,"nextId":"b"} → 200 OK',
+    "GET /board → 200 OK",
+    'PATCH /cards/a {"toListId":"todo","prevId":"b","nextId":"c"} → 500 Server error',
+    "GET /board → 200 OK",
+  ]);
+  const settled = { todo: ["a", "d", "b", "c"], doing: ["e"] };
+  await expect.poll(() => ids(page)).toMatchObject(settled);
+  await page.reload();
+  await expect(card(page, "a")).toBeVisible();
+  expect(await ids(page)).toMatchObject(settled); // the server's order, as the page shows it
+});
+
+test("the order is put back once no save is in flight, and fetched once", async ({ page }) => {
+  await page.getByRole("checkbox", { name: "Fail the next save" }).check();
+  await step(page, "a", "ArrowDown");
+  await step(page, "d", "ArrowLeft"); // saved while a's save fails
+  await expect.poll(() => ids(page)).toMatchObject({ todo: ["a", "d", "b", "c"], doing: ["e"] });
+  await step(page, "e", "ArrowLeft");
+  await expect(requests(page).getByRole("listitem")).toHaveText([
+    'PATCH /cards/e {"toListId":"todo","prevId":null,"nextId":"a"} → 200 OK',
+    "GET /board → 200 OK", // once d's save was in
+    'PATCH /cards/d {"toListId":"todo","prevId":null,"nextId":"b"} → 200 OK',
     'PATCH /cards/a {"toListId":"todo","prevId":"b","nextId":"c"} → 500 Server error',
     "GET /board → 200 OK",
   ]);
