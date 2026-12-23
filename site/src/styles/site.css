@@ -231,9 +231,10 @@ main {
     top: 0;
     z-index: 10;
   }
-  :target,
-  [id] {
-    scroll-margin-top: 5rem;
+  /* Whatever the page scrolls to (an anchor, the focus, a moved card) stops below the header
+     (WCAG 2.4.11). */
+  html {
+    scroll-padding-top: 5rem;
   }
 }
 

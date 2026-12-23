@@ -44,7 +44,8 @@ Node 26, three runs):
 Arrays are slightly faster on lists of 10 cards; the linked list is about 2× faster at 100 cards per
 list and 6.5× at 500. But even the slowest case is 1.5 µs per move, and a drag makes one move per
 drop: what a drag costs is layout, and that comes from the engine, not the model. The drag's trace
-(record 0002) finds no layout forced per pointer move.
+([decision 0002](docs/decisions/0002-drag-layout-trace.md)) finds no layout forced per pointer
+move.
 
 **Simpler: partly.**
 - Simpler: in the Board's API a position is "before this item" (or the end), never an index. That
@@ -53,17 +54,17 @@ drop: what a drag costs is layout, and that comes from the engine, not the model
 - Not simpler: a page still needs arrays to draw from, so `snapshot()` builds at most one per
   change (O(n)); and removing a list visits its cards to clear the index.
 
-The engine (M8) and the adapters answer the rest again: what the drag and the page cost.
-
 To repeat the measurement (Node 26):
 
 ```sh
 npm ci
-npm run bench   # decision 0001: linked lists against arrays, 2000 moves per board shape
-npm run trace   # decision 0002: forced layouts in five drags in Chrome (the installed one)
+# decision 0001: linked lists against arrays, 2000 moves per board shape
+npm run bench
+# decision 0002: forced layouts in five drags in Chrome (the installed one)
+npm run trace
 ```
 
-The record explains its method and what it does not cover; numbers vary by machine.
+Each decision explains its method and what it does not cover; numbers vary by machine.
 
 ## Tech references
 

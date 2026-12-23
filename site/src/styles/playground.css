@@ -251,8 +251,14 @@
 .edit input {
   width: 8rem;
 }
-/* The select's own arrow, in `currentColor`, so it follows the theme. */
-.edit select {
+/* A placeholder names its field: the muted text's colour (AA), not the browser's lighter one. */
+.edit input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+/* The select's own arrow, in `currentColor`, so it follows the theme (as specific as the rule
+   above, which would take its background). */
+:is(.edit, #opened) select {
   appearance: none;
   padding-right: 2rem;
   background-image:
@@ -265,7 +271,7 @@
   background-repeat: no-repeat;
 }
 /* A select in a label keeps to the row's width, however long the ids it lists. */
-.edit label select {
+:is(.edit, #opened) label select {
   min-width: 0;
 }
 :is(.edit, #opened) button[type="submit"] {

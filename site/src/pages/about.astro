@@ -21,9 +21,13 @@ const marked = new Marked({
       token.href = `${site.repository}/blob/main/${token.href.replace(/^\.\//, "")}`;
   },
 });
-// A wide table scrolls in its box, never the page (the structure's test, from 320px).
+// A wide table scrolls in its box, never the page (the structure's test, from 320px); by keyboard
+// too.
 const html = (await marked.parse(section))
-  .replaceAll("<table>", '<div class="table-scroll"><table>')
+  .replaceAll(
+    "<table>",
+    '<div class="table-scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>',
+  )
   .replaceAll("</table>", "</table></div>");
 const frontmatter = {
   title: "Linked lists for a board",

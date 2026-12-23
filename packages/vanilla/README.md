@@ -3,8 +3,10 @@
 Lets people reorder the cards of a
 [`@list-picker/core`](https://github.com/fabiomrosa/list-picker/tree/main/packages/core) Board in
 your own markup, by pointer (mouse, touch, pen) and keyboard. It is headless: you write each card
-and list, and it ships no styles. No framework, no runtime dependencies besides the core. What
-changed in each version is in the [CHANGELOG](CHANGELOG.md).
+and list, and it ships no styles.
+
+No framework, no runtime dependencies besides the core. What changed in each version is in the
+[CHANGELOG](CHANGELOG.md).
 
 ## Install
 
@@ -83,14 +85,26 @@ the item while it is dragged. A starting point:
 
 ```css
 #board { display: flex; align-items: flex-start; gap: 1rem; }
-[data-lp-list], [data-lp-clone]:has(> [data-lp-cards]) { width: 16rem; padding: 0.75rem; background: #eef1f4; border-radius: 10px; }
-[data-lp-cards] { display: flex; flex-direction: column; gap: 0.5rem; min-height: 3rem; }
-.card { padding: 0.6rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px #0003; }
-[data-lp-card], [data-lp-list-handle] { touch-action: none; user-select: none; cursor: grab; }
+[data-lp-list], [data-lp-clone]:has(> [data-lp-cards]) {
+  width: 16rem; padding: 0.75rem; background: #eef1f4; border-radius: 10px;
+}
+[data-lp-cards] {
+  display: flex; flex-direction: column; gap: 0.5rem; min-height: 3rem;
+}
+.card {
+  padding: 0.6rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px #0003;
+}
+[data-lp-card], [data-lp-list-handle] {
+  touch-action: none; user-select: none; cursor: grab;
+}
 [data-lp-placeholder] { border: 2px dashed #9aa5b1; border-radius: 8px; }
 [data-lp-clone] { rotate: 2deg; box-shadow: 0 10px 24px #0004; }
-:is(.card, [data-lp-list-handle]):focus-visible { outline: 2px solid #0c66e4; outline-offset: -2px; }
-:is([data-lp-card], [data-lp-list])[data-lp-grabbed] { outline: 3px solid #e8590c; outline-offset: -3px; }
+:is(.card, [data-lp-list-handle]):focus-visible {
+  outline: 2px solid #0c66e4; outline-offset: -2px;
+}
+:is([data-lp-card], [data-lp-list])[data-lp-grabbed] {
+  outline: 3px solid #e8590c; outline-offset: -3px;
+}
 ```
 
 The rules that are easy to miss:
@@ -120,7 +134,7 @@ The rules that are easy to miss:
 
 `mount` makes cards and list headers focusable. On a focused card or list header:
 
-| Key | |
+| Key | What it does |
 |---|---|
 | Space | Pick up; again to drop. |
 | Enter | Activate it (`onActivate`), as a click does. |
@@ -213,7 +227,8 @@ board.on("move", async ({ kind, id, toListId, prevId, nextId }) => {
     body: JSON.stringify({ toListId, prevId, nextId }),
   }).catch(() => undefined);
   if (response?.ok) return;
-  // Not saved: the backend's order again, each list then each of its cards moved to the end.
+  // Not saved: the backend's order again, each list then each of its cards
+  // moved to the end.
   try {
     const { lists } = await load();
     restoring = true; // after the await: a move made while loading is still saved
@@ -222,7 +237,8 @@ board.on("move", async ({ kind, id, toListId, prevId, nextId }) => {
       for (const card of cards) board.moveCard(card.id, list.id, null);
     }
   } catch {
-    // The backend can't be reached either: keep the page as it is, and tell the user.
+    // The backend can't be reached either: keep the page as it is, and tell
+    // the user.
   } finally {
     restoring = false;
   }

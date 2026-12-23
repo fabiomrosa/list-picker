@@ -6,25 +6,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-### L12.15 · The whole site, checked
-- **Status:** next
-- **Goal:** every page passes SITE §2 before the deploy: the structure tests, the code equal to its
-  files, the keyboard, AA in both themes and every skin, reduced motion.
-- **Depends on:** L12.14.
-- **In scope:** one pass over all pages; what it finds, fixed (or, if large, a slice of its own,
-  the owner's call); the owner's local test script for the whole site (SITE §2: 320, 375 and
-  1280px, light and dark, the keyboard).
-- **Out of scope:** the workflow (L12.16).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The pull request lists each page against SITE §2's points, all met.
-  2. The owner's local test of the whole site passes (their answer in the pull request).
-- **Files:** about 6, 100 lines: what the pass fixes, STATE, PLAN, HISTORY.
-- **References:** SITE §1, §2.
-- **Review:** owner (checkpoint 3, the whole site).
-
 ### L12.16 · The deploy
-- **Status:** waiting (L12.15)
+- **Status:** next
 - **Goal:** the new site replaces the old one at https://fabiomrosa.github.io/list-picker/, deployed
   from `main` on every merge.
 - **Depends on:** L12.15.

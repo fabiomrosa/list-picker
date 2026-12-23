@@ -77,3 +77,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.12 | The playground: its board | 2026-12-23 | #243 |
 | L12.13 | The playground: the event log and the limit | 2026-12-23 | #244 |
 | L12.14 | The playground: editing the board | 2026-12-23 | #245 |
+| L12.15 | The whole site, checked | 2026-12-23 | #246 |

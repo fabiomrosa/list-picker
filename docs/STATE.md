@@ -53,11 +53,19 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   (`packages/vanilla/src/mount.ts`, `write()`: the loop of `drag.replace` meets the new entry when
   its old element is already gone, then `replaced.clear()` drops it): the page keeps the earlier
   value. Found by #245's review, through the playground's name field (its blur saved during the
-  redraw; the playground no longer does). A fix is a vanilla patch release: the owner's call.
+  redraw; the playground no longer does). The owner wants it fixed in a slice after M12
+  (2026-12-23): a vanilla patch release.
 - `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.15, the whole site, checked:** every page against SITE §2, by my pass and an
+  independent one. Fixed: the sticky header hid the focus (`html`'s `scroll-padding-top`, WCAG
+  2.4.11); wide tables scroll by keyboard (R-41); the playground's placeholders (AA) and selects'
+  arrows; the packages' ledes shortened to SITE's 20–35 words (npm shows them at the next
+  release), their code within 80 columns, the tables' headers named; the about page's wording.
+  axe (WCAG A, AA): no violation on any page, 320 and 1280px, light and dark, each skin. Merged
+  after the owner's local test of the whole site (checkpoint 3).
 - **2026-12-23, L12.14, the playground: editing the board:** "Edit the board" adds lists and cards,
   moves and removes them through the Board's API, saying each call or the library's error; a click
   or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with
@@ -66,8 +74,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   `move` event as it comes, newest first (what moved, from, to, after, before, and the event as
   sent), and counts the `change` events; its Doing holds 3 cards from the user (`canMove`), not from
   code.
-- **2026-12-23, L12.12, the playground: its board:** `/playground/` (`src/pages/playground.astro`,
-  `src/scripts/playground.ts`, `src/styles/playground.css`) draws one Board by `mount` in the
-  site's one look: each list counts its cards, each card names its neighbours; a tall Backlog
-  scrolls when a drag nears its edge; the Board is on `window.board`. The header links it.
-- **Next:** L12.15, the whole site, checked (then checkpoint 3).
+- **Next:** L12.16, the deploy.
