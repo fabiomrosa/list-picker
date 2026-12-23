@@ -32,7 +32,9 @@ for (const framework of ["vanilla", "react"])
     test.afterEach(() => expect(problems).toEqual([]));
 
     test("a track moves by keyboard and by drag; the numbers follow", async ({ page }) => {
-      expect((await titles(page)).slice(0, 3)).toEqual(["Don't Panic", "Shiver", "Spies"]);
+      await expect // React draws the playlist a moment after the page loads
+        .poll(async () => (await titles(page)).slice(0, 3))
+        .toEqual(["Don't Panic", "Shiver", "Spies"]);
       await track(page, "Don't Panic").focus();
       // The player's focus, inside the track's border (not the site's, outside it); thicker
       // picked up.
@@ -78,6 +80,9 @@ for (const framework of ["vanilla", "react"])
       await step(page, "Parachutes", "ArrowDown", "ArrowDown", "ArrowDown"); // now the last
       await track(page, "Parachutes").click();
       await expect(status(page)).toHaveText("End of the playlist.", { timeout: 8000 });
+      await page.getByRole("button", { name: "Play", exact: true }).click(); // starts it over
+      await expect(status(page)).toHaveText("Playing Parachutes");
+      await expect(page.locator("#now-time")).toHaveText(/^0:0\d \/ 0:46$/);
     });
 
     test("the playlist's name is no tab stop, and a press on it drags nothing", async ({
