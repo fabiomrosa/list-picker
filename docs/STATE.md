@@ -12,22 +12,24 @@ moved, swapped and removed), its events and the Snapshot. It builds, and `npm ru
 `tsc`, Vitest with the 80% line floor, the build, `scripts/check-pack.ts` on the packed packages,
 the browser tests, then the site's) is CI's `gate` job; lint and types run before each commit
 (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the documentation
-site in `site/`, keel's Astro template, the workspace's last: its package pages come from the
-READMEs, and M12 fills the rest. npm has the rewrite since M11: `@list-picker/core` 1.0.1,
-`@list-picker/vanilla` 1.1.0 and `@list-picker/react` 1.0.0, each tagged at its release commit
-(`core-v1.0.1`, `vanilla-v1.1.0`, `react-v1.0.0`); the versions before them came from the old code
-(REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
-by pointer to any list, and a list by its handle among the lists (scrolling a list or the board near
-its edges), its Clone following the pointer and a Placeholder at the drop target, dropped on the
-Board and in the DOM (or on the Board alone, `moveElements: false`), or abandoned with Esc; a
-focused card, or a list by its focused handle, moves with the keyboard (Space, the arrows, Space or
-Esc); both are announced in a live region; checked in Chrome by Playwright (`e2e/`) in `npm run
-verify` (in WebKit and Firefox by hand), on a demo page whose Board `mount` draws. `mount` draws a
-Board from the user's Renderers in that markup and follows its changes by id, redrawing a changed
-value. `packages/react` (M10) so far gives a component the Board's Snapshot as React state
-(`useBoard`) and runs the engine on the markup it draws (`useListPicker`, `moveElements: false`): a
-drop or a keyboard step changes the Board and React draws it, checked in Chrome on a React test page
-(`e2e/react.html`, bundled by esbuild); it is 1.0.0 on npm.
+site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs,
+the home's board in three skins, the Board and Player demos in vanilla and React, the playground
+and the about page, deployed to GitHub Pages from `main` (`pages.yml`). npm has the rewrite since
+M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.0 and `@list-picker/react` 1.0.0, each
+tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.0`, `react-v1.0.0`); the versions before
+them came from the old code (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite
+(M8): so far a card is dragged by pointer to any list, and a list by its handle among the lists
+(scrolling a list or the board near its edges), its Clone following the pointer and a Placeholder at
+the drop target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`),
+or abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard
+(Space, the arrows, Space or Esc); both are announced in a live region; checked in Chrome by
+Playwright (`e2e/`) in `npm run verify` (in WebKit and Firefox by hand), on a demo page whose Board
+`mount` draws. `mount` draws a Board from the user's Renderers in that markup and follows its
+changes by id, redrawing a changed value. `packages/react` (M10) so far gives a component the
+Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
+(`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the Board and React
+draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is 1.0.0
+on npm.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -55,10 +57,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   value. Found by #245's review, through the playground's name field (its blur saved during the
   redraw; the playground no longer does). The owner wants it fixed in a slice after M12
   (2026-12-23): a vanilla patch release.
-- `.github/workflows/pages.yml` is left out until the site's milestone (REWRITE.md §6), although
-  CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.16, the deploy:** `.github/workflows/pages.yml`, keel's template on Node 26,
+  builds the site from `main` on every merge and deploys it to GitHub Pages; its merge, the
+  owner's, replaced the old site at https://fabiomrosa.github.io/list-picker/.
 - **2026-12-23, L12.15, the whole site, checked:** every page against SITE §2, by my pass and an
   independent one. Fixed: the sticky header hid the focus (`html`'s `scroll-padding-top`, WCAG
   2.4.11); wide tables scroll by keyboard (R-41); the playground's placeholders (AA) and selects'
@@ -70,8 +73,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   moves and removes them through the Board's API, saying each call or the library's error; a click
   or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with
   its focus.
-- **2026-12-23, L12.13, the playground: the event log and the limit:** the playground logs each
-  `move` event as it comes, newest first (what moved, from, to, after, before, and the event as
-  sent), and counts the `change` events; its Doing holds 3 cards from the user (`canMove`), not from
-  code.
-- **Next:** L12.16, the deploy.
+- **Next:** M12's close (SESSION §7); then the `mount` fix the owner asked for.

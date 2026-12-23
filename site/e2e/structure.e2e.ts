@@ -107,3 +107,12 @@ test("a table wider than the page scrolls by keyboard too", async ({ page }) => 
   await expect(table).toHaveAttribute("tabindex", "0");
   await expect(table).toHaveAccessibleName(/./);
 });
+
+test("the old site's package pages lead to the new ones (npm's Homepage links)", async ({
+  page,
+}) => {
+  for (const name of ["core", "vanilla", "react"]) {
+    await page.goto(`${start}${name}.html`);
+    await expect(page).toHaveURL(new RegExp(`${start}${name}/$`));
+  }
+});

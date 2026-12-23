@@ -47,6 +47,9 @@ Playwright):
 - In an `.astro` file, a line break right before a tag inside text is dropped, not read as a
   space: "press⏎<kbd>Space</kbd>" renders "pressSpace". Break the line before the word, not the
   tag (L12.10).
+- `site/public/{core,vanilla,react}.html` redirect to `./<name>/`: the old site's page names, which
+  each published package's `homepage` (npm's Homepage link) still gives, and a published version
+  can't change. Keep them while any version on npm names them (L12.16).
 - `tsc -p site` needs `.astro/types.d.ts` (`import.meta.glob`, `import.meta.env`), which `astro
   sync` writes (gitignored): the site's `typecheck` runs it first. tsc checks the site's `.ts`
   files, not an `.astro` file's frontmatter (`astro check` would, with one more dependency): keep
