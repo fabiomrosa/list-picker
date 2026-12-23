@@ -12,7 +12,7 @@ removes the line. Declined proposals never get one; `git log` keeps the ones don
 - **From:** the pull request that proposed it, `<repo>#<n>`.
 - **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
 
-Next id: R-42
+Next id: R-43
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
@@ -26,3 +26,4 @@ Next id: R-42
 | R-39 | The site's Board tests also run once against `astro dev`: React's development warnings and StrictMode's double effects show only there, and the tests run the production build (an effect without its cleanup passed them all) | `site/e2e/board.e2e.ts`, `site/playwright.config.ts` | accepted (2026-12-23) | list-picker#239 |
 | R-40 | The template's `demos.ts` comment says no demo's style reaches another, but Astro bundles every demo's CSS (imported by the globbed `Demo.astro`s) into every page: the comment says so, and that a demo scopes its CSS under its root class | `site/src/demos.ts` | upstream (keel) | list-picker#240 |
 | R-41 | The template's site: whatever the page scrolls to stops below the sticky header (`html { scroll-padding-top }` from 49rem, in place of `[id] { scroll-margin-top }`: the focus too, WCAG 2.4.11); a wide table's wrapper is reachable by keyboard (`tabindex="0"`, `role="group"`, a name), as WebKit doesn't focus a scrolling box | `site/src/styles/site.css`, `site/src/readme.ts`, `site/src/pages/about.astro` | upstream (keel) | list-picker#246 |
+| R-42 | axe in the site's tests: every page found from the home, light and dark, at 320 and 1280px, each skin, failing on a WCAG A or AA violation (`axe-core` a devDependency of `site`); L12.15's one-off pass, made permanent | `site/e2e/`, `site/package.json` | accepted (2026-12-23) | list-picker#246 |
