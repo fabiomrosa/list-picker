@@ -1,6 +1,6 @@
 // The Board demo, in vanilla: one Board drawn by `mount` from two Renderers (a list's header, a
 // card), styled by the page's skins; Doing holds 3 cards (`canMove`), and a click or Enter opens a
-// card or a list (`onActivate`). `keepSaved` (saving.ts) loads it from a server and saves each move.
+// card or a list (`onActivate`). `keepSaved` (saving.ts) loads it from a server, saves each move.
 import { Board } from "@list-picker/core";
 import { mount } from "@list-picker/vanilla";
 import { type Card, keepSaved, type List, server } from "../saving.ts";
