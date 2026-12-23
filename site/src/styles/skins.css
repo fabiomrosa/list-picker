@@ -249,11 +249,3 @@
   font-size: 0.9rem;
   color: var(--muted);
 }
-kbd {
-  padding: 0.05em 0.4em;
-  border: 1px solid var(--line);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 0.85em;
-}

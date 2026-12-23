@@ -16,5 +16,9 @@ export const site = {
       title: "Board",
       lede: "A kanban board: you draw each list and card, list-picker keeps them in the Board's order and moves them by pointer or keyboard, then your server saves each move.",
     },
+    player: {
+      title: "Player",
+      lede: "One list instead of a board: a playlist. Move its tracks by drag or keyboard, play one with a click or Enter, and play goes on in the new order.",
+    },
   } as Record<string, { title: string; lede: string }>,
 };

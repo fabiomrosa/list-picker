@@ -1,8 +1,9 @@
 // The demos (docs/SITE.md §1.5): src/demos/<demo>/<framework>/Demo.astro, the framework one of
 // site.config.ts's `install` (lower case), the demo's title and lede in its `demos`, in the order
 // of `demos`, then of `install`. The scripts beside a Demo.astro are the code shown under it, read
-// from the files that run, then those of src/demos/<demo>/ its frameworks share. Each page loads
-// only its own demo, so no demo's style reaches another.
+// from the files that run, then those of src/demos/<demo>/ its frameworks share. Each page runs
+// only its own demo's script, but Astro bundles every demo's CSS into every page: a demo scopes its
+// CSS under its own root class (GOTCHAS).
 import { site } from "./site.config.ts";
 
 export type Demo = {

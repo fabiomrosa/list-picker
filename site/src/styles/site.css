@@ -313,6 +313,15 @@ code {
   background: var(--code);
   font-size: 0.9em;
 }
+/* A key, as the demos' hints name them. */
+kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
 /* Code blocks are dark in both themes and wrap rather than scroll sideways. */
 pre {
   padding: 1rem 1.25rem;
