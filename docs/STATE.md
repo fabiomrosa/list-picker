@@ -53,6 +53,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   CONVENTIONS and SITE.md describe it: the live site stays as last deployed.
 
 ## Last session
+- **2026-12-23, L12.11, the Player demo, React:** `/demos/player/react/` is the vanilla player's
+  twin, from `useBoard` and `useListPicker`, in the same markup and CSS; the Player's tests run on
+  both frameworks and fail on any page error or console warning. Checked once on `astro dev` for
+  React's development warnings. Merged after the owner's local test of the four demos (checkpoint
+  2).
 - **2026-12-23, L12.10, the Player demo, vanilla: next, previous and the swap:** the player shows
   what plays (the time, a bar) with previous, play or pause and next, which follow the playlist's
   current order (`board.neighbours`); ticking two tracks swaps them (`board.swapCards`); the
@@ -63,8 +68,4 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   faster) goes on to the track below it (`board.neighbours`), then says the playlist ended. The
   player's CSS is `src/demos/player/player.css`, for both frameworks, under `.player`: Astro puts
   every demo's CSS on every page (GOTCHAS, R-40).
-- **2026-12-23, L12.8, the Board demo, React:** `/demos/board/react/` is the vanilla demo's twin,
-  from `useBoard` and `useListPicker`, saving through the same shared files; a client script Vite
-  compiles (`site/tsconfig.json`'s `jsx: react-jsx`), no Astro integration. The Board demo's tests
-  run on both frameworks and fail on any page error or console warning.
-- **Next:** L12.11, the Player demo, React (then checkpoint 2, the four demos).
+- **Next:** L12.12, the playground: its board.
