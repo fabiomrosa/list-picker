@@ -5,6 +5,9 @@ All notable changes to `@list-picker/core` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+### Changed
+- The README opens with what the package is in one short paragraph; its example's last comment
+  fits 80 columns, and the API table's second column is named.
 
 ## 1.0.1 - 2026-12-22
 ### Changed
