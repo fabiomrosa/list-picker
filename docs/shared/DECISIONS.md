@@ -302,8 +302,8 @@ from Angular 21.2.
 - **Why:** Angular supports a library in an app on the version the library is built with, or
   newer; DEC-45's `^21.0.0` let in apps on 21.0 and 21.1, older than the build (#255's review).
   Building from 21.0 instead would need a third TypeScript: 21.0's and 21.1's compilers accept
-  only 5.9. An app on 21 gets 21.2 as a patch line.
-- **Consequences:** the README says Angular 21.2 or later; L13.8's apps made by the Angular CLI
+  only 5.9. An app on 21 reaches 21.2 by a minor update, with no new major.
+- **Consequences:** the README says Angular 21.2 or 22; L13.8's apps made by the Angular CLI
   are on 21.2 and 22.
 
 ---
