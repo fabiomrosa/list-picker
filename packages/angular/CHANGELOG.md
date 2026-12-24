@@ -6,5 +6,6 @@ All notable changes to `@list-picker/angular` are documented here, in the
 
 ## Unreleased
 ### Added
+- Angular 21.2 or 22 as a peer dependency (`@angular/core` `^21.2.0 || ^22.0.0`).
 - `injectBoard(board)`: the Board's Snapshot as an Angular signal, set again after each change of
   the Board, and unsubscribed when its injector is destroyed.

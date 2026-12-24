@@ -138,13 +138,14 @@ from zero: legacy never had it.
 - **In scope:** the CHANGELOG's entries under `## 0.1.0 - <date>`; the manifest's `homepage`
   (the Angular page L13.10 adds, as react's names its own); the release check, recorded in
   the pull request: `npm run verify`, the browser suite in WebKit and Firefox, check-pack, the
-  packed package in two apps the Angular CLI makes (`ng new`, 21 and 22); the owner's check in real
-  Safari and Firefox (a script in the pull request); the publish commands (GOTCHAS "Publishing").
+  packed package in two apps the Angular CLI makes (`ng new`, 21.2 and 22); the owner's check in
+  real Safari and Firefox (a script in the pull request); the publish commands (GOTCHAS
+  "Publishing").
 - **Out of scope:** the publish (P5, the owner's); the tag (L13.9).
 - **Public API:** None (the version).
 - **Acceptance criteria:**
   1. `npm pack` gives angular 0.1.0 on core `^1.0.0` and vanilla `^1.1.0`; check-pack passes.
-  2. Angular CLI apps on 21 and 22 build and run the packed package.
+  2. Angular CLI apps on 21.2 and 22 build and run the packed package.
   3. The owner's check in real Safari and Firefox passes (their answer in the pull request).
 - **Files:** about 5, 40 lines: angular's `package.json` and CHANGELOG, PLAN, HISTORY, STATE.
 - **References:** CONVENTIONS §7; L11.4 (#227).

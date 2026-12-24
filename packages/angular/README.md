@@ -13,7 +13,7 @@ What changed in each version is in the [CHANGELOG](CHANGELOG.md).
 npm install @list-picker/core @list-picker/angular
 ```
 
-Angular 21 or 22 is a peer dependency. ES modules only.
+Angular 21.2 or 22 is a peer dependency. ES modules only.
 
 ## Example
 
