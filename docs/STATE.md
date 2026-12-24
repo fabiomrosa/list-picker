@@ -42,9 +42,9 @@ mode, in a Vitest project of their own (DEC-47).
 resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`);
 angular's tests resolve angular to its compiled `src` (`packages/angular/vitest.config.ts`).
 `packages/react`: `useBoard` (`use-board.ts`) and `useListPicker` (`use-list-picker.ts`).
-`packages/angular`: `injectBoard` (`inject-board.ts`) and the four directives (`marks.ts`). `bench/` times the Board against an array
-board (`npm run bench`, record 0001), and traces drags on the demo page in Chrome (`npm run trace`,
-record 0002).
+`packages/angular`: `injectBoard` (`inject-board.ts`) and the four directives (`marks.ts`).
+`bench/` times the Board against an array board (`npm run bench`, record 0001), and traces drags
+on the demo page in Chrome (`npm run trace`, record 0002).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
