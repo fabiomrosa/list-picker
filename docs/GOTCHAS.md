@@ -62,8 +62,10 @@ Playwright):
   move both together, and the lock file keeps the rest.
 - `astro preview` moves itself to the background when it detects an agent (Claude Code), and
   Playwright then sees its server "exit early": `site/playwright.config.ts` starts it with
-  `--ignore-lock`, which keeps it in the foreground, on port 4322 (`astro dev` keeps 4321). A server
-  left on it (`astro preview status`, `astro preview stop`) is never reused: it may be another site.
+  `--ignore-lock`, which keeps it in the foreground, on port 4322 (`astro dev` keeps 4321), and
+  `astro dev` the same way on 4323 for the demos' tests (R-39). A server left on either (`astro
+  preview status`, `astro preview stop`; `astro dev`'s alike) is never reused: it may be another
+  site.
 - A hook that blocks a Bash call (`.claude/hooks/guard-git.py`, `guard-edits.py`) blocks all of
   it: nothing in the call runs, edits included, so a chained `git checkout -b … && edit && commit`
   run on `main` leaves no trace. PLAN and STATE went missing that way (#133), and the M7 close hit
@@ -170,9 +172,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   the React page links an empty icon (`data:,`) (L10.4).
 - The site's React demos are client scripts Vite compiles (`<script>` importing a `.tsx`), with no
   Astro integration: `site/tsconfig.json` sets `jsx: react-jsx`, or Astro's `preserve` leaves the
-  JSX in the bundle. The site's tests run its production build, where React prints no development
-  warning and StrictMode runs no effect twice: look for both on `astro dev` (L12.8). Astro 7's
-  `astro dev` keeps running after the command returns: `astro dev stop` ends it.
+  JSX in the bundle. In the production build React prints no development warning and StrictMode
+  runs no effect twice: the demos' tests also run on `astro dev` (the `dev` project of
+  `site/playwright.config.ts`, R-39), where an effect without its cleanup fails them (L12.8). Astro
+  7's `astro dev` keeps running after the command returns: `astro dev stop` ends it.
 - React 18's types make a `RefObject`'s `current` nullable, React 19's don't: a helper typed with
   `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
 
