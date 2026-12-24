@@ -54,12 +54,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-24, R-42, axe in the site's tests:** every page found from the home, light and dark,
+  at 320 and 1280px, in each skin where one is chosen, fails the tests on a WCAG A or AA violation
+  (`site/e2e/structure.e2e.ts`, `axe-core` a devDependency of `site`): L12.15's one-off pass, kept.
 - **2026-12-24, R-39, the demos' tests on `astro dev` too:** the Board's and the Player's tests
   also run against the development server (`site/playwright.config.ts`, the `dev` project on 4323),
   where React's warnings and StrictMode's double effects show: an effect without its cleanup now
   fails them.
 - **2026-12-24, `@list-picker/vanilla` 1.1.1 on npm:** the owner published it from the release
   commit (#250); `CHECK_PACK_FROM=npm` passes, and `vanilla-v1.1.1` is on its `gitHead`.
-- **2026-12-23, the `mount` fix (L9.6's):** a change made by a focus or blur listener during
-  `mount`'s own redraw is drawn; the page kept the element drawn before it beside the new one.
-- **Next:** R-42 (`docs/shared/RETRO.md`); then M13's plan, when the owner asks.
+- **Next:** M13's plan (the Angular adapter), when the owner asks.

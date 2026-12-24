@@ -1,5 +1,7 @@
 // Every page of the site, found from the home by its links: each link inside the site answers, no
-// page scrolls sideways from 320 to 1400px, the skip link, and the theme button.
+// page scrolls sideways from 320 to 1400px, none breaks WCAG A or AA (axe), the skip link, and the
+// theme button.
+import { createRequire } from "node:module";
 import { expect, type Page, test } from "@playwright/test";
 import config from "../astro.config.mjs";
 
@@ -45,6 +47,41 @@ test("no page scrolls sideways from 320 to 1400px", async ({ page }) => {
     }
   }
 });
+
+const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+
+// Each page in each look: both themes, both ends of the layout, every skin where they're chosen.
+for (const colorScheme of ["light", "dark"] as const)
+  for (const width of [320, 1280])
+    test(`no page breaks WCAG A or AA (axe), ${colorScheme}, ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width, height: 800 });
+      const violations: string[] = [];
+      for (const path of await pages(page)) {
+        await page.goto(path);
+        // Every skin, by the chooser's radios; a skinned board is checked once drawn (a demo's
+        // comes from its pretend server).
+        const skins = page.locator('input[type="radio"][name="skin"]');
+        if (await skins.count()) await page.locator("[data-lp-card]").first().waitFor();
+        for (const skin of (await skins.count()) ? await skins.all() : [undefined]) {
+          await skin?.check();
+          await page.addScriptTag({ path: AXE });
+          const found = await page.evaluate(async () => {
+            // @ts-expect-error: axe, added by the script tag
+            const { violations } = await axe.run(document, {
+              runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+            });
+            return violations.map(
+              (v: { id: string; nodes: { target: string[] }[] }) =>
+                `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+            );
+          });
+          const look = skin ? ` (${await skin.getAttribute("value")})` : "";
+          violations.push(...found.map((v: string) => `${path}${look} ${v}`));
+        }
+      }
+      expect(violations).toEqual([]);
+    });
 
 test("the header is one sticky row from 49rem, static below", async ({ page }) => {
   await page.goto(start);
