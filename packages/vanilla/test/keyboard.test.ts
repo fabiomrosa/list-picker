@@ -317,12 +317,16 @@ describe("createDrag: a list moved with the keyboard", () => {
   });
 });
 
-describe.each(["sync", "microtask"] as const)(
+// "timer": a renderer redrawing in a timer of its own, after the engine's (zoneless Angular's in
+// WebKit, L13.6).
+describe.each(["sync", "microtask", "timer"] as const)(
   "createDrag with moveElements: false, keyboard, a renderer redrawing in %s",
   (when) => {
     let ctx: ReturnType<typeof setup>;
     let drag: Drag;
-    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+    // After a "timer" renderer's timer, and the engine's refocus, a frame later.
+    const settle = () =>
+      new Promise((resolve) => setTimeout(() => requestAnimationFrame(resolve), 0));
     const boardOrder = () =>
       [...ctx.board.lists()].map((list) => [...ctx.board.cards(list.id)].map((card) => card.id));
     const grabbed = () => [...ctx.root.querySelectorAll("[data-lp-grabbed]")].map((el) => el.id);
@@ -348,7 +352,13 @@ describe.each(["sync", "microtask"] as const)(
     beforeEach(() => {
       ctx = setup();
       redraw();
-      ctx.board.on("change", () => (when === "sync" ? redraw() : queueMicrotask(redraw)));
+      ctx.board.on("change", () =>
+        when === "sync"
+          ? redraw()
+          : when === "microtask"
+            ? queueMicrotask(redraw)
+            : setTimeout(redraw),
+      );
       drag = createDrag(ctx.root, ctx.board, { moveElements: false });
     });
     afterEach(() => {
@@ -435,29 +445,47 @@ describe.each(["sync", "microtask"] as const)(
       expect(grabbed()).toEqual([]);
     });
 
-    it("leaves no timer running after destroy()", async () => {
+    it("leaves no timer or frame refocusing after destroy()", async () => {
       ctx.card("a").focus();
       key(ctx.card("a"), " ");
       key(ctx.card("a"), "ArrowRight");
       await settle();
-      key(ctx.card("a"), "Escape"); // its refocus waits for a timer
-      await Promise.resolve(); // the renderer has drawn it back; the focus is on body
+      key(ctx.card("a"), "Escape"); // its refocus waits for a timer, then a frame
       drag.destroy();
       await settle();
       expect(document.activeElement).toBe(document.body);
     });
 
-    it("leaves no timer after a destroy() from a change listener during Esc", async () => {
-      ctx.card("a").focus();
-      key(ctx.card("a"), " ");
-      key(ctx.card("a"), "ArrowRight");
-      await settle();
-      vi.useFakeTimers();
-      ctx.board.on("change", () => drag.destroy());
-      key(ctx.card("a"), "Escape");
-      expect(vi.getTimerCount()).toBe(0);
-      vi.useRealTimers();
-    });
+    it.runIf(when === "timer")(
+      "leaves no frame refocusing after a destroy() between its timer and its frame",
+      async () => {
+        ctx.card("a").focus();
+        key(ctx.card("a"), " ");
+        key(ctx.card("a"), "ArrowRight");
+        await settle();
+        key(ctx.card("a"), "Escape");
+        await new Promise((resolve) => setTimeout(resolve, 0)); // the refocus's timer, then the redraw
+        drag.destroy();
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        expect(document.activeElement).toBe(document.body);
+      },
+    );
+
+    // A "timer" renderer's own timer would count.
+    it.skipIf(when === "timer")(
+      "leaves no timer after a destroy() from a change listener during Esc",
+      async () => {
+        ctx.card("a").focus();
+        key(ctx.card("a"), " ");
+        key(ctx.card("a"), "ArrowRight");
+        await settle();
+        vi.useFakeTimers();
+        ctx.board.on("change", () => drag.destroy());
+        key(ctx.card("a"), "Escape");
+        expect(vi.getTimerCount()).toBe(0);
+        vi.useRealTimers();
+      },
+    );
 
     it("leaves no focus decision pending after destroy()", () => {
       ctx.card("a").focus();

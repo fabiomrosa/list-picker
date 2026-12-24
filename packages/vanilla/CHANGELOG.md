@@ -5,6 +5,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+### Fixed
+- With `moveElements: false`, Esc puts the focus back on the item when the renderer draws it in a
+  timer or an animation frame of its own (zoneless Angular in WebKit), not only during the key's
+  event: the engine tries again a frame after its timer.
 
 ## 1.1.1 - 2026-12-23
 ### Changed

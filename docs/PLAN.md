@@ -11,26 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.6 · An Angular board in Chrome: the keyboard
-- **Status:** next
-- **Goal:** the Angular page moves by keyboard, abandons with Esc and follows an outside change;
-  the suite passes in WebKit and Firefox too.
-- **Depends on:** L13.5.
-- **In scope:** the keyboard through Angular's redraws, Esc and its refocus, a Board change from
-  outside during a pick-up; the browser suite by hand in WebKit and Firefox (`E2E_BROWSER`), their
-  failures fixed here or split with the owner.
-- **Out of scope:** the release (L13.8).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A keyboard pick-up survives the redraws of its steps; Esc puts it back with the focus.
-  2. A Board change from outside during a pick-up keeps it.
-  3. The Angular tests pass in WebKit and Firefox (recorded in the pull request).
-- **Files:** about 6, 220 lines: `e2e/angular.e2e.ts`, the page's component, PLAN, HISTORY,
-  STATE.
-- **References:** L10.5 (#216); L11.1, L11.2 (#224).
-
 ### L13.7 · The README
-- **Status:** waiting (L13.6)
+- **Status:** next
 - **Goal:** an Angular developer installs the package and builds a board from its README alone.
 - **Depends on:** L13.6.
 - **In scope:** angular's README as react's: what it is, the install, a board component (template

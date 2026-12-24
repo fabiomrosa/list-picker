@@ -201,6 +201,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   the React page (L13.5).
 - A tsconfig extending the root's keeps the root's `include` with its own `files`: `"include": []`
   clears it (`e2e/tsconfig.angular.json`, L13.5).
+- Zoneless Angular draws on a timer or an animation frame, whichever comes first: Chrome ran the
+  frame before the engine's `setTimeout(0)`, WebKit the timer, so Esc's refocus found the element
+  Angular was about to replace (a card) or move (a list, which WebKit blurs). The engine tries again
+  a frame later (L13.6); `keyboard.test.ts` runs a renderer drawing in a timer of its own too.
 - Vitest's `--project` resolves `coverage.include` from that project's folder, not the root:
   `vitest run --project angular --coverage.enabled` reports nothing. Read coverage from a whole
   run (L13.2).
