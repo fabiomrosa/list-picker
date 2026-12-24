@@ -11,27 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.5 · An Angular board in Chrome: the pointer
-- **Status:** next
-- **Goal:** an Angular board compiled ahead of time drags cards and lists in real Chrome.
-- **Depends on:** L13.4.
-- **In scope:** `e2e/angular.html` and its board component, compiled by `ngc` (full, its tsconfig)
-  and bundled by esbuild with Angular's linker (an esbuild plugin over
-  `@angular/compiler-cli/linker/babel`, resolved from the package: GOTCHAS), built by Playwright's
-  `webServer` as the React page's; the pointer across lists, a list by its handle; CONVENTIONS'
-  test row.
-- **Out of scope:** the keyboard (L13.6).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A card dragged to another list lands there, Angular drawing it; a list moves by its handle.
-  2. The page's bundle holds no Angular compiler (ahead of time) and no `mount`.
-- **Files:** about 10, 300 lines: `e2e/angular.html`, `e2e/angular-board.ts`,
-  `e2e/tsconfig.angular.json`, the esbuild script, `e2e/angular.e2e.ts`, `playwright.config.ts`,
-  CONVENTIONS, PLAN, HISTORY, STATE.
-- **References:** L10.4 (#215).
-
 ### L13.6 · An Angular board in Chrome: the keyboard
-- **Status:** waiting (L13.5)
+- **Status:** next
 - **Goal:** the Angular page moves by keyboard, abandons with Esc and follows an outside change;
   the suite passes in WebKit and Firefox too.
 - **Depends on:** L13.5.

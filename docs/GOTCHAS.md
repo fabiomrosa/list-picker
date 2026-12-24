@@ -192,6 +192,15 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `vitest` in watch mode runs stale code after an edit to angular: restart it. Run angular's tests
   from the root: Vitest in `packages/angular` with coverage cleans that folder's `coverage/`,
   compiled tests included (L13.2).
+- Zoneless Angular redraws after the event that changed the Board (React within it), so a browser
+  test sees the DOM lag the Board for a moment, and `expect.poll` fails at once when its callback
+  throws (`dropped`'s check): `e2e/angular.e2e.ts` polls for the redraw first (L13.5).
+- Angular's linker for a bundler is the Babel plugin `@angular/compiler-cli/linker/babel`'s
+  default export: `createEs2015LinkerPlugin` alone lacks its file system and logger ("Cannot read
+  properties of undefined (reading 'resolve')"). esbuild also needs `tsconfigRaw: {}` there, as for
+  the React page (L13.5).
+- A tsconfig extending the root's keeps the root's `include` with its own `files`: `"include": []`
+  clears it (`e2e/tsconfig.angular.json`, L13.5).
 - Vitest's `--project` resolves `coverage.include` from that project's folder, not the root:
   `vitest run --project angular --coverage.enabled` reports nothing. Read coverage from a whole
   run (L13.2).
