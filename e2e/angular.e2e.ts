@@ -29,7 +29,7 @@ async function ended(page: Page, item: string) {
 
 /**
  * Angular drew the Board: it redraws after the event that changed it (React within it), so the DOM
- * lags the Board for a moment, and `dropped`'s check would throw, which `expect.poll` doesn't retry.
+ * lags the Board for a moment, and `dropped`'s check would throw, which `expect.poll` won't retry.
  */
 async function redrawn(page: Page) {
   await expect

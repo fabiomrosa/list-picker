@@ -1,5 +1,5 @@
 // The Angular test page's board (e2e/angular.html): the demo page's Board, drawn by Angular from
-// `injectBoard`, with `[lpBoard]` and the marks. Compiled ahead of time by the package's `ngc`, then
+// `injectBoard`, with `[lpBoard]` and the marks. Compiled ahead of time by angular's `ngc`, then
 // bundled by esbuild with Angular's linker, from the packages' `dist` (e2e/build-angular.ts).
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
