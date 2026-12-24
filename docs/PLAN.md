@@ -135,7 +135,8 @@ from zero: legacy never had it.
 - **Status:** waiting (L13.7)
 - **Goal:** `main` holds `@list-picker/angular` 0.1.0, checked and ready for the owner's publish.
 - **Depends on:** L13.7; DEC-45.
-- **In scope:** the CHANGELOG's entries under `## 0.1.0 - <date>`; the release check, recorded in
+- **In scope:** the CHANGELOG's entries under `## 0.1.0 - <date>`; the manifest's `homepage`
+  (the Angular page L13.10 adds, as react's names its own); the release check, recorded in
   the pull request: `npm run verify`, the browser suite in WebKit and Firefox, check-pack, the
   packed package in two apps the Angular CLI makes (`ng new`, 21 and 22); the owner's check in real
   Safari and Firefox (a script in the pull request); the publish commands (GOTCHAS "Publishing").

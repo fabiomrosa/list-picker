@@ -6,8 +6,7 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 and fewer than three once `docs/HISTORY.md` has three slices (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core`, `packages/vanilla`, `packages/react` and `packages/angular`,
-with core 1.0.0's
+An npm workspace of `packages/core`, `vanilla`, `react` and `angular`, with core 1.0.0's
 whole API rewritten: the linked list and its Index, the Board's lists and cards (added, changed,
 moved, swapped and removed), its events and the Snapshot. It builds, and `npm run verify` (Biome,
 `tsc`, Vitest with the 80% line floor, the build, `scripts/check-pack.ts` on the packed packages,
@@ -40,9 +39,9 @@ TypeScript 6.
 (`keyboard.ts`), `createAnnouncer` (`announce.ts`) and `landed` (`landed.ts`). Tests and types
 resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`).
 `packages/react`: `useBoard` (`use-board.ts`) and `useListPicker` (`use-list-picker.ts`).
-`packages/angular`: `injectBoard` (`inject-board.ts`). `bench/`
-times the Board against an array board (`npm run bench`, record 0001), and traces drags on the demo
-page in Chrome (`npm run trace`, record 0002).
+`packages/angular`: `injectBoard` (`inject-board.ts`). `bench/` times the Board against an array
+board (`npm run bench`, record 0001), and traces drags on the demo page in Chrome (`npm run trace`,
+record 0002).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
