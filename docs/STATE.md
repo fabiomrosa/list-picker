@@ -31,9 +31,11 @@ Board's Snapshot as React state (`useBoard`) and runs the engine on the markup i
 draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is 1.0.0
 on npm. `packages/angular` (M13, 0.1.0, not published) so far gives Angular code the Board's
 Snapshot as a signal (`injectBoard`) and four directives that mark a template's elements for the
-engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`), built by Angular's `ngc` in
-partial mode with its own TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full
-mode, in a Vitest project of their own (DEC-47).
+engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`), and runs the engine on the
+markup Angular draws (`[lpBoard]`, `moveElements: false`): a drop or a keyboard step changes the
+Board and Angular draws it. It is built by Angular's `ngc` in partial mode with its own
+TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full mode, in a Vitest project of
+their own (DEC-47).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -42,7 +44,8 @@ mode, in a Vitest project of their own (DEC-47).
 resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`);
 angular's tests resolve angular to its compiled `src` (`packages/angular/vitest.config.ts`).
 `packages/react`: `useBoard` (`use-board.ts`) and `useListPicker` (`use-list-picker.ts`).
-`packages/angular`: `injectBoard` (`inject-board.ts`) and the four directives (`marks.ts`).
+`packages/angular`: `injectBoard` (`inject-board.ts`), the four directives that mark the template
+(`marks.ts`) and `[lpBoard]` (`board.ts`).
 `bench/` times the Board against an array board (`npm run bench`, record 0001), and traces drags
 on the demo page in Chrome (`npm run trace`, record 0002).
 
@@ -55,12 +58,18 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `Mount`, `Renderers`; `@list-picker/react`: `useBoard(board)`, `useListPicker(board, options?)`,
 `ListPicker`, `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages`,
 `ProposedMove`; `@list-picker/angular`: `injectBoard(board)`, `ListPickerList`,
-`ListPickerListHandle`, `ListPickerCards`, `ListPickerCard`.
+`ListPickerListHandle`, `ListPickerCards`, `ListPickerCard`, `ListPickerBoard`,
+`ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages`, `ProposedMove`.
 
 ## Known issues
 None.
 
 ## Last session
+- **2026-12-24, L13.3, `[lpBoard]`: the engine on Angular's markup:** `[lpBoard]` starts
+  `createDrag` on its element once rendered (`afterRenderEffect`), outside Angular's zone, with
+  `moveElements: false`; it calls the latest `[lpOptions]`' callbacks (whether Enter activates is
+  decided at the start), stops with the view and restarts on another Board. Tested in TestBed with
+  pointer and keyboard events.
 - **2026-12-24, L13.2, TestBed and the directives that mark the template:** `[lpList]`,
   `[lpListHandle]`, `[lpCards]` and `[lpCard]` set the engine's attributes from an id, and
   `tabindex="0"` on a handle and a card unless the template sets or binds one; angular's tests are
@@ -70,7 +79,4 @@ None.
   the workspace, built by `ngc` in partial mode from Angular 21.2 (its TypeScript 6 nested beside
   the root's 7); `injectBoard(board)` is the Board's Snapshot as a signal, unsubscribed with its
   injector, tested in `runInInjectionContext`.
-- **2026-12-24, R-42, axe in the site's tests:** every page found from the home, light and dark,
-  at 320 and 1280px, in each skin where one is chosen, fails the tests on a WCAG A or AA violation
-  (`site/e2e/structure.e2e.ts`, `axe-core` a devDependency of `site`): L12.15's one-off pass, kept.
-- **Next:** L13.3, `[lpBoard]`: the engine on Angular's markup.
+- **Next:** L13.4, activation, messages and zone.js.

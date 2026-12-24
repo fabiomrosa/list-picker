@@ -81,3 +81,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.16 | The deploy | 2026-12-23 | #247 |
 | L13.1 | The package and `injectBoard` | 2026-12-24 | #255 |
 | L13.2 | TestBed, and the directives that mark the template | 2026-12-24 | #257 |
+| L13.3 | `[lpBoard]`: the engine on Angular's markup | 2026-12-24 | #258 |

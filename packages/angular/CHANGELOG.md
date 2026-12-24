@@ -13,3 +13,7 @@ All notable changes to `@list-picker/angular` are documented here, in the
   `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]`, which mark a template's elements for
   the engine from an id, and make a handle and a card focusable unless the template sets or binds
   their `tabindex`.
+- `ListPickerBoard`, the `[lpBoard]` directive: the engine on the element holding the lists, so a
+  drop or a keyboard step changes only the Board and Angular draws it; `[lpOptions]` takes
+  `onActivate` and `canMove`. The type `ListPickerOptions`, and vanilla's `Activation`,
+  `Announcement`, `Messages` and `ProposedMove`.
