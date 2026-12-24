@@ -141,9 +141,12 @@ export function mount<L extends { id: string }, C extends { id: string }>(
   function write(): void {
     const snapshot = board.snapshot().lists;
     // A changed value's new element takes the old one's place (the focus, a keyboard pick-up and
-    // a press follow it); an item added since the last write has no old one in the DOM.
-    for (const [next, current] of replaced) if (current.isConnected) drag.replace(current, next);
-    replaced.clear();
+    // a press follow it); an item added since the last write has no old one in the DOM. Each entry
+    // leaves before its replace, so a change made during it (a focus listener's) replaces `next`.
+    for (const [next, current] of replaced) {
+      replaced.delete(next);
+      if (current.isConnected) drag.replace(current, next);
+    }
     const listIds = new Set(snapshot.map(({ list }) => list.id));
     const cardIds = new Set(snapshot.flatMap((entry) => entry.cards.map((card) => card.id)));
     for (const id of headers.keys()) {

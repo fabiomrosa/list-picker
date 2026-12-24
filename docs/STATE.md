@@ -51,14 +51,12 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `ProposedMove`.
 
 ## Known issues
-- `mount` drops a Board change made by a focus or blur listener during its own redraw
-  (`packages/vanilla/src/mount.ts`, `write()`: the loop of `drag.replace` meets the new entry when
-  its old element is already gone, then `replaced.clear()` drops it): the page keeps the earlier
-  value. Found by #245's review, through the playground's name field (its blur saved during the
-  redraw; the playground no longer does). The owner wants it fixed in a slice after M12
-  (2026-12-23): a vanilla patch release.
+None.
 
 ## Last session
+- **2026-12-23, the `mount` fix (L9.6's):** a change made by a focus or blur listener during
+  `mount`'s own redraw is drawn; the page kept the element drawn before it beside the new one. In
+  vanilla's CHANGELOG, `## Unreleased`, for a patch release the owner publishes.
 - **2026-12-23, L12.16, the deploy:** `.github/workflows/pages.yml`, keel's template on Node 26,
   builds the site from `main` on every merge and deploys it to GitHub Pages; its merge, the
   owner's, replaced the old site at https://fabiomrosa.github.io/list-picker/.
@@ -69,9 +67,5 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
   release), their code within 80 columns, the tables' headers named; the about page's wording.
   axe (WCAG A, AA): no violation on any page, 320 and 1280px, light and dark, each skin. Merged
   after the owner's local test of the whole site (checkpoint 3).
-- **2026-12-23, L12.14, the playground: editing the board:** "Edit the board" adds lists and cards,
-  moves and removes them through the Board's API, saying each call or the library's error; a click
-  or Enter renames a card in a dialog and a list in place (`onActivate`), `mount` redrawing it with
-  its focus.
-- **Next:** the `mount` fix the owner asked for (Known issues: a vanilla patch release), then M13's
-  plan.
+- **Next:** the owner publishes `@list-picker/vanilla` 1.1.1; R-39 and R-42 (`docs/shared/RETRO.md`),
+  then M13's plan.

@@ -128,6 +128,19 @@ describe("mount: a changed value", () => {
     expect(card.hasAttribute("data-lp-grabbed")).toBe(false);
   });
 
+  it("draws a change a focus listener makes while the redraw moves the focus", async () => {
+    (rendered.get("a") as HTMLElement).focus();
+    // The new element's focus saves again, as an edit in place might on its blur.
+    root.addEventListener("focusin", () => board.updateCard({ id: "a", title: "A2" }), {
+      once: true,
+    });
+    board.updateCard({ id: "a", title: "A1" });
+    await settle();
+    expect(texts()).toEqual([["To do", "A2", "B"], ["Done"]]);
+    expect(root.querySelectorAll("[data-lp-card='a']")).toHaveLength(1);
+    expect(document.activeElement).toBe(rendered.get("a"));
+  });
+
   it("puts a picked-up card back before the redrawn card that was after it, and unmarks the old one", async () => {
     const old = rendered.get("a") as HTMLElement;
     old.focus();
