@@ -63,9 +63,9 @@ None.
 ## Last session
 - **2026-12-24, L13.2, TestBed and the directives that mark the template:** `[lpList]`,
   `[lpListHandle]`, `[lpCards]` and `[lpCard]` set the engine's attributes from an id, and
-  `tabindex="0"` on a handle and a card unless the template sets one; angular's tests are compiled
-  by the package's `ngc` and run in TestBed, in their own Vitest project (DEC-47: Analog's plugin
-  needs TypeScript 5.9 and Vitest 4 on Angular 21).
+  `tabindex="0"` on a handle and a card unless the template sets or binds one; angular's tests are
+  compiled by the package's `ngc` and run in TestBed, in their own Vitest project (DEC-47:
+  Analog's plugin needs TypeScript 5.9 and Vitest 4 on Angular 21).
 - **2026-12-24, L13.1, the Angular package and `injectBoard`:** `@list-picker/angular` 0.1.0 in
   the workspace, built by `ngc` in partial mode from Angular 21.2 (its TypeScript 6 nested beside
   the root's 7); `injectBoard(board)` is the Board's Snapshot as a signal, unsubscribed with its

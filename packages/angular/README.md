@@ -69,8 +69,8 @@ Four standalone directives mark your template for the engine, each from an id: `
 list's element, `[lpListHandle]` on the element a list is dragged by, `[lpCards]` on the element
 holding its cards, and `[lpCard]` on a card's. They set the engine's attributes (`data-lp-list`,
 `data-lp-list-handle`, `data-lp-cards`, `data-lp-card`), and give a handle and a card
-`tabindex="0"`, so the keyboard reaches them, unless your template sets their `tabindex`. Import
-them in your component's `imports`.
+`tabindex="0"`, so the keyboard reaches them, unless your template sets or binds their `tabindex`.
+Import them in your component's `imports`.
 
 ## License
 

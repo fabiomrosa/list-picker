@@ -180,15 +180,18 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `RefObject<T>` type-checks on 19 and fails on 18. `{ readonly current: T }` fits both (L10.3).
 
 ## Angular
-- Angular 21.2's compiler (`@angular/compiler-cli`) needs TypeScript 6.0, and the root has 7: the
-  package's own 6.0.3 is nested in `packages/angular/node_modules` with the compiler, so `ngc`
-  runs from there (`node_modules/.bin/ngc` in the package). A tool hoisted to the root doesn't find
-  that compiler (ERR_MODULE_NOT_FOUND). The root's `tsc` 7 still type-checks the decorated sources
-  (L13.1).
+- Angular 21.2's compiler (`@angular/compiler-cli`) takes TypeScript 5.9 or 6.0, not the root's
+  7: the package's own 6.0.3 is nested in `packages/angular/node_modules` with the compiler, so
+  `ngc` runs from there (`node_modules/.bin/ngc` in the package). A tool hoisted to the root
+  doesn't find that compiler (ERR_MODULE_NOT_FOUND). The root's `tsc` 7 still type-checks the
+  decorated sources (L13.1).
 - Analog's Vite plugin always loads `@angular/build`, whose 21.2 accepts only TypeScript 5.9 and
   Vitest 4; 22's accepts Vitest 5. Hence DEC-47's tests compiled by `ngc` (L13.2).
 - `ngc` keeps a deleted file's output: the project's config empties `coverage/spec` before it
-  compiles, or a deleted test still runs (L13.2).
+  compiles, or a deleted test still runs. It compiles only when Vitest loads that config, so
+  `vitest` in watch mode runs stale code after an edit to angular: restart it. Run angular's tests
+  from the root: Vitest in `packages/angular` with coverage cleans that folder's `coverage/`,
+  compiled tests included (L13.2).
 - Vitest's `--project` resolves `coverage.include` from that project's folder, not the root:
   `vitest run --project angular --coverage.enabled` reports nothing. Read coverage from a whole
   run (L13.2).
