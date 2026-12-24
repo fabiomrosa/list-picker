@@ -102,20 +102,35 @@ here first and go upstream (`site/playwright.config.ts`, `site/src/demos.ts`).
 |---|---|
 | `list-picker` | L12.1 → L12.2 → … → L12.16 |
 
+## M13 · The Angular adapter
+`@list-picker/angular` 0.1.0 (DEC-45), built from zero (legacy never had it): the package and
+`injectBoard`, the Board's Snapshot as a signal; the directives running the engine with
+`moveElements: false` on the user's template; activation and messages; an Angular board compiled
+ahead of time in Chrome; the README; the release check and the owner's check in real Safari and
+Firefox; the owner's publish (P5); the package checked from npm and tagged; then the site: Angular's
+package page and Install, and the Board and Player demos in Angular, tested by the owner locally
+before they go live.
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L13.1 → … → L13.6 → (P5) → L13.7 → … → L13.10 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
 - **P3** · The license: MIT. Done (2026-11-23).
 - **P4** · The publish of core, vanilla and react from the rewrite: after L11.4, before L11.5.
   Done (2026-12-22).
+- **P5** · The publish of `@list-picker/angular` 0.1.0: after L13.6, before L13.7.
 
 ## Later milestones (split when they start)
-- **M13 · The Angular adapter.**
+None yet.
 
 ## Recommended order (one session at a time)
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
 L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then L12.1 to L12.16
-in order, then M13.
+in order, then L13.1 to L13.10 in order (P5 after L13.6).
 
 ## Open decisions (see DECISIONS.md)
-None: DEC-30, what carries over, is accepted (owner, 2026-12-15).
+- **DEC-45**, the Angular adapter's shape, versions and tooling: proposed in M13's plan, needed
+  by L13.1.
