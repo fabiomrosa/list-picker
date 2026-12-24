@@ -265,7 +265,7 @@ with `moveCard(id, toListId, nextId)`.
   here); DEC-36 didn't say it (#157's review).
 - **Consequences:** the event's shape is 1.0.0's; changing it is a major version.
 
-## DEC-45 · The Angular adapter: a signal and directives — Accepted (owner, 2026-12-24, M13's plan at #254; amended by DEC-46)
+## DEC-45 · The Angular adapter: a signal and directives — Accepted (owner, 2026-12-24, M13's plan at #254; amended by DEC-46 and DEC-47)
 `@list-picker/angular` depends on `@list-picker/core` and `@list-picker/vanilla` (for `createDrag`),
 with `@angular/core` `^21.0.0 || ^22.0.0` as a peer (the majors Angular supports today: 22 active,
 21 LTS), and is built from Angular 21.2, the range's floor (Angular supports an app on the same
@@ -305,6 +305,20 @@ from Angular 21.2.
   only 5.9. An app on 21 reaches 21.2 by a minor update, with no new major.
 - **Consequences:** the README says Angular 21.2 or 22; L13.8's apps made by the Angular CLI
   are on 21.2 and 22.
+
+## DEC-47 · Angular's tests run compiled by the package's `ngc` — Accepted (owner, 2026-12-24, in L13.2's session)
+Amends DEC-45's tests: `@list-picker/angular`'s tests are compiled ahead of time by the package's
+own `ngc` in full mode (`packages/angular/tsconfig.spec.json`), and Vitest runs the output, with
+TestBed, in the package's project. Not by `@analogjs/vite-plugin-angular`.
+- **Why:** Analog's plugin loads `@angular/build`, whose 21.2 accepts only TypeScript 5.9 and
+  Vitest 4 (the repository has 6 for the compiler and Vitest 5); only 22's accepts Vitest 5. The
+  compiled tests run the code an app's build makes, `ngc` type-checks their templates (a stub
+  directive failed to compile), and it adds no dependency. Angular's JIT transform for Vitest
+  stays out: a private API.
+- **Consequences:** coverage maps the compiled code back to `src` by its inline source maps, so
+  `test:coverage` includes the compiled folder (`packages/angular/coverage/spec`, gitignored);
+  the compile runs when Vitest loads the project's config, in about a second. The site's Angular
+  (L13.10) still plans Analog's plugin, with 22's `@angular/build`, checked in that slice.
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "coverage/spec",
+    "declaration": false,
+    "inlineSourceMap": true,
+    "inlineSources": true,
+    "paths": {
+      "@list-picker/core": ["../core/src/index.ts"],
+      "@list-picker/vanilla": ["../vanilla/src/index.ts"],
+      "@list-picker/angular": ["./src/index.ts"]
+    }
+  },
+  "angularCompilerOptions": { "compilationMode": "full" },
+  "include": ["src", "test"]
+}

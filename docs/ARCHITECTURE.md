@@ -15,8 +15,8 @@ Exact versions are pinned in the root `package.json`.
   package's `tsconfig.json` extends it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage. `fast-check` for the model's property tests (L7.5),
   `happy-dom` for the engine (M8), `@testing-library/react` in `happy-dom` for the React hooks
-  (M10), Angular's `runInInjectionContext` for `injectBoard` (L13.1), and Playwright for the
-  browser tests (L8.2).
+  (M10), Angular's TestBed in `happy-dom` for angular, in a Vitest project of its own whose
+  tests the package's `ngc` compiles first (DEC-47), and Playwright for the browser tests (L8.2).
 - **Format and lint:** Biome 2.
 - **Build:** `tsc` per package, to ESM plus type declarations in `dist/`; angular's by Angular's
   `ngc` (21.2) in partial mode, the same layout with the declarations an app's build links.

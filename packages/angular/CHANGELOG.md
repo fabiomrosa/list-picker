@@ -9,3 +9,7 @@ All notable changes to `@list-picker/angular` are documented here, in the
 - Angular 21.2 or 22 as a peer dependency (`@angular/core` `^21.2.0 || ^22.0.0`).
 - `injectBoard(board)`: the Board's Snapshot as an Angular signal, set again after each change of
   the Board, and unsubscribed when its injector is destroyed.
+- `ListPickerList`, `ListPickerListHandle`, `ListPickerCards` and `ListPickerCard`: the directives
+  `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]`, which mark a template's elements for
+  the engine from an id, and make a handle and a card focusable unless the template sets their
+  `tabindex`.
