@@ -272,19 +272,30 @@ with `moveCard(id, toListId, nextId)`.
 ## DEC-45 · The Angular adapter: a signal and directives — Proposed (2026-12-24)
 `@list-picker/angular` depends on `@list-picker/core` and `@list-picker/vanilla` (for `createDrag`),
 with `@angular/core` `^21.0.0 || ^22.0.0` as a peer (the majors Angular supports today: 22 active,
-21 LTS). It starts at 0.1.0 (CONVENTIONS §7). It offers what DEC-43 gives React, in Angular's
-terms: `injectBoard(board)` returns the Board's Snapshot as a `Signal`, and standalone directives
-mark the user's template: `[lpBoard]` on the root runs the engine with `moveElements: false` and
-takes `[lpOptions]` (vanilla's options but `moveElements`); `[lpList]`, `[lpListHandle]`,
-`[lpCards]` and `[lpCard]` set the engine's attributes from an id. The user's template draws the
-Snapshot (`@for … track id`); the engine finds it by those attributes (DEC-38).
+21 LTS), and is built from Angular 21.2, the range's floor (Angular supports an app on the same
+version as a library's build, or newer). It starts at 0.1.0 (CONVENTIONS §7). It offers what DEC-43
+gives React, in Angular's terms: `injectBoard(board)` returns the Board's Snapshot as a `Signal`,
+and standalone directives mark the user's template: `[lpBoard]` on the root runs the engine with
+`moveElements: false`, outside Angular's zone, and takes `[lpOptions]` (vanilla's options but
+`moveElements`); `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]` set the engine's
+attributes from an id. The user's template draws the Snapshot (`@for … track id`); the engine finds
+it by those attributes (DEC-38).
 - **Why:** directives are how Angular attaches behaviour to markup (Angular's CDK drag and drop
   does too), where React spreads getters; a signal is Angular's state, as `useSyncExternalStore`
-  is React's, and zoneless change detection follows it. Angular must own its DOM, as React
-  (DEC-43). Options in one input keep the README's options the same in all three adapters.
-- **Consequences:** the package is built by `ngc` in partial mode, the format Angular libraries
-  publish (an app's build links it); `@angular/compiler-cli` 22 needs TypeScript 6.0, a dev
-  dependency of the package beside the root's 7. Tests run `TestBed` in JIT under Vitest; the test
-  page and the site compile ahead of time (esbuild with Angular's linker; the site with
-  `@analogjs/vite-plugin-angular`). A card moved to another list is a new view: its component
-  state does not travel (the README says so). No engine change: DEC-43's option serves it.
+  is React's, and change detection follows it, zoneless or not, while the drag's pointer moves
+  run none. Angular must own its DOM, as React (DEC-43). Options in one input keep the README's
+  options the same in all three adapters.
+- **Consequences:**
+  - The package is built by `ngc` in partial mode: one ESM file per source file, with the
+    declarations an app's build links, in the same `dist` layout as core's and react's. Not
+    ng-packagr's Angular Package Format (one bundled file per entry point, published from
+    `dist/`): one entry point doesn't need it, and its tool brings about 200 MB of dependencies.
+  - `@angular/compiler-cli` needs TypeScript 6.0, so the package has its own beside the root's 7,
+    and what imports the compiler (the tests, the test page's linker) resolves it from the
+    package; the root's `tsc` 7 still type-checks the sources, and the site keeps 7 for its check.
+  - Tests run Angular's TestBed under Vitest in a project of the package's own, compiled by
+    `@analogjs/vite-plugin-angular` (public), which the site uses too; Angular's own JIT transform
+    for Vitest is a private API. The test page compiles ahead of time (esbuild with Angular's
+    linker); the site with Analog's Vite plugin in Astro.
+  - A card moved to another list is a new view: its component state does not travel (the README
+    says so). No engine change is expected: DEC-43's option serves it.
