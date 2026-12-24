@@ -15,8 +15,8 @@ the browser tests, then the site's) is CI's `gate` job; lint and types run befor
 site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs,
 the home's board in three skins, the Board and Player demos in vanilla and React, the playground
 and the about page, deployed to GitHub Pages from `main` (`pages.yml`). npm has the rewrite since
-M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.0 and `@list-picker/react` 1.0.0, each
-tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.0`, `react-v1.0.0`); the versions before
+M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.1 and `@list-picker/react` 1.0.0, each
+tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.1`, `react-v1.0.0`); the versions before
 them came from the old code (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite
 (M8): so far a card is dragged by pointer to any list, and a list by its handle among the lists
 (scrolling a list or the board near its edges), its Clone following the pointer and a Placeholder at
@@ -54,19 +54,12 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-24, `@list-picker/vanilla` 1.1.1 on npm:** the owner published it (P4) from the
+  release commit (#250); `CHECK_PACK_FROM=npm` passes, and `vanilla-v1.1.1` is on its `gitHead`.
 - **2026-12-23, the `mount` fix (L9.6's):** a change made by a focus or blur listener during
   `mount`'s own redraw is drawn; the page kept the element drawn before it beside the new one.
-  `main` has it as `@list-picker/vanilla` 1.1.1 (its CHANGELOG dated), for the owner to publish.
 - **2026-12-23, L12.16, the deploy:** `.github/workflows/pages.yml`, keel's template on Node 26,
   builds the site from `main` on every merge and deploys it to GitHub Pages; its merge, the
   owner's, replaced the old site at https://fabiomrosa.github.io/list-picker/.
-- **2026-12-23, L12.15, the whole site, checked:** every page against SITE §2, by my pass and an
-  independent one. Fixed: the sticky header hid the focus (`html`'s `scroll-padding-top`, WCAG
-  2.4.11); wide tables scroll by keyboard (R-41); the playground's placeholders (AA) and selects'
-  arrows; the packages' ledes shortened to SITE's 20–35 words (npm shows them at the next
-  release), their code within 80 columns, the tables' headers named; the about page's wording.
-  axe (WCAG A, AA): no violation on any page, 320 and 1280px, light and dark, each skin. Merged
-  after the owner's local test of the whole site (checkpoint 3).
-- **Next:** the owner publishes `@list-picker/vanilla` 1.1.1; then a pull request checks what npm
-  has and tags `vanilla-v1.1.1` (CONVENTIONS §7); R-39 and R-42 (`docs/shared/RETRO.md`), then
-  M13's plan.
+- **Next:** R-39 and R-42 (`docs/shared/RETRO.md`), each its own pull request; then M13's plan,
+  when the owner asks.
