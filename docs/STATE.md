@@ -55,8 +55,8 @@ None.
 
 ## Last session
 - **2026-12-23, the `mount` fix (L9.6's):** a change made by a focus or blur listener during
-  `mount`'s own redraw is drawn; the page kept the element drawn before it beside the new one. In
-  vanilla's CHANGELOG, `## Unreleased`, for a patch release the owner publishes.
+  `mount`'s own redraw is drawn; the page kept the element drawn before it beside the new one.
+  `main` has it as `@list-picker/vanilla` 1.1.1 (its CHANGELOG dated), for the owner to publish.
 - **2026-12-23, L12.16, the deploy:** `.github/workflows/pages.yml`, keel's template on Node 26,
   builds the site from `main` on every merge and deploys it to GitHub Pages; its merge, the
   owner's, replaced the old site at https://fabiomrosa.github.io/list-picker/.
@@ -67,5 +67,6 @@ None.
   release), their code within 80 columns, the tables' headers named; the about page's wording.
   axe (WCAG A, AA): no violation on any page, 320 and 1280px, light and dark, each skin. Merged
   after the owner's local test of the whole site (checkpoint 3).
-- **Next:** the owner publishes `@list-picker/vanilla` 1.1.1; R-39 and R-42
-  (`docs/shared/RETRO.md`), then M13's plan.
+- **Next:** the owner publishes `@list-picker/vanilla` 1.1.1; then a pull request checks what npm
+  has and tags `vanilla-v1.1.1` (CONVENTIONS §7); R-39 and R-42 (`docs/shared/RETRO.md`), then
+  M13's plan.

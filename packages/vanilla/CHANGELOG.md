@@ -5,6 +5,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.1.1 - 2026-12-23
 ### Changed
 - The README opens with what the package is in one short paragraph; its code fits 80 columns,
   and the keys table's second column is named.
