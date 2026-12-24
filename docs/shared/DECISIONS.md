@@ -265,11 +265,7 @@ with `moveCard(id, toListId, nextId)`.
   here); DEC-36 didn't say it (#157's review).
 - **Consequences:** the event's shape is 1.0.0's; changing it is a major version.
 
----
-
-## Proposed (waiting for the owner)
-
-## DEC-45 · The Angular adapter: a signal and directives — Proposed (2026-12-24)
+## DEC-45 · The Angular adapter: a signal and directives — Accepted (owner, 2026-12-24, M13's plan at #254)
 `@list-picker/angular` depends on `@list-picker/core` and `@list-picker/vanilla` (for `createDrag`),
 with `@angular/core` `^21.0.0 || ^22.0.0` as a peer (the majors Angular supports today: 22 active,
 21 LTS), and is built from Angular 21.2, the range's floor (Angular supports an app on the same
@@ -299,3 +295,8 @@ it by those attributes (DEC-38).
     linker); the site with Analog's Vite plugin in Astro.
   - A card moved to another list is a new view: its component state does not travel (the README
     says so). No engine change is expected: DEC-43's option serves it.
+
+---
+
+## Proposed (waiting for the owner)
+None.

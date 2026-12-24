@@ -133,5 +133,4 @@ L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then
 in order, then L13.1 to L13.12 in order (P5 after L13.8).
 
 ## Open decisions (see DECISIONS.md)
-- **DEC-45**, the Angular adapter's shape, versions and tooling: proposed in M13's plan, needed
-  by L13.1.
+None.

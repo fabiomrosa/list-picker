@@ -12,7 +12,7 @@ package, its tests and a test page in Chrome, its release, then the site's Angul
 from zero: legacy never had it.
 
 ### L13.1 · The package and `injectBoard`
-- **Status:** waiting (DEC-45)
+- **Status:** next
 - **Goal:** `@list-picker/angular` exists, and `injectBoard(board)` gives Angular code the Board's
   Snapshot as a signal.
 - **Depends on:** DEC-45.

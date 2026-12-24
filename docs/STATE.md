@@ -63,5 +63,4 @@ None.
   fails them.
 - **2026-12-24, `@list-picker/vanilla` 1.1.1 on npm:** the owner published it from the release
   commit (#250); `CHECK_PACK_FROM=npm` passes, and `vanilla-v1.1.1` is on its `gitHead`.
-- **Next:** L13.1, the Angular package and `injectBoard`, once the owner accepts DEC-45 (M13's
-  plan).
+- **Next:** L13.1, the Angular package and `injectBoard` (DEC-45 accepted).
