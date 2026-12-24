@@ -9,6 +9,12 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - The README opens with what the package is in one short paragraph; its code fits 80 columns,
   and the keys table's second column is named.
 
+### Fixed
+- `mount` draws a change made during its own redraw (a focus or blur listener saving a value as
+  the focus moves to a redrawn element): the page no longer keeps the element drawn before it
+  beside the new one. Such a listener must save only a real change: a new object on every focus
+  or blur now draws again without end (the README's `mount`).
+
 ## 1.1.0 - 2026-12-22
 The code is rewritten from zero, test-first; the API is 1.0.1's, with one option added.
 

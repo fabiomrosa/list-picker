@@ -261,7 +261,9 @@ Draws `board` into `root` (its other children stay where they are) and makes it 
   document and not returned before; anything else is an error, thrown as a Renderer's own.
 - A Renderer runs again for a list or card whose value is another object than the one it drew
   (`board.updateCard({ ...card, text })`): its new element takes the old one's place, with the focus
-  and a keyboard pick-up. Changing the same object draws nothing.
+  and a keyboard pick-up. Changing the same object draws nothing. The swap blurs the old element
+  and focuses the new one, so a focus or blur listener that saves must save only a real change:
+  saving a new object each time draws again, without end.
 - A Renderer's error is thrown from `mount` itself (which then adds nothing) or from the Board
   operation that needed it; after a failed change nothing is drawn until a later change renders
   every item.
