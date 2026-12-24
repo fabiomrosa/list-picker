@@ -32,8 +32,9 @@ draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by e
 on npm. `packages/angular` (M13, 0.1.0, not published) so far gives Angular code the Board's
 Snapshot as a signal (`injectBoard`) and four directives that mark a template's elements for the
 engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`), and runs the engine on the
-markup Angular draws (`[lpBoard]`, `moveElements: false`): a drop or a keyboard step changes the
-Board and Angular draws it. It is built by Angular's `ngc` in partial mode with its own
+markup Angular draws (`[lpBoard]`, `moveElements: false`, outside the zone): a drop or a keyboard
+step changes the Board and Angular draws it, in a zoneless or a zone.js app; `[lpOptions]` are
+vanilla's but `moveElements`, the latest called each time. It is built by Angular's `ngc` in partial mode with its own
 TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full mode, in a Vitest project of
 their own (DEC-47).
 
@@ -65,6 +66,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-24, L13.4, activation, messages and zone.js:** `[lpBoard]` restarts the engine when
+  `onActivate` is given or removed (React's rule), and speaks the latest options' `messages`; a
+  zone.js app is tested once (`test/zone.test.ts`): the drag's pointer moves turn no zone, and a
+  drop redraws it.
 - **2026-12-24, L13.3, `[lpBoard]`: the engine on Angular's markup:** `[lpBoard]` starts
   `createDrag` on its element once rendered (`afterRenderEffect`), outside Angular's zone, with
   `moveElements: false`; it calls the latest `[lpOptions]`' callbacks (whether Enter activates is
@@ -75,8 +80,4 @@ None.
   `tabindex="0"` on a handle and a card unless the template sets or binds one; angular's tests are
   compiled by the package's `ngc` and run in TestBed, in their own Vitest project (DEC-47:
   Analog's plugin needs TypeScript 5.9 and Vitest 4 on Angular 21).
-- **2026-12-24, L13.1, the Angular package and `injectBoard`:** `@list-picker/angular` 0.1.0 in
-  the workspace, built by `ngc` in partial mode from Angular 21.2 (its TypeScript 6 nested beside
-  the root's 7); `injectBoard(board)` is the Board's Snapshot as a signal, unsubscribed with its
-  injector, tested in `runInInjectionContext`.
-- **Next:** L13.4, activation, messages and zone.js.
+- **Next:** L13.5, an Angular board in Chrome: the pointer.

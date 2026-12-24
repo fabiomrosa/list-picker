@@ -14,6 +14,7 @@ All notable changes to `@list-picker/angular` are documented here, in the
   the engine from an id, and make a handle and a card focusable unless the template sets or binds
   their `tabindex`.
 - `ListPickerBoard`, the `[lpBoard]` directive: the engine on the element holding the lists, so a
-  drop or a keyboard step changes only the Board and Angular draws it; `[lpOptions]` takes
-  `onActivate` and `canMove`. The type `ListPickerOptions`, and vanilla's `Activation`,
+  drop or a keyboard step changes only the Board and Angular draws it, in a zoneless or a zone.js
+  app; `[lpOptions]` takes vanilla's `messages`, `onActivate` and `canMove`, the latest options'
+  called each time (giving or removing `onActivate` restarts the engine). The type `ListPickerOptions`, and vanilla's `Activation`,
   `Announcement`, `Messages` and `ProposedMove`.
