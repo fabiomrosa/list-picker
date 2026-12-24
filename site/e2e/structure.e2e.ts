@@ -59,10 +59,10 @@ for (const colorScheme of ["light", "dark"] as const)
       const violations: string[] = [];
       for (const path of await pages(page)) {
         await page.goto(path);
-        // A demo's board comes from its pretend server: checked once drawn.
-        if (await page.locator("#board").count())
-          await page.locator("#board [data-lp-card]").first().waitFor();
-        const skins = page.getByRole("radio", { name: /^(Cards|Terminal|Pop)$/ });
+        // Every skin, by the chooser's radios; a skinned board is checked once drawn (a demo's
+        // comes from its pretend server).
+        const skins = page.locator('input[type="radio"][name="skin"]');
+        if (await skins.count()) await page.locator("[data-lp-card]").first().waitFor();
         for (const skin of (await skins.count()) ? await skins.all() : [undefined]) {
           await skin?.check();
           await page.addScriptTag({ path: AXE });

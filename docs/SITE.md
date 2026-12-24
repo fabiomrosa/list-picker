@@ -59,7 +59,8 @@ A package page's lede is its README's first paragraph, so every README opens wit
 - **One source per content:** package pages from the READMEs, demo code from the files that run,
   versions from npm.
 - **Tested:** the nav links, a 320–1400px sweep with no sideways scroll, the code equal to its
-  file. A new page joins those tests.
+  file, axe on every page (WCAG A and AA, light and dark, 320 and 1280px, each skin). A new page
+  joins those tests.
 - **Accessible:** keyboard for everything, AA contrast, visible focus, reduced motion respected.
 - **The owner tests it:** before a site change merges, the owner tests it locally from a short
   script (the pages at 320, 375 and 1280px, light and dark, the keyboard) and confirms; the
