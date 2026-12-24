@@ -67,5 +67,5 @@ None.
   release), their code within 80 columns, the tables' headers named; the about page's wording.
   axe (WCAG A, AA): no violation on any page, 320 and 1280px, light and dark, each skin. Merged
   after the owner's local test of the whole site (checkpoint 3).
-- **Next:** the owner publishes `@list-picker/vanilla` 1.1.1; R-39 and R-42 (`docs/shared/RETRO.md`),
-  then M13's plan.
+- **Next:** the owner publishes `@list-picker/vanilla` 1.1.1; R-39 and R-42
+  (`docs/shared/RETRO.md`), then M13's plan.
