@@ -181,3 +181,56 @@ describe("[lpBoard]", () => {
     expect(cardsOf(board)).toEqual([["a", "b"], []]);
   });
 });
+
+describe("[lpBoard]: later options", () => {
+  let fixture: ComponentFixture<Lists>;
+  beforeEach(async () => {
+    drawnBoard = makeBoard();
+    fixture = TestBed.createComponent(Lists);
+    await fixture.whenStable();
+  });
+  const setOptions = async (options: ListPickerOptions) => {
+    fixture.componentInstance.options.set(options);
+    await fixture.whenStable();
+  };
+
+  it("activates on a click and Enter once onActivate is given, and leaves them alone without it", async () => {
+    const activated: string[] = [];
+    card("a").focus();
+    expect(key("Enter").defaultPrevented).toBe(false);
+    await setOptions({ onActivate: ({ id }) => activated.push(id) });
+    card("a").focus();
+    expect(key("Enter").defaultPrevented).toBe(true);
+    card("b").click();
+    expect(activated).toEqual(["a", "b"]);
+    await setOptions({});
+    card("a").focus();
+    expect(key("Enter").defaultPrevented).toBe(false);
+    card("b").click();
+    expect(activated).toEqual(["a", "b"]);
+  });
+
+  it("keeps the engine, and a pick-up, when onActivate is changed for another", async () => {
+    const activated: string[] = [];
+    await setOptions({ onActivate: () => activated.push("first") });
+    card("a").focus();
+    key(" ");
+    await setOptions({ onActivate: () => activated.push("second") });
+    expect(card("a").hasAttribute("data-lp-grabbed")).toBe(true);
+    key(" ");
+    card("b").click();
+    expect(activated).toEqual(["second"]);
+  });
+
+  it("speaks the latest options' messages", async () => {
+    card("a").focus();
+    key(" ");
+    expect(element("[data-lp-live]").textContent).toBe("Picked up a. todo, position 1 of 2.");
+    key("Escape");
+    await setOptions({ messages: { pickUp: ({ label }) => `Got ${label}` } });
+    card("a").focus();
+    key(" ");
+    expect(element("[data-lp-live]").textContent).toBe("Got a");
+    key("Escape");
+  });
+});

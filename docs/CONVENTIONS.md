@@ -99,6 +99,7 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | A PRODUCT invariant | the `core` public API, random inputs | property test beside the unit tests |
 | An engine behaviour | the engine with `happy-dom` (and a fake clock for time) | `packages/vanilla/test/<thing>.test.ts` |
 | A hook's behaviour | a component using it, rendered by `@testing-library/react` in `happy-dom` | `packages/react/test/<thing>.test.tsx` |
+| An Angular directive's or function's behaviour | a component using it, in TestBed (zoneless) in `happy-dom`, compiled by the package's `ngc` (DEC-47) | `packages/angular/test/<thing>.test.ts`; a zone.js app in a file of its own (`zone.test.ts`) |
 | A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome (WebKit and Firefox by hand) | `e2e/<flow>.e2e.ts` |
 | A real interaction through React | the React page (`e2e/react.html`), with no page error or React warning | `e2e/react.e2e.ts` |
 

@@ -11,27 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.4 · Activation, messages and zone.js
-- **Status:** next
-- **Goal:** a click or Enter opens a card or a list, the announcements take the app's words, and a
-  zone.js app works as a zoneless one.
-- **Depends on:** L13.3.
-- **In scope:** options that give or remove `onActivate` or `canMove` restart the engine (React's
-  rule, L10.3), others don't; `messages`; a zone.js app tested once (`zone.js` a dev dependency):
-  a drop redraws it, and the drag's pointer moves run no change detection.
-- **Out of scope:** real Chrome (L13.5).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `onActivate` given after the first render fires on a click and on Enter; removed, it doesn't.
-  2. `messages` replace a pick-up's announcement.
-  3. In a zone.js app, a drop redraws the board, and a `pointermove` during the drag runs no
-     change detection.
-- **Files:** about 7, 230 lines: `src/board.ts`, its tests, angular's `package.json`, the
-  CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** L10.3 (#214); DEC-41.
-
 ### L13.5 · An Angular board in Chrome: the pointer
-- **Status:** waiting (L13.4)
+- **Status:** next
 - **Goal:** an Angular board compiled ahead of time drags cards and lists in real Chrome.
 - **Depends on:** L13.4.
 - **In scope:** `e2e/angular.html` and its board component, compiled by `ngc` (full, its tsconfig)
