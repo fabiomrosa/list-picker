@@ -60,7 +60,10 @@ it("in a zone.js app, a drag's pointer moves run no change detection, and a drop
   await fixture.whenStable();
   // Change detection runs when the zone turns unstable: an event handled inside it does.
   let turns = 0;
-  TestBed.inject(NgZone).onUnstable.subscribe(() => turns++);
+  const zone = TestBed.inject(NgZone);
+  // A zoneless app's NgZone is a no-op one, whose turns would always be 0.
+  expect(zone).toBeInstanceOf(NgZone);
+  zone.onUnstable.subscribe(() => turns++);
   const card = element('[data-lp-card="a"]');
   card.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
   vi.spyOn(document, "elementFromPoint").mockImplementation(() =>

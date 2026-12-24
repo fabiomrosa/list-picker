@@ -210,6 +210,18 @@ describe("[lpBoard]: later options", () => {
     expect(activated).toEqual(["a", "b"]);
   });
 
+  it("keeps the engine, and a pick-up, when onActivate is changed for another", async () => {
+    const activated: string[] = [];
+    await setOptions({ onActivate: () => activated.push("first") });
+    card("a").focus();
+    key(" ");
+    await setOptions({ onActivate: () => activated.push("second") });
+    expect(card("a").hasAttribute("data-lp-grabbed")).toBe(true);
+    key(" ");
+    card("b").click();
+    expect(activated).toEqual(["second"]);
+  });
+
   it("speaks the latest options' messages", async () => {
     card("a").focus();
     key(" ");

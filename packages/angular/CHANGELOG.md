@@ -16,5 +16,6 @@ All notable changes to `@list-picker/angular` are documented here, in the
 - `ListPickerBoard`, the `[lpBoard]` directive: the engine on the element holding the lists, so a
   drop or a keyboard step changes only the Board and Angular draws it, in a zoneless or a zone.js
   app; `[lpOptions]` takes vanilla's `messages`, `onActivate` and `canMove`, the latest options'
-  called each time (giving or removing `onActivate` restarts the engine). The type
-  `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages` and `ProposedMove`.
+  callbacks and messages called each time (giving or removing `onActivate` restarts the engine).
+  The type `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages` and
+  `ProposedMove`.
