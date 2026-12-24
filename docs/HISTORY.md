@@ -79,3 +79,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L12.14 | The playground: editing the board | 2026-12-23 | #245 |
 | L12.15 | The whole site, checked | 2026-12-23 | #246 |
 | L12.16 | The deploy | 2026-12-23 | #247 |
+| L13.1 | The package and `injectBoard` | 2026-12-24 | #255 |

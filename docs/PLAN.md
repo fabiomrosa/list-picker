@@ -11,37 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.1 · The package and `injectBoard`
-- **Status:** next
-- **Goal:** `@list-picker/angular` exists, and `injectBoard(board)` gives Angular code the Board's
-  Snapshot as a signal.
-- **Depends on:** DEC-45.
-- **In scope:** `packages/angular` as react's (ESM, `sideEffects: false`, `exports`, `files`,
-  LICENSE, CHANGELOG, README with the install and `injectBoard`), `version` 0.1.0, core and vanilla
-  as dependencies, `@angular/core` `^21.0.0 || ^22.0.0` as a peer; built by `ngc` in partial mode
-  from Angular 21.2 (`@angular/compiler-cli` 21 and the TypeScript 6.0 it needs, the package's dev
-  dependencies, nested beside the root's 7); `@angular/core` pinned at the root too (the type check,
-  check-pack's peers); the root's `workspaces` (after react) and tsconfig `paths`; `injectBoard`
-  over `signal` and the Board's `change`, unsubscribed through `DestroyRef`, tested in an injection
-  context (`runInInjectionContext`, no TestBed yet); ARCHITECTURE's stack (the package's own
-  compiler), CONVENTIONS' layout; GOTCHAS (two TypeScripts).
-- **Out of scope:** TestBed and the directives (L13.2); the README's full example (L13.7).
-- **Public API:** `injectBoard(board): Signal<Snapshot>` (a new package).
-- **Acceptance criteria:**
-  1. `injectBoard`'s signal holds the new Snapshot after each Board change, the same object until
-     one, and doesn't change for another Board's change.
-  2. Once its injector is destroyed, a Board change reaches no listener of it.
-  3. From a clean clone, `npm run verify` builds every package, `dist` holding `ngc`'s partial
-     declarations; the root's `tsc` (7) type-checks angular's `src`; `check-pack` packs angular.
-- **Files:** about 14, 280 lines (the lockfile excluded): `packages/angular/{package.json,
-  tsconfig.json, LICENSE, README.md, CHANGELOG.md, src/index.ts, src/inject-board.ts,
-  test/inject-board.test.ts}`, the root's `package.json` and `tsconfig.json`, ARCHITECTURE,
-  CONVENTIONS, GOTCHAS, PLAN (HISTORY and STATE too: 16 if both count; then GOTCHAS waits for
-  L13.2).
-- **References:** DEC-45; L10.1 (#212); the M13 spike (its plan pull request).
-
 ### L13.2 · TestBed, and the directives that mark the template
-- **Status:** waiting (L13.1)
+- **Status:** next
 - **Goal:** an Angular template drawn from `injectBoard` carries the engine's markup, tested in
   Angular's TestBed.
 - **Depends on:** L13.1.
@@ -50,7 +21,8 @@ from zero: legacy never had it.
   a public tool, in place of Angular's private JIT transform; TestBed's setup there only), the
   others unchanged; `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]` setting the
   engine's attribute from an id, and `tabindex="0"` on a handle and a card unless the template
-  sets one.
+  sets one; CONVENTIONS' layout (the workspaces, angular's `ngc` build and its Vitest project) and
+  GOTCHAS (two TypeScripts), which L13.1's 15 files left here.
 - **Out of scope:** the engine (L13.3).
 - **Public API:** `ListPickerList`, `ListPickerListHandle`, `ListPickerCards`, `ListPickerCard`.
 - **Acceptance criteria:**
@@ -58,9 +30,9 @@ from zero: legacy never had it.
      change.
   2. A card whose template sets `tabindex="-1"` keeps it.
   3. core's, vanilla's and react's tests load no Angular.
-- **Files:** about 9, 250 lines: `packages/angular/{vitest.config.ts, test/setup.ts,
+- **Files:** about 12, 280 lines: `packages/angular/{vitest.config.ts, test/setup.ts,
   src/marks.ts, src/index.ts, test/marks.test.ts, package.json}`, the root's `vitest.config.ts`,
-  PLAN, HISTORY (STATE too).
+  CONVENTIONS, GOTCHAS, PLAN, HISTORY, STATE.
 - **References:** DEC-45; the spike's `test/`.
 
 ### L13.3 · `[lpBoard]`: the engine on Angular's markup
