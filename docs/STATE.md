@@ -36,7 +36,8 @@ markup Angular draws (`[lpBoard]`, `moveElements: false`, outside the zone): a d
 step changes the Board and Angular draws it, in a zoneless or a zone.js app; `[lpOptions]` are
 vanilla's but `moveElements`, the latest called each time. It is built by Angular's `ngc` in
 partial mode with its own TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full
-mode, in a Vitest project of their own (DEC-47).
+mode, in a Vitest project of their own (DEC-47); an Angular test page (`e2e/angular.html`),
+compiled ahead of time and linked by esbuild, is dragged in Chrome by Playwright.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -66,6 +67,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-24, L13.5, an Angular board in Chrome: the pointer:** `e2e/angular.html`'s board is
+  compiled by angular's `ngc` and bundled by esbuild with Angular's linker from the packages'
+  `dist` (`e2e/build-angular.ts`, run by Playwright's `webServer`); cards dragged across lists and
+  a list by its title, Angular drawing each drop; the bundle holds no compiler and no `mount`.
 - **2026-12-24, L13.4, activation, messages and zone.js:** `[lpBoard]` restarts the engine when
   `onActivate` is given or removed (React's rule), and speaks the latest options' `messages`; a
   zone.js app is tested once (`test/zone.test.ts`): the drag's pointer moves turn no zone, and a
@@ -75,9 +80,4 @@ None.
   `moveElements: false`; it calls the latest `[lpOptions]`' callbacks (whether Enter activates is
   decided at the start), stops with the view and restarts on another Board. Tested in TestBed with
   pointer and keyboard events.
-- **2026-12-24, L13.2, TestBed and the directives that mark the template:** `[lpList]`,
-  `[lpListHandle]`, `[lpCards]` and `[lpCard]` set the engine's attributes from an id, and
-  `tabindex="0"` on a handle and a card unless the template sets or binds one; angular's tests are
-  compiled by the package's `ngc` and run in TestBed, in their own Vitest project (DEC-47:
-  Analog's plugin needs TypeScript 5.9 and Vitest 4 on Angular 21).
-- **Next:** L13.5, an Angular board in Chrome: the pointer.
+- **Next:** L13.6, an Angular board in Chrome: the keyboard.

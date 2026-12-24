@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>list-picker: the Angular test page</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Taller than the window, so a Space the engine does not handle would scroll the page. */
+  body { font: 16px system-ui, sans-serif; margin: 16px; min-height: 200vh; }
+  #root { display: flex; gap: 16px; align-items: flex-start; }
+  [data-lp-list-handle] { margin: 0 0 8px; font-size: 16px; touch-action: none; }
+  [data-lp-cards] { margin: 0; padding: 8px; width: 200px; min-height: 40px;
+    background: #eee; }
+  /* The look by the cards' own class, which the Clone keeps (the engine strips its data-lp-card). */
+  .card { margin: 4px 0; padding: 8px; background: #fff; border: 1px solid #999; }
+  /* No user-select of ours: the engine's own, during a press, keeps Firefox's next press (GOTCHAS). */
+  [data-lp-card] { touch-action: none; }
+  /* A list that scrolls, so it is narrower inside by its scrollbar; a flex column that doesn't
+     stretch its cards, so a card is only as wide as its text. */
+  [data-lp-cards="todo"] { max-height: 160px; overflow-y: auto; display: flex;
+    flex-direction: column; align-items: flex-start; }
+  /* Classic scrollbars, which take room whatever macOS's "Show scroll bars" setting (GOTCHAS). */
+  [data-lp-cards="todo"]::-webkit-scrollbar { width: 12px; }
+  [data-lp-cards="todo"]::-webkit-scrollbar-thumb { background: #999; }
+  /* A tilted Clone, as an author's skin may make it. */
+  [data-lp-clone] { rotate: 4deg; }
+</style>
+<!-- angular-board.ts, compiled by ngc and bundled by esbuild before the tests run
+     (e2e/build-angular.ts, from playwright.config.ts). -->
+<script type="module" src="/e2e/dist/angular-board.js"></script>
+</head>
+<body>
+<app-board></app-board>
+</body>
+</html>

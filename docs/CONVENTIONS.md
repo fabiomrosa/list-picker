@@ -72,8 +72,12 @@ e2e/board.html         the demo page: a Board drawn by `mount` from Renderers (t
 e2e/react.html         the React test page: the same Board drawn by React from `useBoard` and
                        `useListPicker`, in `e2e/react-board.tsx`, bundled by esbuild from the
                        packages' `dist` into the ignored `e2e/dist/`
+e2e/angular.html       the Angular test page: the same Board drawn by Angular from `injectBoard`
+                       and `[lpBoard]`, in `e2e/angular-board.ts`, compiled by angular's `ngc`
+                       (`e2e/tsconfig.angular.json`) and bundled by `e2e/build-angular.ts`
+                       (esbuild with Angular's linker) from the packages' `dist` into `e2e/dist/`
 e2e/helpers.ts         what the browser tests share (a press and a move, the Board against the DOM)
-e2e/<flow>.e2e.ts      Playwright, against the demo page or the React page
+e2e/<flow>.e2e.ts      Playwright, against the demo page, the React page or the Angular page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace
                        with its own tsconfig (the root tsconfig excludes site), which the root
                        `typecheck` runs too (`npm run typecheck -w site`: `astro sync`, then tsc)
@@ -102,6 +106,7 @@ site/                  the documentation site (docs/SITE.md, §8), from keel: an
 | An Angular directive's or function's behaviour | a component using it, in TestBed (zoneless) in `happy-dom`, compiled by the package's `ngc` (DEC-47) | `packages/angular/test/<thing>.test.ts`; a zone.js app in a file of its own (`zone.test.ts`) |
 | A real interaction | the demo page (`e2e/board.html`, drawn by `mount`) in Playwright, in Chrome (WebKit and Firefox by hand) | `e2e/<flow>.e2e.ts` |
 | A real interaction through React | the React page (`e2e/react.html`), with no page error or React warning | `e2e/react.e2e.ts` |
+| A real interaction through Angular | the Angular page (`e2e/angular.html`), compiled ahead of time, with no page error or Angular warning | `e2e/angular.e2e.ts` |
 
 **Browser tests** are seen red against the bug they guard, not only without the feature: the pull
 request's "Seen red" breaks that code once, on a copy, and names the break. In M8 three passed with

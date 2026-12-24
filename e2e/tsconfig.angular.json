@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": "dist/angular",
+    "types": [],
+    "paths": {}
+  },
+  "angularCompilerOptions": { "compilationMode": "full", "strictTemplates": true },
+  "files": ["angular-board.ts"],
+  "include": []
+}

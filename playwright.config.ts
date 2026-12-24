@@ -22,12 +22,13 @@ export default defineConfig({
   },
   // The repository as static files: the page's import map points at the packages' `dist`. The
   // React page's bundle is built first, from that `dist` too (a raw tsconfig: not the root's
-  // `paths` to `src`); React ships CommonJS, which an import map can't load.
+  // `paths` to `src`); React ships CommonJS, which an import map can't load. Then the Angular
+  // page's, compiled ahead of time and linked (e2e/build-angular.ts).
   webServer: {
     command:
       "npx esbuild e2e/react-board.tsx --bundle --format=esm --jsx=automatic --tsconfig-raw={} " +
       `--define:process.env.NODE_ENV='"development"' --outfile=e2e/dist/react-board.js && ` +
-      "python3 -m http.server 5180 --bind 127.0.0.1",
+      "node e2e/build-angular.ts && python3 -m http.server 5180 --bind 127.0.0.1",
     url: `${url}/e2e/board.html`,
     reuseExistingServer: false,
   },
