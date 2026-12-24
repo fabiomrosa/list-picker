@@ -1,0 +1,55 @@
+{
+  "name": "@list-picker/angular",
+  "version": "0.1.0",
+  "description": "Angular signals and directives for drag-and-drop and keyboard reordering of the items in lists (kanban boards, playlists), headless.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabiomrosa/list-picker.git",
+    "directory": "packages/angular"
+  },
+  "keywords": [
+    "kanban",
+    "board",
+    "drag-and-drop",
+    "sortable",
+    "keyboard",
+    "accessibility",
+    "headless",
+    "playlist",
+    "sortable-list",
+    "angular",
+    "signals"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "ngc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@list-picker/core": "^1.0.0",
+    "@list-picker/vanilla": "^1.1.0"
+  },
+  "peerDependencies": {
+    "@angular/core": "^21.0.0 || ^22.0.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "21.2.27",
+    "@angular/compiler-cli": "21.2.27",
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -6,6 +6,7 @@
     "packages/core",
     "packages/vanilla",
     "packages/react",
+    "packages/angular",
     "site"
   ],
   "engines": {
@@ -24,6 +25,7 @@
     "e2e": "npm run build && playwright test"
   },
   "devDependencies": {
+    "@angular/core": "21.2.27",
     "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.65.1",
     "@testing-library/dom": "10.4.2",

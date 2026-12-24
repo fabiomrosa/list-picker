@@ -8,14 +8,18 @@ adapters only bind it to a UI layer (DEC-34, DEC-37).
 Exact versions are pinned in the root `package.json`.
 - **Language:** TypeScript 7, `strict` plus `noUncheckedIndexedAccess` and
   `exactOptionalPropertyTypes`, ES modules (`nodenext`), target ES2024. Node 26 (npm 11).
+  `packages/angular` also has TypeScript 6.0 among its own dev dependencies, nested beside the
+  root's 7: Angular's compiler needs it (DEC-45).
 - **Workspace:** npm workspaces, packages under `packages/`. The root `tsconfig.json` type-checks
   every package's `src` and `test`, `scripts/`, `bench/`, `e2e/` and the tools' configs; each
   package's `tsconfig.json` extends it to build its `src`.
 - **Tests:** Vitest 5 with V8 coverage. `fast-check` for the model's property tests (L7.5),
   `happy-dom` for the engine (M8), `@testing-library/react` in `happy-dom` for the React hooks
-  (M10), and Playwright for the browser tests (L8.2).
+  (M10), Angular's `runInInjectionContext` for `injectBoard` (L13.1), and Playwright for the
+  browser tests (L8.2).
 - **Format and lint:** Biome 2.
-- **Build:** `tsc` per package, to ESM plus type declarations in `dist/`.
+- **Build:** `tsc` per package, to ESM plus type declarations in `dist/`; angular's by Angular's
+  `ngc` (21.2) in partial mode, the same layout with the declarations an app's build links.
 - **Site:** keel's Astro template in `site/`, the workspace's last (M12); its own tsconfig, checked
   by `tsc` after `astro sync` (the `.astro` files' frontmatter is not: GOTCHAS).
 
@@ -25,8 +29,8 @@ Exact versions are pinned in the root `package.json`.
 | `packages/core` | The doubly linked list and its Index, the Board, Move, the event emitter, the Snapshot (L7.4 to L7.12). No DOM. | nothing |
 | `packages/vanilla` (M8, M9) | The drag engine over the user's markup (DEC-38) and the vanilla mount (DEC-39) | `core` |
 | `packages/react` (M10) | Hooks over `core` and the engine (DEC-43) | `core`, `vanilla`'s engine; `react` as a peer |
+| `packages/angular` (M13) | A signal and directives over `core` and the engine (DEC-45) | `core`, `vanilla`'s engine; `@angular/core` as a peer |
 | `site/` (M12) | The documentation site (docs/SITE.md) | the packages' READMEs |
-| `packages/angular` (M13) | Directive and components over `core` and the engine | `core`, `vanilla`'s engine |
 
 Each package is created by the first slice that needs it. If the engine must be shared by the
 framework adapters without the vanilla mount, it splits into its own package then, not before.

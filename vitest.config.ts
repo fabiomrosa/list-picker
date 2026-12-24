@@ -12,6 +12,7 @@ export default defineConfig({
       "@list-picker/core": source("core"),
       "@list-picker/vanilla": source("vanilla"),
       "@list-picker/react": source("react"),
+      "@list-picker/angular": source("angular"),
     },
   },
 });

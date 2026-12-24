@@ -56,7 +56,7 @@
      "text": "M13: @list-picker/angular 0.1.0, injectBoard and directives over core and the engine (DEC-45), tested in Chrome, released by your publish (P5); then the site's Angular page and its Board and Player demos.",
      "add": ["angular"], "arrows": [["engine", "angular", ""]],
      "decision": "DEC-45: the adapter's shape (a signal and directives), Angular ^21 || ^22 built from 21.2, 0.1.0, ngc. Accepted.",
-     "status": "next", "opens": "angular"
+     "status": "doing", "opens": "angular"
     }
    ]
   },
@@ -373,7 +373,7 @@
     "playerdemo": {"kind": "service", "x": 540, "y": 290, "title": "Player demo", "caption": "L13.12 · your test"}
    },
    "steps": [
-    {"name": "Package", "title": "The package and injectBoard", "text": "L13.1: @list-picker/angular in the workspace, built by ngc in partial mode from Angular 21.2 (its own TypeScript 6 beside the root's 7), Angular ^21 || ^22 as a peer; injectBoard(board) gives Angular code the Board's Snapshot as a signal.", "add": ["board"], "changes": ["packages/angular", "the root's workspaces and tsconfig", "ARCHITECTURE's stack"], "decision": "DEC-45: the shape, ^21 || ^22 built from 21.2, 0.1.0, ngc rather than ng-packagr, a second TypeScript. Accepted."},
+    {"name": "Package", "title": "The package and injectBoard", "text": "L13.1: @list-picker/angular in the workspace, built by ngc in partial mode from Angular 21.2 (its own TypeScript 6 beside the root's 7), Angular ^21 || ^22 as a peer; injectBoard(board) gives Angular code the Board's Snapshot as a signal.", "add": ["board"], "changes": ["packages/angular", "the root's workspaces and tsconfig", "ARCHITECTURE's stack"], "decision": "DEC-45: the shape, ^21 || ^22 built from 21.2, 0.1.0, ngc rather than ng-packagr, a second TypeScript. Accepted.", "status": "done"},
     {"name": "Directives", "title": "TestBed, the marks and the engine", "text": "L13.2: TestBed under Vitest in the package's own project (Analog's plugin, public); [lpList], [lpListHandle], [lpCards], [lpCard] mark the template. L13.3: [lpBoard] runs the engine with moveElements: false, so a drop or a step changes only the Board and Angular draws it.", "add": ["directives"], "arrows": [["board", "directives", ""]], "changes": ["marks.ts, board.ts", "Vitest's projects", "ARCHITECTURE"]},
     {"name": "Options", "title": "Activation, messages and zone.js", "text": "L13.4: onActivate and canMove given or removed restart the engine, messages replace the announcements, a zone.js app redraws on a drop and runs no change detection on the drag's pointer moves.", "add": ["options"], "arrows": [["directives", "options", ""]], "changes": ["board.ts", "zone.js, a dev dependency"]},
     {"name": "Chrome", "title": "An Angular board in Chrome", "text": "L13.5: a test page compiled ahead of time (ngc, esbuild with Angular's linker): the pointer, a list by its handle. L13.6: the keyboard, Esc and an outside change; the suite in WebKit and Firefox by hand.", "add": ["chrome"], "arrows": [["directives", "chrome", "tested in"]], "changes": ["e2e/angular.html", "its component and build"]},

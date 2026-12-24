@@ -6,7 +6,7 @@ it (SESSION §3.7). "Last session" keeps the three newest entries; CI fails a fo
 and fewer than three once `docs/HISTORY.md` has three slices (`scripts/check-docs.py`).
 
 ## Capabilities
-An npm workspace with `packages/core`, `packages/vanilla` and `packages/react`, with core 1.0.0's
+An npm workspace of `packages/core`, `vanilla`, `react` and `angular`, with core 1.0.0's
 whole API rewritten: the linked list and its Index, the Board's lists and cards (added, changed,
 moved, swapped and removed), its events and the Snapshot. It builds, and `npm run verify` (Biome,
 `tsc`, Vitest with the 80% line floor, the build, `scripts/check-pack.ts` on the packed packages,
@@ -29,16 +29,19 @@ changes by id, redrawing a changed value. `packages/react` (M10) so far gives a 
 Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
 (`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the Board and React
 draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is 1.0.0
-on npm.
+on npm. `packages/angular` (M13, 0.1.0, not published) so far gives Angular code the Board's
+Snapshot as a signal (`injectBoard`), built by Angular's `ngc` in partial mode with its own
+TypeScript 6.
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
 (`emitter.ts`). `packages/vanilla`: `createDrag` (`drag.ts`), `mount` (`mount.ts`), its keyboard
 (`keyboard.ts`), `createAnnouncer` (`announce.ts`) and `landed` (`landed.ts`). Tests and types
 resolve the packages' names to their `src` (`vitest.config.ts`, the root tsconfig's `paths`).
-`packages/react`: `useBoard` (`use-board.ts`) and `useListPicker` (`use-list-picker.ts`). `bench/`
-times the Board against an array board (`npm run bench`, record 0001), and traces drags on the demo
-page in Chrome (`npm run trace`, record 0002).
+`packages/react`: `useBoard` (`use-board.ts`) and `useListPicker` (`use-list-picker.ts`).
+`packages/angular`: `injectBoard` (`inject-board.ts`). `bench/` times the Board against an array
+board (`npm run bench`, record 0001), and traces drags on the demo page in Chrome (`npm run trace`,
+record 0002).
 
 ## Public API
 `@list-picker/core`: `LinkedList`, `Node`, and `Board` (add, remove and read lists and cards,
@@ -48,12 +51,16 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `Activation`, `ProposedMove`, `Messages`, `Announcement`, `mount(root, board, renderers, options?)`,
 `Mount`, `Renderers`; `@list-picker/react`: `useBoard(board)`, `useListPicker(board, options?)`,
 `ListPicker`, `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages`,
-`ProposedMove`.
+`ProposedMove`; `@list-picker/angular`: `injectBoard(board)`.
 
 ## Known issues
 None.
 
 ## Last session
+- **2026-12-24, L13.1, the Angular package and `injectBoard`:** `@list-picker/angular` 0.1.0 in
+  the workspace, built by `ngc` in partial mode from Angular 21.2 (its TypeScript 6 nested beside
+  the root's 7); `injectBoard(board)` is the Board's Snapshot as a signal, unsubscribed with its
+  injector, tested in `runInInjectionContext`.
 - **2026-12-24, R-42, axe in the site's tests:** every page found from the home, light and dark,
   at 320 and 1280px, in each skin where one is chosen, fails the tests on a WCAG A or AA violation
   (`site/e2e/structure.e2e.ts`, `axe-core` a devDependency of `site`): L12.15's one-off pass, kept.
@@ -61,6 +68,4 @@ None.
   also run against the development server (`site/playwright.config.ts`, the `dev` project on 4323),
   where React's warnings and StrictMode's double effects show: an effect without its cleanup now
   fails them.
-- **2026-12-24, `@list-picker/vanilla` 1.1.1 on npm:** the owner published it from the release
-  commit (#250); `CHECK_PACK_FROM=npm` passes, and `vanilla-v1.1.1` is on its `gitHead`.
-- **Next:** L13.1, the Angular package and `injectBoard` (DEC-45 accepted).
+- **Next:** L13.2, TestBed and the directives that mark the template.
