@@ -11,31 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.3 · `[lpBoard]`: the engine on Angular's markup
-- **Status:** next
-- **Goal:** an Angular board drags and moves with the keyboard, Angular drawing every change.
-- **Depends on:** L13.2.
-- **In scope:** `[lpBoard]` on the root: `createDrag(host, board, { ...options, moveElements:
-  false })` once rendered, outside Angular's zone, destroyed with the view or when `[lpBoard]`'s
-  Board changes; `[lpOptions]`, its callbacks read at each call; vanilla's option types
-  re-exported; ARCHITECTURE's Angular section.
-- **Out of scope:** `onActivate` or `canMove` given or removed later, `messages`, zone.js (L13.4).
-- **Public API:** `ListPickerBoard`, `ListPickerOptions`, and `Activation`, `Announcement`,
-  `Messages`, `ProposedMove` re-exported.
-- **Acceptance criteria:**
-  1. A pointer drop across lists and a keyboard step change only the Board; Angular draws the item
-     in its new place.
-  2. A keyboard pick-up follows Angular's new element: the focus and `data-lp-grabbed` move to it,
-     and the next arrow steps it.
-  3. A `canMove` given in later options decides the next move, with the same engine.
-  4. Another Board in `[lpBoard]` restarts the engine on it; destroying the view during a drag
-     leaves no Clone, Placeholder or listener.
-- **Files:** about 8, 300 lines: `src/board.ts`, `src/index.ts`, `test/board.test.ts`, the
-  CHANGELOG, ARCHITECTURE, PLAN, HISTORY, STATE.
-- **References:** DEC-45; L10.2 (#213).
-
 ### L13.4 · Activation, messages and zone.js
-- **Status:** waiting (L13.3)
+- **Status:** next
 - **Goal:** a click or Enter opens a card or a list, the announcements take the app's words, and a
   zone.js app works as a zoneless one.
 - **Depends on:** L13.3.

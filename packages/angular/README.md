@@ -21,10 +21,12 @@ Angular 21.2 or 22 is a peer dependency. ES modules only.
 import { Component } from "@angular/core";
 import {
   injectBoard,
+  ListPickerBoard,
   ListPickerCard,
   ListPickerCards,
   ListPickerList,
   ListPickerListHandle,
+  type ListPickerOptions,
 } from "@list-picker/angular";
 import { Board } from "@list-picker/core";
 
@@ -39,22 +41,33 @@ board.addCard("todo", { id: "b", text: "Publish" }, null);
 
 @Component({
   selector: "app-lists",
-  imports: [ListPickerList, ListPickerListHandle, ListPickerCards, ListPickerCard],
+  imports: [ListPickerBoard, ListPickerList, ListPickerListHandle, ListPickerCards, ListPickerCard],
   template: `
-    @for (column of snapshot().lists; track column.list.id) {
-      <section [lpList]="column.list.id">
-        <h2 [lpListHandle]="column.list.id">{{ column.list.title }}</h2>
-        <ul [lpCards]="column.list.id">
-          @for (card of column.cards; track card.id) {
-            <li [lpCard]="card.id">{{ card.text }}</li>
-          }
-        </ul>
-      </section>
-    }
+    <div [lpBoard]="board" [lpOptions]="options">
+      @for (column of snapshot().lists; track column.list.id) {
+        <section [lpList]="column.list.id">
+          <h2 [lpListHandle]="column.list.id">{{ column.list.title }}</h2>
+          <ul [lpCards]="column.list.id">
+            @for (card of column.cards; track card.id) {
+              <li [lpCard]="card.id">{{ card.text }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
   `,
 })
 export class Lists {
+  readonly board = board;
   readonly snapshot = injectBoard(board);
+  readonly options: ListPickerOptions = {
+    // "Done" takes at most three cards, its own moves aside.
+    canMove: ({ kind, id, toListId }) =>
+      kind === "list" ||
+      toListId !== "done" ||
+      board.listOf(id)?.id === "done" ||
+      [...board.cards("done")].length < 3,
+  };
 }
 ```
 
@@ -71,6 +84,19 @@ holding its cards, and `[lpCard]` on a card's. They set the engine's attributes 
 `data-lp-list-handle`, `data-lp-cards`, `data-lp-card`), and give a handle and a card
 `tabindex="0"`, so the keyboard reaches them, unless your template sets or binds their `tabindex`.
 Import them in your component's `imports`.
+
+`[lpBoard]="board"` on the element holding the lists runs the engine there once it is rendered,
+outside Angular's zone: a card dragged by pointer or moved with the keyboard changes only the
+Board, `injectBoard`'s signal makes Angular draw the move, and the focus and a keyboard pick-up
+follow the item to its new element. `[lpOptions]` takes `onActivate({ kind, id })`, which opens
+your view of a card or list on a click or Enter, and `canMove({ kind, id, toListId, beforeId })`,
+which refuses a place (see "Options" in
+[vanilla's README](https://github.com/fabiomrosa/list-picker/tree/main/packages/vanilla)). The
+engine calls the latest options' `canMove`; `onActivate` is read when the engine starts. The engine
+stops with the view, and restarts on another Board.
+
+The package also exports the type `ListPickerOptions`, and re-exports vanilla's `Activation`,
+`Announcement`, `Messages` and `ProposedMove`.
 
 ## License
 

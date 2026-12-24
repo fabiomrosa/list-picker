@@ -26,6 +26,7 @@
     "bench",
     "e2e",
     "vitest.config.ts",
+    "packages/*/vitest.config.ts",
     "playwright.config.ts"
   ]
 }

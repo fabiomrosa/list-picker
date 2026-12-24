@@ -56,6 +56,13 @@ getters give, and its root's ref starts `createDrag` with `moveElements: false`.
 keyboard step then only changes the Board; React draws the move in its commit, and the engine finds
 a picked-up item's new element by id (a `MutationObserver` on `root`) to put the focus back on it.
 
+An Angular board (`packages/angular`, DEC-45): `injectBoard` gives the component the Snapshot as a
+signal; its template draws it (`@for … track id`), marked by `[lpList]`, `[lpListHandle]`,
+`[lpCards]` and `[lpCard]`. `[lpBoard]` on the root starts `createDrag` with `moveElements: false`
+once rendered (`afterRenderEffect`), outside Angular's zone, and again on another Board. A drop or
+a keyboard step changes the Board; the signal schedules Angular's redraw, and the engine finds the
+picked-up item's new element by id, as in React.
+
 ## Persistence
 None. The library holds the order in memory and reports changes through events; the user persists.
 
