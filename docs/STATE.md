@@ -54,12 +54,12 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-24, R-39, the demos' tests on `astro dev` too:** the Board's and the Player's tests
+  also run against the development server (`site/playwright.config.ts`, the `dev` project on 4323),
+  where React's warnings and StrictMode's double effects show: an effect without its cleanup now
+  fails them.
 - **2026-12-24, `@list-picker/vanilla` 1.1.1 on npm:** the owner published it from the release
   commit (#250); `CHECK_PACK_FROM=npm` passes, and `vanilla-v1.1.1` is on its `gitHead`.
 - **2026-12-23, the `mount` fix (L9.6's):** a change made by a focus or blur listener during
   `mount`'s own redraw is drawn; the page kept the element drawn before it beside the new one.
-- **2026-12-23, L12.16, the deploy:** `.github/workflows/pages.yml`, keel's template on Node 26,
-  builds the site from `main` on every merge and deploys it to GitHub Pages; its merge, the
-  owner's, replaced the old site at https://fabiomrosa.github.io/list-picker/.
-- **Next:** R-39 and R-42 (`docs/shared/RETRO.md`), each its own pull request; then M13's plan,
-  when the owner asks.
+- **Next:** R-42 (`docs/shared/RETRO.md`); then M13's plan, when the owner asks.
