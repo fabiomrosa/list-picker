@@ -22,13 +22,14 @@ keel may conflict there.
 ## 2. Layout
 One npm workspace. Slice 0.1 builds this skeleton with the tools' current versions; keel ships none.
 ```
-package.json           private; type module; engines.node; workspaces core, vanilla, react in
-                       build order (npm builds a glob alphabetically) and site; scripts
+package.json           private; type module; engines.node; workspaces core, vanilla, react,
+                       angular in build order (npm builds a glob alphabetically) and site; scripts
                        verify (the gate: lint, typecheck, test:coverage, build,
                        node scripts/check-pack.ts, then the browser tests and the site's
                        tests on the site that build wrote (`npm exec -w site -- playwright
                        test`; `npm run e2e -w site` builds it first)), format, lint,
-                       typecheck, test, test:coverage, build, e2e, bench, trace
+                       typecheck, test, test:coverage (its include adds angular's compiled
+                       tests' src, DEC-47), build, e2e, bench, trace
 biome.json             recommended rules; **/*.md, .claude, .agents, docs/plan and keel.json
                        excluded (its formatter rewrites keel's JSON and the plan viewer); for
                        site/**/*.astro, noUnusedVariables and noUnusedImports off (GOTCHAS)
@@ -46,13 +47,17 @@ packages/<name>/
   LICENSE, README.md   a copy of the root's license, and the package's page; check-pack.ts
                        requires both and type-checks the README's ts blocks
   tsconfig.json        extends the root; noEmit false, rootDir src, outDir dist, declaration;
-                       paths {}; types [] (a browser package's build sees no Node: GOTCHAS)
+                       paths {}; types [] (a browser package's build sees no Node: GOTCHAS);
+                       angular's adds angularCompilerOptions (partial), and its build is ngc
+  tsconfig.spec.json   angular only: ngc in full mode compiles src and test to coverage/spec
+  vitest.config.ts     angular only: its Vitest project, run on that output (DEC-47)
   src/
     index.ts           public API
     <thing>.ts
   test/
     <thing>.test.ts    .test.tsx in react
-vitest.config.ts       aliases each package to its src (GOTCHAS)
+vitest.config.ts       two projects: "workspace" aliases each package to its src (GOTCHAS)
+                       and skips packages/angular; "angular" is that package's config
 bench/                 the benchmarks, `npm run bench`, and the drag's trace, `npm run trace`
                        (decision records cite them, §5)
   run.ts               the runner: fresh fixtures untimed, warm-up, alternating order, median

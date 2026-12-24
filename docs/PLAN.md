@@ -11,32 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.2 · TestBed, and the directives that mark the template
-- **Status:** next
-- **Goal:** an Angular template drawn from `injectBoard` carries the engine's markup, tested in
-  Angular's TestBed.
-- **Depends on:** L13.1.
-- **In scope:** Vitest's `projects`: angular's own (its config in `packages/angular`, so it
-  resolves the package's TypeScript 6; `@analogjs/vite-plugin-angular` compiling the components,
-  a public tool, in place of Angular's private JIT transform; TestBed's setup there only), the
-  others unchanged; `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]` setting the
-  engine's attribute from an id, and `tabindex="0"` on a handle and a card unless the template
-  sets one; CONVENTIONS' layout (the workspaces, angular's `ngc` build and its Vitest project) and
-  GOTCHAS (two TypeScripts), which L13.1's 15 files left here.
-- **Out of scope:** the engine (L13.3).
-- **Public API:** `ListPickerList`, `ListPickerListHandle`, `ListPickerCards`, `ListPickerCard`.
-- **Acceptance criteria:**
-  1. A board drawn with `@for … track id` has each attribute, and draws again after a Board
-     change.
-  2. A card whose template sets `tabindex="-1"` keeps it.
-  3. core's, vanilla's and react's tests load no Angular.
-- **Files:** about 12, 280 lines: `packages/angular/{vitest.config.ts, test/setup.ts,
-  src/marks.ts, src/index.ts, test/marks.test.ts, package.json}`, the root's `vitest.config.ts`,
-  CONVENTIONS, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** DEC-45; the spike's `test/`.
-
 ### L13.3 · `[lpBoard]`: the engine on Angular's markup
-- **Status:** waiting (L13.2)
+- **Status:** next
 - **Goal:** an Angular board drags and moves with the keyboard, Angular drawing every change.
 - **Depends on:** L13.2.
 - **In scope:** `[lpBoard]` on the root: `createDrag(host, board, { ...options, moveElements:

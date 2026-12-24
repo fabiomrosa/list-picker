@@ -45,8 +45,10 @@
     "@angular/core": "^21.2.0 || ^22.0.0"
   },
   "devDependencies": {
+    "@angular/common": "21.2.27",
     "@angular/compiler": "21.2.27",
     "@angular/compiler-cli": "21.2.27",
+    "@angular/platform-browser": "21.2.27",
     "typescript": "6.0.3"
   },
   "publishConfig": {

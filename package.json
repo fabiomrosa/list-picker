@@ -20,7 +20,7 @@
     "lint": "biome ci .",
     "typecheck": "tsc -p tsconfig.json && npm run --silent typecheck -w site",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage.enabled --coverage.include='packages/*/src/**' --coverage.thresholds.lines=80",
+    "test:coverage": "vitest run --coverage.enabled --coverage.include='packages/*/src/**' --coverage.include='packages/angular/coverage/spec/packages/angular/src/**' --coverage.thresholds.lines=80",
     "build": "npm run build --workspaces",
     "e2e": "npm run build && playwright test"
   },
