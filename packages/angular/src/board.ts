@@ -17,9 +17,9 @@ export type ListPickerOptions = Omit<DragOptions, "moveElements">;
  * Drags and moves with the keyboard the lists and cards a template draws from `[lpBoard]`'s
  * Snapshot (DEC-45), marked by `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]`: the engine
  * runs on this element once it is rendered, outside Angular's zone, with `moveElements: false`, so
- * a drop or a keyboard step changes only the Board and Angular draws it. `[lpOptions]`' callbacks
- * are read at each call; `onActivate` is read when the engine starts. The engine stops with the
- * view, and restarts on another Board.
+ * a drop or a keyboard step changes only the Board and Angular draws it. It calls the latest
+ * `[lpOptions]`' `onActivate` and `canMove`; whether a click and Enter activate is decided when the
+ * engine starts. The engine stops with the view, and restarts on another Board.
  */
 @Directive({ selector: "[lpBoard]" })
 export class ListPickerBoard<L extends { id: string }, C extends { id: string }> {

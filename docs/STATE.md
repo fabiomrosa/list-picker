@@ -67,9 +67,9 @@ None.
 ## Last session
 - **2026-12-24, L13.3, `[lpBoard]`: the engine on Angular's markup:** `[lpBoard]` starts
   `createDrag` on its element once rendered (`afterRenderEffect`), outside Angular's zone, with
-  `moveElements: false`; `[lpOptions]`' `canMove` is read at each call, `onActivate` at the start;
-  the engine stops with the view and restarts on another Board. Tested in TestBed with pointer and
-  keyboard events.
+  `moveElements: false`; it calls the latest `[lpOptions]`' callbacks (whether Enter activates is
+  decided at the start), stops with the view and restarts on another Board. Tested in TestBed with
+  pointer and keyboard events.
 - **2026-12-24, L13.2, TestBed and the directives that mark the template:** `[lpList]`,
   `[lpListHandle]`, `[lpCards]` and `[lpCard]` set the engine's attributes from an id, and
   `tabindex="0"` on a handle and a card unless the template sets or binds one; angular's tests are

@@ -174,8 +174,10 @@ describe("[lpBoard]", () => {
     fixture.destroy();
     expect(leftovers()).toHaveLength(0);
     expect(document.querySelectorAll("[data-lp-live]")).toHaveLength(0);
-    expect(removed).toHaveBeenCalled();
-    pointer(document.body, "pointerup", 60, 300);
+    // The drag's only listener on `document`.
+    expect(removed).toHaveBeenCalledWith("keydown", expect.any(Function), true);
+    // The root stays in the document after the view's destruction: no engine is left on it.
+    pointer(card("a"), "pointerup", 60, 300);
     expect(cardsOf(board)).toEqual([["a", "b"], []]);
   });
 });

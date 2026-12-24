@@ -36,6 +36,7 @@ type Card = { id: string; text: string };
 // Made once, outside the component: the Board is the state, not Angular.
 const board = new Board<List, Card>();
 board.addList({ id: "todo", title: "To do" }, null);
+board.addList({ id: "done", title: "Done" }, null);
 board.addCard("todo", { id: "a", text: "Write the README" }, null);
 board.addCard("todo", { id: "b", text: "Publish" }, null);
 
@@ -92,8 +93,8 @@ follow the item to its new element. `[lpOptions]` takes `onActivate({ kind, id }
 your view of a card or list on a click or Enter, and `canMove({ kind, id, toListId, beforeId })`,
 which refuses a place (see "Options" in
 [vanilla's README](https://github.com/fabiomrosa/list-picker/tree/main/packages/vanilla)). The
-engine calls the latest options' `canMove`; `onActivate` is read when the engine starts. The engine
-stops with the view, and restarts on another Board.
+engine calls the latest options' callbacks; whether a click and Enter activate is decided when the
+engine starts. The engine stops with the view, and restarts on another Board.
 
 The package also exports the type `ListPickerOptions`, and re-exports vanilla's `Activation`,
 `Announcement`, `Messages` and `ProposedMove`.
