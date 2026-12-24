@@ -88,10 +88,11 @@ from zero: legacy never had it.
 - **Goal:** an Angular board, compiled ahead of time, drags, moves by keyboard and abandons with
   Esc in real Chrome.
 - **Depends on:** L13.3.
-- **In scope:** `e2e/angular.html` and its board component, compiled by `ngc` (full) and bundled by
-  esbuild with Angular's linker (a small esbuild plugin through `@angular/compiler-cli/linker/babel`),
-  built by Playwright's `webServer` as the React page's; the pointer across lists and a list by its
-  handle; the keyboard, Esc and an outside Board change through Angular's redraws.
+- **In scope:** `e2e/angular.html` and its board component, compiled by `ngc` (full) and bundled
+  by esbuild with Angular's linker (a small esbuild plugin over
+  `@angular/compiler-cli/linker/babel`), built by Playwright's `webServer` as the React page's; the
+  pointer across lists and a list by its handle; the keyboard, Esc and an outside Board change
+  through Angular's redraws.
 - **Out of scope:** WebKit and Firefox (L13.6).
 - **Public API:** None.
 - **Acceptance criteria:**
