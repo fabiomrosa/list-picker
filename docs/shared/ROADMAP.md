@@ -87,7 +87,7 @@ tagged.
 |---|---|
 | `list-picker` | L11.1 → L11.2 → L11.3 → L11.4 → (P4) → L11.5 |
 
-## M12 · The site
+## M12 · The site · done (2026-12-23)
 The documentation site on keel's Astro template (`docs/SITE.md`), with the old site's look and
 demos, rewritten on today's API: the site in the workspace and the gate; the look of
 `list-picker-legacy`'s `wip/site-adjustments` (its colours, type, logo), in place of SITE §4's
