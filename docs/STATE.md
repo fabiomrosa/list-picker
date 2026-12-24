@@ -34,9 +34,9 @@ Snapshot as a signal (`injectBoard`) and four directives that mark a template's 
 engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`), and runs the engine on the
 markup Angular draws (`[lpBoard]`, `moveElements: false`, outside the zone): a drop or a keyboard
 step changes the Board and Angular draws it, in a zoneless or a zone.js app; `[lpOptions]` are
-vanilla's but `moveElements`, the latest called each time. It is built by Angular's `ngc` in partial mode with its own
-TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full mode, in a Vitest project of
-their own (DEC-47).
+vanilla's but `moveElements`, the latest called each time. It is built by Angular's `ngc` in
+partial mode with its own TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full
+mode, in a Vitest project of their own (DEC-47).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`

@@ -92,7 +92,7 @@ Board, `injectBoard`'s signal makes Angular draw the move, and the focus and a k
 follow the item to its new element. `[lpOptions]` takes vanilla's options but `moveElements`:
 `messages` replaces the announcements' texts, `onActivate({ kind, id })` opens your view of a card
 or list on a click or Enter, and `canMove({ kind, id, toListId, beforeId })` refuses a place (see
-"Options" in [vanilla's README](https://github.com/fabiomrosa/list-picker/tree/main/packages/vanilla)).
+"Options" in [vanilla's README][vanilla]).
 The engine calls the latest options', so they may close over the component's state. It stops with
 the view, and restarts on another Board, or when `onActivate` is given or removed, since it decides
 at its start whether a click and Enter activate: a drag in progress then ends. Changing
@@ -105,3 +105,5 @@ The package also exports the type `ListPickerOptions`, and re-exports vanilla's 
 ## License
 
 MIT
+
+[vanilla]: https://github.com/fabiomrosa/list-picker/tree/main/packages/vanilla
