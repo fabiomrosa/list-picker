@@ -463,10 +463,18 @@ describe.each(["sync", "microtask", "timer"] as const)(
         key(ctx.card("a"), " ");
         key(ctx.card("a"), "ArrowRight");
         await settle();
+        // The engine's frames, held and run by the test: happy-dom runs one as an immediate, which
+        // may come before the test's next timer (GOTCHAS).
+        const frames = new Map<number, FrameRequestCallback>();
+        vi.spyOn(window, "requestAnimationFrame").mockImplementation((frame) => {
+          frames.set(frames.size + 1, frame);
+          return frames.size;
+        });
+        vi.spyOn(window, "cancelAnimationFrame").mockImplementation((id) => frames.delete(id));
         key(ctx.card("a"), "Escape");
-        await new Promise((resolve) => setTimeout(resolve, 0)); // the refocus's timer, then the redraw
+        await new Promise((resolve) => setTimeout(resolve, 0)); // the refocus's timer, the redraw
         drag.destroy();
-        await new Promise((resolve) => requestAnimationFrame(resolve));
+        for (const frame of frames.values()) frame(performance.now());
         expect(document.activeElement).toBe(document.body);
       },
     );

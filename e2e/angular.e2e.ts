@@ -184,6 +184,33 @@ test.describe("the Angular page", () => {
   });
 });
 
+test("the README's example draws its board, and a card dragged and one stepped land in Done", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
+  });
+  await page.goto("/e2e/angular-readme.html");
+  const done = page.locator('[data-lp-cards="done"] [data-lp-card]');
+  await expect(page.locator("[data-lp-card]")).toHaveText(["Write the README", "Publish"]);
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-cards="done"]');
+  await page.mouse.up();
+  await expect(done).toHaveText(["Write the README"]);
+  const publish = page.locator('[data-lp-card="b"]');
+  await publish.focus();
+  await page.keyboard.press(" ");
+  await page.keyboard.press("ArrowRight");
+  // Angular draws the step before the drop, as it does between a person's keys.
+  await expect(done).toHaveText(["Publish", "Write the README"]);
+  await page.keyboard.press(" ");
+  await expect(publish).not.toHaveAttribute("data-lp-grabbed");
+  await expect(publish).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test("the page's bundle was compiled ahead of time, without vanilla's mount", async () => {
   const bundle = await readFile(new URL("dist/angular-board.js", import.meta.url), "utf8");
   // Angular's compiler, and a partial declaration left unlinked (esbuild writes its `ɵ` escaped,

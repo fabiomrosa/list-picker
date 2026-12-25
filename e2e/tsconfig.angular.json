@@ -8,6 +8,6 @@
     "paths": {}
   },
   "angularCompilerOptions": { "compilationMode": "full", "strictTemplates": true },
-  "files": ["angular-board.ts"],
+  "files": ["angular-board.ts", "dist/angular-readme.ts"],
   "include": []
 }

@@ -76,6 +76,9 @@ e2e/angular.html       the Angular test page: the same Board drawn by Angular fr
                        and `[lpBoard]`, in `e2e/angular-board.ts`, compiled by angular's `ngc`
                        (`e2e/tsconfig.angular.json`) and bundled by `e2e/build-angular.ts`
                        (esbuild with Angular's linker) from the packages' `dist` into `e2e/dist/`
+e2e/angular-readme.html
+                       angular's README example, its first `ts` block as written, built the
+                       same way: the README's component, compiled and dragged
 e2e/helpers.ts         what the browser tests share (a press and a move, the Board against the DOM)
 e2e/<flow>.e2e.ts      Playwright, against the demo page, the React page or the Angular page
 site/                  the documentation site (docs/SITE.md, §8), from keel: an Astro workspace

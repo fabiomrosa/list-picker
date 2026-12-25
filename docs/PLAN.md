@@ -11,25 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.7 · The README
-- **Status:** next
-- **Goal:** an Angular developer installs the package and builds a board from its README alone.
-- **Depends on:** L13.6.
-- **In scope:** angular's README as react's: what it is, the install, a board component (template
-  and class), the directives and `injectBoard`, the options, saving the order, the keyboard, what
-  Angular keeps (a card moved to another list is a new view); `check-pack` type-checks its
-  TypeScript against the tarball; its lede for the site.
-- **Out of scope:** the site's page (L13.10).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The README's component, copied into the Chrome page, works (its test).
-  2. check-pack type-checks the README's TypeScript against the packed tarball.
-- **Files:** about 6, 220 lines: the README, `scripts/check-pack.ts`, the e2e page, PLAN,
-  HISTORY, STATE.
-- **References:** L10.6 (#217); SITE §1.3.
-
 ### L13.8 · The release
-- **Status:** waiting (L13.7)
+- **Status:** next
 - **Goal:** `main` holds `@list-picker/angular` 0.1.0 and `@list-picker/vanilla` 1.1.2, checked and
   ready for the owner's publish.
 - **Depends on:** L13.7; DEC-45.

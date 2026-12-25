@@ -19,3 +19,10 @@ All notable changes to `@list-picker/angular` are documented here, in the
   callbacks and messages called each time (giving or removing `onActivate` restarts the engine).
   The type `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages` and
   `ProposedMove`.
+- Checked in Chrome, WebKit and Firefox on an Angular test page compiled ahead of time: drops
+  across lists and of a list, a refused drop, keyboard steps of a card and a list, Esc, a Board
+  change from outside during a pick-up, Enter activating; no page error or Angular warning.
+- The README: the install, a full example (compiled and dragged in the browser tests), the markup,
+  styling and keyboard as vanilla's, the options (the latest called each time, and the restart on
+  `onActivate`), saving the order with the Board made at module level, and the API; each `ts` block
+  type-checked against the packed packages.

@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@angular/core": "21.2.27",
+    "@angular/platform-browser": "21.2.27",
     "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.65.1",
     "@testing-library/dom": "10.4.2",
