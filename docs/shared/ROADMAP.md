@@ -102,7 +102,7 @@ here first and go upstream (`site/playwright.config.ts`, `site/src/demos.ts`).
 |---|---|
 | `list-picker` | L12.1 → L12.2 → … → L12.16 |
 
-## M13 · The Angular adapter
+## M13 · The Angular adapter · done (2026-12-25)
 `@list-picker/angular` 0.1.0 (DEC-45), built from zero (legacy never had it): the package and
 `injectBoard`, the Board's Snapshot as a signal; TestBed and the directives marking the user's
 template; `[lpBoard]` running the engine with `moveElements: false`; activation, messages and
