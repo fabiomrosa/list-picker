@@ -91,3 +91,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L13.10 | The site: Angular's page and build | 2026-12-25 | #265 |
 | L13.11 | The Board demo in Angular | 2026-12-25 | #266 |
 | L13.13 | The engine steps from the Board | 2026-12-25 | #268 |
+| L13.12 | The Player demo in Angular | 2026-12-25 | #269 |

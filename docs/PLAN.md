@@ -11,25 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.12 · The Player demo in Angular
-- **Status:** next
-- **Goal:** the Player demo has an Angular tab, and the owner has tested the Angular site.
-- **Depends on:** L13.13.
-- **In scope:** `site/src/demos/player/angular/`: the playlist, play by a click or Enter, previous
-  and next, the swap, the now-playing bar; `player.e2e.ts` runs for Angular too; the owner's local
-  test of the Angular pages (SITE §2), from a short script.
-- **Out of scope:** the playground stays vanilla.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Every Player demo test passes for Angular, on the build and on `astro dev`.
-  2. The owner's local test passes (their answer in the pull request).
-- **Files:** about 6, 300 lines: `Demo.astro`, `player.ts`, the component, `player.e2e.ts`, PLAN,
-  HISTORY (STATE too). React's twin needed `oversized-ok` (L12.11): over 400, it goes to the owner.
-- **References:** L12.11 (#242); SITE §2.
-- **Review:** owner (the site's checkpoint: the Angular pages before they go live).
-
 ### L13.14 · The release: vanilla 1.1.3
-- **Status:** waiting (L13.12)
+- **Status:** next
 - **Goal:** `main` holds vanilla 1.1.3 (L13.13's fix), checked and ready for the owner's publish.
 - **Depends on:** L13.12.
 - **In scope:** vanilla's version and its changelog dated; the release check (the gate, the

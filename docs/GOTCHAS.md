@@ -233,6 +233,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
     typo.
   - Angular's TypeScript 6, nested in `site/node_modules`, shadows the root's 7 in the site's npm
     scripts: the site's `typecheck` calls `../node_modules/.bin/tsc`.
+- A `[checked]` binding sets the box only when its value changes: a box a click ticked stays ticked
+  if its binding stays `false` (the Player's second tick, which swaps and unticks both). The
+  handler sets `box.checked` itself (`site/src/demos/player/angular/player.ts`, L13.12).
 
 ## Publishing
 From list-picker's first releases:

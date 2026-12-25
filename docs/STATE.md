@@ -14,8 +14,8 @@ the browser tests, then the site's) is CI's `gate` job; lint and types run befor
 (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the documentation
 site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs
 (Angular's too), the home's Install for vanilla, React and Angular, the home's board in three
-skins, the Board demo in vanilla, React and Angular, the Player demo in vanilla and React, the
-playground and the about page,
+skins, the Board and Player demos in vanilla, React and Angular, the playground and the about
+page,
 deployed to GitHub Pages from `main` (`pages.yml`); it compiles Angular ahead of time (Analog's
 Vite plugin, Angular 22), checked on a test page kept out of the deploy. npm has the rewrite since
 M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.2 (L13.6's Esc fix),
@@ -73,6 +73,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-25, L13.12, the Player demo in Angular:** the Player demo's Angular tab, the same
+  player as vanilla's and React's (`injectBoard`, `[lpBoard]`, signals for the play, the clock and
+  the ticks); every Player demo test runs for it on the build and on `astro dev`.
 - **2026-12-25, L13.13, the engine steps from the Board:** with `moveElements: false`, a keyboard
   step goes by the Board's order among the items the page draws, a pick-up's place is the
   Board's, and a Space drop refocuses the item once drawn: keys faster than the renderer all count
@@ -82,9 +85,4 @@ None.
   as vanilla's and React's (`injectBoard`, `[lpBoard]` and the marks, the skins, Doing's limit,
   opening, saving through `saving.ts`); every Board demo test runs for it on the build and on
   `astro dev`.
-- **2026-12-25, L13.10, the site's Angular page and build:** `/angular/` is angular's README,
-  the home's Install offers Angular, and Analog's Vite plugin compiles Angular 22 in Astro, its
-  templates type-checked, angular's source deduplicated onto it; a tiny Angular board on a test
-  page, kept out of the deploy, draws and steps on the build and on `astro dev`; the cost is in
-  #265.
-- **Next:** L13.12, the Player demo in Angular; then L13.14, the release of vanilla 1.1.3.
+- **Next:** L13.14, the release of vanilla 1.1.3 (L13.13's fix).
