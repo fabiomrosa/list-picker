@@ -1,0 +1,20 @@
+---
+// A test page, built for the site's tests and kept out of the deploy (astro.config.mjs): a tiny
+// Angular board, to check that the site compiles Angular ahead of time, on the build and on
+// astro dev, before the demos use it.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Angular check</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <app-check></app-check>
+    <script>
+      import "./angular/check.ts";
+    </script>
+  </body>
+</html>

@@ -11,30 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.10 · The site: Angular's page and build
-- **Status:** next
-- **Goal:** the site has Angular's package page and Install, and builds Angular components.
-- **Depends on:** L13.9.
-- **In scope:** `site.config.ts`'s packages and Install (Angular: core and angular); Astro's Vite
-  compiling Angular ahead of time (`@analogjs/vite-plugin-angular`, `@angular/build` and Angular as
-  the site's pinned dev dependencies; the browser chunk told it's not a server; Angular
-  deduplicated); `site/tsconfig.json`'s path; the site's type check kept on the root's TypeScript
-  7; a tiny Angular component on a test-only page, kept out of the deploy; GOTCHAS.
-- **Out of scope:** the demos (L13.11, L13.12).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `/angular/` is the README; the home's Install offers Angular; every structure test passes.
-  2. An Angular component draws in the build and on `astro dev`, with no console error; the
-     vanilla and React demos' tests still pass on both.
-  3. The site's build time, `node_modules` size and CI's gate time, before and after, are in the
-     pull request.
-- **Files:** about 10, 230 lines (the lockfile excluded): `site.config.ts`, `astro.config.mjs`,
-  `site/package.json`, `site/tsconfig.json`, the test page and its test, GOTCHAS, PLAN, HISTORY,
-  STATE.
-- **References:** SITE §1; the M13 spike's `astro/`.
-
 ### L13.11 · The Board demo in Angular
-- **Status:** waiting (L13.10)
+- **Status:** next
 - **Goal:** the Board demo has an Angular tab, the same board as vanilla's and React's.
 - **Depends on:** L13.10.
 - **In scope:** `site/src/demos/board/angular/`: the board component with the skins, Doing's limit,

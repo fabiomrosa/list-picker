@@ -14,7 +14,7 @@ export default defineConfig({
     { name: "chrome", use: { ...chrome, baseURL: "http://localhost:4322" } },
     {
       name: "dev",
-      testMatch: /\/(board|player)\.e2e\.ts$/,
+      testMatch: /\/(board|player|angular)\.e2e\.ts$/,
       use: { ...chrome, baseURL: "http://localhost:4323" },
     },
   ],

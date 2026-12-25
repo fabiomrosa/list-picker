@@ -213,6 +213,19 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - Vitest's `--project` resolves `coverage.include` from that project's folder, not the root:
   `vitest run --project angular --coverage.enabled` reports nothing. Read coverage from a whole
   run (L13.2).
+- The site compiles Angular with Analog's Vite plugin in Astro (`site/astro.config.mjs`), and each
+  of these broke it (L13.10):
+  - Analog turns Vite's own TypeScript transform off unless the config sets it: the site's other
+    `.ts` files then fail to parse (`oxc: {}`).
+  - It defines `ngServerMode` from the top-level `build.ssr`, which Astro sets: the browser's chunk
+    thinks it runs on a server (NG0401) unless the client environment says otherwise.
+  - Its live reload fetches each component's update outside the base path: a 404 and a page error
+    on `astro dev` (`liveReload: false`).
+  - The site's Angular is 22 (21.2's `@angular/build` refuses TypeScript 6 and Vitest 5) while
+    angular's source imports the root's 21.2: without `resolve.dedupe`, two `@angular/core`
+    (NG0203).
+  - Angular's TypeScript 6, nested in `site/node_modules`, shadows the root's 7 in the site's npm
+    scripts: the site's `typecheck` calls `../node_modules/.bin/tsc`.
 
 ## Publishing
 From list-picker's first releases:

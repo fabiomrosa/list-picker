@@ -9,7 +9,7 @@ Exact versions are pinned in the root `package.json`.
 - **Language:** TypeScript 7, `strict` plus `noUncheckedIndexedAccess` and
   `exactOptionalPropertyTypes`, ES modules (`nodenext`), target ES2024. Node 26 (npm 11).
   `packages/angular` also has TypeScript 6.0 among its own dev dependencies, nested beside the
-  root's 7: Angular's compiler needs it (DEC-45).
+  root's 7: Angular's compiler needs it (DEC-45). So does `site/`, for its Angular 22.
 - **Workspace:** npm workspaces, packages under `packages/`. The root `tsconfig.json` type-checks
   every package's `src` and `test`, `scripts/`, `bench/`, `e2e/` and the tools' configs; each
   package's `tsconfig.json` extends it to build its `src`.
@@ -21,7 +21,10 @@ Exact versions are pinned in the root `package.json`.
 - **Build:** `tsc` per package, to ESM plus type declarations in `dist/`; angular's by Angular's
   `ngc` (21.2) in partial mode, the same layout with the declarations an app's build links.
 - **Site:** keel's Astro template in `site/`, the workspace's last (M12); its own tsconfig, checked
-  by `tsc` after `astro sync` (the `.astro` files' frontmatter is not: GOTCHAS).
+  by the root's `tsc` after `astro sync` (the `.astro` files' frontmatter is not: GOTCHAS). Its
+  Angular, with angular's source, is compiled ahead of time by Analog's Vite plugin
+  (`site/tsconfig.angular.json`, L13.10). Its test pages (`site/src/test-pages/`) are built for its
+  tests, not deployed.
 
 ## Modules
 | Package | Owns | May depend on |
