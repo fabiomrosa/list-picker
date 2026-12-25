@@ -11,24 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.9 · After the publish
-- **Status:** waiting (P5)
-- **Goal:** what npm has is checked, and tagged.
-- **Depends on:** L13.8; P5.
-- **In scope:** check-pack's npm mode with angular and vanilla 1.1.2 (it pins each package's
-  version: a fourth); the tags `vanilla-v1.1.2` and `angular-v0.1.0` on their `gitHead`s; STATE
-  says what npm has; ROADMAP marks P5 done.
-- **Out of scope:** the site (L13.10).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `CHECK_PACK_FROM=npm node scripts/check-pack.ts` passes with the four packages.
-  2. `git ls-remote --tags origin` shows `vanilla-v1.1.2` and `angular-v0.1.0` on the publishes'
-     `gitHead`s.
-- **Files:** about 5, 40 lines: `scripts/check-pack.ts`, ROADMAP, PLAN, HISTORY, STATE.
-- **References:** L11.5 (#228).
-
 ### L13.10 · The site: Angular's page and build
-- **Status:** waiting (L13.9)
+- **Status:** next
 - **Goal:** the site has Angular's package page and Install, and builds Angular components.
 - **Depends on:** L13.9.
 - **In scope:** `site.config.ts`'s packages and Install (Angular: core and angular); Astro's Vite
@@ -84,6 +68,8 @@ from zero: legacy never had it.
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
+- `@list-picker/angular` 1.0.0 once the site's demos (L13.11, L13.12), its first app, have used
+  the API unchanged: the owner's call (CONVENTIONS §7; their choice of 0.1.0 for P5, 2026-12-25).
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
   about 0.05 µs per move, a third of a small board's move (`docs/decisions/0001`); `npm run bench`
   measures the fix.
