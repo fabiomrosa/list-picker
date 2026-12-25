@@ -110,11 +110,13 @@ zone.js; an Angular board compiled ahead of time in Chrome (the pointer, then th
 suite in WebKit and Firefox); the README; the release check and the owner's check in real Safari and
 Firefox; the owner's publish (P5); the package checked from npm and tagged; then the site: Angular's
 package page and Install, and the Board and Player demos in Angular, tested by the owner locally
-before they go live.
+before they go live; between the Board and Player demos, the engine stepping from the Board, so
+keys faster than Angular's redraw all count (L13.11's review), released after them as vanilla
+1.1.3 by the owner's publish (P6).
 
 | Repository | Slices |
 |---|---|
-| `list-picker` | L13.1 → … → L13.8 → (P5) → L13.9 → … → L13.12 |
+| `list-picker` | L13.1 → … → L13.8 → (P5) → L13.9 → … → L13.11 → L13.13 → L13.12 → L13.14 → (P6) → L13.15 |
 
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
@@ -125,6 +127,7 @@ before they go live.
 - **P5** · The publish of `@list-picker/vanilla` 1.1.2 and `@list-picker/angular` 0.1.0: after
   L13.8, before L13.9.
   Done (2026-12-25).
+- **P6** · The publish of `@list-picker/vanilla` 1.1.3: after L13.14, before L13.15.
 
 ## Later milestones (split when they start)
 None yet.
@@ -132,7 +135,8 @@ None yet.
 ## Recommended order (one session at a time)
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
 L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then L12.1 to L12.16
-in order, then L13.1 to L13.12 in order (P5 after L13.8).
+in order, then L13.1 to L13.11 in order (P5 after L13.8), then L13.13, L13.12, L13.14 and L13.15
+(P6 after L13.14).
 
 ## Open decisions (see DECISIONS.md)
 None.
