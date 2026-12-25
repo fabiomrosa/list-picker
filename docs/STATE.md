@@ -68,6 +68,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-25, L13.7, the README:** angular's README as react's (the example, the markup and
+  keyboard, the options, saving the order, the API's five directives); check-pack type-checks its
+  three programs against the tarball, and its example, as written, is compiled by `ngc` and
+  dragged in Chrome (`e2e/angular-readme.html`).
 - **2026-12-24, L13.6, an Angular board in Chrome: the keyboard:** the Angular page's keyboard
   tests (steps across Angular's redraws, Esc, an outside change, Enter) and the whole browser
   suite pass in Chrome, WebKit and Firefox. The engine's Esc refocus (`moveElements: false`) now
@@ -76,8 +80,4 @@ None.
   compiled by angular's `ngc` and bundled by esbuild with Angular's linker from the packages'
   `dist` (`e2e/build-angular.ts`, run by Playwright's `webServer`); cards dragged across lists and
   a list by its title, Angular drawing each drop; the bundle holds no compiler and no `mount`.
-- **2026-12-24, L13.4, activation, messages and zone.js:** `[lpBoard]` restarts the engine when
-  `onActivate` is given or removed (React's rule), and speaks the latest options' `messages`; a
-  zone.js app is tested once (`test/zone.test.ts`): the drag's pointer moves turn no zone, and a
-  drop redraws it.
-- **Next:** L13.7, the README.
+- **Next:** L13.8, the release (`Review: owner`).

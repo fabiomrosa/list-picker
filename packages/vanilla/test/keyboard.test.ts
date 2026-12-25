@@ -463,11 +463,15 @@ describe.each(["sync", "microtask", "timer"] as const)(
         key(ctx.card("a"), " ");
         key(ctx.card("a"), "ArrowRight");
         await settle();
+        // The engine's frame, held: happy-dom may run one before the test's next timer.
+        const frames: FrameRequestCallback[] = [];
+        vi.spyOn(window, "requestAnimationFrame").mockImplementation((frame) => frames.push(frame));
+        const cancel = vi.spyOn(window, "cancelAnimationFrame");
         key(ctx.card("a"), "Escape");
-        await new Promise((resolve) => setTimeout(resolve, 0)); // the refocus's timer, then the redraw
+        await new Promise((resolve) => setTimeout(resolve, 0)); // the refocus's timer: its frame
+        expect(frames).toHaveLength(1);
         drag.destroy();
-        await new Promise((resolve) => requestAnimationFrame(resolve));
-        expect(document.activeElement).toBe(document.body);
+        expect(cancel).toHaveBeenCalledWith(1);
       },
     );
 
