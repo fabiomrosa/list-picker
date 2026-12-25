@@ -17,7 +17,8 @@ the home's board in three skins, the Board and Player demos in vanilla and React
 and the about page, deployed to GitHub Pages from `main` (`pages.yml`). npm has the rewrite since
 M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.1 and `@list-picker/react` 1.0.0, each
 tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.1`, `react-v1.0.0`); the versions before
-them came from the old code (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite
+them came from the old code (REWRITE.md §4). `main` holds vanilla 1.1.2 (L13.6's Esc fix) and
+angular 0.1.0, checked and waiting for the owner's publish (P5). `packages/vanilla` holds the drag engine's rewrite
 (M8): so far a card is dragged by pointer to any list, and a list by its handle among the lists
 (scrolling a list or the board near its edges), its Clone following the pointer and a Placeholder at
 the drop target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`),
@@ -29,7 +30,7 @@ changes by id, redrawing a changed value. `packages/react` (M10) so far gives a 
 Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
 (`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the Board and React
 draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is 1.0.0
-on npm. `packages/angular` (M13, 0.1.0, not published) so far gives Angular code the Board's
+on npm. `packages/angular` (M13, 0.1.0, not published yet) so far gives Angular code the Board's
 Snapshot as a signal (`injectBoard`) and four directives that mark a template's elements for the
 engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`), and runs the engine on the
 markup Angular draws (`[lpBoard]`, `moveElements: false`, outside the zone): a drop or a keyboard
@@ -69,6 +70,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-25, L13.8, the release:** vanilla 1.1.2 (the Esc fix) and angular 0.1.0 on vanilla
+  `^1.1.2`, their changelogs dated, angular's `homepage`; checked by the gate, the browser suite in
+  WebKit and Firefox, the tarballs, two Angular CLI apps (21.2 and 22) running the packed packages,
+  and the owner in real Safari and Firefox.
 - **2026-12-25, L13.7, the README:** angular's README as react's (the example, the markup and
   keyboard, the options, saving the order, the API's five directives); check-pack type-checks its
   three programs against the tarball, and its example, as written, is compiled by `ngc` and
@@ -77,8 +82,4 @@ None.
   tests (steps across Angular's redraws, Esc, an outside change, Enter) and the whole browser
   suite pass in Chrome, WebKit and Firefox. The engine's Esc refocus (`moveElements: false`) now
   tries again a frame after its timer: zoneless Angular in WebKit drew after it.
-- **2026-12-24, L13.5, an Angular board in Chrome: the pointer:** `e2e/angular.html`'s board is
-  compiled by angular's `ngc` and bundled by esbuild with Angular's linker from the packages'
-  `dist` (`e2e/build-angular.ts`, run by Playwright's `webServer`); cards dragged across lists and
-  a list by its title, Angular drawing each drop; the bundle holds no compiler and no `mount`.
-- **Next:** L13.8, the release (`Review: owner`).
+- **Next:** the owner's publish (P5), then L13.9, after the publish.
