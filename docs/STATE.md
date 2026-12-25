@@ -70,7 +70,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages`, `ProposedMove`.
 
 ## Known issues
-None.
+- **A key within a frame of a keyboard step, in Angular** (L13.11's review): zoneless Angular draws
+  the step after the key, and the engine reads the DOM it hasn't redrawn yet. A Space then drops
+  with the focus lost to the page, a second arrow's step is lost, and a step past a full list can
+  land at the old index. React and vanilla are not affected. A person's keys are a frame apart;
+  a busy page's key repeats might not be (not shown). Its fix is the engine's: the owner's call.
 
 ## Last session
 - **2026-12-25, L13.11, the Board demo in Angular:** the Board demo's Angular tab, the same board
