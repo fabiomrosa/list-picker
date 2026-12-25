@@ -159,7 +159,8 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 
 - happy-dom runs `requestAnimationFrame` as an immediate (`setImmediate`): between two
   `setTimeout(0)` that land in different milliseconds, so a test ordering a timer against a frame
-  is a race (it failed once under load, L13.7). Hold the frames with a spy and run them in the test.
+  is a race (it failed once under load, L13.7). Hold the frames with a spy and run them in the test,
+  or run each as a timer, after those already queued (`keyboard.test.ts`'s renderers, L13.13).
 
 ## React
 - A behaviour moved from an imperative timer or listener into an effect runs again on every render
@@ -199,9 +200,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   compiled tests included (L13.2).
 - Zoneless Angular redraws after the event that changed the Board (React within it), so a browser
   test sees the DOM lag the Board for a moment, and `expect.poll` fails at once when its callback
-  throws (`dropped`'s check): `e2e/angular.e2e.ts` polls for the redraw first (L13.5). A key
-  pressed before that redraw acts on the DOM Angular is about to change (STATE's known issues): a
-  test waits a frame after a step, as a person does (the site's `board.e2e.ts`, L13.11).
+  throws (`dropped`'s check): `e2e/angular.e2e.ts` polls for the redraw first (L13.5). The engine
+  must not read the DOM to place a key's step then: it may still show the step before. With
+  `moveElements: false` it steps from the Board's order, among the items the page draws (L13.13).
 - Angular's linker for a bundler is the Babel plugin `@angular/compiler-cli/linker/babel`'s
   default export: `createEs2015LinkerPlugin` alone lacks its file system and logger ("Cannot read
   properties of undefined (reading 'resolve')"). esbuild also needs `tsconfigRaw: {}` there, as for
@@ -209,7 +210,7 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - A tsconfig extending the root's keeps the root's `include` with its own `files`: `"include": []`
   clears it (`e2e/tsconfig.angular.json`, L13.5).
 - Zoneless Angular draws on a timer or an animation frame, whichever comes first: Chrome ran the
-  frame before the engine's `setTimeout(0)`, WebKit the timer, so Esc's refocus found the element
+  frame before the engine's `setTimeout(0)`, WebKit the timer, so a drop's refocus found the element
   Angular was about to replace (a card) or move (a list, which WebKit blurs). The engine tries again
   a frame later (L13.6); `keyboard.test.ts` runs a renderer drawing in a timer of its own too.
 - Vitest's `--project` resolves `coverage.include` from that project's folder, not the root:

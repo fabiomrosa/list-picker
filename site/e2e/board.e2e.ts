@@ -24,19 +24,12 @@ const status = (page: Page) => page.locator('#board-status[role="status"]');
 const requests = (page: Page) => page.getByRole("list", { name: "Requests, newest first" });
 
 /**
- * The next frame: a framework that draws after the key (zoneless Angular) has drawn the step, as
- * it has between a person's keys.
+ * Picks up `id` by keyboard, steps it once with `key` and drops it, with no wait between keys: a
+ * framework drawing after the key (zoneless Angular) draws it later, so the checks after it poll.
  */
-const drawn = (page: Page) =>
-  page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
-
-/** Picks up `id` by keyboard and steps it once with `key`. */
 async function step(page: Page, id: string, key: string) {
   await card(page, id).focus();
-  await page.keyboard.press("Space");
-  await page.keyboard.press(key);
-  await drawn(page);
-  await page.keyboard.press("Space");
+  for (const name of ["Space", key, "Space"]) await page.keyboard.press(name);
 }
 
 for (const framework of ["vanilla", "react", "angular"])
@@ -69,21 +62,22 @@ for (const framework of ["vanilla", "react", "angular"])
 
       await step(page, "b", "ArrowRight"); // Doing has 2: the third fits
       await step(page, "c", "ArrowRight"); // Doing is full: the step goes past it, to Done's top
-      expect(await ids(page)).toMatchObject({
-        todo: [],
-        doing: ["b", "d", "e"],
-        done: ["c", "f", "a"],
-      });
+      await expect
+        .poll(() => ids(page))
+        .toMatchObject({
+          todo: [],
+          doing: ["b", "d", "e"],
+          done: ["c", "f", "a"],
+        });
       await expect(page.locator('#board [data-lp-list="doing"] .hb-count')).toHaveText("3/3");
     });
 
     test("the Board demo moves a list by its title, by keyboard", async ({ page }) => {
       await page.locator('#board [data-lp-list="todo"] [data-lp-list-handle]').focus();
-      await page.keyboard.press("Space");
-      await page.keyboard.press("ArrowRight");
-      await drawn(page);
-      await page.keyboard.press("Space");
-      expect((await lists(page)).map(([id]) => id)).toEqual(["doing", "todo", "done"]);
+      for (const name of ["Space", "ArrowRight", "Space"]) await page.keyboard.press(name);
+      await expect
+        .poll(async () => (await lists(page)).map(([id]) => id))
+        .toEqual(["doing", "todo", "done"]);
     });
 
     test("a click or Enter opens a card or a list", async ({ page }) => {
@@ -129,7 +123,8 @@ for (const framework of ["vanilla", "react", "angular"])
       const fail = page.getByRole("checkbox", { name: "Fail the next save" });
       await fail.check();
       await step(page, "a", "ArrowDown");
-      expect(await ids(page)).toMatchObject({ todo: ["b", "a", "c"] }); // shown at once
+      // Shown at once: before the 500 and the server's order, 800 ms later.
+      await expect.poll(() => ids(page)).toMatchObject({ todo: ["b", "a", "c"] });
       // Newest first: the server's order fetched again, after the failed save.
       await expect(requests(page).getByRole("listitem")).toHaveText([
         "GET /board → 200 OK",

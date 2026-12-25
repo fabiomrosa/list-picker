@@ -11,42 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.13 · The engine steps from the Board
-- **Status:** next
-- **Goal:** with `moveElements: false`, keys pressed faster than the renderer draws each step all
-  count, and the focus stays on the item.
-- **Depends on:** L13.11.
-- **In scope:** `keyboard.ts`, with `moveElements: false` (every Angular and React board, and
-  `mount`'s with the option): a card's ↑ ↓ ← → and a list's ← → step from the Board's order (by
-  id, among the items the page draws), not from the DOM the renderer hasn't redrawn yet; a
-  pick-up takes its origin from the Board too (its list, the next drawn id), for Esc and
-  `canMove`'s exemption; a Space drop puts the focus back once the item is drawn, as Esc does
-  (L13.6). A `[data-lp-cards]` the Board doesn't have is now skipped rather than throwing: the
-  test of a refused step gets another trigger. `keyboard.test.ts` with keys faster than each
-  renderer (sync, microtask, timer); the Angular page's test of quick keys; the site's Board tests
-  with no wait between keys, their checks after the last key waiting for the draw
-  (`expect.poll`); vanilla's CHANGELOG (Unreleased, Fixed); STATE's known issue gone; GOTCHAS.
-  `react.e2e.ts` and `mount`'s `moveElements: false` tests are the regression net.
-- **Out of scope:** `moveElements: true` (each step moves its element at once: unaffected); the
-  release (L13.14).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. On the Angular page, Space, ↓, ↓, Space pressed without a pause step the card twice, and it
-     keeps the focus, dropped; → → steps it two lists over (Chrome; WebKit and Firefox by hand).
-  2. `keyboard.test.ts`: a card's ↑ ↓ ← → and a list's ← → pressed faster than the sync,
-     microtask and timer renderers each place the item by the Board's order while the DOM still
-     shows the last step.
-  3. Space, ↓, Space, Space, Esc pressed without a pause leaves the card where it was dropped.
-  4. The site's Board demo tests pass for the three frameworks with no wait between keys.
-  5. One key passes one drawn item; a card or list the page doesn't draw takes no step and is
-     never a target.
-- **Files:** about 9, 300 lines: `keyboard.ts`, `keyboard.test.ts`, `e2e/angular.e2e.ts`,
-  `site/e2e/board.e2e.ts`, vanilla's CHANGELOG, GOTCHAS, STATE, PLAN, HISTORY.
-- **References:** L13.6 (#261), the Esc refocus; L13.11's review (#266); the spike's diff in the
-  plan's pull request.
-
 ### L13.12 · The Player demo in Angular
-- **Status:** waiting (L13.13)
+- **Status:** next
 - **Goal:** the Player demo has an Angular tab, and the owner has tested the Angular site.
 - **Depends on:** L13.13.
 - **In scope:** `site/src/demos/player/angular/`: the playlist, play by a click or Enter, previous
