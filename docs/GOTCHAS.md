@@ -156,6 +156,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   animation frame (Chrome paces each step to a frame): code that writes on `requestAnimationFrame`
   sees the release before its frame. The engine runs a pending frame at the release.
 
+- happy-dom runs `requestAnimationFrame` as an immediate (`setImmediate`): between two
+  `setTimeout(0)` that land in different milliseconds, so a test ordering a timer against a frame
+  is a race (it failed once under load, L13.7). Hold the frames with a spy and run them in the test.
+
 ## React
 - A behaviour moved from an imperative timer or listener into an effect runs again on every render
   unless its dependencies say when: list only what it must follow, and guard anything "only when X

@@ -1,9 +1,9 @@
 // The Angular test pages' bundles (e2e/angular.html, and e2e/angular-readme.html: the example of
 // angular's README, its first `ts` block as written, then bootstrapped), as an app's build makes
 // them: each component compiled ahead of time by angular's `ngc` (e2e/tsconfig.angular.json), so
-// the README's template is type-checked too, then bundled by
-// esbuild from the packages' `dist`, Angular's linker turning the libraries' partial declarations
-// (Angular's own and @list-picker/angular's) into full ones. The compiler and its linker are the
+// the README's template is type-checked too, then bundled by esbuild from the packages' `dist`,
+// Angular's linker turning the libraries' partial declarations (Angular's own and
+// @list-picker/angular's) into full ones. The compiler and its linker are the
 // package's, beside its TypeScript 6 (GOTCHAS). Run by playwright.config.ts before the tests.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,12 +22,10 @@ mkdirSync(here("dist"), { recursive: true });
 writeFileSync(
   here("dist/angular-readme.ts"),
   `${example}
-import { provideZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 
-bootstrapApplication(Lists, { providers: [provideZonelessChangeDetection()] }).catch((error) =>
-  console.error(error),
-);
+// As the README's own bootstrap: zoneless is Angular 21's default.
+bootstrapApplication(Lists).catch((error) => console.error(error));
 `,
 );
 

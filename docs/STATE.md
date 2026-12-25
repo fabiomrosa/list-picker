@@ -38,7 +38,8 @@ vanilla's but `moveElements`, the latest called each time. It is built by Angula
 partial mode with its own TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full
 mode, in a Vitest project of their own (DEC-47); an Angular test page (`e2e/angular.html`),
 compiled ahead of time and linked by esbuild, is dragged and moved with the keyboard in Chrome by
-Playwright (in WebKit and Firefox by hand).
+Playwright (in WebKit and Firefox by hand), and so is the README's example
+(`e2e/angular-readme.html`).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`

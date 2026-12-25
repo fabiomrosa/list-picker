@@ -112,10 +112,11 @@ doesn't.
 
 ## Saving the order
 
-Make the Board once, at module level, and fill it before the app starts. Then save each `move`
-event, and put the backend's order back on the Board if a save fails, as "Saving the order" in
-[vanilla's README][vanilla] does: `injectBoard` draws it, and a focused card keeps its focus and a
-keyboard pick-up.
+Make the Board once, at module level, and fill it from your backend: here before the app starts,
+so its first view is the whole board (`injectBoard` would draw a later fill too). Then save each
+`move` event, and put the backend's order back on the Board if a save fails, as "Saving the order"
+in [vanilla's README][vanilla] does: `injectBoard` draws it, and a focused card keeps its focus and
+a keyboard pick-up.
 
 ```ts
 import { Component } from "@angular/core";
