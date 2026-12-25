@@ -49,7 +49,8 @@ Playwright):
   tag (L12.10).
 - `site/public/{core,vanilla,react}.html` redirect to `./<name>/`: the old site's page names, which
   each published package's `homepage` (npm's Homepage link) still gives, and a published version
-  can't change. Keep them while any version on npm names them (L12.16).
+  can't change. Keep them while any version on npm names them (L12.16). A new version names the
+  page itself, `…/list-picker/<name>/` (vanilla 1.1.2, angular 0.1.0: L13.8).
 - `tsc -p site` needs `.astro/types.d.ts` (`import.meta.glob`, `import.meta.env`), which `astro
   sync` writes (gitignored): the site's `typecheck` runs it first. tsc checks the site's `.ts`
   files, not an `.astro` file's frontmatter (`astro check` would, with one more dependency): keep
@@ -223,6 +224,9 @@ From list-picker's first releases:
 - A newly published package answers 404 on the registry for about two minutes.
 - An expired npm login makes `npm publish` of a scoped package answer 404, not 401: run `npm
   whoami` before publishing, and `npm login` in your own terminal if it fails (L11.5).
+- In zsh (the owner's shell), `rm -rf packages/*/dist` with no `dist` left fails ("no matches
+  found") and stops an `&&` chain: name the folders, `packages/{core,vanilla,react,angular}/dist`
+  (L13.8).
 - A package published alone builds against its dependencies' `dist`, which `npm ci` doesn't make:
   vanilla's `prepublishOnly` fails on a fresh clone ("Cannot find module '@list-picker/core'")
   until `npm run build -w packages/core` (the 1.1.1 release).

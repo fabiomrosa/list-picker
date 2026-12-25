@@ -86,3 +86,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L13.5 | An Angular board in Chrome: the pointer | 2026-12-24 | #260 |
 | L13.6 | An Angular board in Chrome: the keyboard | 2026-12-24 | #261 |
 | L13.7 | The README | 2026-12-25 | #262 |
+| L13.8 | The release: vanilla 1.1.2, angular 0.1.0 | 2026-12-25 | #263 |
