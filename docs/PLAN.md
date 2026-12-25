@@ -6,25 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-## M13 · The Angular adapter
-`@list-picker/angular` (DEC-45): `injectBoard` and directives over core and the engine, the
-package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
-from zero: legacy never had it.
-
-### L13.15 · After the vanilla 1.1.3 publish
-- **Status:** waiting (P6)
-- **Goal:** what npm has is checked, and tagged.
-- **Depends on:** L13.14; P6.
-- **In scope:** check-pack's npm mode with vanilla 1.1.3; the tag `vanilla-v1.1.3` on its
-  `gitHead`; STATE says what npm has; ROADMAP marks P6 done.
-- **Out of scope:** nothing else is released.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `CHECK_PACK_FROM=npm node scripts/check-pack.ts` passes with vanilla 1.1.3.
-  2. `git ls-remote --tags origin` shows `vanilla-v1.1.3` on the publish's `gitHead`.
-- **Files:** about 5, 30 lines: ROADMAP, PLAN, HISTORY, STATE (GOTCHAS if a trap shows).
-- **References:** L13.9 (#264).
-
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - `@list-picker/angular` 1.0.0 once the site's demos (L13.11, L13.12), its first app, have used
