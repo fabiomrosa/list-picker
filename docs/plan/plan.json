@@ -53,10 +53,10 @@
     },
     {
      "name": "Angular", "title": "The Angular adapter",
-     "text": "M13: @list-picker/angular 0.1.0, injectBoard and directives over core and the engine (DEC-45), tested in Chrome, released by your publish (P5); then the site's Angular page and its Board and Player demos.",
+     "text": "M13: @list-picker/angular 0.1.0, injectBoard and directives over core and the engine (DEC-45), tested in Chrome, released by your publish (P5); then the site's Angular page and its Board and Player demos; and the engine stepping from the Board, released as vanilla 1.1.3 (P6).",
      "add": ["angular"], "arrows": [["engine", "angular", ""]],
      "decision": "DEC-45: the adapter's shape (a signal and directives), Angular ^21.2 || ^22 built from 21.2 (DEC-46), 0.1.0, ngc. Accepted.",
-     "status": "doing", "opens": "angular"
+     "status": "done", "opens": "angular"
     }
    ]
   },
