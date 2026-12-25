@@ -89,3 +89,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L13.8 | The release: vanilla 1.1.2, angular 0.1.0 | 2026-12-25 | #263 |
 | L13.9 | After the publish | 2026-12-25 | #264 |
 | L13.10 | The site: Angular's page and build | 2026-12-25 | #265 |
+| L13.11 | The Board demo in Angular | 2026-12-25 | #266 |
