@@ -21,7 +21,8 @@ Vite plugin, Angular 22), checked on a test page kept out of the deploy. npm has
 M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.2 (L13.6's Esc fix),
 `@list-picker/react` 1.0.0 and `@list-picker/angular` 0.1.0, each tagged at its release commit
 (`core-v1.0.1`, `vanilla-v1.1.2`, `react-v1.0.0`, `angular-v0.1.0`); the versions before them came
-from the old code (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so
+from the old code (REWRITE.md §4). `main` holds vanilla 1.1.3 (L13.13's fix), checked, for the
+owner's publish (P6). `packages/vanilla` holds the drag engine's rewrite (M8): so
 far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
 a list or the board near its edges), its Clone following the pointer and a Placeholder at
 the drop target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`),
@@ -73,6 +74,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-25, L13.14, the release: vanilla 1.1.3:** `main` holds vanilla 1.1.3, L13.13's fix,
+  its changelog dated; checked by the gate, the browser suite in WebKit and Firefox, its tarball,
+  Angular CLI apps on the packed packages with quick keys, and the owner in real Safari and
+  Firefox. Angular stays 0.1.0: its `^1.1.2` takes 1.1.3.
 - **2026-12-25, L13.12, the Player demo in Angular:** the Player demo's Angular tab, the same
   player as vanilla's and React's (`injectBoard`, `[lpBoard]`, signals for the play, the clock and
   the ticks); every Player demo test runs for it on the build and on `astro dev`.
@@ -81,8 +86,4 @@ None.
   Board's, and a Space drop refocuses the item once drawn: keys faster than the renderer all count
   (in Angular, Space ↓ ↓ Space steps twice); the site's Board tests press their keys with no wait.
   Unreleased: vanilla 1.1.3 is L13.14.
-- **2026-12-25, L13.11, the Board demo in Angular:** the Board demo's Angular tab, the same board
-  as vanilla's and React's (`injectBoard`, `[lpBoard]` and the marks, the skins, Doing's limit,
-  opening, saving through `saving.ts`); every Board demo test runs for it on the build and on
-  `astro dev`.
-- **Next:** L13.14, the release of vanilla 1.1.3 (L13.13's fix).
+- **Next:** the owner's publish of vanilla 1.1.3 (P6); then L13.15 checks it from npm and tags it.
