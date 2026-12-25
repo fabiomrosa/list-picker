@@ -247,13 +247,6 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     return !canMove || home || canMove({ kind, id, toListId, beforeId });
   }
 
-  /** The ids the page draws on `attribute` (an item's, or `data-lp-cards` for the lists). */
-  function shown(attribute: string): Set<string | null> {
-    return new Set(
-      [...root.querySelectorAll(`[${attribute}]`)].map((e) => e.getAttribute(attribute)),
-    );
-  }
-
   /**
    * `moveElements: false`: the ids of list `listId`'s cards (of the lists, `null`; of their card
    * containers, `"data-lp-cards"`) that the page draws, in the Board's order: the renderer may not
@@ -263,15 +256,14 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     listId: string | null,
     attribute: string = listId === null ? ATTRIBUTE.list : ATTRIBUTE.card,
   ): string[] {
-    const drawnIds = shown(attribute);
+    const drawnIds = new Set(
+      [...root.querySelectorAll(`[${attribute}]`)].map((e) => e.getAttribute(attribute)),
+    );
     const all = listId === null ? board.lists() : board.cards(listId);
     return [...all].map((value) => value.id).filter((value) => drawnIds.has(value));
   }
 
-  /**
-   * `moveElements: false`: where the Board has the item, among the drawn ids; `undefined` if the
-   * Board doesn't have it, or it isn't drawn.
-   */
+  /** `moveElements: false`: where the item is among the drawn ids, if on the Board and drawn. */
   function where(kind: Kind, id: string) {
     const listId = kind === "card" ? board.listOf(id)?.id : null;
     if (listId === undefined) return undefined;
