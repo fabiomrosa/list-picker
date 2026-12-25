@@ -9,7 +9,9 @@ Review as a reader who did not write the change. If your agent can start a subag
 a fresh context (not a fork of this conversation) and give it this skill, the slice entry and the
 diff, without your summary of the change, and tell it to leave the working tree as it found it: it
 removes only the files it creates, and tries a change only on a copy (Tests). Otherwise ask for a
-new session to review it (SESSION §3.5).
+new session to review it (SESSION §3.5). Run your full gate (`npm run verify`) before you start the
+reviewer or after it reports: the two at once overload the machine, and five site tests timed out
+(#268).
 
 Run `git diff main...HEAD --stat` and read every changed file. Answer each item with yes/no + file
 reference. Any "no" is fixed before the pull request (or explicitly listed as a deviation in it).
