@@ -58,7 +58,8 @@ from zero: legacy never had it.
 - **Goal:** what npm has is checked, and tagged.
 - **Depends on:** L13.8; P5.
 - **In scope:** check-pack's npm mode with angular and vanilla 1.1.2 (it pins each package's
-  version: a fourth); the tags `vanilla-v1.1.2` and `angular-v0.1.0` on their `gitHead`s; STATE says what npm has; ROADMAP marks P5 done.
+  version: a fourth); the tags `vanilla-v1.1.2` and `angular-v0.1.0` on their `gitHead`s; STATE
+  says what npm has; ROADMAP marks P5 done.
 - **Out of scope:** the site (L13.10).
 - **Public API:** None.
 - **Acceptance criteria:**
