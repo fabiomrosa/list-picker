@@ -1,5 +1,5 @@
-// The Player demo, in vanilla and in React, each the same: a playlist whose tracks move by drag
-// and keyboard, numbered in their order; a click or Enter plays one (`onActivate`), and the
+// The Player demo, in vanilla, React and Angular, each the same: a playlist whose tracks move by
+// drag and keyboard, numbered in their order; a click or Enter plays one (`onActivate`), and the
 // pretend play (ten times faster) goes on to the track now below it, as next and previous do
 // (`board.neighbours`); two ticked tracks swap (`board.swapCards`); the equaliser moves while it
 // plays, unless motion is reduced. No page error, no warning.
@@ -18,7 +18,7 @@ async function step(page: Page, title: string, ...keys: string[]) {
   for (const key of ["Space", ...keys, "Space"]) await page.keyboard.press(key);
 }
 
-for (const framework of ["vanilla", "react"])
+for (const framework of ["vanilla", "react", "angular"])
   test.describe(framework, () => {
     let problems: string[] = [];
     test.beforeEach(async ({ page }) => {
@@ -32,7 +32,7 @@ for (const framework of ["vanilla", "react"])
     test.afterEach(() => expect(problems).toEqual([]));
 
     test("a track moves by keyboard and by drag; the numbers follow", async ({ page }) => {
-      await expect // React draws the playlist a moment after the page loads
+      await expect // React and Angular draw the playlist a moment after the page loads
         .poll(async () => (await titles(page)).slice(0, 3))
         .toEqual(["Don't Panic", "Shiver", "Spies"]);
       await track(page, "Don't Panic").focus();
@@ -43,7 +43,9 @@ for (const framework of ["vanilla", "react"])
       await expect(track(page, "Don't Panic")).toHaveCSS("outline-width", "3px");
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press("Space");
-      expect((await titles(page)).slice(0, 3)).toEqual(["Shiver", "Don't Panic", "Spies"]);
+      await expect
+        .poll(async () => (await titles(page)).slice(0, 3))
+        .toEqual(["Shiver", "Don't Panic", "Spies"]);
       await expect(track(page, "Shiver").locator(".track-number")).toHaveText("1.");
 
       const from = await track(page, "Spies").boundingBox();
