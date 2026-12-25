@@ -165,6 +165,21 @@ test.describe("the Angular page", () => {
     await expect(card).toBeFocused();
   });
 
+  test("keys pressed faster than Angular draws each step: every step counts, the focus stays", async ({
+    page,
+  }) => {
+    const card = page.locator('[data-lp-card="b"]');
+    await card.focus();
+    for (const key of [" ", "ArrowDown", "ArrowDown", " "]) await page.keyboard.press(key);
+    expect(await drawnIn(page, "todo")).toEqual(["a", "c", "e", "b", "f", "g"]);
+    await expect(card).toBeFocused();
+    await expect(card).not.toHaveAttribute("data-lp-grabbed");
+    for (const key of [" ", "ArrowRight", "ArrowRight", " "]) await page.keyboard.press(key);
+    expect(await drawnIn(page, "done")).toEqual(["b"]);
+    await expect(card).toBeFocused();
+    await expect(card).not.toHaveAttribute("data-lp-grabbed");
+  });
+
   test("Enter activates a focused card, and a list by its title", async ({ page }) => {
     await page.locator('[data-lp-card="b"]').focus();
     await page.keyboard.press("Enter");

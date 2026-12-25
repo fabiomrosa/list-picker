@@ -64,7 +64,8 @@ signal; its template draws it (`@for … track id`), marked by `[lpList]`, `[lpL
 `[lpCards]` and `[lpCard]`. `[lpBoard]` on the root starts `createDrag` with `moveElements: false`
 once rendered (`afterRenderEffect`), outside Angular's zone, and again on another Board. A drop or
 a keyboard step changes the Board; the signal schedules Angular's redraw, and the engine finds the
-picked-up item's new element by id, as in React.
+picked-up item's new element by id, as in React. A key pressed before that redraw finds the DOM a
+step behind, so with `moveElements: false` the engine steps from the Board's order (L13.13).
 
 ## Persistence
 None. The library holds the order in memory and reports changes through events; the user persists.

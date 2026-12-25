@@ -70,24 +70,21 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages`, `ProposedMove`.
 
 ## Known issues
-- **A key within a frame of a keyboard step, in Angular** (L13.11's review): zoneless Angular draws
-  the step after the key, and the engine reads the DOM it hasn't redrawn yet. A Space then drops
-  with the focus lost to the page, a second arrow's step is lost, and a step past a full list can
-  land at the old index. React and vanilla are not affected. A person's keys are a frame apart;
-  a busy page's key repeats might not be (not shown). L13.13 fixes it in the engine (the owner's
-  choice, 2026-12-25).
+None.
 
 ## Last session
+- **2026-12-25, L13.13, the engine steps from the Board:** with `moveElements: false`, a keyboard
+  step goes by the Board's order among the items the page draws, a pick-up's place is the
+  Board's, and a Space drop refocuses the item once drawn: keys faster than the renderer all count
+  (in Angular, Space ↓ ↓ Space steps twice); the site's Board tests press their keys with no wait.
+  Unreleased: vanilla 1.1.3 is L13.14.
 - **2026-12-25, L13.11, the Board demo in Angular:** the Board demo's Angular tab, the same board
   as vanilla's and React's (`injectBoard`, `[lpBoard]` and the marks, the skins, Doing's limit,
   opening, saving through `saving.ts`); every Board demo test runs for it on the build and on
-  `astro dev`, a step's drop now a frame after the step, as a person's.
+  `astro dev`.
 - **2026-12-25, L13.10, the site's Angular page and build:** `/angular/` is angular's README,
   the home's Install offers Angular, and Analog's Vite plugin compiles Angular 22 in Astro, its
   templates type-checked, angular's source deduplicated onto it; a tiny Angular board on a test
   page, kept out of the deploy, draws and steps on the build and on `astro dev`; the cost is in
   #265.
-- **2026-12-25, L13.9, after the publish:** the owner published vanilla 1.1.2 and angular 0.1.0
-  (P5) from the release commit; check-pack's npm mode passes on the four packages, npm's tarballs
-  match a pack of that commit, and `vanilla-v1.1.2` and `angular-v0.1.0` tag it.
-- **Next:** L13.13, the engine steps from the Board; then L13.12, the Player demo in Angular.
+- **Next:** L13.12, the Player demo in Angular; then L13.14, the release of vanilla 1.1.3.

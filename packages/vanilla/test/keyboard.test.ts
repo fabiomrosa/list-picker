@@ -331,25 +331,48 @@ describe.each(["sync", "microtask", "timer"] as const)(
       [...ctx.board.lists()].map((list) => [...ctx.board.cards(list.id)].map((card) => card.id));
     const grabbed = () => [...ctx.root.querySelectorAll("[data-lp-grabbed]")].map((el) => el.id);
 
-    /** Draws every list and card from the Snapshot with new elements, as a framework may. */
+    const handle = (id: string) =>
+      ctx.root.querySelector(`[data-lp-list="${id}"] [data-lp-list-handle]`) as HTMLElement;
+    const listOrder = () => [...ctx.board.lists()].map((list) => list.id);
+
+    /**
+     * Draws every list (its handle, its cards) and card from the Snapshot with new elements, as a
+     * framework may; but none whose id starts with "hidden", as a filtered view.
+     */
     function redraw(): void {
+      const shown = ({ id }: Entity) => !id.startsWith("hidden");
       ctx.root.replaceChildren(
-        ...ctx.board.snapshot().lists.map(({ list, cards }) => {
-          const ul = document.createElement("ul");
-          ul.setAttribute("data-lp-cards", list.id);
-          for (const card of cards) {
-            const li = document.createElement("li");
-            li.setAttribute("data-lp-card", card.id);
-            li.id = card.id;
-            li.tabIndex = 0;
-            ul.append(li);
-          }
-          return ul;
-        }),
+        ...ctx.board
+          .snapshot()
+          .lists.filter(({ list }) => shown(list))
+          .map(({ list, cards }) => {
+            const section = document.createElement("section");
+            section.setAttribute("data-lp-list", list.id);
+            section.id = list.id;
+            const title = section.appendChild(document.createElement("h2"));
+            title.setAttribute("data-lp-list-handle", "");
+            title.tabIndex = 0;
+            const ul = section.appendChild(document.createElement("ul"));
+            ul.setAttribute("data-lp-cards", list.id);
+            for (const card of cards.filter(shown)) {
+              const li = document.createElement("li");
+              li.setAttribute("data-lp-card", card.id);
+              li.id = card.id;
+              li.tabIndex = 0;
+              ul.append(li);
+            }
+            return section;
+          }),
       );
     }
 
     beforeEach(() => {
+      // A frame after the timers already queued, as a browser's: happy-dom runs it as an immediate,
+      // before a "timer" renderer's timer queued a millisecond later (GOTCHAS).
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation(
+        (frame) => setTimeout(() => frame(performance.now())) as unknown as number,
+      );
+      vi.spyOn(window, "cancelAnimationFrame").mockImplementation((id) => clearTimeout(id));
       ctx = setup();
       redraw();
       ctx.board.on("change", () =>
@@ -382,6 +405,61 @@ describe.each(["sync", "microtask", "timer"] as const)(
       await settle();
       expect(grabbed()).toEqual([]);
       expect(ctx.moves).toHaveLength(2);
+    });
+
+    it("keys faster than the renderer: a card steps from the Board's order, and keeps the focus", async () => {
+      ctx.card("a").focus();
+      // Each key on the card as drawn then: for the microtask and timer renderers, still where
+      // it was picked up. The third → is past the last list: nothing.
+      const keys = [" ", "ArrowDown", "ArrowDown", "ArrowUp", "ArrowRight", "ArrowRight"];
+      for (const name of [...keys, "ArrowRight"]) key(ctx.card("a"), name);
+      expect(boardOrder()).toEqual([["b", "c"], ["d"], ["a"]]);
+      key(ctx.card("a"), "ArrowLeft"); // Done's first place: Doing's first
+      expect(boardOrder()).toEqual([["b", "c"], ["a", "d"], []]);
+      key(ctx.card("a"), " ");
+      await settle();
+      expect([grabbed(), document.activeElement]).toEqual([[], ctx.card("a")]);
+      expect(ctx.moves).toHaveLength(6);
+    });
+
+    it("keys faster than the renderer: a list steps from the Board's order", async () => {
+      handle("todo").focus();
+      // The first ← is past the first place: nothing.
+      for (const name of [" ", "ArrowLeft", "ArrowRight", "ArrowRight"]) key(handle("todo"), name);
+      expect(listOrder()).toEqual(["doing", "done", "todo"]);
+      key(handle("todo"), "ArrowLeft");
+      expect(listOrder()).toEqual(["doing", "todo", "done"]);
+      key(handle("todo"), " ");
+      await settle();
+      expect([grabbed(), document.activeElement]).toEqual([[], handle("todo")]);
+    });
+
+    it("keys faster than the renderer: Esc after a drop and a new pick-up keeps the drop", async () => {
+      ctx.card("a").focus();
+      for (const name of [" ", "ArrowDown", " ", " ", "Escape"]) key(ctx.card("a"), name);
+      await settle();
+      expect(boardOrder()).toEqual([["b", "a", "c"], ["d"], []]);
+      expect([grabbed(), document.activeElement]).toEqual([[], ctx.card("a")]);
+    });
+
+    it("a step passes one drawn item; what the page doesn't draw is never a target", async () => {
+      ctx.board.addCard("todo", { id: "hidden" }, "b");
+      ctx.board.addList({ id: "hiddenList" }, "done");
+      await settle();
+      ctx.card("a").focus();
+      key(ctx.card("a"), " ");
+      key(ctx.card("a"), "ArrowDown"); // past b, not only past the hidden card
+      expect(boardOrder()).toEqual([["hidden", "b", "a", "c"], ["d"], [], []]);
+      key(ctx.card("a"), "ArrowRight");
+      key(ctx.card("a"), "ArrowRight"); // past the hidden list, to Done
+      expect(boardOrder()).toEqual([["hidden", "b", "c"], ["d"], [], ["a"]]);
+      key(ctx.card("a"), " ");
+      handle("todo").focus();
+      key(handle("todo"), " ");
+      key(handle("todo"), "ArrowRight"); // past Doing, before Done: after the hidden list
+      expect(listOrder()).toEqual(["doing", "hiddenList", "todo", "done"]);
+      key(handle("todo"), "ArrowRight");
+      expect(listOrder()).toEqual(["doing", "hiddenList", "done", "todo"]);
     });
 
     it.runIf(when === "microtask")(
@@ -528,10 +606,10 @@ describe.each(["sync", "microtask", "timer"] as const)(
       key(ctx.card("d"), " ");
       key(ctx.card("d"), "ArrowRight"); // to "done"
       await settle();
-      const ghost = document.createElement("ul");
-      ghost.setAttribute("data-lp-cards", "ghost"); // not on the Board
-      ctx.root.append(ghost);
-      expect(() => key(ctx.card("d"), "ArrowRight")).toThrow(/unknown/);
+      vi.spyOn(ctx.board, "moveCard").mockImplementationOnce(() => {
+        throw new Error("refused");
+      });
+      expect(() => key(ctx.card("d"), "ArrowLeft")).toThrow("refused");
       expect(moves).toBe(1);
     });
 

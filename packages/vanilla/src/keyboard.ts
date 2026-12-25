@@ -36,6 +36,9 @@ interface Grab {
   readonly origin: { readonly listId: string | null; readonly beforeId: string | null };
 }
 
+/** The id of an item of `kind`, or `null` for none. */
+const idOf = (kind: Kind, item: Element | null) => item?.getAttribute(ATTRIBUTE[kind]) ?? null;
+
 /** The items of `kind` among the children of `container`, in order. */
 function itemsIn(container: Element, kind: Kind): HTMLElement[] {
   return [...container.children].filter(
@@ -49,7 +52,8 @@ function itemsIn(container: Element, kind: Kind): HTMLElement[] {
  * focused card, or a list's focused `[data-lp-list-handle]`, Space picks it up; a card's ↑ ↓ move
  * it one place in its list and ← → to the same position (or the end) in the neighbouring list; a
  * list's ← → move it one place; Space drops it; Esc moves it back to where it was picked up; the
- * focus leaving drops it. Each step is one Board move, then the element moves and the focus stays.
+ * focus leaving drops it. Each step is one Board move, then the element moves and the focus stays;
+ * with `moveElements: false`, the renderer moves it, and the steps go by the Board's order.
  * Nothing is picked up while `pointerBusy()`.
  */
 export function createKeyboard<L extends { id: string }, C extends { id: string }>(
@@ -72,7 +76,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   let stepped = false;
   /** A focus decision waiting for the renderer (`moveElements: false`); cleared by `release()`. */
   let decision: ReturnType<typeof setTimeout> | undefined;
-  /** Esc's refocus waiting for the renderer (`moveElements: false`); cleared by `destroy()`. */
+  /** A drop's refocus (Esc, Space) waiting for the renderer (`moveElements: false`). */
   let refocus: ReturnType<typeof setTimeout> | undefined;
   /** Its second try, a frame later, for a renderer drawing in a timer or a frame of its own. */
   let refocusFrame: number | undefined;
@@ -121,6 +125,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       return;
     } else if (event.key === " ") {
       release();
+      if (!moveElements) refocusOnceDrawn(held.kind, held.id, held.focus);
       say("drop", held.kind, held.item);
     } else if (event.key === "Escape") {
       // The engine's alone, even if `back` throws: no other Esc handler, nor the browser's action.
@@ -141,10 +146,16 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   function pick(what: Omit<Grab, "before" | "origin" | "id">): void {
     const items = itemsIn(what.container, what.kind);
     const before = items[items.indexOf(what.item) + 1] ?? null;
-    const listId = what.kind === "card" ? what.container.getAttribute("data-lp-cards") : null;
-    const beforeId = before?.getAttribute(ATTRIBUTE[what.kind]) ?? null;
-    const id = what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "";
-    grab = { ...what, id, before, origin: { listId, beforeId } };
+    const id = idOf(what.kind, what.item) ?? "";
+    // `moveElements: false`: from the Board, as the renderer may not have drawn the last drop yet.
+    const here = moveElements ? undefined : where(what.kind, id);
+    const origin = here
+      ? { listId: here.listId, beforeId: here.ids[here.at + 1] ?? null }
+      : {
+          listId: what.kind === "card" ? what.container.getAttribute("data-lp-cards") : null,
+          beforeId: idOf(what.kind, before),
+        };
+    grab = { ...what, id, before, origin };
     what.item.setAttribute("data-lp-grabbed", "");
     root.addEventListener("focusout", onFocusOut);
     observer?.observe(root, { childList: true, subtree: true });
@@ -228,19 +239,43 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   }
 
   /**
-   * Whether `canMove` lets the picked-up item go before `before` (or last) in `container`; where it
-   * was picked up always may (by id: its elements may have been redrawn since).
+   * Whether `canMove` lets the picked-up item go before `beforeId` (or last) in list `toListId`
+   * (`null` for a list); where it was picked up always may.
    */
-  function allowed(
-    { kind, item, origin }: Grab,
-    container: HTMLElement,
-    before: HTMLElement | null,
-  ) {
-    const toListId = kind === "card" ? container.getAttribute("data-lp-cards") : null;
-    const beforeId = before?.getAttribute(ATTRIBUTE[kind]) ?? null;
+  function allowed({ kind, id, origin }: Grab, toListId: string | null, beforeId: string | null) {
     const home = toListId === origin.listId && beforeId === origin.beforeId;
-    const id = item.getAttribute(ATTRIBUTE[kind]) ?? "";
     return !canMove || home || canMove({ kind, id, toListId, beforeId });
+  }
+
+  /**
+   * `moveElements: false`: the ids of list `listId`'s cards (of the lists, `null`; of their card
+   * containers, `"data-lp-cards"`) that the page draws, in the Board's order: the renderer may not
+   * have drawn the last step yet, and an item it doesn't draw (a filtered view) is no place.
+   */
+  function siblings(
+    listId: string | null,
+    attribute: string = listId === null ? ATTRIBUTE.list : ATTRIBUTE.card,
+  ): string[] {
+    const drawnIds = new Set(
+      [...root.querySelectorAll(`[${attribute}]`)].map((e) => e.getAttribute(attribute)),
+    );
+    const all = listId === null ? board.lists() : board.cards(listId);
+    return [...all].map((value) => value.id).filter((value) => drawnIds.has(value));
+  }
+
+  /** `moveElements: false`: where the item is among the drawn ids, if on the Board and drawn. */
+  function where(kind: Kind, id: string) {
+    const listId = kind === "card" ? board.listOf(id)?.id : null;
+    if (listId === undefined) return undefined;
+    const ids = siblings(listId);
+    const at = ids.indexOf(id);
+    return at === -1 ? undefined : { listId, ids, at };
+  }
+
+  /** The places one back (`-1`) or forward (`1`) from `at` among `count` items, then further. */
+  function* places(at: number, by: -1 | 1, count: number): Generator<number> {
+    // Before items[at - 1], items[at - 2]… going back; before items[at + 2]… (or last) forward.
+    for (let k = by === -1 ? at - 1 : at + 2; by === -1 ? k >= 0 : k <= count; k += by) yield k;
   }
 
   /**
@@ -248,14 +283,26 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
    * `canMove` allows; nothing past either end.
    */
   function within(held: Grab, by: -1 | 1): void {
-    const { kind, item, focus } = held;
+    const { kind, id, item, focus } = held;
+    if (!moveElements) {
+      const here = where(kind, id);
+      if (!here) return;
+      const { listId, ids, at } = here;
+      for (const k of places(at, by, ids.length)) {
+        const beforeId = ids[k] ?? null;
+        if (allowed(held, listId, beforeId)) {
+          byId(kind, id, item, listId ?? "", beforeId, "move");
+          return;
+        }
+      }
+      return;
+    }
     const container = item.parentElement as HTMLElement;
+    const listId = kind === "card" ? container.getAttribute("data-lp-cards") : null;
     const items = itemsIn(container, kind);
-    const at = items.indexOf(item);
-    // Before items[at - 1], items[at - 2]… going back; before items[at + 2]… (or last) forward.
-    for (let k = by === -1 ? at - 1 : at + 2; by === -1 ? k >= 0 : k <= items.length; k += by) {
+    for (const k of places(items.indexOf(item), by, items.length)) {
       const before = items[k] ?? null;
-      if (allowed(held, container, before)) {
+      if (allowed(held, listId, idOf(kind, before))) {
         place(kind, item, focus, container, before);
         return;
       }
@@ -267,14 +314,29 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
    * first list beyond it that `canMove` allows there.
    */
   function across(held: Grab, by: -1 | 1): void {
-    const { item, focus } = held;
+    const { id, item, focus } = held;
+    if (!moveElements) {
+      const here = where("card", id);
+      const lists = siblings(null, "data-lp-cards");
+      const from = lists.indexOf(here?.listId ?? "");
+      if (!here || from === -1) return;
+      for (let i = from + by; i >= 0 && i < lists.length; i += by) {
+        const to = lists[i] as string;
+        const beforeId = siblings(to)[here.at] ?? null;
+        if (allowed(held, to, beforeId)) {
+          byId("card", id, item, to, beforeId, "move");
+          return;
+        }
+      }
+      return;
+    }
     const from = item.parentElement as HTMLElement;
     const at = itemsIn(from, "card").indexOf(item);
     const lists = [...root.querySelectorAll<HTMLElement>("[data-lp-cards]")];
     for (let i = lists.indexOf(from) + by; i >= 0 && i < lists.length; i += by) {
       const to = lists[i] as HTMLElement;
       const before = itemsIn(to, "card")[at] ?? null;
-      if (allowed(held, to, before)) {
+      if (allowed(held, to.getAttribute("data-lp-cards"), idOf("card", before))) {
         place("card", item, focus, to, before);
         return;
       }
@@ -295,27 +357,9 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       const stays =
         next !== null &&
         (kind === "card" ? board.listOf(next)?.id === listId : board.getList(next) !== undefined);
-      // Dropped, so not followed: once the renderer has drawn it back, the focus goes back on it,
-      // unless the user has put the focus somewhere else meanwhile. Set before the move, so a
-      // `destroy()` from a listener clears it, and a listener's throw still refocuses.
-      clearTimeout(refocus);
-      if (refocusFrame !== undefined) cancelAnimationFrame(refocusFrame);
-      const refocusDrawn = () => {
-        const active = document.activeElement;
-        if (active !== document.body && active !== focus) return;
-        const drawnFocus = drawn(kind, id).focus;
-        if (drawnFocus !== active) drawnFocus?.focus();
-      };
-      // Tried again a frame later: a renderer drawing in a timer or a frame of its own (zoneless
-      // Angular in WebKit) does so after this timer, and may move or replace the focused element.
-      refocus = setTimeout(() => {
-        refocus = undefined;
-        refocusDrawn();
-        refocusFrame = requestAnimationFrame(() => {
-          refocusFrame = undefined;
-          refocusDrawn();
-        });
-      }, 0);
+      // Dropped, so not followed: set before the move, so a `destroy()` from a listener clears it,
+      // and a listener's throw still refocuses.
+      refocusOnceDrawn(kind, id, focus);
       byId(kind, id, item, listId, stays ? next : null, "cancel");
       return;
     }
@@ -325,6 +369,31 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     } else {
       say("cancel", kind, item);
     }
+  }
+
+  /**
+   * `moveElements: false`, a dropped item: once the renderer has drawn it, the focus goes back on
+   * it, unless the user has put the focus somewhere else meanwhile.
+   */
+  function refocusOnceDrawn(kind: Kind, id: string, focus: HTMLElement): void {
+    clearTimeout(refocus);
+    if (refocusFrame !== undefined) cancelAnimationFrame(refocusFrame);
+    const refocusDrawn = () => {
+      const active = document.activeElement;
+      if (active !== document.body && active !== focus) return;
+      const drawnFocus = drawn(kind, id).focus;
+      if (drawnFocus !== active) drawnFocus?.focus();
+    };
+    // Tried again a frame later: a renderer drawing in a timer or a frame of its own (zoneless
+    // Angular in WebKit) does so after this timer, and may move or replace the focused element.
+    refocus = setTimeout(() => {
+      refocus = undefined;
+      refocusDrawn();
+      refocusFrame = requestAnimationFrame(() => {
+        refocusFrame = undefined;
+        refocusDrawn();
+      });
+    }, 0);
   }
 
   /**
@@ -343,10 +412,6 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const id = item.getAttribute(ATTRIBUTE[kind]) ?? "";
     const listId = kind === "card" ? (container.getAttribute("data-lp-cards") ?? "") : "";
     const beforeId = before?.getAttribute(ATTRIBUTE[kind]) ?? null;
-    if (!moveElements) {
-      byId(kind, id, item, listId, beforeId, event);
-      return;
-    }
     const moveElement = () => {
       moving = true;
       try {
