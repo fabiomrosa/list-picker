@@ -1,7 +1,7 @@
 // The structure's tests (docs/SITE.md §2): the built site, served as GitHub Pages would, on a port
 // of its own (astro dev keeps 4321). A server already on it is never reused: it may be another
-// site (GOTCHAS). The demos' tests run on `astro dev` too: React's development warnings and
-// StrictMode's double effects show only there (R-39).
+// site (GOTCHAS). The demos' tests, and the Angular test page's, run on `astro dev` too: React's
+// development warnings and StrictMode's double effects show only there (R-39).
 import { defineConfig, devices } from "@playwright/test";
 
 /** The installed Chrome, as the root tests: CI downloads no Playwright browser. */
