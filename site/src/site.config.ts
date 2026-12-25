@@ -7,9 +7,13 @@ export const site = {
   line: "A headless TypeScript library for lists people reorder, by pointer and keyboard.",
   repository: "https://github.com/fabiomrosa/list-picker",
   /** The packages, by their folder in packages/, in the order a reader meets them. */
-  packages: ["core", "vanilla", "react"],
+  packages: ["core", "vanilla", "react", "angular"],
   /** The home's Install: each framework's packages, by folder (one framework: no chooser). */
-  install: { Vanilla: ["core", "vanilla"], React: ["core", "react"] } as Record<string, string[]>,
+  install: {
+    Vanilla: ["core", "vanilla"],
+    React: ["core", "react"],
+    Angular: ["core", "angular"],
+  } as Record<string, string[]>,
   /** Each demo's title and lede, by its folder in src/demos (`<demo>/<framework>/Demo.astro`). */
   demos: {
     board: {

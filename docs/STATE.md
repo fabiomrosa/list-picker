@@ -12,9 +12,11 @@ moved, swapped and removed), its events and the Snapshot. It builds, and `npm ru
 `tsc`, Vitest with the 80% line floor, the build, `scripts/check-pack.ts` on the packed packages,
 the browser tests, then the site's) is CI's `gate` job; lint and types run before each commit
 (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the documentation
-site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs,
-the home's board in three skins, the Board and Player demos in vanilla and React, the playground
-and the about page, deployed to GitHub Pages from `main` (`pages.yml`). npm has the rewrite since
+site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs
+(Angular's too), the home's Install for vanilla, React and Angular, the home's board in three
+skins, the Board and Player demos in vanilla and React, the playground and the about page,
+deployed to GitHub Pages from `main` (`pages.yml`); it compiles Angular ahead of time (Analog's
+Vite plugin, Angular 22), checked on a test page kept out of the deploy. npm has the rewrite since
 M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.2 (L13.6's Esc fix),
 `@list-picker/react` 1.0.0 and `@list-picker/angular` 0.1.0, each tagged at its release commit
 (`core-v1.0.1`, `vanilla-v1.1.2`, `react-v1.0.0`, `angular-v0.1.0`); the versions before them came
@@ -70,6 +72,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-25, L13.10, the site's Angular page and build:** `/angular/` is angular's README,
+  the home's Install offers Angular, and Analog's Vite plugin compiles Angular 22 in Astro, its
+  templates type-checked, angular's source deduplicated onto it; a tiny Angular board on a test
+  page, kept out of the deploy, draws and steps on the build and on `astro dev`; the cost is in
+  #265.
 - **2026-12-25, L13.9, after the publish:** the owner published vanilla 1.1.2 and angular 0.1.0
   (P5) from the release commit; check-pack's npm mode passes on the four packages, npm's tarballs
   match a pack of that commit, and `vanilla-v1.1.2` and `angular-v0.1.0` tag it.
@@ -77,8 +84,4 @@ None.
   `^1.1.2`, their changelogs dated, angular's `homepage`; checked by the gate, the browser suite in
   WebKit and Firefox, the tarballs, two Angular CLI apps (21.2 and 22) running the packed packages,
   and the owner in real Safari and Firefox.
-- **2026-12-25, L13.7, the README:** angular's README as react's (the example, the markup and
-  keyboard, the options, saving the order, the API's five directives); check-pack type-checks its
-  three programs against the tarball, and its example, as written, is compiled by `ngc` and
-  dragged in Chrome (`e2e/angular-readme.html`).
-- **Next:** L13.10, the site's Angular page and build.
+- **Next:** L13.11, the Board demo in Angular.

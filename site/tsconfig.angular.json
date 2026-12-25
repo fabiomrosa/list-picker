@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "types": [],
+    "paths": {
+      "@angular/core": ["./node_modules/@angular/core/types/core.d.ts"],
+      "@list-picker/core": ["../packages/core/src/index.ts"],
+      "@list-picker/vanilla": ["../packages/vanilla/src/index.ts"],
+      "@list-picker/angular": ["../packages/angular/src/index.ts"]
+    }
+  },
+  "angularCompilerOptions": { "strictTemplates": true },
+  "include": ["src/**/angular/*.ts", "../packages/angular/src/*.ts"]
+}
