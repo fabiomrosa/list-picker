@@ -124,6 +124,7 @@ before they go live.
   Done (2026-12-22).
 - **P5** · The publish of `@list-picker/vanilla` 1.1.2 and `@list-picker/angular` 0.1.0: after
   L13.8, before L13.9.
+  Done (2026-12-25).
 
 ## Later milestones (split when they start)
 None yet.

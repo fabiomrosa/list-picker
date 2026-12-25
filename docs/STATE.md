@@ -15,13 +15,12 @@ the browser tests, then the site's) is CI's `gate` job; lint and types run befor
 site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs,
 the home's board in three skins, the Board and Player demos in vanilla and React, the playground
 and the about page, deployed to GitHub Pages from `main` (`pages.yml`). npm has the rewrite since
-M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.1 and `@list-picker/react` 1.0.0, each
-tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.1`, `react-v1.0.0`); the versions before
-them came from the old code (REWRITE.md §4). `main` holds vanilla 1.1.2 (L13.6's Esc fix) and
-angular 0.1.0, checked and waiting for the owner's publish (P5). `packages/vanilla` holds the drag
-engine's rewrite (M8): so far a card is dragged by pointer to any list, and a list by its handle
-among the lists
-(scrolling a list or the board near its edges), its Clone following the pointer and a Placeholder at
+M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.2 (L13.6's Esc fix),
+`@list-picker/react` 1.0.0 and `@list-picker/angular` 0.1.0, each tagged at its release commit
+(`core-v1.0.1`, `vanilla-v1.1.2`, `react-v1.0.0`, `angular-v0.1.0`); the versions before them came
+from the old code (REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so
+far a card is dragged by pointer to any list, and a list by its handle among the lists (scrolling
+a list or the board near its edges), its Clone following the pointer and a Placeholder at
 the drop target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`),
 or abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard
 (Space, the arrows, Space or Esc); both are announced in a live region; checked in Chrome by
@@ -31,7 +30,7 @@ changes by id, redrawing a changed value. `packages/react` (M10) so far gives a 
 Board's Snapshot as React state (`useBoard`) and runs the engine on the markup it draws
 (`useListPicker`, `moveElements: false`): a drop or a keyboard step changes the Board and React
 draws it, checked in Chrome on a React test page (`e2e/react.html`, bundled by esbuild); it is 1.0.0
-on npm. `packages/angular` (M13, 0.1.0, not published yet) so far gives Angular code the Board's
+on npm. `packages/angular` (M13, 0.1.0 on npm) so far gives Angular code the Board's
 Snapshot as a signal (`injectBoard`) and four directives that mark a template's elements for the
 engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`), and runs the engine on the
 markup Angular draws (`[lpBoard]`, `moveElements: false`, outside the zone): a drop or a keyboard
@@ -71,6 +70,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-25, L13.9, after the publish:** the owner published vanilla 1.1.2 and angular 0.1.0
+  (P5) from the release commit; check-pack's npm mode passes on the four packages, npm's tarballs
+  match a pack of that commit, and `vanilla-v1.1.2` and `angular-v0.1.0` tag it.
 - **2026-12-25, L13.8, the release:** vanilla 1.1.2 (the Esc fix) and angular 0.1.0 on vanilla
   `^1.1.2`, their changelogs dated, angular's `homepage`; checked by the gate, the browser suite in
   WebKit and Firefox, the tarballs, two Angular CLI apps (21.2 and 22) running the packed packages,
@@ -79,8 +81,4 @@ None.
   keyboard, the options, saving the order, the API's five directives); check-pack type-checks its
   three programs against the tarball, and its example, as written, is compiled by `ngc` and
   dragged in Chrome (`e2e/angular-readme.html`).
-- **2026-12-24, L13.6, an Angular board in Chrome: the keyboard:** the Angular page's keyboard
-  tests (steps across Angular's redraws, Esc, an outside change, Enter) and the whole browser
-  suite pass in Chrome, WebKit and Firefox. The engine's Esc refocus (`moveElements: false`) now
-  tries again a frame after its timer: zoneless Angular in WebKit drew after it.
-- **Next:** the owner's publish (P5), then L13.9, after the publish.
+- **Next:** L13.10, the site's Angular page and build.
