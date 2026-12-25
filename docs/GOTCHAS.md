@@ -49,7 +49,8 @@ Playwright):
   tag (L12.10).
 - `site/public/{core,vanilla,react}.html` redirect to `./<name>/`: the old site's page names, which
   each published package's `homepage` (npm's Homepage link) still gives, and a published version
-  can't change. Keep them while any version on npm names them (L12.16).
+  can't change. Keep them while any version on npm names them (L12.16). A new version names the
+  page itself, `…/list-picker/<name>/` (vanilla 1.1.2, angular 0.1.0: L13.8).
 - `tsc -p site` needs `.astro/types.d.ts` (`import.meta.glob`, `import.meta.env`), which `astro
   sync` writes (gitignored): the site's `typecheck` runs it first. tsc checks the site's `.ts`
   files, not an `.astro` file's frontmatter (`astro check` would, with one more dependency): keep
