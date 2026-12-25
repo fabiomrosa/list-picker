@@ -18,8 +18,8 @@ and the about page, deployed to GitHub Pages from `main` (`pages.yml`). npm has 
 M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.1 and `@list-picker/react` 1.0.0, each
 tagged at its release commit (`core-v1.0.1`, `vanilla-v1.1.1`, `react-v1.0.0`); the versions before
 them came from the old code (REWRITE.md §4). `main` holds vanilla 1.1.2 (L13.6's Esc fix) and
-angular 0.1.0, checked and waiting for the owner's publish (P5). `packages/vanilla` holds the drag engine's rewrite
-(M8): so far a card is dragged by pointer to any list, and a list by its handle among the lists
+angular 0.1.0, checked and waiting for the owner's publish (P5). `packages/vanilla` holds the drag
+engine's rewrite (M8): so far a card is dragged by pointer to any list, and a list by its handle among the lists
 (scrolling a list or the board near its edges), its Clone following the pointer and a Placeholder at
 the drop target, dropped on the Board and in the DOM (or on the Board alone, `moveElements: false`),
 or abandoned with Esc; a focused card, or a list by its focused handle, moves with the keyboard
