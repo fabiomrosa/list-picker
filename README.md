@@ -11,12 +11,14 @@
 # list-picker
 
 A headless TypeScript library for lists people reorder (a kanban board, a playlist), by pointer and
-keyboard, in your own markup. Three packages on npm:
+keyboard, in your own markup. Four packages on npm:
 - [`@list-picker/core`](packages/core): the model, ordered lists of ordered cards, as doubly linked
   lists with an id index; no DOM.
 - [`@list-picker/vanilla`](packages/vanilla): the drag engine, and `mount`, which draws a Board
   from your Renderers.
 - [`@list-picker/react`](packages/react): React hooks over the same engine.
+- [`@list-picker/angular`](packages/angular): an Angular signal and directives over the same
+  engine.
 
 Redone from zero on keel; the code before the rewrite is in this repository's history before L7.1.
 [The site](https://fabiomrosa.github.io/list-picker/) has each package's docs, the demos and a
@@ -85,7 +87,7 @@ cd list-picker
 npm ci
 npm test            # the tests once
 npm run format      # format and apply safe lint fixes
-npm run e2e         # build, then the browser tests in Chrome (e2e/board.html, e2e/react.html)
+npm run e2e         # build, then the browser tests in Chrome (e2e/*.html: vanilla, React, Angular)
 E2E_BROWSER=webkit npm run e2e    # the same in Playwright's WebKit, or firefox (by hand, not CI;
                                   # once: npx playwright install webkit firefox)
 ```
