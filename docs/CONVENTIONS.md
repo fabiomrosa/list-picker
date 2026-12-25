@@ -172,10 +172,10 @@ from `list-picker-legacy` and core's README until its next release.
 - **Prereleases:** `<version>-next.<n>`, published with `--tag next`, so `latest` doesn't move.
 - **A release:** a pull request sets the versions and moves each `## Unreleased` under
   `## <version> - <date>`. Its check dry-runs the publish commands it gives the owner
-  (`npm publish <path> --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh): in
-  L13.8 that found a shell trap no other check had. After its merge the owner publishes (the agent
-  stops before it: it is outward and irreversible), after `npm whoami` answers (GOTCHAS
-  "Publishing"). Then a pull request runs `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once
+  (`npm publish <path> --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh):
+  L13.8's dry run found a shell trap no other check had (GOTCHAS "Publishing"). After its merge the
+  owner publishes (the agent stops before it: it is outward and irreversible), after `npm whoami`
+  answers. Then a pull request runs `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once
   npm's 404s are over, and pushes the tags `<package>-v<version>` (DEC-43), each on its version's
   `gitHead` (`npm view <package>@<version> gitHead`, L11.5). A published version that is wrong is
   deprecated (`npm deprecate`) and fixed by the next one, never unpublished.
