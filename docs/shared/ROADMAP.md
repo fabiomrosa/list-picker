@@ -128,6 +128,7 @@ keys faster than Angular's redraw all count (L13.11's review), released after th
   L13.8, before L13.9.
   Done (2026-12-25).
 - **P6** · The publish of `@list-picker/vanilla` 1.1.3: after L13.14, before L13.15.
+  Done (2026-12-25).
 
 ## Later milestones (split when they start)
 None yet.
