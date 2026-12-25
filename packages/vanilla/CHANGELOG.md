@@ -5,6 +5,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.1.3 - 2026-12-25
 ### Fixed
 - With `moveElements: false`, keys pressed faster than the renderer draws each step all count
   (zoneless Angular draws a step after the key): a card's ↑ ↓ ← → and a list's ← → step from the
