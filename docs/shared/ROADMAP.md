@@ -110,8 +110,9 @@ zone.js; an Angular board compiled ahead of time in Chrome (the pointer, then th
 suite in WebKit and Firefox); the README; the release check and the owner's check in real Safari and
 Firefox; the owner's publish (P5); the package checked from npm and tagged; then the site: Angular's
 package page and Install, and the Board and Player demos in Angular, tested by the owner locally
-before they go live. Then the engine stepping from the Board, so keys faster than Angular's redraw
-all count (L13.11's review), released as vanilla 1.1.3 by the owner's publish (P6).
+before they go live; between the Board and Player demos, the engine stepping from the Board, so
+keys faster than Angular's redraw all count (L13.11's review), released after them as vanilla
+1.1.3 by the owner's publish (P6).
 
 | Repository | Slices |
 |---|---|
