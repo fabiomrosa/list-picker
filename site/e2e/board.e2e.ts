@@ -1,5 +1,5 @@
-// The Board demo, in vanilla and in React, each the same: a board whose cards and lists move by
-// pointer and keyboard, Doing holding 3 cards (`canMove`), a card or a list opened by a click or
+// The Board demo, in vanilla, React and Angular, each the same: a board whose cards and lists move
+// by pointer and keyboard, Doing holding 3 cards (`canMove`), a card or a list opened by a click or
 // Enter (`onActivate`), in the home's skins; loaded from a pretend server that saves each move, its
 // requests shown, a failed save putting the server's order back. No page error, no warning.
 import { expect, type Page, test } from "@playwright/test";
@@ -23,15 +23,23 @@ const status = (page: Page) => page.locator('#board-status[role="status"]');
 
 const requests = (page: Page) => page.getByRole("list", { name: "Requests, newest first" });
 
+/**
+ * The next frame: a framework that draws after the key (zoneless Angular) has drawn the step, as
+ * it has between a person's keys.
+ */
+const drawn = (page: Page) =>
+  page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+
 /** Picks up `id` by keyboard and steps it once with `key`. */
 async function step(page: Page, id: string, key: string) {
   await card(page, id).focus();
   await page.keyboard.press("Space");
   await page.keyboard.press(key);
+  await drawn(page);
   await page.keyboard.press("Space");
 }
 
-for (const framework of ["vanilla", "react"])
+for (const framework of ["vanilla", "react", "angular"])
   test.describe(framework, () => {
     let problems: string[] = [];
     test.beforeEach(async ({ page }) => {
@@ -59,14 +67,8 @@ for (const framework of ["vanilla", "react"])
       await page.mouse.up();
       await expect.poll(() => ids(page)).toMatchObject({ todo: ["b", "c"], done: ["f", "a"] });
 
-      await card(page, "b").focus();
-      await page.keyboard.press("Space");
-      await page.keyboard.press("ArrowRight"); // Doing has 2: the third fits
-      await page.keyboard.press("Space");
-      await card(page, "c").focus();
-      await page.keyboard.press("Space");
-      await page.keyboard.press("ArrowRight"); // Doing is full: the step goes past it, to Done's top
-      await page.keyboard.press("Space");
+      await step(page, "b", "ArrowRight"); // Doing has 2: the third fits
+      await step(page, "c", "ArrowRight"); // Doing is full: the step goes past it, to Done's top
       expect(await ids(page)).toMatchObject({
         todo: [],
         doing: ["b", "d", "e"],
@@ -79,6 +81,7 @@ for (const framework of ["vanilla", "react"])
       await page.locator('#board [data-lp-list="todo"] [data-lp-list-handle]').focus();
       await page.keyboard.press("Space");
       await page.keyboard.press("ArrowRight");
+      await drawn(page);
       await page.keyboard.press("Space");
       expect((await lists(page)).map(([id]) => id)).toEqual(["doing", "todo", "done"]);
     });
@@ -209,7 +212,7 @@ for (const framework of ["vanilla", "react"])
     });
   });
 
-test("the switcher goes between the Board demo's two frameworks", async ({ page }) => {
+test("the switcher goes between the Board demo's three frameworks", async ({ page }) => {
   await page.goto(`${config.base}demos/board/vanilla/`);
   const frameworks = page.getByRole("list", { name: "Framework" });
   await frameworks.getByRole("link", { name: "React" }).click();
@@ -218,6 +221,8 @@ test("the switcher goes between the Board demo's two frameworks", async ({ page 
     "aria-current",
     "page",
   );
+  await frameworks.getByRole("link", { name: "Angular" }).click();
+  await expect(page).toHaveURL(/\/demos\/board\/angular\/$/);
   await frameworks.getByRole("link", { name: "Vanilla" }).click();
   await expect(page).toHaveURL(/\/demos\/board\/vanilla\/$/);
 });

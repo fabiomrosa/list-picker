@@ -11,24 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.11 · The Board demo in Angular
-- **Status:** next
-- **Goal:** the Board demo has an Angular tab, the same board as vanilla's and React's.
-- **Depends on:** L13.10.
-- **In scope:** `site/src/demos/board/angular/`: the board component with the skins, Doing's limit,
-  opening a card or a list, saving through `saving.ts` and the pretend server, the requests shown;
-  `board.e2e.ts` runs for Angular too (the `dev` project included).
-- **Out of scope:** the Player (L13.12).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Every Board demo test passes for Angular, on the build and on `astro dev`.
-  2. The demo's code shows its component and the shared files, as the others'.
-- **Files:** about 6, 290 lines: `Demo.astro`, `board.ts`, the component, `board.e2e.ts`, PLAN,
-  HISTORY (STATE too).
-- **References:** L12.8 (#239).
-
 ### L13.12 · The Player demo in Angular
-- **Status:** waiting (L13.11)
+- **Status:** next
 - **Goal:** the Player demo has an Angular tab, and the owner has tested the Angular site.
 - **Depends on:** L13.11.
 - **In scope:** `site/src/demos/player/angular/`: the playlist, play by a click or Enter, previous

@@ -14,7 +14,8 @@ the browser tests, then the site's) is CI's `gate` job; lint and types run befor
 (`.agents/gate.json`). Besides it, keel's docs, skills, hooks and CI checks, and the documentation
 site in `site/`, keel's Astro template, the workspace's last: the package pages from the READMEs
 (Angular's too), the home's Install for vanilla, React and Angular, the home's board in three
-skins, the Board and Player demos in vanilla and React, the playground and the about page,
+skins, the Board demo in vanilla, React and Angular, the Player demo in vanilla and React, the
+playground and the about page,
 deployed to GitHub Pages from `main` (`pages.yml`); it compiles Angular ahead of time (Analog's
 Vite plugin, Angular 22), checked on a test page kept out of the deploy. npm has the rewrite since
 M11: `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.2 (L13.6's Esc fix),
@@ -69,9 +70,17 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 `ListPickerOptions`, and vanilla's `Activation`, `Announcement`, `Messages`, `ProposedMove`.
 
 ## Known issues
-None.
+- **A key within a frame of a keyboard step, in Angular** (L13.11's review): zoneless Angular draws
+  the step after the key, and the engine reads the DOM it hasn't redrawn yet. A Space then drops
+  with the focus lost to the page, a second arrow's step is lost, and a step past a full list can
+  land at the old index. React and vanilla are not affected. A person's keys are a frame apart;
+  a busy page's key repeats might not be (not shown). Its fix is the engine's: the owner's call.
 
 ## Last session
+- **2026-12-25, L13.11, the Board demo in Angular:** the Board demo's Angular tab, the same board
+  as vanilla's and React's (`injectBoard`, `[lpBoard]` and the marks, the skins, Doing's limit,
+  opening, saving through `saving.ts`); every Board demo test runs for it on the build and on
+  `astro dev`, a step's drop now a frame after the step, as a person's.
 - **2026-12-25, L13.10, the site's Angular page and build:** `/angular/` is angular's README,
   the home's Install offers Angular, and Analog's Vite plugin compiles Angular 22 in Astro, its
   templates type-checked, angular's source deduplicated onto it; a tiny Angular board on a test
@@ -80,8 +89,4 @@ None.
 - **2026-12-25, L13.9, after the publish:** the owner published vanilla 1.1.2 and angular 0.1.0
   (P5) from the release commit; check-pack's npm mode passes on the four packages, npm's tarballs
   match a pack of that commit, and `vanilla-v1.1.2` and `angular-v0.1.0` tag it.
-- **2026-12-25, L13.8, the release:** vanilla 1.1.2 (the Esc fix) and angular 0.1.0 on vanilla
-  `^1.1.2`, their changelogs dated, angular's `homepage`; checked by the gate, the browser suite in
-  WebKit and Firefox, the tarballs, two Angular CLI apps (21.2 and 22) running the packed packages,
-  and the owner in real Safari and Firefox.
-- **Next:** L13.11, the Board demo in Angular.
+- **Next:** L13.12, the Player demo in Angular, then the owner's local test.

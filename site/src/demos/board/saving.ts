@@ -1,7 +1,7 @@
-// Saving the order, shared by both Board demos: the board they start with, the pretend server that
+// Saving the order, shared by every Board demo: the board they start with, the pretend server that
 // keeps it (fake-server.ts; in your app, `fetch` to your API), and `keepSaved`, which loads a Board
 // from it and saves each move. The Board, not the view, holds the order, so this is the same code
-// for vanilla and React.
+// for vanilla, React and Angular.
 import type { Board, Snapshot } from "@list-picker/core";
 import { fakeServer } from "./fake-server.ts";
 
@@ -32,7 +32,7 @@ const START: Snapshot<List, Card> = {
     },
   ],
 };
-/** One server for both demos: a move made in one shows in the other. */
+/** One server for every demo: a move made in one shows in the others. */
 export const server = fakeServer<List, Card>("list-picker-board", START);
 
 /**
