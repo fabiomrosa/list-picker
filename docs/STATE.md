@@ -37,7 +37,8 @@ step changes the Board and Angular draws it, in a zoneless or a zone.js app; `[l
 vanilla's but `moveElements`, the latest called each time. It is built by Angular's `ngc` in
 partial mode with its own TypeScript 6; its tests run in TestBed, compiled by that `ngc` in full
 mode, in a Vitest project of their own (DEC-47); an Angular test page (`e2e/angular.html`),
-compiled ahead of time and linked by esbuild, is dragged in Chrome by Playwright.
+compiled ahead of time and linked by esbuild, is dragged and moved with the keyboard in Chrome by
+Playwright (in WebKit and Firefox by hand).
 
 ## Modules
 `packages/core`: `LinkedList` (`linked-list.ts`), `Board` (`board.ts`) and its `Emitter`
@@ -67,6 +68,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-24, L13.6, an Angular board in Chrome: the keyboard:** the Angular page's keyboard
+  tests (steps across Angular's redraws, Esc, an outside change, Enter) and the whole browser
+  suite pass in Chrome, WebKit and Firefox. The engine's Esc refocus (`moveElements: false`) now
+  tries again a frame after its timer: zoneless Angular in WebKit drew after it.
 - **2026-12-24, L13.5, an Angular board in Chrome: the pointer:** `e2e/angular.html`'s board is
   compiled by angular's `ngc` and bundled by esbuild with Angular's linker from the packages'
   `dist` (`e2e/build-angular.ts`, run by Playwright's `webServer`); cards dragged across lists and
@@ -75,9 +80,4 @@ None.
   `onActivate` is given or removed (React's rule), and speaks the latest options' `messages`; a
   zone.js app is tested once (`test/zone.test.ts`): the drag's pointer moves turn no zone, and a
   drop redraws it.
-- **2026-12-24, L13.3, `[lpBoard]`: the engine on Angular's markup:** `[lpBoard]` starts
-  `createDrag` on its element once rendered (`afterRenderEffect`), outside Angular's zone, with
-  `moveElements: false`; it calls the latest `[lpOptions]`' callbacks (whether Enter activates is
-  decided at the start), stops with the view and restarts on another Board. Tested in TestBed with
-  pointer and keyboard events.
-- **Next:** L13.6, an Angular board in Chrome: the keyboard.
+- **Next:** L13.7, the README.

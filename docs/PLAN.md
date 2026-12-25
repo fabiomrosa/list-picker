@@ -11,26 +11,8 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.6 · An Angular board in Chrome: the keyboard
-- **Status:** next
-- **Goal:** the Angular page moves by keyboard, abandons with Esc and follows an outside change;
-  the suite passes in WebKit and Firefox too.
-- **Depends on:** L13.5.
-- **In scope:** the keyboard through Angular's redraws, Esc and its refocus, a Board change from
-  outside during a pick-up; the browser suite by hand in WebKit and Firefox (`E2E_BROWSER`), their
-  failures fixed here or split with the owner.
-- **Out of scope:** the release (L13.8).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A keyboard pick-up survives the redraws of its steps; Esc puts it back with the focus.
-  2. A Board change from outside during a pick-up keeps it.
-  3. The Angular tests pass in WebKit and Firefox (recorded in the pull request).
-- **Files:** about 6, 220 lines: `e2e/angular.e2e.ts`, the page's component, PLAN, HISTORY,
-  STATE.
-- **References:** L10.5 (#216); L11.1, L11.2 (#224).
-
 ### L13.7 · The README
-- **Status:** waiting (L13.6)
+- **Status:** next
 - **Goal:** an Angular developer installs the package and builds a board from its README alone.
 - **Depends on:** L13.6.
 - **In scope:** angular's README as react's: what it is, the install, a board component (template
@@ -48,35 +30,42 @@ from zero: legacy never had it.
 
 ### L13.8 · The release
 - **Status:** waiting (L13.7)
-- **Goal:** `main` holds `@list-picker/angular` 0.1.0, checked and ready for the owner's publish.
+- **Goal:** `main` holds `@list-picker/angular` 0.1.0 and `@list-picker/vanilla` 1.1.2, checked and
+  ready for the owner's publish.
 - **Depends on:** L13.7; DEC-45.
-- **In scope:** the CHANGELOG's entries under `## 0.1.0 - <date>`; the manifest's `homepage`
+- **In scope:** vanilla 1.1.2, a patch with L13.6's Esc fix (its `package.json` and CHANGELOG),
+  and angular on vanilla `^1.1.2`: without it an app would install 1.1.1, which lacks the fix;
+  angular's CHANGELOG entries under `## 0.1.0 - <date>`; the manifest's `homepage`
   (the Angular page L13.10 adds, as react's names its own); the release check, recorded in
   the pull request: `npm run verify`, the browser suite in WebKit and Firefox, check-pack, the
   packed package in two apps the Angular CLI makes (`ng new`, 21.2 and 22); the owner's check in
   real Safari and Firefox (a script in the pull request); the publish commands (GOTCHAS
-  "Publishing").
+  "Publishing"), vanilla's before angular's.
 - **Out of scope:** the publish (P5, the owner's); the tag (L13.9).
 - **Public API:** None (the version).
 - **Acceptance criteria:**
-  1. `npm pack` gives angular 0.1.0 on core `^1.0.0` and vanilla `^1.1.0`; check-pack passes.
+  1. `npm pack` gives vanilla 1.1.2, and angular 0.1.0 on core `^1.0.0` and vanilla `^1.1.2`;
+     check-pack passes.
   2. Angular CLI apps on 21.2 and 22 build and run the packed package.
   3. The owner's check in real Safari and Firefox passes (their answer in the pull request).
-- **Files:** about 5, 40 lines: angular's `package.json` and CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** CONVENTIONS §7; L11.4 (#227).
+- **Files:** about 7, 50 lines: angular's and vanilla's `package.json` and CHANGELOG, PLAN,
+  HISTORY, STATE.
+- **References:** CONVENTIONS §7; L11.4 (#227); L13.6 (#261).
 - **Review:** owner (a version npm keeps forever; the check in real Safari and Firefox).
 
 ### L13.9 · After the publish
 - **Status:** waiting (L13.8, P5)
 - **Goal:** what npm has is checked, and tagged.
 - **Depends on:** L13.8; P5.
-- **In scope:** check-pack's npm mode with angular (it pins each package's version: a fourth);
-  the tag `angular-v0.1.0` on its `gitHead`; STATE says what npm has; ROADMAP marks P5 done.
+- **In scope:** check-pack's npm mode with angular and vanilla 1.1.2 (it pins each package's
+  version: a fourth); the tags `vanilla-v1.1.2` and `angular-v0.1.0` on their `gitHead`s; STATE
+  says what npm has; ROADMAP marks P5 done.
 - **Out of scope:** the site (L13.10).
 - **Public API:** None.
 - **Acceptance criteria:**
   1. `CHECK_PACK_FROM=npm node scripts/check-pack.ts` passes with the four packages.
-  2. `git ls-remote --tags origin` shows `angular-v0.1.0` on the publish's `gitHead`.
+  2. `git ls-remote --tags origin` shows `vanilla-v1.1.2` and `angular-v0.1.0` on the publishes'
+     `gitHead`s.
 - **Files:** about 5, 40 lines: `scripts/check-pack.ts`, ROADMAP, PLAN, HISTORY, STATE.
 - **References:** L11.5 (#228).
 

@@ -74,6 +74,8 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   let decision: ReturnType<typeof setTimeout> | undefined;
   /** Esc's refocus waiting for the renderer (`moveElements: false`); cleared by `destroy()`. */
   let refocus: ReturnType<typeof setTimeout> | undefined;
+  /** Its second try, a frame later, for a renderer drawing in a timer or a frame of its own. */
+  let refocusFrame: number | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
   let moving = false;
 
@@ -297,11 +299,22 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       // unless the user has put the focus somewhere else meanwhile. Set before the move, so a
       // `destroy()` from a listener clears it, and a listener's throw still refocuses.
       clearTimeout(refocus);
-      refocus = setTimeout(() => {
-        refocus = undefined;
+      if (refocusFrame !== undefined) cancelAnimationFrame(refocusFrame);
+      const refocusDrawn = () => {
         const active = document.activeElement;
         if (active !== document.body && active !== focus) return;
-        drawn(kind, id).focus?.focus();
+        const drawnFocus = drawn(kind, id).focus;
+        if (drawnFocus !== active) drawnFocus?.focus();
+      };
+      // Tried again a frame later: a renderer drawing in a timer or a frame of its own (zoneless
+      // Angular in WebKit) does so after this timer, and may move or replace the focused element.
+      refocus = setTimeout(() => {
+        refocus = undefined;
+        refocusDrawn();
+        refocusFrame = requestAnimationFrame(() => {
+          refocusFrame = undefined;
+          refocusDrawn();
+        });
       }, 0);
       byId(kind, id, item, listId, stays ? next : null, "cancel");
       return;
@@ -384,6 +397,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     destroy() {
       release();
       clearTimeout(refocus);
+      if (refocusFrame !== undefined) cancelAnimationFrame(refocusFrame);
       root.removeEventListener("keydown", onKeyDown);
     },
     drop: release,
