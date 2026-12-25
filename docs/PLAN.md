@@ -11,10 +11,36 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 package, its tests and a test page in Chrome, its release, then the site's Angular pages. Built
 from zero: legacy never had it.
 
-### L13.12 · The Player demo in Angular
+### L13.13 · The engine steps from the Board
 - **Status:** next
-- **Goal:** the Player demo has an Angular tab, and the owner has tested the Angular site.
+- **Goal:** with `moveElements: false`, keys pressed faster than the renderer draws each step all
+  count, and the focus stays on the item.
 - **Depends on:** L13.11.
+- **In scope:** `keyboard.ts`, with `moveElements: false` only: ↑ ↓ ← → step from the Board's
+  order (by id, among the items the page draws), not from the DOM the renderer hasn't redrawn yet;
+  a Space drop puts the focus back once the item is drawn, as Esc does (L13.6); `keyboard.test.ts`
+  with keys faster than each renderer (sync, microtask, timer); the Angular page's test of quick
+  keys; the site's Board tests back to keys without a frame between them; vanilla's CHANGELOG
+  (Unreleased, Fixed); STATE's known issue gone; GOTCHAS.
+- **Out of scope:** `moveElements: true` (each step moves its element at once: unaffected); the
+  release (L13.14).
+- **Public API:** None.
+- **Acceptance criteria:**
+  1. On the Angular page, Space, ↓, ↓, Space pressed without a pause step the card twice, and it
+     keeps the focus, dropped; → → steps it two lists over (Chrome; WebKit and Firefox by hand).
+  2. `keyboard.test.ts`: the same with the sync, microtask and timer renderers, the item placed by
+     the Board's order while the DOM still shows the last one.
+  3. The site's Board demo tests pass for the three frameworks with no wait between keys.
+  4. An item the page doesn't draw (a filtered view) is still never stepped over or into.
+- **Files:** about 9, 250 lines: `keyboard.ts`, `keyboard.test.ts`, `e2e/angular.e2e.ts`,
+  `site/e2e/board.e2e.ts`, vanilla's CHANGELOG, GOTCHAS, STATE, PLAN, HISTORY.
+- **References:** L13.6 (#261), the Esc refocus; L13.11's review (#266); the spike in its plan's
+  pull request.
+
+### L13.12 · The Player demo in Angular
+- **Status:** waiting (L13.13)
+- **Goal:** the Player demo has an Angular tab, and the owner has tested the Angular site.
+- **Depends on:** L13.13.
 - **In scope:** `site/src/demos/player/angular/`: the playlist, play by a click or Enter, previous
   and next, the swap, the now-playing bar; `player.e2e.ts` runs for Angular too; the owner's local
   test of the Angular pages (SITE §2), from a short script.
@@ -27,6 +53,38 @@ from zero: legacy never had it.
   HISTORY (STATE too). React's twin needed `oversized-ok` (L12.11): over 400, it goes to the owner.
 - **References:** L12.11 (#242); SITE §2.
 - **Review:** owner (the site's checkpoint: the Angular pages before they go live).
+
+### L13.14 · The release: vanilla 1.1.3
+- **Status:** waiting (L13.12)
+- **Goal:** `main` holds vanilla 1.1.3 (L13.13's fix), checked and ready for the owner's publish.
+- **Depends on:** L13.12.
+- **In scope:** vanilla's version and its changelog dated; the release check (the gate, the
+  browser suite in WebKit and Firefox, the tarball, an Angular CLI app on the packed packages with
+  quick keys); the owner's check in real Safari and Firefox; the publish commands in the pull
+  request. Angular stays 0.1.0: its `^1.1.2` takes 1.1.3.
+- **Out of scope:** angular 1.0.0 (Later, the owner's call).
+- **Public API:** None.
+- **Acceptance criteria:**
+  1. The gate and the browser suite in WebKit and Firefox pass; the tarball holds 1.1.3.
+  2. The owner's check passes (their answer in the pull request).
+- **Files:** about 6, 40 lines: vanilla's `package.json` and CHANGELOG, the lockfile, ROADMAP,
+  STATE, PLAN, HISTORY.
+- **References:** L13.8 (#263).
+- **Review:** owner (a version npm keeps forever, and the check in real Safari and Firefox).
+
+### L13.15 · After the vanilla 1.1.3 publish
+- **Status:** waiting (L13.14, P6)
+- **Goal:** what npm has is checked, and tagged.
+- **Depends on:** L13.14; P6.
+- **In scope:** check-pack's npm mode with vanilla 1.1.3; the tag `vanilla-v1.1.3` on its
+  `gitHead`; STATE says what npm has; ROADMAP marks P6 done.
+- **Out of scope:** nothing else is released.
+- **Public API:** None.
+- **Acceptance criteria:**
+  1. `CHECK_PACK_FROM=npm node scripts/check-pack.ts` passes with vanilla 1.1.3.
+  2. `git ls-remote --tags origin` shows `vanilla-v1.1.3` on the publish's `gitHead`.
+- **Files:** about 5, 30 lines: ROADMAP, PLAN, HISTORY, STATE (GOTCHAS if a trap shows).
+- **References:** L13.9 (#264).
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
