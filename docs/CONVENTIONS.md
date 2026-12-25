@@ -121,6 +121,12 @@ regressed only in WebKit, and only the review found it. A test that can't hold i
 reason outside the library is skipped there with its reason (`test.skip(browserName === …)`), not
 weakened for every engine.
 
+**A new adapter** first matches its framework's redraw to one of the renderers of
+`keyboard.test.ts`'s `moveElements: false` tests: one drawing during the Board's change, one in a
+microtask, one in a timer, each also given keys faster than it draws. A framework that draws
+otherwise adds its renderer there before the adapter's slices are planned. Zoneless Angular draws
+after the key, in a timer or a frame, which L13.6 and L13.11 found only in the browser.
+
 **Internal helpers:** a test goes through the package's public API. An internal helper with its own
 contract, used by several public methods (core's `Emitter`), may have its own test too, imported
 from its file; the public behaviour it serves is still tested through the API.
