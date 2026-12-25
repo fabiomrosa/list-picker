@@ -223,6 +223,9 @@ From list-picker's first releases:
 - A newly published package answers 404 on the registry for about two minutes.
 - An expired npm login makes `npm publish` of a scoped package answer 404, not 401: run `npm
   whoami` before publishing, and `npm login` in your own terminal if it fails (L11.5).
+- In zsh (the owner's shell), `rm -rf packages/*/dist` with no `dist` left fails ("no matches
+  found") and stops an `&&` chain: name the folders, `packages/{core,vanilla,react,angular}/dist`
+  (L13.8).
 - A package published alone builds against its dependencies' `dist`, which `npm ci` doesn't make:
   vanilla's `prepublishOnly` fails on a fresh clone ("Cannot find module '@list-picker/core'")
   until `npm run build -w packages/core` (the 1.1.1 release).
