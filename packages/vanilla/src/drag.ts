@@ -42,7 +42,7 @@ export interface DragOptions {
   /**
    * Called on a click on a card or a list's handle that started no drag, and on Enter on a focused
    * one (DEC-42), to open the app's own view of it; not on its controls. Read at each click and
-   * Enter, so it may be given or removed after `createDrag`.
+   * Enter, so it may be given or removed after `createDrag` (a getter, say).
    */
   readonly onActivate?: (item: Activation) => void;
   /**
@@ -611,8 +611,9 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   /** Calls the options' `onActivate`, read now: whether there was one. */
   function activate(kind: "card" | "list", id: string): boolean {
     const { onActivate } = options;
-    onActivate?.({ kind, id });
-    return onActivate !== undefined;
+    if (!onActivate) return false; // a plain-JS caller's `null` too
+    onActivate({ kind, id });
+    return true;
   }
 
   /** A click on a card or a list's handle (not on its controls) activates it. */

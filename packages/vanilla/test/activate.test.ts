@@ -233,6 +233,9 @@ describe("createDrag: activating a card or a list", () => {
     delete options.onActivate;
     expect(key(card("a"), "Enter").defaultPrevented).toBe(false);
     click(card("b"));
+    // A plain-JS caller's `null` is none either.
+    Object.assign(options, { onActivate: null });
+    expect(key(card("a"), "Enter").defaultPrevented).toBe(false);
     expect(activated).toEqual([
       { kind: "card", id: "a" },
       { kind: "card", id: "b" },
