@@ -64,7 +64,7 @@
      "text": "M14: the defects kept in PLAN's Later since the engine's and the adapters' reviews, each reproduced first by a spike, fixed test-first in the engine (and React's and Angular's options), then released as vanilla 1.1.4, react 1.0.1 and angular 0.1.1 by your publish (P7).",
      "add": ["robust"], "arrows": [["engine", "robust", "fixed in"], ["robust", "npm", "patches"]],
      "decision": "M14's theme, robustness: yours (2026-12-25). The plan and its choices: yours.",
-     "review": "owner", "opens": "robustness"
+     "review": "owner", "status": "doing", "opens": "robustness"
     }
    ]
   },
@@ -410,7 +410,7 @@
     "npm": {"kind": "external", "x": 520, "y": 280, "title": "npm", "caption": "L14.8 · P7 · L14.9"}
    },
    "steps": [
-    {"name": "Radio", "title": "The Clone leaves the card's radio group", "text": "L14.1: a checked radio button in a dragged card stayed unchecked after the drop: its Clone, a copy in the same group, took the check. The Clone's radio buttons lose their name; a browser test in Chrome, WebKit and Firefox.", "add": ["radio"], "changes": ["packages/vanilla/src/drag.ts", "e2e/drag.e2e.ts"]},
+    {"name": "Radio", "title": "The Clone leaves the card's radio group", "text": "L14.1: a checked radio button in a dragged card stayed unchecked after the drop: its Clone, a copy in the same group, took the check. The Clone's radio buttons lose their name; a browser test in Chrome, WebKit and Firefox.", "add": ["radio"], "changes": ["packages/vanilla/src/drag.ts", "e2e/drag.e2e.ts"], "status": "done"},
     {"name": "Destroy", "title": "A destroy() during a drop finishes it", "text": "L14.2: a listener calling destroy() inside the Board's move left the card where it was picked up. The drag's end now puts it in the Placeholder's place when the Board holds it there.", "add": ["destroy"], "arrows": [["radio", "destroy", ""]], "changes": ["packages/vanilla/src/drag.ts", "drag.test.ts"]},
     {"name": "Controls", "title": "A card that is a control, a root that is a list", "text": "L14.3: a button or link card started no drag, and a root marked as a list dragged itself. A card that is itself a control drags; only what is inside root moves.", "add": ["control"], "arrows": [["destroy", "control", ""]], "changes": ["drag.ts", "keyboard.ts", "vanilla's README"]},
     {"name": "Native", "title": "The browser's own drag never takes a press", "text": "L14.4: in Firefox a link card, or a press on a card's image, started the browser's drag, not ours. The engine prevents dragstart during its own press. Found by L14.3's spike, not in Later.", "add": ["native"], "arrows": [["control", "native", "found by"]], "changes": ["drag.ts", "e2e/drag.e2e.ts"], "decision": "Fixed in the engine, or documented (draggable=false): yours."},
