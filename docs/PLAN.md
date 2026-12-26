@@ -12,30 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.8 · The release: vanilla 1.1.4, react 1.0.1, angular 0.1.1
-- **Status:** next
-- **Goal:** `main` holds the three patches, checked and ready for the owner's publish (P7).
-- **Depends on:** L14.7.
-- **In scope:** the versions, react's and angular's vanilla range `^1.1.4` (L14.6 needs it), the
-  changelogs dated (react's Unreleased README line ships with 1.0.1); the release check: the gate,
-  the browser suite in WebKit and Firefox, the tarballs, each version free on npm; the Angular CLI
-  apps and the React page on the packed packages with `onActivate` given mid-drag, Esc held and a
-  button card, each seen red on the published versions; the publish commands' dry run from a fresh
-  clone, in zsh (CONVENTIONS §7); the owner's check in real Safari and Firefox; the publish
-  commands in the pull request (vanilla, then react and angular).
-- **Out of scope:** core: its Unreleased line is a README change only (#246), kept for its next
-  release; angular 1.0.0 (Later, the owner's call).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The gate and the browser suite in WebKit and Firefox pass; each tarball holds its version.
-  2. The owner's check passes (their answer in the pull request).
-- **Files:** about 10, 60 lines: three `package.json`s and CHANGELOGs, the lockfile, ROADMAP,
-  STATE, PLAN, HISTORY.
-- **References:** L13.14 (#270).
-- **Review:** owner (versions npm keeps forever, and the check in real Safari and Firefox).
-
 ### L14.9 · After the publish
-- **Status:** waiting (L14.8, P7)
+- **Status:** waiting (P7)
 - **Goal:** what npm has is checked, and tagged.
 - **Depends on:** L14.8; P7.
 - **In scope:** check-pack's npm mode with the three versions; the tags `vanilla-v1.1.4`,

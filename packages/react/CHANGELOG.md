@@ -5,8 +5,11 @@ All notable changes to `@list-picker/react` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.0.1 - 2026-12-26
 ### Changed
 - The README opens with what the package is in one short paragraph.
+- `@list-picker/vanilla` is `^1.1.4`.
 
 ### Fixed
 - Giving or removing `onActivate` in a later render no longer restarts the engine: a drag in
