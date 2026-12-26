@@ -12,7 +12,7 @@ removes the line. Declined proposals never get one; `git log` keeps the ones don
 - **From:** the pull request that proposed it, `<repo>#<n>`.
 - **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
 
-Next id: R-49
+Next id: R-50
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
@@ -27,3 +27,4 @@ Next id: R-49
 | R-41 | The template's site: whatever the page scrolls to stops below the sticky header (`html { scroll-padding-top }` from 49rem, in place of `[id] { scroll-margin-top }`: the focus too, WCAG 2.4.11); a wide table's wrapper is reachable by keyboard (`tabindex="0"`, `role="group"`, a name), as WebKit doesn't focus a scrolling box | `site/src/styles/site.css`, `site/src/readme.ts`, `site/src/pages/about.astro` | upstream (keel) | list-picker#246 |
 | R-45 | A milestone's plan checks each new tool's peers (`npm view <pkg> peerDependencies`) against the repository's before its pull request: Analog's weren't, which led to DEC-47 and the site's Angular 22 | `docs/shared/SESSION.md` (§7) | upstream (keel) | list-picker#257 |
 | R-47 | keel's site template ships the axe test (every page found from the home, both themes, 320 and 1280px), so every library site starts with it | `site/e2e/structure.e2e.ts`, `site/package.json` | upstream (keel) | list-picker#253 |
+| R-49 | The release commands given to the owner carry no `#` comments, their notes go after the block (CONVENTIONS §7's "A release"), and GOTCHAS "Publishing" names the trap: the owner's interactive zsh has `interactivecomments` off, so a trailing comment is read as arguments (#270's and #285's blocks) | `docs/CONVENTIONS.md`, `docs/GOTCHAS.md` | accepted (2026-12-26) | list-picker#285 |
