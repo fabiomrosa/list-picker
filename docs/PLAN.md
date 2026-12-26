@@ -12,27 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.6 · The adapters keep their engine when onActivate comes or goes
-- **Status:** next
-- **Goal:** giving or removing `onActivate` during a pointer drag neither ends the drag nor lets
-  the release's click activate the card, in React and Angular.
-- **Depends on:** L14.5 (with vanilla 1.1.3, an adapter that no longer restarts would never see an
-  `onActivate` given later: they need `^1.1.4`, L14.8).
-- **In scope:** `useListPicker` and `[lpBoard]` pass `onActivate` as a getter and no longer restart
-  the engine when it appears or goes. Tests: React's `use-list-picker.test.tsx` and Angular's
-  `board.test.ts` (a re-render with `onActivate` mid-drag: the Clone stays, the click activates
-  nothing), each seen red. GOTCHAS' line on the restart goes; React's and Angular's CHANGELOGs.
-- **Out of scope:** the other options (already the latest, called each time).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. React and Angular: `onActivate` given or removed mid-drag keeps the drag; the release's click
-     activates nothing.
-- **Files:** about 9, 100 lines: `use-list-picker.ts`, angular's `board.ts`, two test files,
-  GOTCHAS, two CHANGELOGs, PLAN, HISTORY, STATE.
-- **References:** L10.3's review; the spike's diff in #276.
-
 ### L14.7 · Esc held down stays with the engine
-- **Status:** waiting (L14.6)
+- **Status:** next
 - **Goal:** the repeats of an Esc that cancelled a drag or a pick-up stay with the engine.
 - **Depends on:** L14.6.
 - **In scope:** `keyboard.ts`: after the engine takes an Esc, the root's keydown listener stops

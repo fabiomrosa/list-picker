@@ -5,6 +5,10 @@ All notable changes to `@list-picker/angular` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+### Fixed
+- Giving or removing `onActivate` in `[lpOptions]` no longer restarts the engine: a drag in
+  progress goes on, and its release's click activates nothing. Needs vanilla 1.1.4, which reads
+  `onActivate` at each click and Enter.
 
 ## 0.1.0 - 2026-12-25
 ### Added

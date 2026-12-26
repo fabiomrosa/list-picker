@@ -71,14 +71,14 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-26, L14.6, the adapters keep their engine when `onActivate` comes or goes:**
+  `useListPicker` and `[lpBoard]` pass it as a getter, so a drag goes on through a render or
+  options that give or remove it, and its release's click activates nothing. They need vanilla
+  1.1.4 (L14.8). In react's and angular's Unreleased.
 - **2026-12-26, L14.5, the engine reads `onActivate` at each use:** given or removed on the options
   object after `createDrag`, it takes effect at the next click or Enter; without one, Enter's
   default goes on. `DragOptions` says when it is read. In vanilla's Unreleased.
 - **2026-12-26, L14.4, the browser's own drag never takes a press:** in Firefox, a link card, or a
   press on a card's image, drags the card: a `dragstart` listener on `root` prevents the browser's
   drag during a press. Seen red in Firefox by a browser test; a unit test guards it in CI.
-- **2026-12-26, L14.3, a card that is a control, a root that is a list:** a card that is itself
-  a button or a link drags and activates on a click; a `root` that is itself a list never moves or
-  activates, its cards do. A browser test drags a button card, and moves one with Space without
-  activating it.
-- **Next:** L14.6, the adapters keep their engine when `onActivate` comes or goes.
+- **Next:** L14.7, Esc held down stays with the engine.

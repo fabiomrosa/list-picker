@@ -175,10 +175,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   unless its dependencies say when: list only what it must follow, and guard anything "only when X
   changes" inside it (R-14; legacy's React Player, #129, ran its end-of-track effect on every
   render).
-- `useListPicker` restarts the engine when `onActivate` is given or removed: the engine decides at
-  its start whether Enter activates, and a wrapper always passed would make Enter `preventDefault`
+- `useListPicker` and `[lpBoard]` pass `onActivate` as a getter, which the engine reads at each
+  click and Enter (L14.5), never as a wrapper: one always passed would make Enter `preventDefault`
   with no `onActivate`. `canMove`'s wrapper is always passed: one allowing every move is the
-  engine's default (L10.3).
+  engine's default (L10.3, L14.6).
 - esbuild follows the nearest `tsconfig.json`'s `paths`, so the React page's bundle would take the
   packages' `src`, not the built `dist` the demo page imports: `--tsconfig-raw={}` turns that off
   (L10.4). React's CommonJS also reads `process.env.NODE_ENV`, which the bundle `--define`s.

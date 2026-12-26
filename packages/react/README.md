@@ -83,8 +83,8 @@ function Planner({ limit }: { limit: number }) {
 }
 ```
 
-Giving or removing `onActivate` restarts the engine, since it decides at its start whether Enter
-activates: a drag in progress then ends. Changing it, or `canMove` and `messages`, doesn't.
+Giving, changing or removing `onActivate`, `canMove` or `messages` in a later render takes effect
+without restarting the engine: a drag in progress goes on.
 
 ## Saving the order
 

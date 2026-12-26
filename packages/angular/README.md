@@ -106,9 +106,8 @@ export class Planner {
 }
 ```
 
-Giving or removing `onActivate` restarts the engine, since it decides at its start whether a click
-and Enter activate: a drag in progress then ends. Changing it, or `canMove` and `messages`,
-doesn't.
+Giving, changing or removing `onActivate`, `canMove` or `messages` takes effect without restarting
+the engine: a drag in progress goes on.
 
 ## Saving the order
 
