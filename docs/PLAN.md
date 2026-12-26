@@ -12,35 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.7 · Esc held down stays with the engine
-- **Status:** next
-- **Goal:** the repeats of an Esc that cancelled a drag or a pick-up stay with the engine.
-- **Depends on:** L14.6.
-- **In scope:** `keyboard.ts`: after the engine takes an Esc, the root's keydown listener stops
-  Esc's repeats (`event.repeat`) until another key; `drag.ts`: a pointer drag's Esc gives the
-  focus back to what held it inside the item at the press (`preventScroll`), so its repeats come to
-  the root (Chrome moves the focus to `body` when the item is hidden). Within AGENTS: the Esc
-  handler puts back the focus the drag's hiding took, and no listener outlives the drag. Tests:
-  `keyboard.test.ts`, `drag.test.ts` (the real focus path) and `e2e/drag.e2e.ts` (Esc held during
-  a real drag: Chrome; WebKit and Firefox by hand, checking their held keys repeat), each seen red;
-  vanilla's README (the focus after Esc; a page's handler listening in the capture phase still sees
-  the repeats; the limit left: a card with no focus inside at the press); GOTCHAS; vanilla's
-  CHANGELOG.
-- **Out of scope:** the focus after a pointer drop (it stays where the browser put it: only Esc,
-  which cancels, puts it back); a page's Esc handler that wants the repeats inside `root` (it gets
-  them again after any other key).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Esc held during a pointer drag or a keyboard pick-up: no repeat reaches a bubbling Esc handler
-     on the page.
-  2. After Esc cancels a pointer drag, the focus is back on the card (or the control in it) that
-     held it at the press.
-- **Files:** about 11, 140 lines: `keyboard.ts`, `drag.ts`, two test files, `e2e/drag.e2e.ts`,
-  vanilla's README and CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** PLAN "Later"; the spike's diff in #276.
-
 ### L14.8 · The release: vanilla 1.1.4, react 1.0.1, angular 0.1.1
-- **Status:** waiting (L14.7)
+- **Status:** next
 - **Goal:** `main` holds the three patches, checked and ready for the owner's publish (P7).
 - **Depends on:** L14.7.
 - **In scope:** the versions, react's and angular's vanilla range `^1.1.4` (L14.6 needs it), the

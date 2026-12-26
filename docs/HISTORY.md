@@ -100,3 +100,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L14.4 | The browser's own drag never takes a press | 2026-12-26 | #281 |
 | L14.5 | The engine reads onActivate at each use | 2026-12-26 | #282 |
 | L14.6 | The adapters keep their engine when onActivate comes or goes | 2026-12-26 | #283 |
+| L14.7 | Esc held down stays with the engine | 2026-12-26 | #284 |

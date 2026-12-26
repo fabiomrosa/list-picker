@@ -627,6 +627,33 @@ describe("createDrag: cancel, and what starts nothing", () => {
     }
   });
 
+  it("gives the card back the focus on Esc, and keeps the repeats of Esc held down from the page", async () => {
+    const seen: string[] = [];
+    const onDocument = (event: KeyboardEvent) => seen.push(`${event.key} ${event.repeat}`);
+    document.addEventListener("keydown", onDocument);
+    // To the focused element, as a key goes: the body during the drag, the card being hidden.
+    const esc = (repeat: boolean) =>
+      (document.activeElement ?? document.body).dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", repeat, bubbles: true }),
+      );
+    try {
+      ctx.card("a").tabIndex = 0;
+      ctx.card("a").focus(); // as a press focuses it
+      await dragToDone();
+      ctx.card("a").blur(); // as hiding it does (Chrome)
+      esc(false); // the drag's: cancels it
+      expect(document.activeElement).toBe(ctx.card("a"));
+      esc(true); // its repeats, Esc still held
+      esc(true);
+      expect(seen).toEqual([]);
+      esc(false); // pressed again: the page's
+      esc(true);
+      expect(seen).toEqual(["Escape false", "Escape true"]);
+    } finally {
+      document.removeEventListener("keydown", onDocument);
+    }
+  });
+
   it("listens to keydown on the document only during a drag", () => {
     const add = vi.spyOn(document, "addEventListener");
     const remove = vi.spyOn(document, "removeEventListener");

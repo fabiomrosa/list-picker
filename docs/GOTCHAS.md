@@ -137,6 +137,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   after one abandoned with Esc and released inside `root`: the engine swallows the next click after
   a drag, and a browser test checks it. A page's own capture-phase click listeners on `window` or
   `document` still see that click.
+- Chrome and Firefox move the focus to `body` when a drag hides the focused card, so the repeats of
+  a key held down then go to `body`, outside `root`: the Esc that cancels a pointer drag gives the
+  focus back (L14.7). In Playwright, `keyboard.down` of a key already down sends a repeat
+  (`repeat: true`), as a held key does.
 - After a redraw blurs a focused element, the focus is on `body`, exactly as after a click on a
   blank part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard
   takes the focus back from `body` only right after its own step, or once the element that held it
