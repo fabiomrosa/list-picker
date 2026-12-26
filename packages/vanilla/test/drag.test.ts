@@ -665,6 +665,25 @@ describe("createDrag: a board inside a control", () => {
   });
 });
 
+describe("createDrag: a card that is itself a control", () => {
+  it.each([
+    '<button type="button" data-lp-card="a">A</button>',
+    '<a href="#a" data-lp-card="a">A</a>',
+  ])("drags it, as a handle that is itself a control: %s", (markup) => {
+    document.body.innerHTML = `<div id="root"><div data-lp-cards="todo">${markup}</div></div>`;
+    const board = new Board<Entity, Entity>();
+    board.addList({ id: "todo" }, null);
+    board.addCard("todo", { id: "a" }, null);
+    const root = document.getElementById("root") as HTMLElement;
+    const drag = createDrag(root, board);
+    const card = root.querySelector("[data-lp-card]") as HTMLElement;
+    pointer(card, "pointerdown", 50, 30);
+    pointer(card, "pointermove", 80, 30);
+    expect(card.hasAttribute("data-lp-dragging")).toBe(true);
+    drag.destroy();
+  });
+});
+
 describe("createDrag: auto-scroll", () => {
   let ctx: ReturnType<typeof setup>;
   let drag: Drag;
@@ -926,6 +945,30 @@ describe("createDrag: lists, by a handle", () => {
       // rethrown after the DOM follows the Board
     }
     expect(domLists()).toEqual(boardLists());
+  });
+});
+
+describe("createDrag: a root that is itself a list", () => {
+  it("never drags the root by its handle; its cards still drag", () => {
+    document.body.innerHTML = `
+      <section data-lp-list="todo" id="root"><h2 data-lp-list-handle>To do</h2>
+        <ul data-lp-cards="todo"><li data-lp-card="a">A</li></ul></section>`;
+    const board = new Board<Entity, Entity>();
+    board.addList({ id: "todo" }, null);
+    board.addCard("todo", { id: "a" }, null);
+    const root = document.getElementById("root") as HTMLElement;
+    const drag = createDrag(root, board);
+    const handle = root.querySelector("[data-lp-list-handle]") as HTMLElement;
+    pointer(handle, "pointerdown", 50, 10);
+    pointer(handle, "pointermove", 80, 10);
+    expect(root.hasAttribute("data-lp-dragging")).toBe(false);
+    expect(document.querySelector("[data-lp-placeholder]")).toBeNull();
+    pointer(handle, "pointerup", 80, 10);
+    const card = root.querySelector("[data-lp-card]") as HTMLElement;
+    pointer(card, "pointerdown", 50, 60);
+    pointer(card, "pointermove", 80, 60);
+    expect(card.hasAttribute("data-lp-dragging")).toBe(true);
+    drag.destroy();
   });
 });
 

@@ -71,13 +71,14 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-26, L14.3, a card that is a control, a root that is a list:** a card that is itself
+  a button or a link drags and activates on a click; a `root` that is itself a list never moves or
+  activates, its cards do. A browser test drags a button card, and moves one with Space without
+  activating it.
 - **2026-12-26, L14.2, a `destroy()` during a drop finishes it:** a Board listener calling
   `destroy()` during a pointer drop leaves the DOM in the Board's order: `end()` puts the item in
   the Placeholder's place when the Board holds it there. In vanilla's Unreleased.
 - **2026-12-26, L14.1, the Clone leaves the card's radio group:** a card holding a checked radio
   button keeps it checked after a drag; the Clone's radio buttons have no `name`. Seen red in
   Chrome, WebKit and Firefox by a browser test; in vanilla's Unreleased.
-- **2026-12-25, L13.15, after the vanilla 1.1.3 publish:** the owner published vanilla 1.1.3 (P6)
-  from the release commit; check-pack's npm mode passes on the four packages, npm's tarball
-  matches a pack of that commit, and `vanilla-v1.1.3` tags it. M13's slices are all done.
-- **Next:** L14.3, a card that is a control, a root that is a list.
+- **Next:** L14.4, the browser's own drag never takes a press.

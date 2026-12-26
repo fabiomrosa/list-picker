@@ -91,7 +91,8 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const list = focus.hasAttribute("data-lp-list-handle")
       ? focus.closest<HTMLElement>(`[${ATTRIBUTE.list}]`)
       : null;
-    if (!list?.parentElement || !root.contains(list)) return undefined;
+    // Only inside `root`: a `root` that is itself a list never moves.
+    if (!list?.parentElement || list === root || !root.contains(list)) return undefined;
     return { kind: "list", item: list, focus, container: list.parentElement };
   }
 

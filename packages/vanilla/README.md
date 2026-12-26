@@ -74,7 +74,9 @@ the arrows and Space (Esc puts it back).
 | `data-lp-live` | The live region (visually hidden, in `document.body`). |
 
 `mount` writes the first four; with `createDrag` you write them. A press on a `button`, `input`,
-`select`, `textarea`, link or `contenteditable` inside a card or a list header starts no drag.
+`select`, `textarea`, link or `contenteditable` inside a card or a list header starts no drag; a
+card or a list's handle that is itself a `button` or a link drags. Only what is inside `root`
+moves: a `root` that is itself a `[data-lp-list]` never does, and its cards do.
 
 ## Styling a board
 

@@ -49,7 +49,8 @@
   const activated = [];
   window.activated = activated; // for the tests
   // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only;
-  // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements.
+  // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements;
+  // `?cards=button`: each card is itself a button.
   const params = new URLSearchParams(location.search);
   const refused = params.get("refuse");
   const options = {
@@ -65,6 +66,12 @@
       return title;
     },
     renderCard(card) {
+      if (params.get("cards") === "button") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = card.id.toUpperCase();
+        return button;
+      }
       const element = document.createElement("div");
       element.className = "card";
       element.textContent = card.id.toUpperCase();

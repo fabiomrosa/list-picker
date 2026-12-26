@@ -67,6 +67,29 @@ describe("createDrag: activating a card or a list", () => {
     ]);
   });
 
+  it.each(["button", "a"])("activates a card that is itself a <%s> on a click", (tag) => {
+    const control = document.createElement(tag);
+    control.setAttribute("data-lp-card", "b");
+    if (tag === "a") control.setAttribute("href", "#b");
+    card("b").replaceWith(control);
+    pointer(control, "pointerdown", 50, 30);
+    pointer(control, "pointerup", 50, 30);
+    click(control);
+    expect(activated).toEqual([{ kind: "card", id: "b" }]);
+  });
+
+  it("never activates a root that is itself a list, by its handle; its cards still activate", () => {
+    drag?.destroy();
+    const list = root.querySelector("[data-lp-list]") as HTMLElement;
+    drag = createDrag(list, board, { onActivate: (item) => activated.push({ ...item }) });
+    pointer(handle(), "pointerdown", 50, 10);
+    pointer(handle(), "pointerup", 50, 10);
+    click(handle());
+    key(handle(), "Enter");
+    click(card("b"));
+    expect(activated).toEqual([{ kind: "card", id: "b" }]);
+  });
+
   it("activates a list pressed by its handle when the click goes to the list (pointer capture)", () => {
     const list = root.querySelector("[data-lp-list]") as HTMLElement;
     pointer(handle(), "pointerdown", 50, 10);

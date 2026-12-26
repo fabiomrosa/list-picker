@@ -402,6 +402,25 @@ test("a click on a list's title activates the list; the click after a drag cance
   expect(await activated()).toEqual(["list:todo"]);
 });
 
+test("a card that is itself a button drags, and activates on a click, not on Space", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html?cards=button");
+  const activated = () =>
+    page.evaluate(() => (window as unknown as { activated: string[] }).activated);
+  await pickUp(page, "a");
+  await moveOver(page, '[data-lp-card="c"]', 0.75);
+  await page.mouse.up();
+  expect(await dropped(page, "todo")).toEqual(["b", "c", "a", "e", "f", "g"]);
+  await page.locator('[data-lp-card="b"]').click();
+  expect(await activated()).toEqual(["card:b"]);
+  // A button clicks on Space's keyup: picked up and dropped, it is not activated.
+  await page.locator('[data-lp-card="e"]').focus();
+  for (const key of ["Space", "ArrowDown", "Space"]) await page.keyboard.press(key);
+  expect(await dropped(page, "todo")).toEqual(["b", "c", "a", "f", "e", "g"]);
+  expect(await activated()).toEqual(["card:b"]);
+});
+
 test("the Placeholder never shows in a list canMove refuses, and a drop there moves nothing", async ({
   page,
 }) => {

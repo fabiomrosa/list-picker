@@ -12,32 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.3 · A card that is a control, a root that is a list
-- **Status:** next
-- **Goal:** a card that is itself a button or a link drags and activates; a `root` that is itself
-  a `[data-lp-list]` never moves.
-- **Depends on:** L14.2.
-- **In scope:** `drag.ts`'s `pressed()`: a press on a control that is the card itself starts a drag
-  (as a handle that is a button already does); only strict descendants of `root` are items, in
-  `pressed()` and `keyboard.ts`'s `movable()`. Tests in `drag.test.ts`, `activate.test.ts` and
-  `keyboard.test.ts`; a browser test: a `<button>` card dragged, and picked up with Space without
-  its click activating it (Chrome; WebKit and Firefox by hand: a button's Space clicks on keyup).
-  Vanilla's README (a card or a list's handle may be a button or a link; a `root` that is a list
-  doesn't move, its cards do); vanilla's CHANGELOG.
-- **Out of scope:** text fields as cards (an `<input>` card now takes a press as a drag: not
-  supported, not documented); a link card in Firefox (L14.4).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A `<button>` card and an `<a href>` card drag by pointer and activate on a click; Space picks
-     a button card up without activating it.
-  2. A `root` with `data-lp-list` neither drags nor moves with the keyboard; its cards do; its own
-     handle no longer activates as a list.
-- **Files:** about 10, 160 lines: `drag.ts`, `keyboard.ts`, three test files, `e2e/drag.e2e.ts`,
-  vanilla's README and CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** L8.9's and L8.12's reviews; the spike's diff in #276.
-
 ### L14.4 · The browser's own drag never takes a press
-- **Status:** waiting (L14.3)
+- **Status:** next
 - **Goal:** in Firefox, a card that is itself a link, or a press on an image inside a card, drags
   the card.
 - **Depends on:** L14.3.
@@ -163,6 +139,11 @@ the owner's publish (P7).
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - In a `<form>`, a Clone's named controls join the form's elements while it is shown, so a
   `FormData` taken during a drag holds them twice (not shown red; L14.1's spike).
+- Cards that are themselves controls (L14.3's review, not shown red): a link card activates and
+  navigates on a click but only activates on Enter; the Placeholder copies the card's tag, so a
+  `<button>` card's is an empty focusable button during a drag; an `<input>` card (unsupported)
+  gets an `<input>` Placeholder, and a radio card's Clone keeps its `name` (L14.1 clears only the
+  Clone's descendants).
 - `@list-picker/angular` 1.0.0 once the site's demos (L13.11, L13.12), its first app, have used
   the API unchanged: the owner's call (CONVENTIONS §7; their choice of 0.1.0 for P5, 2026-12-25).
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
