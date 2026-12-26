@@ -1167,6 +1167,22 @@ describe("createDrag: destroy() from a Board listener during the drop", () => {
     pointer(handle, "pointerup", 200, 10);
     expect([...ctx.board.lists()].map((value) => value.id)).toEqual(["done", "todo"]);
     expect(domLists()).toEqual(["done", "todo"]);
+    expect(list("todo").parentElement?.getAttribute("style")).toBeNull();
+    expectNothingLeft();
+  });
+
+  it("a drop's place is forgotten: Esc on the next drag puts the item back", async () => {
+    drag = createDrag(ctx.root, ctx.board);
+    await dragCard(ctx.card("c"), 170);
+    pointer(ctx.card("a"), "pointerdown", 50, 130);
+    pointer(ctx.card("a"), "pointermove", 70, 130);
+    under = list("done");
+    pointer(ctx.card("a"), "pointermove", 60, 300);
+    await frame();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(boardOrder()).toEqual([["b", "a", "c"], []]);
+    expect(domOrder()).toEqual(boardOrder());
+    drag.destroy();
     expectNothingLeft();
   });
 
