@@ -6,8 +6,10 @@
 *.local.*
 .env*.local
 
-# Claude Code local settings
+# Claude Code local settings, and an agent's worktrees (a `git add -A` would stage one as an
+# embedded repository)
 .claude/settings.local.json
+.claude/worktrees/
 
 # Build and test output
 node_modules/
