@@ -522,6 +522,31 @@ test("the drag's Esc reaches no Esc handler of the page; the next Esc does", asy
   expect(await escapes()).toBe(1);
 });
 
+test("Esc held down: its repeats, after it cancels a drag, reach no Esc handler either", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const target = window as unknown as { escapes: boolean[] };
+    target.escapes = [];
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") target.escapes.push(event.repeat);
+    });
+  });
+  const escapes = () => page.evaluate(() => (window as unknown as { escapes: boolean[] }).escapes);
+  await pickUp(page, "a");
+  // Playwright's `down` of a key already down is a repeat (`repeat: true`), as a held key's.
+  for (let i = 0; i < 3; i++) await page.keyboard.down("Escape");
+  await page.keyboard.up("Escape");
+  // The press focused the card; hiding it took the focus (Chrome): Esc gives it back.
+  await expect(page.locator('[data-lp-card="a"]')).toBeFocused();
+  await page.mouse.up();
+  expect(await escapes()).toEqual([]);
+  await page.keyboard.down("Escape"); // pressed again: the page's own, repeats too
+  await page.keyboard.down("Escape");
+  await page.keyboard.up("Escape");
+  expect(await escapes()).toEqual([false, true]);
+});
+
 test("the Clone keeps the card's look: its own class, white on the demo page", async ({ page }) => {
   await pickUp(page, "a", 30, 30);
   const clone = page.locator("[data-lp-clone]");

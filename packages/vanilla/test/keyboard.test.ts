@@ -127,6 +127,39 @@ describe("createDrag: a card picked up with the keyboard", () => {
     }
   });
 
+  it("keeps the repeats of its Esc, held down, from the page, until Esc is pressed again", () => {
+    const seen: string[] = [];
+    const onDocument = (event: KeyboardEvent) =>
+      event.key === "Escape" && seen.push(`${event.repeat} ${event.defaultPrevented}`);
+    document.addEventListener("keydown", onDocument);
+    try {
+      press("b", " ", "ArrowDown", "Escape"); // the pick-up's Esc
+      key(ctx.card("b"), "Escape", true); // its repeats, Esc still held
+      key(ctx.card("b"), "Escape", true);
+      expect(seen).toEqual([]);
+      key(ctx.card("b"), "Escape"); // pressed again, nothing picked up: the page's
+      key(ctx.card("b"), "Escape", true);
+      expect(seen).toEqual(["false false", "true false"]);
+    } finally {
+      document.removeEventListener("keydown", onDocument);
+    }
+  });
+
+  it("lets Esc's repeats through again once its Esc is released", () => {
+    const seen: boolean[] = [];
+    const onDocument = (event: KeyboardEvent) => event.key === "Escape" && seen.push(event.repeat);
+    document.addEventListener("keydown", onDocument);
+    try {
+      press("b", " ", "ArrowDown", "Escape");
+      ctx.card("b").dispatchEvent(new KeyboardEvent("keyup", { key: "Escape", bubbles: true }));
+      // An Esc pressed outside `root` (a dialog's) and held while the focus comes back to the card.
+      key(ctx.card("b"), "Escape", true);
+      expect(seen).toEqual([true]);
+    } finally {
+      document.removeEventListener("keydown", onDocument);
+    }
+  });
+
   it("keeps the browser's Esc action too when a Board listener throws during Esc", () => {
     press("b", " ", "ArrowDown");
     ctx.board.on("move", () => {

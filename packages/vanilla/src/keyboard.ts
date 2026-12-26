@@ -8,6 +8,8 @@ export interface Keyboard {
   destroy(): void;
   /** Drops the picked-up item, if any, where it is (a pointer press takes over). */
   drop(): void;
+  /** Takes the repeats of an Esc the engine took elsewhere (a pointer drag's), Esc held down. */
+  escaped(): void;
   /** Puts `next` in the place of `current`; the focus and a pick-up of `current` move to `next`. */
   replace(current: HTMLElement, next: HTMLElement): void;
   /** Runs `write`, which may move the focused element: it stays focused, and a pick-up stays. */
@@ -83,6 +85,12 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   let refocusFrame: number | undefined;
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
   let moving = false;
+  /**
+   * Set by an Esc the engine took, until its release or the next key in `root` that is not its
+   * repeat: Esc held down, its repeats are the engine's too (a page's Esc handler would close a
+   * dialog under it).
+   */
+  let escaping = false;
 
   /** The card or the list (by its handle) that `focus` would move, if any. */
   function movable(focus: HTMLElement): Omit<Grab, "before" | "origin" | "id"> | undefined {
@@ -101,6 +109,12 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const focus = event.target;
     // Only on the card or the handle itself: their controls keep their keys.
     if (!(focus instanceof HTMLElement) || !root.contains(focus)) return;
+    if (escaping && event.repeat && event.key === "Escape") {
+      event.stopPropagation();
+      event.preventDefault();
+      return;
+    }
+    escaping = false;
     if (event.repeat && (event.key === " " || event.key === "Enter")) return;
     if (!moveElements) {
       follow();
@@ -134,6 +148,7 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       // The engine's alone, even if `back` throws: no other Esc handler, nor the browser's action.
       event.stopPropagation();
       event.preventDefault();
+      escaping = true;
       back(held);
     } else if (horizontal && held.kind === "card") {
       across(held, by);
@@ -460,15 +475,25 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     say(event, kind, item);
   }
 
+  /** Esc released: the repeats of a later Esc, pressed outside `root`, are the page's. */
+  function onKeyUp(event: KeyboardEvent): void {
+    if (event.key === "Escape") escaping = false;
+  }
+
   root.addEventListener("keydown", onKeyDown);
+  root.addEventListener("keyup", onKeyUp);
   return {
     destroy() {
       release();
       clearTimeout(refocus);
       if (refocusFrame !== undefined) cancelAnimationFrame(refocusFrame);
       root.removeEventListener("keydown", onKeyDown);
+      root.removeEventListener("keyup", onKeyUp);
     },
     drop: release,
+    escaped() {
+      escaping = true;
+    },
     replace(current, next) {
       const focused = current.contains(document.activeElement);
       moving = true;

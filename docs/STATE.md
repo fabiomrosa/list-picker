@@ -71,6 +71,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-26, L14.7, Esc held down stays with the engine:** the repeats of an Esc that cancelled
+  a drag or a pick-up reach no page handler until another key, and a pointer drag's Esc gives the
+  focus back to the card. Seen red in Chrome, WebKit and Firefox. M14's fixes are all on `main`.
 - **2026-12-26, L14.6, the adapters keep their engine when `onActivate` comes or goes:**
   `useListPicker` and `[lpBoard]` pass it as a getter, so a drag goes on through a render or
   options that give or remove it, and its release's click activates nothing. They need vanilla
@@ -78,7 +81,4 @@ None.
 - **2026-12-26, L14.5, the engine reads `onActivate` at each use:** given or removed on the options
   object after `createDrag`, it takes effect at the next click or Enter; without one, Enter's
   default goes on. `DragOptions` says when it is read. In vanilla's Unreleased.
-- **2026-12-26, L14.4, the browser's own drag never takes a press:** in Firefox, a link card, or a
-  press on a card's image, drags the card: a `dragstart` listener on `root` prevents the browser's
-  drag during a press. Seen red in Firefox by a browser test; a unit test guards it in CI.
-- **Next:** L14.7, Esc held down stays with the engine.
+- **Next:** L14.8, the release: vanilla 1.1.4, react 1.0.1, angular 0.1.1 (your check).

@@ -134,6 +134,8 @@ interface Active {
   readonly display: string;
   /** Where it was picked up: always an allowed place. */
   readonly origin: Target;
+  /** What had the focus in the item at the start, which hiding it took (Chrome, Firefox). */
+  readonly focus: HTMLElement | undefined;
 }
 
 /**
@@ -452,6 +454,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     });
 
     const display = item.style.display;
+    const focused = document.activeElement;
+    const focus = focused instanceof HTMLElement && item.contains(focused) ? focused : undefined;
     let after = item.nextElementSibling;
     while (after && !after.hasAttribute(kind.attribute)) after = after.nextElementSibling;
     const origin = {
@@ -464,18 +468,30 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     item.setAttribute("data-lp-dragging", "");
     // Inside `root`, so the author's descendant selectors still style it.
     root.append(clone);
-    return { kind, item, clone, placeholder, display, origin };
+    return { kind, item, clone, placeholder, display, origin, focus };
   }
 
   /**
    * Esc abandons the drag: everything goes back, nothing moves. Caught in the capture phase and
-   * stopped there, so no other Esc handler of the page (a dialog's) also runs.
+   * stopped there, so no other Esc handler of the page (a dialog's) also runs. The item gets back
+   * the focus its hiding took, so the repeats of Esc held down come to `root`, which keeps them
+   * too (this listener ends with the drag).
    */
   function onKeyDown(event: KeyboardEvent): void {
     if (event.key !== "Escape") return;
     event.stopPropagation();
     event.preventDefault();
-    cancel();
+    const item = active?.item;
+    const focus = active?.focus;
+    keyboard.escaped();
+    try {
+      cancel();
+    } finally {
+      // Only what the hiding took: the focus on `body`, or still in the item (WebKit).
+      const now = document.activeElement;
+      if (now === document.body || (now && item?.contains(now)))
+        focus?.focus({ preventScroll: true });
+    }
   }
 
   /** Ends the press or drag without a move, announcing an abandoned drag. */
