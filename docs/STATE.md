@@ -71,14 +71,13 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-26, L14.2, a `destroy()` during a drop finishes it:** a Board listener calling
+  `destroy()` during a pointer drop leaves the DOM in the Board's order: `end()` puts the item in
+  the Placeholder's place when the Board holds it there. In vanilla's Unreleased.
 - **2026-12-26, L14.1, the Clone leaves the card's radio group:** a card holding a checked radio
   button keeps it checked after a drag; the Clone's radio buttons have no `name`. Seen red in
   Chrome, WebKit and Firefox by a browser test; in vanilla's Unreleased.
 - **2026-12-25, L13.15, after the vanilla 1.1.3 publish:** the owner published vanilla 1.1.3 (P6)
   from the release commit; check-pack's npm mode passes on the four packages, npm's tarball
   matches a pack of that commit, and `vanilla-v1.1.3` tags it. M13's slices are all done.
-- **2026-12-25, L13.14, the release: vanilla 1.1.3:** `main` holds vanilla 1.1.3, L13.13's fix,
-  its changelog dated; checked by the gate, the browser suite in WebKit and Firefox, its tarball,
-  Angular CLI apps on the packed packages with quick keys, and the owner in real Safari and
-  Firefox. Angular stays 0.1.0: its `^1.1.2` takes 1.1.3.
-- **Next:** L14.2, a `destroy()` during a drop finishes it.
+- **Next:** L14.3, a card that is a control, a root that is a list.

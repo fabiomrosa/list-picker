@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { Board } from "@list-picker/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createDrag, type Drag } from "../src/index.ts";
+import { createDrag, type Drag, mount } from "../src/index.ts";
 
 type Entity = { id: string };
 
@@ -1037,5 +1037,195 @@ describe("createDrag with moveElements: false (a renderer draws the move)", () =
     else if (how === "Esc") document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     else drag.destroy();
     expect(removed).toEqual(["change"]);
+  });
+});
+
+/**
+ * Every listener added from now on to the document's nodes or the window, less those removed
+ * since. happy-dom's `EventTarget` is not `globalThis.EventTarget` (GOTCHAS): the spies go on the
+ * prototype holding `document`'s `addEventListener`.
+ */
+function listenersLeft(): unknown[][] {
+  const left: unknown[][] = [];
+  const capture = (options: unknown) =>
+    typeof options === "boolean"
+      ? options
+      : !!(options as { capture?: boolean } | undefined)?.capture;
+  let proto: EventTarget = document;
+  while (!Object.hasOwn(proto, "addEventListener")) proto = Object.getPrototypeOf(proto);
+  const { addEventListener: add, removeEventListener: remove } = proto;
+  vi.spyOn(proto, "addEventListener").mockImplementation(function (this: EventTarget, ...args) {
+    // happy-dom adds its own to an AbortSignal: only the document's nodes and the window count.
+    if (this instanceof Node || this === window)
+      left.push([this, args[0], args[1], capture(args[2])]);
+    add.apply(this, args);
+  });
+  vi.spyOn(proto, "removeEventListener").mockImplementation(function (this: EventTarget, ...args) {
+    const at = left.findIndex(
+      ([target, type, listener, captured]) =>
+        target === this &&
+        type === args[0] &&
+        listener === args[1] &&
+        captured === capture(args[2]),
+    );
+    if (at !== -1) left.splice(at, 1);
+    remove.apply(this, args);
+  });
+  return left;
+}
+
+describe("createDrag: destroy() from a Board listener during the drop", () => {
+  let ctx: ReturnType<typeof setup>;
+  let drag: Drag;
+  let under: Element | null;
+  let left: unknown[][];
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+  const list = (id: string) => ctx.root.querySelector(`[data-lp-cards="${id}"]`) as HTMLElement;
+  const domOrder = () =>
+    [...ctx.root.querySelectorAll("[data-lp-cards]")].map((cards) =>
+      [...cards.querySelectorAll("[data-lp-card]")].map((card) =>
+        card.getAttribute("data-lp-card"),
+      ),
+    );
+  const boardOrder = () =>
+    [...ctx.board.lists()].map((value) => [...ctx.board.cards(value.id)].map((card) => card.id));
+  /** No Clone, Placeholder, mark, inline style or listener of the engine's is left. */
+  function expectNothingLeft() {
+    const marks =
+      "[data-lp-clone], [data-lp-placeholder], [data-lp-dragging], [data-lp-grabbed], [data-lp-live]";
+    expect(document.querySelector(marks)).toBeNull();
+    expect(ctx.card("a").getAttribute("style")).toBe("display: flex; margin: 3px 2px;");
+    expect(left.map(([target, type]) => `${(target as Node).nodeName} ${type}`)).toEqual([]);
+  }
+
+  beforeEach(() => {
+    ctx = setup();
+    // A third card c, and boxes: b 100–140, c 160–200.
+    const c = document.createElement("li");
+    c.setAttribute("data-lp-card", "c");
+    ctx.card("b").after(c);
+    ctx.board.addCard("todo", { id: "c" }, null);
+    ctx.card("b").getBoundingClientRect = () => new DOMRect(10, 100, 200, 40);
+    ctx.card("c").getBoundingClientRect = () => new DOMRect(10, 160, 200, 40);
+    under = null;
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => under);
+    left = listenersLeft();
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  async function dragCard(target: Element, y: number) {
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    pointer(ctx.card("a"), "pointermove", 70, 30);
+    under = target;
+    pointer(ctx.card("a"), "pointermove", 60, y);
+    await frame();
+    pointer(ctx.card("a"), "pointerup", 60, y);
+  }
+
+  it.each(["move", "change"] as const)(
+    "finishes a card's drop within its list (%s)",
+    async (event) => {
+      drag = createDrag(ctx.root, ctx.board);
+      ctx.board.on(event, () => drag.destroy());
+      await dragCard(ctx.card("c"), 170);
+      expect(boardOrder()).toEqual([["b", "a", "c"], []]);
+      expect(domOrder()).toEqual(boardOrder());
+      expectNothingLeft();
+    },
+  );
+
+  it.each(["move", "change"] as const)(
+    "finishes a card's drop into another list (%s)",
+    async (event) => {
+      drag = createDrag(ctx.root, ctx.board);
+      ctx.board.on(event, () => drag.destroy());
+      await dragCard(list("done"), 300);
+      expect(boardOrder()).toEqual([["b", "c"], ["a"]]);
+      expect(domOrder()).toEqual(boardOrder());
+      expectNothingLeft();
+    },
+  );
+
+  it.each(["move", "change"] as const)("finishes a list's drop (%s)", async (event) => {
+    // The two lists side by side, by their handles: todo x 0–100, done x 120–220.
+    for (const [i, id] of ["todo", "done"].entries()) {
+      const section = list(id).parentElement as HTMLElement;
+      section.setAttribute("data-lp-list", id);
+      section.insertAdjacentHTML("afterbegin", `<h2 data-lp-list-handle>${id}</h2>`);
+      section.getBoundingClientRect = () => new DOMRect(i * 120, 0, 100, 300);
+    }
+    const handle = ctx.root.querySelector("[data-lp-list-handle]") as HTMLElement;
+    const domLists = () =>
+      [...ctx.root.querySelectorAll("[data-lp-list]")].map((e) => e.getAttribute("data-lp-list"));
+    drag = createDrag(ctx.root, ctx.board);
+    ctx.board.on(event, () => drag.destroy());
+    pointer(handle, "pointerdown", 50, 10);
+    pointer(handle, "pointermove", 60, 10);
+    under = ctx.root;
+    pointer(handle, "pointermove", 200, 10);
+    await frame();
+    pointer(handle, "pointerup", 200, 10);
+    expect([...ctx.board.lists()].map((value) => value.id)).toEqual(["done", "todo"]);
+    expect(domLists()).toEqual(["done", "todo"]);
+    expectNothingLeft();
+  });
+
+  it("moveElements: false: only the Board moves", async () => {
+    drag = createDrag(ctx.root, ctx.board, { moveElements: false });
+    ctx.board.on("move", () => drag.destroy());
+    await dragCard(ctx.card("c"), 170);
+    expect(boardOrder()).toEqual([["b", "a", "c"], []]);
+    expect(domOrder()).toEqual([["a", "b", "c"], []]);
+    expectNothingLeft();
+  });
+
+  it("a keyboard step, and Esc after it", () => {
+    const key = (name: string) =>
+      ctx.card("a").dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true }));
+    drag = createDrag(ctx.root, ctx.board);
+    const off = ctx.board.on("move", () => drag.destroy());
+    ctx.card("a").focus();
+    key(" ");
+    key("ArrowDown");
+    expect(domOrder()).toEqual([["b", "a", "c"], []]);
+    expect(domOrder()).toEqual(boardOrder());
+    expectNothingLeft();
+    // Picked up again by a new engine, stepped, then Esc puts it back.
+    off();
+    drag = createDrag(ctx.root, ctx.board);
+    key(" ");
+    key("ArrowDown");
+    ctx.board.on("move", () => drag.destroy());
+    key("Escape");
+    expect(domOrder()).toEqual([["b", "a", "c"], []]);
+    expect(domOrder()).toEqual(boardOrder());
+    expectNothingLeft();
+  });
+
+  it("mount's destroy() leaves the root as it was", async () => {
+    document.body.innerHTML = `<main id="root"><p>kept</p></main>`;
+    const root = document.getElementById("root") as HTMLElement;
+    const before = root.innerHTML;
+    const drawn = new Map<string, HTMLElement>();
+    const render = (item: Entity) => {
+      const element = document.createElement("article");
+      element.textContent = item.id;
+      drawn.set(item.id, element);
+      return element;
+    };
+    const mounted = mount(root, ctx.board, { renderList: render, renderCard: render });
+    const a = drawn.get("a") as HTMLElement;
+    a.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    (drawn.get("c") as HTMLElement).getBoundingClientRect = () => new DOMRect(10, 160, 200, 40);
+    ctx.board.on("move", () => mounted.destroy());
+    pointer(a, "pointerdown", 50, 30);
+    pointer(a, "pointermove", 70, 30);
+    under = drawn.get("c") as HTMLElement;
+    pointer(a, "pointermove", 60, 170);
+    await frame();
+    pointer(a, "pointerup", 60, 170);
+    expect(boardOrder()).toEqual([["b", "a", "c"], []]);
+    expect(root.innerHTML).toBe(before);
+    expect(left.map(([target, type]) => `${(target as Node).nodeName} ${type}`)).toEqual([]);
   });
 });

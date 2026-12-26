@@ -161,6 +161,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `setTimeout(0)` that land in different milliseconds, so a test ordering a timer against a frame
   is a race (it failed once under load, L13.7). Hold the frames with a spy and run them in the test,
   or run each as a timer, after those already queued (`keyboard.test.ts`'s renderers, L13.13).
+- happy-dom's `EventTarget` is not `globalThis.EventTarget`: a spy on the global's
+  `addEventListener` sees none of the document's listeners. Spy on the prototype that holds
+  `document`'s (`drag.test.ts`'s `listenersLeft`, L14.2).
 
 ## React
 - A behaviour moved from an imperative timer or listener into an effect runs again on every render

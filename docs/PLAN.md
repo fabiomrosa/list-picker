@@ -12,33 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.2 · A destroy() during a drop finishes it
-- **Status:** next
-- **Goal:** a `move` or `change` listener that calls `destroy()` during a pointer drop leaves the
-  DOM in the Board's order.
-- **Depends on:** L14.1.
-- **In scope:** `drag.ts`: `end()` puts the item in the Placeholder's place when a drop is under way
-  and the Board holds the item there (`landed`), so a `destroy()` from a listener (inside the
-  Board's call) still finishes the drop; the throwing listener's path uses the same. Tests in
-  `drag.test.ts`, on its own helpers: a card within and across lists and a list, with `move` and
-  `change` listeners, each checking the DOM order and that nothing the engine added is left
-  (attributes, inline `display`, listeners); the keyboard, Esc, `moveElements: false` and
-  `mount`'s `destroy()`, which already pass, as one test each. GOTCHAS: happy-dom's `EventTarget`
-  is not `globalThis.EventTarget` (a listener spy goes on `document`'s prototype). Vanilla's
-  CHANGELOG.
-- **Out of scope:** a listener that moves the dragged item again during its drop (the Board's
-  contract forbids it): the DOM then leaves it where it was picked up, `mount` redrawing it.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A pointer drop with a listener calling `destroy()` leaves the DOM in the Board's order, for a
-     card within and across lists and for a list, with `move` and with `change`.
-  2. Nothing the engine added is left: no Clone, Placeholder, attribute, inline style or listener.
-- **Files:** about 7, 260 lines: `drag.ts`, `drag.test.ts`, GOTCHAS, vanilla's CHANGELOG, PLAN,
-  HISTORY, STATE.
-- **References:** L8.6's review; the spike's diff in #276 (its test file alone was 243 lines).
-
 ### L14.3 · A card that is a control, a root that is a list
-- **Status:** waiting (L14.2)
+- **Status:** next
 - **Goal:** a card that is itself a button or a link drags and activates; a `root` that is itself
   a `[data-lp-list]` never moves.
 - **Depends on:** L14.2.
