@@ -81,4 +81,5 @@ None.
 - **2026-12-26, L14.7, Esc held down stays with the engine:** the repeats of an Esc that cancelled
   a drag or a pick-up reach no page handler until another key, and a pointer drag's Esc gives the
   focus back to the card. Seen red in Chrome, WebKit and Firefox. M14's fixes are all on `main`.
-- **Next:** M14's close (SESSION §7), with the owner's ok.
+- **Next:** M14 is closed (#288): the accepted retro proposals (RETRO.md), each its own pull
+  request; then M15's plan, when the owner asks.
