@@ -118,7 +118,7 @@ keys faster than Angular's redraw all count (L13.11's review), released after th
 |---|---|
 | `list-picker` | L13.1 → … → L13.8 → (P5) → L13.9 → … → L13.11 → L13.13 → L13.12 → L13.14 → (P6) → L13.15 |
 
-## M14 · Robustness
+## M14 · Robustness · done (2026-12-26)
 The defects PLAN's "Later" kept since the engine's and the adapters' reviews, each reproduced
 first by a spike: a card's radio button unchecked by its Clone; a `destroy()` from a listener
 during a pointer drop leaving the DOM out of the Board's order; a card that is itself a button or a
