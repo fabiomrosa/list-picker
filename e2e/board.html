@@ -50,7 +50,7 @@
   window.activated = activated; // for the tests
   // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only;
   // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements;
-  // `?cards=button`: each card is itself a button.
+  // `?cards=button`: each card is itself a button; `link`: a link; `image`: a card with an image.
   const params = new URLSearchParams(location.search);
   const refused = params.get("refuse");
   const options = {
@@ -71,6 +71,21 @@
         button.type = "button";
         button.textContent = card.id.toUpperCase();
         return button;
+      }
+      if (params.get("cards") === "link") {
+        const link = document.createElement("a");
+        link.href = `#${card.id}`;
+        link.textContent = card.id.toUpperCase();
+        return link;
+      }
+      if (params.get("cards") === "image") {
+        const element = document.createElement("div");
+        const image = document.createElement("img");
+        image.alt = "";
+        image.width = image.height = 24;
+        image.src = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>";
+        element.append(image, ` ${card.id.toUpperCase()}`);
+        return element;
       }
       const element = document.createElement("div");
       element.className = "card";

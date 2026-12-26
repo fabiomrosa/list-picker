@@ -87,6 +87,11 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   (Firefox ignores `::-webkit-scrollbar`; `scrollbar-gutter: stable` reserves nothing) and the
   `ui.useOverlayScrollbars: 0` pref; headed, on macOS, they take 15 px. The Placeholder's width test
   is skipped in Firefox; it passed there headed, once (L11.1).
+- Firefox starts its own drag (`dragstart`) of a link, an image or a `draggable` element under a
+  press that holds the pointer capture, and that drag takes the pointer from the engine's; Chrome
+  fires no `dragstart` then, and WebKit doesn't take the press either. The engine prevents
+  `dragstart` during its press (L14.4); only a Firefox browser test goes red without it, by hand,
+  so a unit test guards it in CI.
 - Firefox, after a drag out of a list that scrolls (`overflow: auto`), sends the next press outside
   that list, its release and its click to that list, when the renderer replaced the dropped card
   within the release (React does, before the release's `mouseup`; `mount` moves the same element).

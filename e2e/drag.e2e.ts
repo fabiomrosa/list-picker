@@ -421,6 +421,22 @@ test("a card that is itself a button drags, and activates on a click, not on Spa
   expect(await activated()).toEqual(["card:b"]);
 });
 
+for (const cards of ["link", "image"]) {
+  test(`a press on ${cards === "link" ? "a link card" : "a card's image"} drags the card, not the browser's own drag`, async ({
+    page,
+  }) => {
+    await page.goto(`/e2e/board.html?cards=${cards}`);
+    const pressed = cards === "link" ? '[data-lp-card="a"]' : '[data-lp-card="a"] img';
+    const box = await page.locator(pressed).boundingBox();
+    if (!box) throw new Error(`${pressed} is not shown`);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await moveOver(page, '[data-lp-card="c"]', 0.75);
+    await page.mouse.up();
+    expect(await dropped(page, "todo")).toEqual(["b", "c", "a", "e", "f", "g"]);
+  });
+}
+
 test("the Placeholder never shows in a list canMove refuses, and a drop there moves nothing", async ({
   page,
 }) => {

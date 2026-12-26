@@ -14,6 +14,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   press on it started nothing and its click activated nothing.
 - A `root` that is itself a `[data-lp-list]` no longer drags itself by its handle, moves with the
   keyboard or activates as a list; its cards still do.
+- In Firefox, a card that is itself a link, or a press on an image inside a card, drags the card:
+  the engine prevents the browser's own drag while a press of its own is under way.
 
 ## 1.1.3 - 2026-12-25
 ### Fixed
