@@ -270,3 +270,8 @@ From list-picker's first releases:
   vanilla's `prepublishOnly` fails on a fresh clone ("Cannot find module '@list-picker/core'")
   until `npm run build -w packages/core` (the 1.1.1 release).
 - `dist` is never emptied before a build, so a stale file could ship: `rm -rf` it first (L11.4).
+- The owner's interactive zsh has `interactivecomments` off, so a pasted `# …` is read as
+  arguments: `git status --short # must print nothing` printed nothing on a dirty tree, and
+  `npm whoami # …; if it fails, …` opened an `if>` prompt that swallowed the next lines. A dry
+  run through `zsh -c` (even `zsh -i -c`) strips the comments and misses it; piping the lines into
+  `zsh -i` shows it (L14.8).
