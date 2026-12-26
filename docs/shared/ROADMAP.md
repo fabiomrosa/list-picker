@@ -118,6 +118,19 @@ keys faster than Angular's redraw all count (L13.11's review), released after th
 |---|---|
 | `list-picker` | L13.1 → … → L13.8 → (P5) → L13.9 → … → L13.11 → L13.13 → L13.12 → L13.14 → (P6) → L13.15 |
 
+## M14 · Robustness
+The defects PLAN's "Later" kept since the engine's and the adapters' reviews, each reproduced
+first by a spike: a card's radio button unchecked by its Clone; a `destroy()` from a listener
+during a pointer drop leaving the DOM out of the Board's order; a card that is itself a button or a
+link, and a `root` that is itself a list; Firefox's own drag taking a link card or a press on a
+card's image; `onActivate` given or removed during a drag restarting React's and Angular's engine;
+Esc held down reaching the page's handlers. Fixed test-first, then released as vanilla 1.1.4,
+react 1.0.1 and angular 0.1.1 by the owner's publish (P7).
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L14.1 → … → L14.8 → (P7) → L14.9 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
@@ -129,6 +142,8 @@ keys faster than Angular's redraw all count (L13.11's review), released after th
   Done (2026-12-25).
 - **P6** · The publish of `@list-picker/vanilla` 1.1.3: after L13.14, before L13.15.
   Done (2026-12-25).
+- **P7** · The publish of `@list-picker/vanilla` 1.1.4, `@list-picker/react` 1.0.1 and
+  `@list-picker/angular` 0.1.1: after L14.8, before L14.9.
 
 ## Later milestones (split when they start)
 None yet.
@@ -137,7 +152,7 @@ None yet.
 L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in order, then L9.1 to
 L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then L12.1 to L12.16
 in order, then L13.1 to L13.11 in order (P5 after L13.8), then L13.13, L13.12, L13.14 and L13.15
-(P6 after L13.14).
+(P6 after L13.14), then L14.1 to L14.9 in order (P7 after L14.8).
 
 ## Open decisions (see DECISIONS.md)
 None.

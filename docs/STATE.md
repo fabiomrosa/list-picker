@@ -81,5 +81,4 @@ None.
 - **2026-12-25, L13.12, the Player demo in Angular:** the Player demo's Angular tab, the same
   player as vanilla's and React's (`injectBoard`, `[lpBoard]`, signals for the play, the clock and
   the ticks); every Player demo test runs for it on the build and on `astro dev`.
-- **Next:** M13 is closed (#272): the accepted retro proposals (RETRO.md), each its own pull
-  request; then M14's plan, when the owner asks.
+- **Next:** L14.1, the Clone leaves the card's radio group (M14, robustness: #276's plan).

@@ -12,7 +12,8 @@
     "react": {"kind": "service", "x": 560, "y": 280, "title": "react", "caption": "M10"},
     "npm": {"kind": "external", "x": 560, "y": 40, "title": "npm", "caption": "M11 · versions continue"},
     "site": {"kind": "service", "x": 800, "y": 160, "title": "the site", "caption": "M12 · Astro"},
-    "angular": {"kind": "service", "x": 800, "y": 280, "title": "angular", "caption": "M13"}
+    "angular": {"kind": "service", "x": 800, "y": 280, "title": "angular", "caption": "M13"},
+    "robust": {"kind": "service", "x": 1040, "y": 280, "title": "robustness", "caption": "M14 · patches"}
    },
    "steps": [
     {
@@ -57,6 +58,13 @@
      "add": ["angular"], "arrows": [["engine", "angular", ""]],
      "decision": "DEC-45: the adapter's shape (a signal and directives), Angular ^21.2 || ^22 built from 21.2 (DEC-46), 0.1.0, ngc. Accepted.",
      "status": "done", "opens": "angular"
+    },
+    {
+     "name": "Robustness", "title": "Robustness",
+     "text": "M14: the defects kept in PLAN's Later since the engine's and the adapters' reviews, each reproduced first by a spike, fixed test-first in the engine (and React's and Angular's options), then released as vanilla 1.1.4, react 1.0.1 and angular 0.1.1 by your publish (P7).",
+     "add": ["robust"], "arrows": [["engine", "robust", "fixed in"], ["robust", "npm", "patches"]],
+     "decision": "M14's theme, robustness: yours (2026-12-25). The plan and its choices: yours.",
+     "review": "owner", "opens": "robustness"
     }
    ]
   },
@@ -384,6 +392,32 @@
     {"name": "Board", "title": "The Board demo in Angular", "text": "L13.11: the Board demo's Angular tab, the same board as vanilla's and React's: skins, Doing's limit, opening, saving to the pretend server; its tests on the build and on astro dev.", "add": ["boarddemo"], "arrows": [["site", "boarddemo", ""]], "changes": ["site/src/demos/board/angular", "board.e2e.ts"], "status": "done"},
     {"name": "Steps", "title": "The engine steps from the Board, released", "text": "L13.11's review: zoneless Angular draws a keyboard step after the key, and a key within that frame acted on the old DOM. L13.13 steps from the Board's order and refocuses after a Space drop, so quick keys all count; after the Player, L13.14 releases it as vanilla 1.1.3, your publish (P6), and L13.15 tags it. Angular's ^1.1.2 takes it.", "add": ["engine"], "arrows": [["boarddemo", "engine", "found by"], ["engine", "npm", "1.1.3"]], "changes": ["packages/vanilla/src/keyboard.ts", "keyboard.test.ts", "the Board demo's tests", "vanilla's package.json and CHANGELOG"], "decision": "Fixed now, and 1.1.3 published: yours.", "review": "owner", "status": "done"},
     {"name": "Player", "title": "The Player demo in Angular, and your test", "text": "L13.12: the Player demo's Angular tab; then your local test of the Angular pages before they go live.", "add": ["playerdemo"], "arrows": [["site", "playerdemo", ""]], "changes": ["site/src/demos/player/angular", "player.e2e.ts"], "decision": "The site's checkpoint: your local test.", "review": "owner", "status": "done"}
+   ]
+  },
+  {
+   "key": "robustness",
+   "name": "M14 · Robustness",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "radio": {"kind": "service", "x": 40, "y": 40, "title": "a card's radio", "caption": "L14.1 · the Clone"},
+    "destroy": {"kind": "service", "x": 40, "y": 160, "title": "destroy() in a drop", "caption": "L14.2"},
+    "control": {"kind": "service", "x": 40, "y": 280, "title": "control cards, list root", "caption": "L14.3"},
+    "native": {"kind": "external", "x": 280, "y": 40, "title": "Firefox's own drag", "caption": "L14.4"},
+    "activate": {"kind": "service", "x": 280, "y": 160, "title": "onActivate, live", "caption": "L14.5 · the engine"},
+    "adapters": {"kind": "service", "x": 280, "y": 280, "title": "the adapters keep it", "caption": "L14.6 · React, Angular"},
+    "esc": {"kind": "service", "x": 280, "y": 400, "title": "Esc held down", "caption": "L14.7 · the focus back"},
+    "npm": {"kind": "external", "x": 520, "y": 280, "title": "npm", "caption": "L14.8 · P7 · L14.9"}
+   },
+   "steps": [
+    {"name": "Radio", "title": "The Clone leaves the card's radio group", "text": "L14.1: a checked radio button in a dragged card stayed unchecked after the drop: its Clone, a copy in the same group, took the check. The Clone's radio buttons lose their name; a browser test in Chrome, WebKit and Firefox.", "add": ["radio"], "changes": ["packages/vanilla/src/drag.ts", "e2e/drag.e2e.ts"]},
+    {"name": "Destroy", "title": "A destroy() during a drop finishes it", "text": "L14.2: a listener calling destroy() inside the Board's move left the card where it was picked up. The drag's end now puts it in the Placeholder's place when the Board holds it there.", "add": ["destroy"], "arrows": [["radio", "destroy", ""]], "changes": ["packages/vanilla/src/drag.ts", "drag.test.ts"]},
+    {"name": "Controls", "title": "A card that is a control, a root that is a list", "text": "L14.3: a button or link card started no drag, and a root marked as a list dragged itself. A card that is itself a control drags; only what is inside root moves.", "add": ["control"], "arrows": [["destroy", "control", ""]], "changes": ["drag.ts", "keyboard.ts", "vanilla's README"]},
+    {"name": "Native", "title": "The browser's own drag never takes a press", "text": "L14.4: in Firefox a link card, or a press on a card's image, started the browser's drag, not ours. The engine prevents dragstart during its own press. Found by L14.3's spike, not in Later.", "add": ["native"], "arrows": [["control", "native", "found by"]], "changes": ["drag.ts", "e2e/drag.e2e.ts"], "decision": "Fixed in the engine, or documented (draggable=false): yours."},
+    {"name": "Activate", "title": "The engine reads onActivate at each use", "text": "L14.5: vanilla read onActivate once, at createDrag, so React and Angular restarted the engine when it came or went. It is now read at each click and Enter.", "add": ["activate"], "arrows": [["native", "activate", ""]], "changes": ["drag.ts", "keyboard.ts", "activate.test.ts"]},
+    {"name": "Adapters", "title": "The adapters keep their engine", "text": "L14.6: giving or removing onActivate during a drag restarted React's and Angular's engine, ending the drag, and the release's click could activate the card. They now pass it as a getter.", "add": ["adapters"], "arrows": [["activate", "adapters", "reads it live"]], "changes": ["use-list-picker.ts", "angular's board.ts", "their tests"]},
+    {"name": "Esc", "title": "Esc held down stays with the engine", "text": "L14.7: Esc's repeats reached the page's own Esc handlers. The root's listener keeps them; a pointer drag's Esc gives the focus back to the card.", "add": ["esc"], "arrows": [["adapters", "esc", ""]], "changes": ["keyboard.ts", "drag.ts", "vanilla's README"], "decision": "The focus back on the card after Esc cancels a pointer drag: yours."},
+    {"name": "Release", "title": "The release, your publish, the tags", "text": "L14.8: vanilla 1.1.4, react 1.0.1 and angular 0.1.1 checked, with your check in real Safari and Firefox; your publish (P7); L14.9 checks them from npm and tags them.", "add": ["npm"], "arrows": [["esc", "npm", "released"]], "changes": ["three package.json files and CHANGELOGs", "the tags"], "decision": "Three versions npm keeps forever, and the publish: yours.", "review": "owner"}
    ]
   }
  ]
