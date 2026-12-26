@@ -12,26 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.5 · The engine reads onActivate at each use
-- **Status:** next
-- **Goal:** `onActivate` given or removed on the options object after `createDrag` takes effect at
-  the next click or Enter.
-- **Depends on:** L14.4.
-- **In scope:** vanilla reads `options.onActivate` at each click and Enter (Enter prevents its
-  default only when there is one), not once at `createDrag`; `DragOptions`' comment says when it
-  is read. A test in `activate.test.ts` on a live options object, seen red; vanilla's CHANGELOG.
-- **Out of scope:** the adapters (L14.6); the other options (`canMove`, `messages`: already read
-  each time).
-- **Public API:** None (when `onActivate` is read is documented).
-- **Acceptance criteria:**
-  1. `onActivate` given after `createDrag` activates at the next click and Enter; removed, Enter's
-     default is no longer prevented.
-- **Files:** about 6, 60 lines: `drag.ts`, `keyboard.ts`, `activate.test.ts`, vanilla's CHANGELOG,
-  PLAN, HISTORY, STATE.
-- **References:** L10.3's review; the spike's diff in #276.
-
 ### L14.6 · The adapters keep their engine when onActivate comes or goes
-- **Status:** waiting (L14.5)
+- **Status:** next
 - **Goal:** giving or removing `onActivate` during a pointer drag neither ends the drag nor lets
   the release's click activate the card, in React and Angular.
 - **Depends on:** L14.5 (with vanilla 1.1.3, an adapter that no longer restarts would never see an

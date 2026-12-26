@@ -98,3 +98,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L14.2 | A destroy() during a drop finishes it | 2026-12-26 | #279 |
 | L14.3 | A card that is a control, a root that is a list | 2026-12-26 | #280 |
 | L14.4 | The browser's own drag never takes a press | 2026-12-26 | #281 |
+| L14.5 | The engine reads onActivate at each use | 2026-12-26 | #282 |

@@ -61,7 +61,8 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   board: Board<L, C>,
   pointerBusy: () => boolean,
   say: Announcer["say"],
-  activate?: (kind: Kind, id: string) => void,
+  /** Activates an item (DEC-42): whether the options have an `onActivate`. */
+  activate: (kind: Kind, id: string) => boolean,
   canMove?: (move: ProposedMove) => boolean,
   moveElements = true,
 ): Keyboard {
@@ -110,9 +111,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     if (event.key === "Enter") {
       // Enter activates (DEC-42); it never picks up or drops (DEC-40, amended).
       const what = held ? undefined : movable(focus);
-      if (!what || !activate || pointerBusy()) return;
-      activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "");
-      event.preventDefault();
+      if (!what || pointerBusy()) return;
+      if (activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "")) {
+        event.preventDefault();
+      }
       return;
     }
     const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";

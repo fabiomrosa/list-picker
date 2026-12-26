@@ -5,6 +5,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+### Changed
+- `onActivate` is read at each click and Enter, not once at `createDrag`: given or removed on the
+  options object later, it takes effect at the next one; without it, Enter's default goes on.
+
 ### Fixed
 - A card holding a checked radio button keeps it checked after a drag: the Clone's radio buttons
   leave the card's group, where the copy took the check from the card's.

@@ -221,6 +221,24 @@ describe("createDrag: activating a card or a list", () => {
     expect(card("a").hasAttribute("data-lp-grabbed")).toBe(false);
   });
 
+  it("reads onActivate at each click and Enter, so it can be given or removed later", () => {
+    drag?.destroy();
+    const options: { onActivate?: (item: { kind: string; id: string }) => void } = {};
+    drag = createDrag(root, board, options);
+    card("a").focus();
+    expect(key(card("a"), "Enter").defaultPrevented).toBe(false);
+    options.onActivate = (item) => activated.push({ ...item });
+    expect(key(card("a"), "Enter").defaultPrevented).toBe(true);
+    click(card("b"));
+    delete options.onActivate;
+    expect(key(card("a"), "Enter").defaultPrevented).toBe(false);
+    click(card("b"));
+    expect(activated).toEqual([
+      { kind: "card", id: "a" },
+      { kind: "card", id: "b" },
+    ]);
+  });
+
   it("activates nothing after destroy", () => {
     drag?.destroy();
     drag = undefined;
