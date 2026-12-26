@@ -315,6 +315,37 @@ describe("createDrag: a list moved with the keyboard", () => {
     expect(list("one").hasAttribute("data-lp-grabbed")).toBe(false);
     expect(boardOrder()).toEqual(["two", "one", "three"]);
   });
+
+  it("never picks up a root that is itself a list, nor moves it among the lists beside it", () => {
+    drag.destroy();
+    drag = createDrag(list("one"), board);
+    press("one", " ", "ArrowRight", " ");
+    expect(list("one").hasAttribute("data-lp-grabbed")).toBe(false);
+    expect(moves).toHaveLength(0);
+    expect(boardOrder()).toEqual(["one", "two", "three"]);
+  });
+});
+
+describe("createDrag: a card that is itself a button, with the keyboard", () => {
+  it("picks it up with Space and moves it", () => {
+    document.body.innerHTML = `<div id="root"><div data-lp-cards="todo">
+      <button type="button" data-lp-card="a">A</button><button type="button" data-lp-card="b">B</button>
+    </div></div>`;
+    const board = new Board<Entity, Entity>();
+    board.addList({ id: "todo" }, null);
+    board.addCard("todo", { id: "a" }, null);
+    board.addCard("todo", { id: "b" }, null);
+    const root = document.getElementById("root") as HTMLElement;
+    const drag = createDrag(root, board);
+    const card = root.querySelector('[data-lp-card="a"]') as HTMLElement;
+    card.focus();
+    // Handled, so the button's own Space click does not follow.
+    expect(key(card, " ").defaultPrevented).toBe(true);
+    key(card, "ArrowDown");
+    key(card, " ");
+    expect([...board.cards("todo")].map((value) => value.id)).toEqual(["b", "a"]);
+    drag.destroy();
+  });
 });
 
 // "timer": a renderer redrawing in a timer of its own, after the engine's (zoneless Angular's in

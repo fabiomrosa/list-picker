@@ -96,3 +96,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L13.15 | After the vanilla 1.1.3 publish | 2026-12-25 | #271 |
 | L14.1 | The Clone leaves the card's radio group | 2026-12-26 | #278 |
 | L14.2 | A destroy() during a drop finishes it | 2026-12-26 | #279 |
+| L14.3 | A card that is a control, a root that is a list | 2026-12-26 | #280 |

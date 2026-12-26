@@ -207,10 +207,13 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const [kind, item] = list
       ? [LIST, list]
       : [CARD, target.closest<HTMLElement>("[data-lp-card]")];
-    if (!item || !root.contains(item)) return undefined;
+    // Only inside `root`: a `root` that is itself a list never moves.
+    if (!item || item === root || !root.contains(item)) return undefined;
     const control = target.closest(INTERACTIVE);
-    // A control inside the item keeps working; a handle that is itself a control still drags.
-    if (control && item.contains(control) && control !== handle) return undefined;
+    // A control inside the item keeps working; an item or a handle that is itself one still drags.
+    if (control && item.contains(control) && control !== item && control !== handle) {
+      return undefined;
+    }
     return { kind, item };
   }
 

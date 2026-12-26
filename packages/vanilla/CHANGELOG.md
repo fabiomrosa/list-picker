@@ -10,6 +10,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   leave the card's group, where the copy took the check from the card's.
 - A Board listener calling `destroy()` during a pointer drop no longer leaves the item where it was
   picked up: the DOM follows the Board's move.
+- A card that is itself a `<button>` or an `<a href>` drags, and activates on a click; before, a
+  press on it started nothing and its click activated nothing.
+- A `root` that is itself a `[data-lp-list]` no longer drags itself by its handle, moves with the
+  keyboard or activates as a list; its cards still do.
 
 ## 1.1.3 - 2026-12-25
 ### Fixed
