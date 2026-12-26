@@ -179,7 +179,8 @@ from `list-picker-legacy` and core's README until its next release.
 - **A release:** a pull request sets the versions and moves each `## Unreleased` under
   `## <version> - <date>`. Its check dry-runs the publish commands it gives the owner
   (`npm publish <path> --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh):
-  L13.8's dry run found a shell trap no other check had (GOTCHAS "Publishing"). After its merge the
+  L13.8's dry run found a shell trap no other check had (GOTCHAS "Publishing"). The commands carry
+  no `#` comment, their notes after the block (GOTCHAS "Publishing"). After its merge the
   owner publishes (the agent stops before it: it is outward and irreversible), after `npm whoami`
   answers. Then a pull request runs `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once
   npm's 404s are over, and pushes the tags `<package>-v<version>` (DEC-43), each on its version's
