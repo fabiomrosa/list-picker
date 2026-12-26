@@ -5,6 +5,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+### Fixed
+- A card holding a checked radio button keeps it checked after a drag: the Clone's radio buttons
+  leave the card's group, where the copy took the check from the card's.
 
 ## 1.1.3 - 2026-12-25
 ### Fixed

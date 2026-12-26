@@ -12,26 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.1 · The Clone leaves the card's radio group
-- **Status:** next
-- **Goal:** a card holding a checked radio button keeps it checked after a drag.
-- **Depends on:** M13.
-- **In scope:** `drag.ts`'s `start()`: the Clone's radio buttons lose their `name` before it is
-  inserted (a checked copy in the same group unchecks the card's own; the end never checked it
-  back). A browser test in `e2e/drag.e2e.ts` (happy-dom doesn't model radio groups: checked),
-  seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG (Unreleased, Fixed).
-- **Out of scope:** other named controls in a Clone inside a `<form>` ("Later"); a canvas, an
-  iframe or a custom element in a Clone.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. A card with a checked radio button, dragged and dropped, keeps it checked; the Clone showed it
-     checked (Chrome; WebKit and Firefox by hand).
-- **Files:** about 6, 50 lines: `drag.ts`, `e2e/drag.e2e.ts`, vanilla's CHANGELOG, PLAN, HISTORY,
-  STATE.
-- **References:** L8.3's review; the spike's diff in #276.
-
 ### L14.2 · A destroy() during a drop finishes it
-- **Status:** waiting (L14.1)
+- **Status:** next
 - **Goal:** a `move` or `change` listener that calls `destroy()` during a pointer drop leaves the
   DOM in the Board's order.
 - **Depends on:** L14.1.

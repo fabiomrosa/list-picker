@@ -71,6 +71,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-26, L14.1, the Clone leaves the card's radio group:** a card holding a checked radio
+  button keeps it checked after a drag; the Clone's radio buttons have no `name`. Seen red in
+  Chrome, WebKit and Firefox by a browser test; in vanilla's Unreleased.
 - **2026-12-25, L13.15, after the vanilla 1.1.3 publish:** the owner published vanilla 1.1.3 (P6)
   from the release commit; check-pack's npm mode passes on the four packages, npm's tarball
   matches a pack of that commit, and `vanilla-v1.1.3` tags it. M13's slices are all done.
@@ -78,7 +81,4 @@ None.
   its changelog dated; checked by the gate, the browser suite in WebKit and Firefox, its tarball,
   Angular CLI apps on the packed packages with quick keys, and the owner in real Safari and
   Firefox. Angular stays 0.1.0: its `^1.1.2` takes 1.1.3.
-- **2026-12-25, L13.12, the Player demo in Angular:** the Player demo's Angular tab, the same
-  player as vanilla's and React's (`injectBoard`, `[lpBoard]`, signals for the play, the clock and
-  the ticks); every Player demo test runs for it on the build and on `astro dev`.
-- **Next:** L14.1, the Clone leaves the card's radio group (M14, robustness: #276's plan).
+- **Next:** L14.2, a `destroy()` during a drop finishes it.

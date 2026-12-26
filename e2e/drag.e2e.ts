@@ -55,6 +55,21 @@ test("the Clone's copied controls are neither announced nor reachable", async ({
   expect(reachable).toBe(0);
 });
 
+test("a checked radio button in a card is still checked after its drag", async ({ page }) => {
+  // The Clone copies it checked: in the same group, its insertion would uncheck the card's.
+  await page.evaluate(() => {
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "pick";
+    radio.checked = true;
+    document.querySelector('[data-lp-card="a"]')?.append(radio);
+  });
+  await pickUp(page, "a", 30, 30);
+  await expect(page.locator("[data-lp-clone] input")).toBeChecked();
+  await page.mouse.up();
+  await expect(page.locator('[data-lp-card="a"] input')).toBeChecked();
+});
+
 test("a tilted Clone stays under the pointer on a long drag", async ({ page }) => {
   const from = await page.locator('[data-lp-card="a"]').boundingBox();
   if (!from) throw new Error("card a is not shown");
