@@ -178,6 +178,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   let unfollow: (() => void) | undefined;
   let press: Press | undefined;
   let active: Active | undefined;
+  /** Where the drop under way asked the Board to put the item: `end()` checks it landed there. */
+  let landing: { listId: string; beforeId: string | null } | undefined;
   /** The latest pointer position, read once per animation frame. */
   let pointerAt = { x: 0, y: 0 };
   let frame: number | undefined;
@@ -517,18 +519,17 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       cancel();
       return;
     }
+    landing = { listId, beforeId };
     try {
       if (kind === LIST) board.moveList(id, beforeId);
       else board.moveCard(id, listId, beforeId);
     } catch (error) {
-      // A listener may throw after the Board has moved the item: keep the DOM in step anyway.
+      // A listener may throw after the Board has moved the item: `end()` keeps the DOM in step.
       const moved = landed(board, name(kind), id, listId, beforeId);
-      if (moved && moveElements) placeholder.replaceWith(item);
       end();
       announcer.say(moved ? "drop" : "cancel", name(kind), item);
       throw error;
     }
-    if (moveElements) placeholder.replaceWith(item);
     end();
     announcer.say("drop", name(kind), item);
   }
@@ -563,10 +564,15 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       unfollow?.();
       unfollow = undefined;
       document.removeEventListener("keydown", onKeyDown, true);
-      active.clone.remove();
-      active.placeholder.remove();
-      active.item.style.display = active.display;
-      active.item.removeAttribute("data-lp-dragging");
+      const { kind, item, clone, placeholder } = active;
+      clone.remove();
+      // A drop the Board took puts the item in its place, even after a listener's `destroy()`.
+      const id = item.getAttribute(kind.attribute) ?? "";
+      const moved = landing && landed(board, name(kind), id, landing.listId, landing.beforeId);
+      if (moved && moveElements) placeholder.replaceWith(item);
+      else placeholder.remove();
+      item.style.display = active.display;
+      item.removeAttribute("data-lp-dragging");
     }
     // Esc and `destroy()` end it before the release, which would give the capture back.
     if (press?.item.hasPointerCapture(press.pointerId)) {
@@ -576,6 +582,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const ended = active;
     press = undefined;
     active = undefined;
+    landing = undefined;
     if (ended) onEnd();
   }
 
