@@ -41,7 +41,8 @@ export interface DragOptions {
   readonly messages?: Partial<Messages>;
   /**
    * Called on a click on a card or a list's handle that started no drag, and on Enter on a focused
-   * one (DEC-42), to open the app's own view of it; not on its controls.
+   * one (DEC-42), to open the app's own view of it; not on its controls. Read at each click and
+   * Enter, so it may be given or removed after `createDrag` (a getter, say).
    */
   readonly onActivate?: (item: Activation) => void;
   /**
@@ -185,7 +186,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
   let frame: number | undefined;
   // A pointer drag and a keyboard move never run at once.
   const announcer = createAnnouncer(root, board, options.messages);
-  const { onActivate, canMove } = options;
+  const { canMove } = options;
   /** The latest press became a drag: the click that ends it is swallowed. */
   let dragged = false;
   /** What the latest press in `root` was on, if a card or a list's handle. */
@@ -195,7 +196,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     board,
     () => press !== undefined,
     announcer.say,
-    onActivate && ((kind, id) => onActivate({ kind, id })),
+    activate,
     canMove,
     moveElements,
   );
@@ -607,15 +608,23 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     event.preventDefault();
   }
 
+  /** Calls the options' `onActivate`, read now: whether there was one. */
+  function activate(kind: "card" | "list", id: string): boolean {
+    const { onActivate } = options;
+    if (!onActivate) return false; // a plain-JS caller's `null` too
+    onActivate({ kind, id });
+    return true;
+  }
+
   /** A click on a card or a list's handle (not on its controls) activates it. */
   function onClick(event: MouseEvent): void {
-    if (!onActivate || !(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element)) return;
     // A list pressed by its handle holds the pointer capture, so the click comes to the list.
     const what =
       pressed(event.target) ?? (pressedOn?.item === event.target ? pressedOn : undefined);
     pressedOn = undefined; // one click per press
     if (what) {
-      onActivate({ kind: name(what.kind), id: what.item.getAttribute(what.kind.attribute) ?? "" });
+      activate(name(what.kind), what.item.getAttribute(what.kind.attribute) ?? "");
     }
   }
 
