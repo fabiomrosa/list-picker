@@ -619,10 +619,16 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     }
   }
 
+  /** Firefox starts its own drag of a link or an image under a press: never one of ours. */
+  function onDragStart(event: DragEvent): void {
+    if (press) event.preventDefault();
+  }
+
   root.addEventListener("pointerdown", onPressCapture, true);
   root.addEventListener("pointerdown", onPointerDown);
   root.addEventListener("click", onClickCapture, true);
   root.addEventListener("click", onClick);
+  root.addEventListener("dragstart", onDragStart);
   return {
     destroy() {
       end();
@@ -632,6 +638,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       root.removeEventListener("pointerdown", onPointerDown);
       root.removeEventListener("click", onClickCapture, true);
       root.removeEventListener("click", onClick);
+      root.removeEventListener("dragstart", onDragStart);
     },
     dragged: () => active?.item,
     cancel,

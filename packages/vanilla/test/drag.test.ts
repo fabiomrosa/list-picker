@@ -73,6 +73,21 @@ describe("createDrag: a card picked up", () => {
     expect(ctx.card("a").style.userSelect).toBe("text");
   });
 
+  it("keeps the browser's own drag from a press (Firefox drags a link or an image), not outside one", () => {
+    const dragStart = () => {
+      const event = new Event("dragstart", { bubbles: true, cancelable: true });
+      ctx.card("a").dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(dragStart()).toBe(false);
+    pointer(ctx.card("a"), "pointerdown", 50, 30);
+    expect(dragStart()).toBe(true);
+    pointer(ctx.card("a"), "pointermove", 80, 30);
+    expect(dragStart()).toBe(true);
+    pointer(ctx.card("a"), "pointerup", 80, 30);
+    expect(dragStart()).toBe(false);
+  });
+
   it("hides and marks the card when the press moves past 4 px", () => {
     pointer(ctx.card("a"), "pointerdown", 50, 30);
     pointer(ctx.card("a"), "pointermove", 53, 34); // 5 px away
@@ -112,6 +127,7 @@ describe("createDrag: a card picked up", () => {
     expect(types).toEqual([
       "click",
       "click",
+      "dragstart",
       "keydown",
       "pointercancel",
       "pointerdown",

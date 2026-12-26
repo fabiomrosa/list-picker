@@ -12,30 +12,8 @@ spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and t
 options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
 the owner's publish (P7).
 
-### L14.4 · The browser's own drag never takes a press
-- **Status:** next
-- **Goal:** in Firefox, a card that is itself a link, or a press on an image inside a card, drags
-  the card.
-- **Depends on:** L14.3.
-- **In scope:** the engine prevents the browser's `dragstart` while a press of its own is under way:
-  a listener on `root`, as its `pointerdown`, `click` and `keydown` ones, removed by `destroy()`.
-  Firefox started its own link or image drag instead (found by L14.3's spike, which had no diff
-  for it: the lines are a guess; `draggable="false"` was the workaround). A unit test that a
-  `dragstart` during a press is prevented and one outside a press isn't: the regression guard, as
-  Chrome in CI doesn't go red; a browser test on a link card and a card with an image, seen red in
-  Firefox (`E2E_BROWSER=firefox`, by hand); vanilla's CHANGELOG.
-- **Out of scope:** a native drag the page wants from inside a card, outside a press of ours (it
-  stays the browser's); a link inside a card (a control: no press starts there).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. In Firefox, a link card, and a press on a card's image, then a move, drag the card.
-  2. A `dragstart` outside one of the engine's presses is left alone.
-- **Files:** about 7, 90 lines: `drag.ts`, `drag.test.ts`, `e2e/drag.e2e.ts`, vanilla's CHANGELOG,
-  PLAN, HISTORY, STATE.
-- **References:** L14.3's spike in #276.
-
 ### L14.5 · The engine reads onActivate at each use
-- **Status:** waiting (L14.4)
+- **Status:** next
 - **Goal:** `onActivate` given or removed on the options object after `createDrag` takes effect at
   the next click or Enter.
 - **Depends on:** L14.4.
