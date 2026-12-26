@@ -114,6 +114,24 @@ describe("[lpBoard]", () => {
     expect(leftovers()).toHaveLength(0);
   });
 
+  it.each(["given", "removed"])(
+    "a drag goes on through options where onActivate is %s, and its release's click activates nothing",
+    async (how) => {
+      const activated: string[] = [];
+      const withIt = { onActivate: ({ id }: { id: string }) => activated.push(id) };
+      fixture.componentInstance.options.set(how === "given" ? {} : withIt);
+      await fixture.whenStable();
+      pickUpA();
+      fixture.componentInstance.options.set(how === "given" ? withIt : {});
+      await fixture.whenStable();
+      // Removed, only the Clone can tell: no `onActivate` is left for the click to call.
+      expect(element("[data-lp-clone]")).not.toBeNull();
+      pointer(card("a"), "pointerup", 70, 30);
+      card("a").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+      expect(activated).toEqual([]);
+    },
+  );
+
   it("a keyboard step changes the Board, and the pick-up and the focus follow Angular's new element", async () => {
     card("a").focus();
     key(" ");

@@ -1,6 +1,5 @@
 import {
   afterRenderEffect,
-  computed,
   Directive,
   ElementRef,
   inject,
@@ -37,9 +36,8 @@ function latestMessages(options: () => ListPickerOptions): Partial<Messages> {
  * Snapshot (DEC-45), marked by `[lpList]`, `[lpListHandle]`, `[lpCards]` and `[lpCard]`: the engine
  * runs on this element once it is rendered, outside Angular's zone, with `moveElements: false`, so
  * a drop or a keyboard step changes only the Board and Angular draws it. It calls the latest
- * `[lpOptions]`' `onActivate`, `canMove` and `messages`. The engine stops with the view, and
- * restarts on another Board, or when `onActivate` is given or removed: it decides at its start
- * whether a click and Enter activate (a drag in progress then ends).
+ * `[lpOptions]`' `onActivate` (given or removed), `canMove` and `messages`. The engine stops with
+ * the view, and restarts on another Board.
  */
 @Directive({ selector: "[lpBoard]" })
 export class ListPickerBoard<L extends { id: string }, C extends { id: string }> {
@@ -49,20 +47,18 @@ export class ListPickerBoard<L extends { id: string }, C extends { id: string }>
   constructor() {
     const root: HTMLElement = inject(ElementRef).nativeElement;
     const zone = inject(NgZone);
-    // `!= null`: a plain-JS caller's `null` gives no `onActivate` either.
-    const activates = computed(() => this.lpOptions().onActivate != null);
     afterRenderEffect((onCleanup) => {
       const board = this.lpBoard();
       const options = () => untracked(this.lpOptions);
-      const drag = zone.runOutsideAngular(() =>
-        createDrag(root, board, {
-          moveElements: false,
-          messages: latestMessages(options),
-          ...(activates() && { onActivate: (item) => options().onActivate?.(item) }),
-          // Always: a `canMove` allowing every move is the engine's own default.
-          canMove: (move) => options().canMove?.(move) ?? true,
-        }),
-      );
+      const engine: DragOptions = {
+        moveElements: false,
+        messages: latestMessages(options),
+        // Always: a `canMove` allowing every move is the engine's own default.
+        canMove: (move) => options().canMove?.(move) ?? true,
+      };
+      // A getter: the engine reads it at each click and Enter, so it may come or go later.
+      Object.defineProperty(engine, "onActivate", { get: () => options().onActivate });
+      const drag = zone.runOutsideAngular(() => createDrag(root, board, engine));
       onCleanup(() => drag.destroy());
     });
   }

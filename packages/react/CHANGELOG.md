@@ -8,6 +8,11 @@ All notable changes to `@list-picker/react` are documented here, in the
 ### Changed
 - The README opens with what the package is in one short paragraph.
 
+### Fixed
+- Giving or removing `onActivate` in a later render no longer restarts the engine: a drag in
+  progress goes on, and its release's click activates nothing. Needs vanilla 1.1.4, which reads
+  `onActivate` at each click and Enter.
+
 ## 1.0.0 - 2026-12-22
 The first release.
 

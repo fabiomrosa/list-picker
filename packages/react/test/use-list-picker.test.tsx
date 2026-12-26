@@ -134,6 +134,22 @@ describe("useListPicker", () => {
     expect(drawn()).toEqual([["a", "b"], []]);
   });
 
+  it.each(["given", "removed"])(
+    "a drag goes on through a render where onActivate is %s, and its release's click activates nothing",
+    (how) => {
+      const activated: string[] = [];
+      const withIt = { onActivate: ({ id }: { id: string }) => activated.push(id) };
+      const { rerender } = render(<Lists board={board} options={how === "given" ? {} : withIt} />);
+      pickUpA();
+      rerender(<Lists board={board} options={how === "given" ? withIt : {}} />);
+      // Removed, only the Clone can tell: no `onActivate` is left for the click to call.
+      expect(element("[data-lp-clone]")).not.toBeNull();
+      act(() => pointer(card("a"), "pointerup", 70, 30));
+      card("a").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+      expect(activated).toEqual([]);
+    },
+  );
+
   it("an unmount during a drag leaves no Clone, Placeholder or listener", async () => {
     const { unmount } = render(<Lists board={board} />);
     await dragAToDone();
