@@ -21,8 +21,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - In Firefox, a card that is itself a link, or a press on an image inside a card, drags the card:
   the engine prevents the browser's own drag while a press of its own is under way.
 - Esc held down after it cancels a drag or a keyboard pick-up: its repeats reach no Esc handler of
-  the page either, until another key. After Esc cancels a pointer drag, the focus goes back to the
-  card, or the control in it, that held it at the press (Chrome and Firefox had left it on `body`).
+  the page either. After Esc cancels a pointer drag, the focus goes back to the card, or the
+  control in it, that held it at the press (Chrome and Firefox had left it on `body`).
 
 ## 1.1.3 - 2026-12-25
 ### Fixed

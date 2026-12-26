@@ -86,8 +86,9 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
   /** Set while the focused item moves: Chrome blurs an element moved in the DOM (GOTCHAS). */
   let moving = false;
   /**
-   * Set by an Esc the engine took, until the next key in `root` that is not its repeat: Esc held
-   * down, its repeats are the engine's too (a page's Esc handler would close a dialog under it).
+   * Set by an Esc the engine took, until its release or the next key in `root` that is not its
+   * repeat: Esc held down, its repeats are the engine's too (a page's Esc handler would close a
+   * dialog under it).
    */
   let escaping = false;
 
@@ -474,13 +475,20 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     say(event, kind, item);
   }
 
+  /** Esc released: the repeats of a later Esc, pressed outside `root`, are the page's. */
+  function onKeyUp(event: KeyboardEvent): void {
+    if (event.key === "Escape") escaping = false;
+  }
+
   root.addEventListener("keydown", onKeyDown);
+  root.addEventListener("keyup", onKeyUp);
   return {
     destroy() {
       release();
       clearTimeout(refocus);
       if (refocusFrame !== undefined) cancelAnimationFrame(refocusFrame);
       root.removeEventListener("keydown", onKeyDown);
+      root.removeEventListener("keyup", onKeyUp);
     },
     drop: release,
     escaped() {

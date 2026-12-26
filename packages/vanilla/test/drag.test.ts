@@ -129,6 +129,7 @@ describe("createDrag: a card picked up", () => {
       "click",
       "dragstart",
       "keydown",
+      "keyup",
       "pointercancel",
       "pointerdown",
       "pointerdown",
@@ -640,9 +641,11 @@ describe("createDrag: cancel, and what starts nothing", () => {
       ctx.card("a").tabIndex = 0;
       ctx.card("a").focus(); // as a press focuses it
       await dragToDone();
-      ctx.card("a").blur(); // as hiding it does (Chrome)
+      ctx.card("a").blur(); // as hiding it does (Chrome, Firefox)
+      const focus = vi.spyOn(ctx.card("a"), "focus");
       esc(false); // the drag's: cancels it
       expect(document.activeElement).toBe(ctx.card("a"));
+      expect(focus).toHaveBeenCalledWith({ preventScroll: true });
       esc(true); // its repeats, Esc still held
       esc(true);
       expect(seen).toEqual([]);
@@ -652,6 +655,36 @@ describe("createDrag: cancel, and what starts nothing", () => {
     } finally {
       document.removeEventListener("keydown", onDocument);
     }
+  });
+
+  it("leaves the focus where the page put it during the drag on Esc", async () => {
+    const field = document.createElement("input");
+    document.body.append(field);
+    ctx.card("a").tabIndex = 0;
+    ctx.card("a").focus();
+    await dragToDone();
+    field.focus(); // the page's own, mid-drag
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(document.activeElement).toBe(field);
+  });
+
+  it("gives the card back the focus on Esc even when the cancel's message throws", async () => {
+    drag.destroy();
+    drag = createDrag(ctx.root, ctx.board, {
+      messages: {
+        cancel: () => {
+          throw new Error("message failed");
+        },
+      },
+    });
+    ctx.card("a").tabIndex = 0;
+    ctx.card("a").focus();
+    await dragToDone();
+    ctx.card("a").blur();
+    expect(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))).toThrow(
+      "message failed",
+    );
+    expect(document.activeElement).toBe(ctx.card("a"));
   });
 
   it("listens to keydown on the document only during a drag", () => {

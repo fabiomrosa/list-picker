@@ -146,10 +146,10 @@ The rules that are easy to miss:
 
 Moving the focus away drops it where it is. During a pointer drag, Esc cancels the drag. The Esc
 that cancels a drag or a pick-up reaches no Esc handler of the page's on `document` or `window` (a
-dialog's), unless it listens in the capture phase; nor do its repeats while Esc is held down, until
-another key. After Esc cancels a pointer drag, the focus goes back to the card (or the control in
-it) that held it at the press; a press that focused nothing in the card leaves it where the browser
-put it.
+dialog's), unless it listens in the capture phase; nor do its repeats while Esc is held down. After
+Esc cancels a pointer drag, the focus goes back to the card (or the control in it) that held it at
+the press, unless the page moved it meanwhile. A press that focused nothing in the card leaves the
+focus where the browser put it, and the repeats of Esc held down then reach the page.
 
 ## Options
 

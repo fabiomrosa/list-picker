@@ -134,7 +134,7 @@ interface Active {
   readonly display: string;
   /** Where it was picked up: always an allowed place. */
   readonly origin: Target;
-  /** What had the focus in the item at the start, which hiding it took (Chrome). */
+  /** What had the focus in the item at the start, which hiding it took (Chrome, Firefox). */
   readonly focus: HTMLElement | undefined;
 }
 
@@ -481,10 +481,17 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (event.key !== "Escape") return;
     event.stopPropagation();
     event.preventDefault();
+    const item = active?.item;
     const focus = active?.focus;
     keyboard.escaped();
-    cancel();
-    focus?.focus({ preventScroll: true });
+    try {
+      cancel();
+    } finally {
+      // Only what the hiding took: the focus on `body`, or still in the item (WebKit).
+      const now = document.activeElement;
+      if (now === document.body || (now && item?.contains(now)))
+        focus?.focus({ preventScroll: true });
+    }
   }
 
   /** Ends the press or drag without a move, announcing an abandoned drag. */
