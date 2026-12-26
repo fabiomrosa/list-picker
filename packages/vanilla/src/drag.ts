@@ -410,7 +410,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const clone = item.cloneNode(true) as HTMLElement;
     clone.removeAttribute("id");
     for (const withId of clone.querySelectorAll("[id]")) withId.removeAttribute("id");
-    // Out of the item's radio group, or the copy, checked, unchecks the item's button.
+    // Out of the item's radio group: a checked copy in it would uncheck the item's button.
     for (const radio of clone.querySelectorAll("input[type=radio][name]")) {
       radio.removeAttribute("name");
     }

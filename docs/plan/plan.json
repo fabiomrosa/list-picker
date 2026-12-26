@@ -64,7 +64,7 @@
      "text": "M14: the defects kept in PLAN's Later since the engine's and the adapters' reviews, each reproduced first by a spike, fixed test-first in the engine (and React's and Angular's options), then released as vanilla 1.1.4, react 1.0.1 and angular 0.1.1 by your publish (P7).",
      "add": ["robust"], "arrows": [["engine", "robust", "fixed in"], ["robust", "npm", "patches"]],
      "decision": "M14's theme, robustness: yours (2026-12-25). The plan and its choices: yours.",
-     "review": "owner", "status": "doing", "opens": "robustness"
+     "status": "doing", "opens": "robustness"
     }
    ]
   },
