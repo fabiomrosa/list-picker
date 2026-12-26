@@ -9,6 +9,9 @@
 # Claude Code local settings
 .claude/settings.local.json
 
+# An agent's worktrees: a `git add -A` would stage one as an embedded repository
+.claude/worktrees/
+
 # Build and test output
 node_modules/
 dist/
