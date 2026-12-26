@@ -73,7 +73,8 @@ None.
 ## Last session
 - **2026-12-26, L14.3, a card that is a control, a root that is a list:** a card that is itself
   a button or a link drags and activates on a click; a `root` that is itself a list never moves or
-  activates, its cards do. A browser test drags a button card and picks one up with Space unclicked.
+  activates, its cards do. A browser test drags a button card, and moves one with Space without
+  activating it.
 - **2026-12-26, L14.2, a `destroy()` during a drop finishes it:** a Board listener calling
   `destroy()` during a pointer drop leaves the DOM in the Board's order: `end()` puts the item in
   the Placeholder's place when the Board holds it there. In vanilla's Unreleased.

@@ -139,6 +139,11 @@ the owner's publish (P7).
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - In a `<form>`, a Clone's named controls join the form's elements while it is shown, so a
   `FormData` taken during a drag holds them twice (not shown red; L14.1's spike).
+- Cards that are themselves controls (L14.3's review, not shown red): a link card activates and
+  navigates on a click but only activates on Enter; the Placeholder copies the card's tag, so a
+  `<button>` card's is an empty focusable button during a drag; an `<input>` card (unsupported)
+  gets an `<input>` Placeholder, and a radio card's Clone keeps its `name` (L14.1 clears only the
+  Clone's descendants).
 - `@list-picker/angular` 1.0.0 once the site's demos (L13.11, L13.12), its first app, have used
   the API unchanged: the owner's call (CONVENTIONS §7; their choice of 0.1.0 for P5, 2026-12-25).
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
