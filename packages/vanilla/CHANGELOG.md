@@ -5,6 +5,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.1.4 - 2026-12-26
 ### Changed
 - `onActivate` is read at each click and Enter, not once at `createDrag`: given or removed on the
   options object later, it takes effect at the next one; without it, Enter's default goes on.

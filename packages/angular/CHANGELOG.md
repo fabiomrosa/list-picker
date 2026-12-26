@@ -5,6 +5,11 @@ All notable changes to `@list-picker/angular` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 0.1.1 - 2026-12-26
+### Changed
+- `@list-picker/vanilla` is `^1.1.4`.
+
 ### Fixed
 - Giving or removing `onActivate` in `[lpOptions]` no longer restarts the engine: a drag in
   progress goes on, and its release's click activates nothing. Needs vanilla 1.1.4, which reads
