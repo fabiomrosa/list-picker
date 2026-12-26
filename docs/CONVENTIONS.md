@@ -180,11 +180,14 @@ from `list-picker-legacy` and core's README until its next release.
   `## <version> - <date>`. Its check dry-runs the publish commands it gives the owner
   (`npm publish <path> --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh):
   L13.8's dry run found a shell trap no other check had (GOTCHAS "Publishing"). The commands carry
-  no `#` comment, their notes after the block (GOTCHAS "Publishing"). After its merge the
-  owner publishes (the agent stops before it: it is outward and irreversible), after `npm whoami`
-  answers. Then a pull request runs `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once
-  npm's 404s are over, and pushes the tags `<package>-v<version>` (DEC-43), each on its version's
-  `gitHead` (`npm view <package>@<version> gitHead`, L11.5). A published version that is wrong is
+  no `#` comment, their notes after the block (GOTCHAS "Publishing"), and their build line opens
+  with `test -z "$(git status --porcelain)" &&`: a dirty tree stops it before anything builds,
+  whoever left the edits, and silently, so the notes say what a line with no output means (L14.9).
+  After its merge the owner publishes (the agent stops before it: it is outward and irreversible),
+  after `npm whoami` answers. Then a pull request runs
+  `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once npm's 404s are over, and pushes the tags
+  `<package>-v<version>` (DEC-43), each on its version's `gitHead`
+  (`npm view <package>@<version> gitHead`, L11.5). A published version that is wrong is
   deprecated (`npm deprecate`) and fixed by the next one, never unpublished.
 - **What npm shows:** each package's `package.json` also has description, license, repository (with
   its directory), homepage and keywords; `sideEffects: false` when importing it runs nothing;
