@@ -124,6 +124,7 @@ describe("[lpBoard]", () => {
       pickUpA();
       fixture.componentInstance.options.set(how === "given" ? withIt : {});
       await fixture.whenStable();
+      // Removed, only the Clone can tell: no `onActivate` is left for the click to call.
       expect(element("[data-lp-clone]")).not.toBeNull();
       pointer(card("a"), "pointerup", 70, 30);
       card("a").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));

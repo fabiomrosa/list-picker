@@ -142,6 +142,7 @@ describe("useListPicker", () => {
       const { rerender } = render(<Lists board={board} options={how === "given" ? {} : withIt} />);
       pickUpA();
       rerender(<Lists board={board} options={how === "given" ? withIt : {}} />);
+      // Removed, only the Clone can tell: no `onActivate` is left for the click to call.
       expect(element("[data-lp-clone]")).not.toBeNull();
       act(() => pointer(card("a"), "pointerup", 70, 30));
       card("a").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));

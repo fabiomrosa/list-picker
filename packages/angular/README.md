@@ -106,8 +106,8 @@ export class Planner {
 }
 ```
 
-Giving, changing or removing `onActivate`, `canMove` or `messages` takes effect without restarting
-the engine: a drag in progress goes on.
+Giving, changing or removing `onActivate`, `canMove` or `messages` in later `[lpOptions]` takes
+effect without restarting the engine: a drag in progress goes on.
 
 ## Saving the order
 
