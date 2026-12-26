@@ -144,6 +144,7 @@ react 1.0.1 and angular 0.1.1 by the owner's publish (P7).
   Done (2026-12-25).
 - **P7** · The publish of `@list-picker/vanilla` 1.1.4, `@list-picker/react` 1.0.1 and
   `@list-picker/angular` 0.1.1: after L14.8, before L14.9.
+  Done (2026-12-26).
 
 ## Later milestones (split when they start)
 None yet.

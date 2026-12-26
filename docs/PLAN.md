@@ -6,27 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-## M14 · Robustness
-The defects PLAN's "Later" listed, each reproduced first by a spike (#276's body), and one more the
-spikes found (Firefox's own drag): the engine's pointer drag, its keyboard and the adapters'
-options, fixed test-first, then released as patches (vanilla 1.1.4, react 1.0.1, angular 0.1.1) by
-the owner's publish (P7).
-
-### L14.9 · After the publish
-- **Status:** waiting (P7)
-- **Goal:** what npm has is checked, and tagged.
-- **Depends on:** L14.8; P7.
-- **In scope:** check-pack's npm mode with the three versions; the tags `vanilla-v1.1.4`,
-  `react-v1.0.1` and `angular-v0.1.1` on their `gitHead`; STATE says what npm has; ROADMAP marks P7
-  done.
-- **Out of scope:** nothing else is released.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `CHECK_PACK_FROM=npm node scripts/check-pack.ts` passes with the three versions.
-  2. `git ls-remote --tags origin` shows the three tags on the publish's `gitHead`.
-- **Files:** about 5, 40 lines: ROADMAP, PLAN, HISTORY, STATE (GOTCHAS if a trap shows).
-- **References:** L13.15 (#271).
-
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - In a `<form>`, a Clone's named controls join the form's elements while it is shown, so a
