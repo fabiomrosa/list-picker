@@ -13,7 +13,8 @@
     "npm": {"kind": "external", "x": 560, "y": 40, "title": "npm", "caption": "M11 · versions continue"},
     "site": {"kind": "service", "x": 800, "y": 160, "title": "the site", "caption": "M12 · Astro"},
     "angular": {"kind": "service", "x": 800, "y": 280, "title": "angular", "caption": "M13"},
-    "robust": {"kind": "service", "x": 1040, "y": 280, "title": "robustness", "caption": "M14 · patches"}
+    "robust": {"kind": "service", "x": 1040, "y": 280, "title": "robustness", "caption": "M14 · patches"},
+    "forms": {"kind": "service", "x": 1040, "y": 40, "title": "forms, control cards", "caption": "M15 · angular 1.0.0"}
    },
    "steps": [
     {
@@ -65,6 +66,13 @@
      "add": ["robust"], "arrows": [["engine", "robust", "fixed in"], ["robust", "npm", "patches"]],
      "decision": "M14's theme, robustness: yours (2026-12-25). The plan and its choices: yours.",
      "status": "done", "opens": "robustness"
+    },
+    {
+     "name": "Forms", "title": "Forms and control cards",
+     "text": "M15: the defects M14 left in PLAN's Later and one more M15's spikes found: a form around the board, a button or input card's Placeholder, Enter or Space held, Enter on a link or button card. Each reproduced first by a spike, fixed test-first in the engine, then released as vanilla 1.1.5 with angular 1.0.0 by your publish (P8).",
+     "add": ["forms"], "arrows": [["engine", "forms", ""], ["forms", "npm", "1.1.5, 1.0.0"]],
+     "decision": "M15's theme, the remaining defects, and angular 1.0.0: yours (2026-12-27). The plan and its choices: yours.",
+     "review": "owner", "opens": "forms"
     }
    ]
   },
@@ -418,6 +426,26 @@
     {"name": "Adapters", "title": "The adapters keep their engine", "text": "L14.6: giving or removing onActivate during a drag restarted React's and Angular's engine, ending the drag, and the release's click could activate the card. They now pass it as a getter.", "add": ["adapters"], "arrows": [["activate", "adapters", "reads it live"]], "changes": ["use-list-picker.ts", "angular's board.ts", "their tests"], "status": "done"},
     {"name": "Esc", "title": "Esc held down stays with the engine", "text": "L14.7: Esc's repeats reached the page's own Esc handlers. The root's listener keeps them; a pointer drag's Esc gives the focus back to the card.", "add": ["esc"], "arrows": [["adapters", "esc", ""]], "changes": ["keyboard.ts", "drag.ts", "vanilla's README"], "decision": "The focus back on the card after Esc cancels a pointer drag: yours (2026-12-26).", "status": "done"},
     {"name": "Release", "title": "The release, your publish, the tags", "text": "L14.8: vanilla 1.1.4, react 1.0.1 and angular 0.1.1 checked, with your check in real Safari and Firefox; your publish (P7); L14.9 checks them from npm and tags them.", "add": ["npm"], "arrows": [["esc", "npm", "released"]], "changes": ["three package.json files and CHANGELOGs", "the tags"], "decision": "Three versions npm keeps forever, and the publish: yours.", "review": "owner", "status": "done"}
+   ]
+  },
+  {
+   "key": "forms",
+   "name": "M15 · Forms and control cards",
+   "level": "milestone",
+   "parent": "project",
+   "nodes": {
+    "names": {"kind": "service", "x": 40, "y": 40, "title": "the Clone's names", "caption": "L15.1 · a form reads once"},
+    "placeholder": {"kind": "service", "x": 40, "y": 160, "title": "the Placeholder", "caption": "L15.2 · no control"},
+    "held": {"kind": "service", "x": 280, "y": 40, "title": "keys held down", "caption": "L15.3 · found by the spikes"},
+    "enter": {"kind": "service", "x": 280, "y": 160, "title": "Enter as a click", "caption": "L15.4 · link, button cards"},
+    "npm": {"kind": "external", "x": 520, "y": 100, "title": "npm", "caption": "L15.5 · P8 · L15.6"}
+   },
+   "steps": [
+    {"name": "Names", "title": "The Clone's named controls leave the form", "text": "L15.1: during a drag, a form around the board read a dragged card's named controls twice, its Clone's copies too. The Clone and its descendants lose their name, which also keeps a radio card's Clone out of its group.", "add": ["names"], "changes": ["packages/vanilla/src/drag.ts", "drag.test.ts", "e2e/drag.e2e.ts", "GOTCHAS"], "decision": "A form-associated custom element whose value is a FormData stays in Later: only disabled would keep it out. Yours."},
+    {"name": "Placeholder", "title": "The Placeholder is no control", "text": "L15.2: a button card's Placeholder was an empty button during a drag: focusable, announced, and a form's default button. It is inert, hidden from assistive technology, and type=button.", "add": ["placeholder"], "arrows": [["names", "placeholder", ""]], "changes": ["drag.ts", "drag.test.ts", "e2e/drag.e2e.ts"]},
+    {"name": "Held", "title": "Keys held down on a card", "text": "L15.3: Enter held on a button or link card activated, submitted or followed it at each repeat, and Enter on a picked-up one did too; Space held scrolled the page in Chrome. The engine keeps the repeats and that Enter. Found by M15's spikes.", "add": ["held"], "arrows": [["placeholder", "held", ""]], "changes": ["keyboard.ts", "activate.test.ts", "e2e/drag.e2e.ts"]},
+    {"name": "Enter", "title": "Enter on a link or button card does what a click does", "text": "L15.4: a click on a link card activated it and followed the link; Enter only activated it. Enter now leaves the key to the browser's click, which activates once and follows or submits, as the README says.", "add": ["enter"], "arrows": [["held", "enter", "needs"]], "changes": ["keyboard.ts", "activate.test.ts", "e2e/drag.e2e.ts", "vanilla's README"], "decision": "Enter does what a click does (follows, submits), or a click does what Enter does (follows nothing while onActivate is set): yours."},
+    {"name": "Release", "title": "The release, your publish, the tags", "text": "L15.5: vanilla 1.1.5 and angular 1.0.0 checked, with your check in real Safari and Firefox; your publish (P8); L15.6 checks them from npm and tags them.", "add": ["npm"], "arrows": [["enter", "npm", "released"]], "changes": ["two package.json files and CHANGELOGs", "the tags"], "decision": "Two versions npm keeps forever, angular's 1.0.0, and the publish: yours.", "review": "owner"}
    ]
   }
  ]
