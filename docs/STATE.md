@@ -71,14 +71,14 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-27, L15.4, Enter on a link or button card does what a click does:** Enter leaves the
+  key to the browser's click, which activates once and follows the link or submits; a button
+  handle still only activates, as its click does (the pointer capture sends it to the list). Seen
+  red in Chrome, WebKit and Firefox. M15's fixes are all on `main`.
 - **2026-12-27, L15.3, keys held down on a card:** the repeats of Enter and Space on a card or a
   handle are kept from the browser (no click again on a button or link card, no page scroll), and
   so is Enter on a picked-up card. Seen red in Chrome, WebKit and Firefox.
 - **2026-12-27, L15.2, the Placeholder is no control:** it is `inert` and `aria-hidden`, and a
   button's or an input's is `type="button"`, so a button card's Placeholder is not focused,
   announced or a form's default button during a drag. Seen red in Chrome, WebKit and Firefox.
-- **2026-12-27, L15.1, the Clone's named controls leave the form:** the Clone's controls (and
-  form-associated custom elements) lose their `name`, so a form around the board reads a dragged
-  card's controls once, a radio card keeps its check and an open `<details name>` shows open in
-  the Clone; an icon that draws by its `name` keeps it. Seen red in Chrome, WebKit and Firefox.
-- **Next:** L15.4, Enter on a link or button card does what a click does.
+- **Next:** L15.5, the release: vanilla 1.1.5, angular 1.0.0 (the owner reviews it).

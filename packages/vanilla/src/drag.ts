@@ -631,9 +631,17 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     pressedOn = event.target instanceof Element ? pressed(event.target) : undefined;
   }
 
+  /**
+   * A key in `root` with no press under way: the next click is the key's, not the one ending the
+   * last drag (Firefox's click from Enter on a link has `detail` 1, as a pointer's).
+   */
+  function onKeyCapture(): void {
+    if (!press) dragged = false;
+  }
+
   /** First of every click in `root` (capture): the one ending a drag goes no further (GOTCHAS). */
   function onClickCapture(event: MouseEvent): void {
-    // A keyboard's click (`detail` 0, Enter on a control) never ends a drag.
+    // A keyboard's click (`detail` 0 on a control in Chrome and WebKit) never ends a drag.
     if (!dragged || event.detail === 0) return;
     dragged = false;
     event.stopPropagation();
@@ -667,6 +675,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
 
   root.addEventListener("pointerdown", onPressCapture, true);
   root.addEventListener("pointerdown", onPointerDown);
+  root.addEventListener("keydown", onKeyCapture, true);
   root.addEventListener("click", onClickCapture, true);
   root.addEventListener("click", onClick);
   root.addEventListener("dragstart", onDragStart);
@@ -677,6 +686,7 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
       announcer.destroy();
       root.removeEventListener("pointerdown", onPressCapture, true);
       root.removeEventListener("pointerdown", onPointerDown);
+      root.removeEventListener("keydown", onKeyCapture, true);
       root.removeEventListener("click", onClickCapture, true);
       root.removeEventListener("click", onClick);
       root.removeEventListener("dragstart", onDragStart);

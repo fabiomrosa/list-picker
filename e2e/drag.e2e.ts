@@ -460,6 +460,68 @@ test("a click on a list's title activates the list; the click after a drag cance
   expect(await activated()).toEqual(["list:todo"]);
 });
 
+// A list pressed by its handle holds the pointer capture, so a click on a button handle goes to
+// the list: it activates and submits nothing, and so does Enter.
+for (const [query, item, follows] of [
+  ["cards=link", "[data-lp-card]", 1],
+  ["cards=button", "[data-lp-card]", 1],
+  ["handles=button", "[data-lp-list-handle]", 0],
+] as const) {
+  test(`Enter on ${query} does what a click does: activates once, and follows or submits`, async ({
+    page,
+  }) => {
+    await page.goto(`/e2e/board.html?${query}`);
+    // A link is followed (its hash), a submit button submits the form around the board.
+    await page.evaluate(() => {
+      const done: string[] = [];
+      (window as unknown as { done: string[] }).done = done;
+      addEventListener("hashchange", () => done.push(location.hash));
+      const root = document.getElementById("root") as HTMLElement;
+      const form = document.createElement("form");
+      root.before(form);
+      form.append(root);
+      for (const button of form.querySelectorAll("button")) button.type = "submit";
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        done.push(`submit ${event.submitter?.textContent}`);
+      });
+    });
+    // What the last action did: its activations, and how many links followed or forms submitted.
+    const did = () =>
+      page.evaluate(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 50)); // a hashchange fires later
+        const { activated, done } = window as unknown as { activated: string[]; done: string[] };
+        return { activated: activated.splice(0).length, done: done.splice(0).length };
+      });
+    const items = page.locator(item);
+    await items.nth(0).click();
+    expect(await did()).toEqual({ activated: 1, done: follows });
+    await items.nth(1).focus();
+    await page.keyboard.press("Enter");
+    expect(await did()).toEqual({ activated: 1, done: follows });
+    // Held down: once too (L15.3).
+    await items.nth(2).focus();
+    for (let i = 0; i < 3; i++) await page.keyboard.down("Enter");
+    await page.keyboard.up("Enter");
+    expect(await did()).toEqual({ activated: 1, done: follows });
+  });
+}
+
+test("Enter on a link card after a drag released outside the board activates it and follows it", async ({
+  page,
+}) => {
+  // Firefox's click from Enter on a link has `detail` 1, as a pointer's: not a drag's end.
+  await page.goto("/e2e/board.html?cards=link");
+  await pickUp(page, "a", 30, 30);
+  await page.keyboard.press("Escape");
+  await page.mouse.move(5, 700, { steps: 4 });
+  await page.mouse.up();
+  await page.locator('[data-lp-card="b"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#b$/);
+  expect(await activatedOn(page)).toEqual(["card:b"]);
+});
+
 test("a card that is itself a button drags, and activates on a click, not on Space", async ({
   page,
 }) => {

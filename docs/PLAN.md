@@ -12,31 +12,8 @@ each reproduced first by a spike (the table in #293): the Clone and the
 Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
 engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
 
-### L15.4 · Enter on a link or button card does what a click does
-- **Status:** next
-- **Goal:** Enter on a card or handle that is itself a link or a button follows it or submits, as
-  a click does.
-- **Depends on:** L15.3 (without it, a held Enter would follow or submit at each repeat).
-- **In scope:** `keyboard.ts`: Enter on a card or handle that is itself `a[href]` or a `button`
-  leaves the key to the browser, whose click (`detail` 0) reaches `drag.ts`'s `onClick` and
-  activates once. A unit test and a browser test (a link card, a submit button card in a form),
-  seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; the README's Enter row, which
-  already says "as a click does". The owner chose this direction in #293, over a click doing what
-  Enter does (following nothing while `onActivate` is set).
-- **Out of scope:** a click on such a card keeps its default (Cmd or Ctrl+click opens a tab).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. On a link card, Enter activates once and follows the link, as a click does (Chrome; WebKit
-     and Firefox by hand).
-  2. On a submit button card in a form, Enter activates once and submits, as a click does; so does
-     a button list handle.
-  3. Enter held on a link or submit button card follows or submits once (with L15.3).
-- **Files:** about 8, 90 lines: `keyboard.ts`, `activate.test.ts`, `e2e/drag.e2e.ts`, vanilla's
-  README and CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** L14.3's review (#280); the spike's diff in #293.
-
 ### L15.5 · The release: vanilla 1.1.5, angular 1.0.0
-- **Status:** waiting (L15.4)
+- **Status:** next
 - **Goal:** `main` holds vanilla 1.1.5 and angular 1.0.0, checked and ready for the owner's publish
   (P8).
 - **Depends on:** L15.4.
@@ -76,6 +53,11 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
+- Without `onActivate`, Enter on a list's handle that is a submit button clicks it and submits the
+  form, while its pointer click goes to the list and submits nothing (L15.4's review; before M15
+  too).
+- A card that is an `<input type=submit>` (or `button`, `reset`, `image`) still activates on Enter
+  with `preventDefault`, while its click submits; L15.4 covered `a[href]` and `button` (its review).
 - The browser test "moves a focused card with the keyboard … Space scrolls nothing" waits 100 ms
   before reading the scroll; Chrome's smooth scroll can still read 0 then (L15.3's review: 0 in 1
   of 5 runs at 50 ms), so it may pass with the bug in. 500 ms, as L15.3's held-Space test waits.
