@@ -12,33 +12,8 @@ each reproduced first by a spike (the table in #293): the Clone and the
 Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
 engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
 
-### L15.2 · The Placeholder is no control
-- **Status:** next
-- **Goal:** a button or input card's Placeholder can't be reached, announced or submitted.
-- **Depends on:** L15.1.
-- **In scope:** `drag.ts`'s `start()`: the Placeholder is `inert` and `aria-hidden="true"`, and a
-  `<button>` or `<input>` one is `type="button"` (`inert` alone still leaves it the form's
-  default button: `:default`, and Enter in a text field submits with it). A unit test and a
-  browser test with the `?cards=button` page in a form, seen red in Chrome, WebKit and Firefox;
-  vanilla's CHANGELOG and README (the `data-lp-placeholder` row says `inert` and `aria-hidden`, as
-  the Clone's does).
-- **Out of scope:** the Placeholder's tag and size (it keeps the card's tag, for the author's
-  rules).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. During a pointer drag of a button card, the Placeholder is not a button to `getByRole`, takes
-     no focus and doesn't match `:default` (Chrome; WebKit and Firefox by hand).
-  2. In a form around the board, Enter in a text field during the drag doesn't submit with the
-     Placeholder as the submitter.
-  3. The drop still lands where the Placeholder was: `elementFromPoint` now finds the container
-     under an inert Placeholder, which the drop target resolves the same way. The existing drop
-     tests guard it; it is not seen red.
-- **Files:** about 8, 100 lines: `drag.ts`, `drag.test.ts`, `e2e/drag.e2e.ts`, vanilla's
-  CHANGELOG and README, PLAN, HISTORY, STATE.
-- **References:** L14.3's review (#280); the spike's diff in #293.
-
 ### L15.3 · Keys held down on a card
-- **Status:** waiting (L15.2)
+- **Status:** next
 - **Goal:** Enter or Space held on a card does one thing, and Enter on a picked-up card nothing.
 - **Depends on:** L15.2.
 - **In scope:** `keyboard.ts`: a repeated Space or Enter on a card or a list's handle is
