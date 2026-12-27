@@ -107,3 +107,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L15.2 | The Placeholder is no control | 2026-12-27 | #295 |
 | L15.3 | Keys held down on a card | 2026-12-27 | #296 |
 | L15.4 | Enter on a link or button card does what a click does | 2026-12-27 | #297 |
+| L15.5 | The release: vanilla 1.1.5, angular 1.0.0 | 2026-12-27 | #298 |

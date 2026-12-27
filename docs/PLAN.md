@@ -12,33 +12,8 @@ each reproduced first by a spike (the table in #293): the Clone and the
 Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
 engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
 
-### L15.5 · The release: vanilla 1.1.5, angular 1.0.0
-- **Status:** next
-- **Goal:** `main` holds vanilla 1.1.5 and angular 1.0.0, checked and ready for the owner's publish
-  (P8).
-- **Depends on:** L15.4.
-- **In scope:** the versions, angular's vanilla range `^1.1.5` (its 1.0.0 comes with the fixes),
-  the changelogs dated (angular's 1.0.0: the API of 0.1.x, now stable, CONVENTIONS §7); the
-  release check: the gate, the browser suite in WebKit and Firefox, the tarballs, each version
-  free on npm; L13.8's Angular CLI apps (Angular 21.2 and 22.3, the peer range's ends) and a React
-  page on the packed packages with a form around the board, a button card and a link card, each
-  seen red on the published versions; the publish
-  commands' dry run from a fresh clone, in zsh (CONVENTIONS §7); the owner's check in real Safari
-  and Firefox; the publish commands in the pull request (vanilla, then angular).
-- **Out of scope:** react, whose `^1.1.4` takes 1.1.5 (no change of its own); core, whose
-  Unreleased line is a README change only (#246).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The gate and the browser suite in WebKit and Firefox pass; each tarball holds its version.
-  2. The owner's check passes (their answer in the pull request).
-- **Files:** about 8, 110 lines: two `package.json`s and CHANGELOGs, the lockfile, STATE, PLAN,
-  HISTORY.
-- **References:** L14.8 (#285).
-- **Review:** owner (versions npm keeps forever, angular's first major, and the check in real
-  Safari and Firefox).
-
 ### L15.6 · After the publish
-- **Status:** waiting (L15.5, P8)
+- **Status:** waiting (P8)
 - **Goal:** what npm has is checked, and tagged.
 - **Depends on:** L15.5; P8.
 - **In scope:** check-pack's npm mode with the two versions; the tags `vanilla-v1.1.5` and
