@@ -50,7 +50,8 @@
   window.activated = activated; // for the tests
   // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only;
   // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements;
-  // `?cards=button`: each card is itself a button; `link`: a link; `image`: a card with an image.
+  // `?cards=button`: each card is itself a button; `link`: a link; `image`: a card with an image;
+  // `radio`: a radio button, all in one group, card a's checked.
   const params = new URLSearchParams(location.search);
   const refused = params.get("refuse");
   const options = {
@@ -77,6 +78,14 @@
         link.href = `#${card.id}`;
         link.textContent = card.id.toUpperCase();
         return link;
+      }
+      if (params.get("cards") === "radio") {
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "pick";
+        radio.value = card.id;
+        radio.checked = card.id === "a";
+        return radio;
       }
       if (params.get("cards") === "image") {
         const element = document.createElement("div");

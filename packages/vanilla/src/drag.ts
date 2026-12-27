@@ -89,6 +89,13 @@ const CARD: Kind = { attribute: "data-lp-card", horizontal: false };
 const LIST: Kind = { attribute: "data-lp-list", horizontal: true };
 const name = (kind: Kind) => (kind === LIST ? "list" : "card");
 
+/** Whether `element`'s `name` puts it in a form or a group: a control, or a form-associated one. */
+function control(element: Element): boolean {
+  if (element.matches("input, button, select, textarea, details")) return true;
+  const defined = customElements.get(element.localName) as { formAssociated?: boolean } | undefined;
+  return defined?.formAssociated === true;
+}
+
 /** A press on a card or a list's handle, which becomes a drag past the threshold. */
 interface Press {
   readonly kind: Kind;
@@ -418,9 +425,11 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     const clone = item.cloneNode(true) as HTMLElement;
     clone.removeAttribute("id");
     for (const withId of clone.querySelectorAll("[id]")) withId.removeAttribute("id");
-    // Out of the item's radio group: a checked copy in it would uncheck the item's button.
-    for (const radio of clone.querySelectorAll("input[type=radio][name]")) {
-      radio.removeAttribute("name");
+    // Its controls nameless, out of the item's groups and forms: a checked radio button would
+    // uncheck the item's, an open `<details>` would close itself, a named control would send twice.
+    // An icon that draws by its `name` keeps it.
+    for (const named of [clone, ...clone.querySelectorAll("[name]")]) {
+      if (control(named)) named.removeAttribute("name");
     }
     clone.removeAttribute(kind.attribute);
     clone.setAttribute("data-lp-clone", "");

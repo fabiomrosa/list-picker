@@ -72,7 +72,7 @@
      "text": "M15: the defects M14 left in PLAN's Later and one more M15's spikes found: a form around the board, a button or input card's Placeholder, Enter or Space held, Enter on a link or button card. Each reproduced first by a spike, fixed test-first in the engine, then released as vanilla 1.1.5 with angular 1.0.0 by your publish (P8).",
      "add": ["forms"], "arrows": [["engine", "forms", ""], ["forms", "npm", "1.1.5, 1.0.0"]],
      "decision": "M15's theme, the remaining defects, and angular 1.0.0: yours (2026-12-27). The plan and its choices: yours.",
-     "review": "owner", "opens": "forms"
+     "status": "doing", "opens": "forms"
     }
    ]
   },
@@ -441,7 +441,7 @@
     "npm": {"kind": "external", "x": 520, "y": 100, "title": "npm", "caption": "L15.5 · P8 · L15.6"}
    },
    "steps": [
-    {"name": "Names", "title": "The Clone's named controls leave the form", "text": "L15.1: during a drag, a form around the board read a dragged card's named controls twice, its Clone's copies too. The Clone and its descendants lose their name, which also keeps a radio card's Clone out of its group.", "add": ["names"], "changes": ["packages/vanilla/src/drag.ts", "drag.test.ts", "e2e/drag.e2e.ts", "GOTCHAS"], "decision": "A form-associated custom element whose value is a FormData stays in Later: only disabled would keep it out. Yours."},
+    {"name": "Names", "title": "The Clone's named controls leave the form", "text": "L15.1: during a drag, a form around the board read a dragged card's named controls twice, its Clone's copies too. The Clone's controls (form-associated custom elements too) lose their name, which also keeps a radio card's Clone out of its group; an icon that draws by its name keeps it.", "add": ["names"], "changes": ["packages/vanilla/src/drag.ts", "drag.test.ts", "e2e/drag.e2e.ts", "GOTCHAS"], "decision": "A form-associated custom element whose value is a FormData stays in Later: only disabled would keep it out. Yours: Later (2026-12-27).", "status": "done"},
     {"name": "Placeholder", "title": "The Placeholder is no control", "text": "L15.2: a button card's Placeholder was an empty button during a drag: focusable, announced, and a form's default button. It is inert, hidden from assistive technology, and type=button.", "add": ["placeholder"], "arrows": [["names", "placeholder", ""]], "changes": ["drag.ts", "drag.test.ts", "e2e/drag.e2e.ts"]},
     {"name": "Held", "title": "Keys held down on a card", "text": "L15.3: Enter held on a button or link card activated, submitted or followed it at each repeat, and Enter on a picked-up one did too; Space held scrolled the page in Chrome. The engine keeps the repeats and that Enter. Found by M15's spikes.", "add": ["held"], "arrows": [["placeholder", "held", ""]], "changes": ["keyboard.ts", "activate.test.ts", "e2e/drag.e2e.ts"]},
     {"name": "Enter", "title": "Enter on a link or button card does what a click does", "text": "L15.4: a click on a link card activated it and followed the link; Enter only activated it. Enter now leaves the key to the browser's click, which activates once and follows or submits, as the README says.", "add": ["enter"], "arrows": [["held", "enter", "needs"]], "changes": ["keyboard.ts", "activate.test.ts", "e2e/drag.e2e.ts", "vanilla's README"], "decision": "Enter does what a click does (follows, submits), or a click does what Enter does (follows nothing while onActivate is set): yours."},

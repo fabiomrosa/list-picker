@@ -113,9 +113,9 @@ The rules that are easy to miss:
 
 1. **What is dragged needs `touch-action: none`** (cards and list headers), or the browser takes a
    touch for a scroll and cancels the drag.
-2. **The Clone loses its `data-lp-card` or `data-lp-list`** (and every `id`). It is a copy of the
-   item with your classes, plus `data-lp-clone`: style a card's Clone by its class (`.card`), and a
-   list's by what it holds (`[data-lp-clone]:has(> [data-lp-cards])`).
+2. **The Clone loses its `data-lp-card` or `data-lp-list`** (and every `id`, and its controls'
+   `name`). It is a copy of the item with your classes, plus `data-lp-clone`: style a card's Clone
+   by its class (`.card`), and a list's by what it holds (`[data-lp-clone]:has(> [data-lp-cards])`).
 3. **The engine writes the Clone's position and size, and moves it with an inline `translate`:** a
    `translate` of yours is replaced. `rotate`, `scale` and `transform` are yours: they apply after
    the move, around the Clone's centre, so a tilted Clone stays under the pointer. The Clone has

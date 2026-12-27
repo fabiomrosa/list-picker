@@ -206,6 +206,53 @@ describe("createDrag: the Clone and the Placeholder", () => {
     expect(document.querySelector("[data-lp-clone], [data-lp-placeholder]")).toBeNull();
     expect(ctx.root.innerHTML).toBe(before);
   });
+
+  /** Puts root in a form, and returns that form. */
+  function inForm() {
+    const form = document.createElement("form");
+    ctx.root.before(form);
+    form.append(ctx.root);
+    return form;
+  }
+
+  it("keeps the Clone's named controls out of the form around root", () => {
+    const form = inForm();
+    ctx.card("a").insertAdjacentHTML(
+      "beforeend",
+      `<input name="title" value="x"><textarea name="notes">y</textarea>
+       <select name="tag"><option value="t" selected>t</option></select>
+       <input type="checkbox" name="done" checked><input type="file" name="file">`,
+    );
+    const data = () => [...new FormData(form).entries()].map(([key, value]) => [key, `${value}`]);
+    const before = data();
+    pickUp();
+    expect(document.querySelector("[data-lp-clone]")).not.toBeNull();
+    expect(data()).toEqual(before);
+  });
+
+  it("keeps the Clone of a card that is itself a named control out of the form", () => {
+    const form = inForm();
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "pick";
+    radio.value = "a";
+    radio.checked = true;
+    radio.setAttribute("data-lp-card", "a");
+    ctx.card("a").replaceWith(radio);
+    radio.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    const before = [...new FormData(form).entries()];
+    pointer(radio, "pointerdown", 50, 30);
+    pointer(radio, "pointermove", 60, 30);
+    const clone = document.querySelector("[data-lp-clone]") as HTMLInputElement;
+    expect(clone.hasAttribute("name")).toBe(false);
+    expect([...new FormData(form).entries()]).toEqual(before);
+  });
+
+  it("keeps the name of the Clone's elements that draw by it, an icon's", () => {
+    ctx.card("a").insertAdjacentHTML("beforeend", `<x-icon name="heart"></x-icon>`);
+    pickUp();
+    expect(document.querySelector("[data-lp-clone] x-icon")?.getAttribute("name")).toBe("heart");
+  });
 });
 
 describe("createDrag: the Clone follows the pointer", () => {

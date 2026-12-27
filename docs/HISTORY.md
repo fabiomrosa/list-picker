@@ -103,3 +103,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L14.7 | Esc held down stays with the engine | 2026-12-26 | #284 |
 | L14.8 | The release: vanilla 1.1.4, react 1.0.1, angular 0.1.1 | 2026-12-26 | #285 |
 | L14.9 | After the publish | 2026-12-26 | #287 |
+| L15.1 | The Clone's named controls leave the form | 2026-12-27 | #294 |
