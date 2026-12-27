@@ -12,7 +12,7 @@ removes the line. Declined proposals never get one; `git log` keeps the ones don
 - **From:** the pull request that proposed it, `<repo>#<n>`.
 - **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
 
-Next id: R-54
+Next id: R-55
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|

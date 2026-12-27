@@ -180,15 +180,17 @@ from `list-picker-legacy` and core's README until its next release.
   `## <version> - <date>`. Its check dry-runs the publish commands it gives the owner
   (`npm publish <path> --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh):
   L13.8's dry run found a shell trap no other check had (GOTCHAS "Publishing"). The commands carry
-  no `#` comment, their notes after the block (GOTCHAS "Publishing"). Their build line opens with
-  `test -z "$(git status --porcelain)" &&`, so a dirty tree stops it before anything builds,
-  whoever left the edits; it stops silently, so the notes say that a build line with no output
-  found the tree dirty (L14.9). After its merge the owner publishes (the agent stops before it: it
-  is outward and irreversible), after `npm whoami` answers. From the merge until the owner says it
-  is published, the agent works in a separate worktree (`git worktree add`), outside the repository
-  or under the ignored `.claude/worktrees/`, never in the tree the owner publishes from (L14.9).
-  Then a pull request runs `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once npm's 404s are
-  over, and pushes the tags `<package>-v<version>` (DEC-43), each on its version's `gitHead`
+  no `#` comment, their notes after the block (GOTCHAS "Publishing"). Their build line and each
+  `npm publish` line open with `test -z "$(git status --porcelain)" &&`, so a dirty tree stops
+  them before anything builds or is published (a publish builds too, through `prepublishOnly`),
+  whoever left the edits; a stopped line prints nothing, so the notes say that a build or publish
+  line with no output found the tree dirty (L14.9). After its merge the owner publishes (the agent
+  stops before it: it is outward and irreversible), after `npm whoami` answers. From the merge
+  until the owner says it is published, the agent works in a separate worktree
+  (`git worktree add`), outside the repository or under the ignored `.claude/worktrees/`, never in
+  the tree the owner publishes from (L14.9). Then a pull request runs
+  `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once npm's 404s are over, and pushes the tags
+  `<package>-v<version>` (DEC-43), each on its version's `gitHead`
   (`npm view <package>@<version> gitHead`, L11.5). A published version that is wrong is
   deprecated (`npm deprecate`) and fixed by the next one, never unpublished.
 - **What npm shows:** each package's `package.json` also has description, license, repository (with
