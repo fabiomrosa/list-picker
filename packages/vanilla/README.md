@@ -139,7 +139,7 @@ The rules that are easy to miss:
 | Key | What it does |
 |---|---|
 | Space | Pick up; again to drop. |
-| Enter | Activate it (`onActivate`), as a click does. |
+| Enter | Activate it (`onActivate`), as a click does: a card that is itself a link or a button is also followed or submits. |
 | ↑ ↓ | Move a card one place in its list. |
 | ← → | Move a card to the same position (or the end) in the previous or next list; move a list one place. |
 | Esc | Put it back where it was picked up. |

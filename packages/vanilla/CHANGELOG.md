@@ -18,6 +18,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   click a card or handle that is a button or a link again (activating, submitting or following it
   each time), nor scroll the page (Chrome). Enter on a picked-up card does nothing; it no longer
   clicks a button or link card. The controls inside a card keep their keys.
+- Enter on a card that is itself a link or a button does what a click does: it activates once and
+  follows the link or submits the form (with `onActivate`, it only activated before). A list's
+  handle that is a button still only activates with `onActivate`, as its click does: a pressed
+  handle's click goes to its list.
 
 ## 1.1.4 - 2026-12-26
 ### Changed

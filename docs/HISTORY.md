@@ -106,3 +106,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L15.1 | The Clone's named controls leave the form | 2026-12-27 | #294 |
 | L15.2 | The Placeholder is no control | 2026-12-27 | #295 |
 | L15.3 | Keys held down on a card | 2026-12-27 | #296 |
+| L15.4 | Enter on a link or button card does what a click does | 2026-12-27 | #297 |

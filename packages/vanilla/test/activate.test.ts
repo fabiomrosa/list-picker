@@ -78,6 +78,34 @@ describe("createDrag: activating a card or a list", () => {
     expect(activated).toEqual([{ kind: "card", id: "b" }]);
   });
 
+  it.each(["a", "button"])(
+    "leaves Enter on a card that is itself a <%s> to the browser's click, which activates once",
+    (tag) => {
+      const control = document.createElement(tag);
+      if (tag === "a") control.setAttribute("href", "#b");
+      control.setAttribute("data-lp-card", "b");
+      card("b").replaceWith(control);
+      control.focus();
+      expect(key(control, "Enter").defaultPrevented).toBe(false);
+      expect(activated).toEqual([]);
+      // The browser's click from that Enter (`detail` 0).
+      control.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, detail: 0 }),
+      );
+      expect(activated).toEqual([{ kind: "card", id: "b" }]);
+    },
+  );
+
+  it("activates a handle that is itself a button on Enter, as its click: neither submits", () => {
+    // A list pressed by its handle holds the pointer capture: the click goes to the list.
+    const button = document.createElement("button");
+    button.setAttribute("data-lp-list-handle", "");
+    handle().replaceWith(button);
+    button.focus();
+    expect(key(button, "Enter").defaultPrevented).toBe(true);
+    expect(activated).toEqual([{ kind: "list", id: "todo" }]);
+  });
+
   it("never activates a root that is itself a list, by its handle; its cards still activate", () => {
     drag?.destroy();
     const list = root.querySelector("[data-lp-list]") as HTMLElement;
@@ -166,6 +194,25 @@ describe("createDrag: activating a card or a list", () => {
     pointer(card("a"), "pointerup", 80, 30);
     card("a").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
     expect(own).toEqual(["card"]);
+  });
+
+  it("swallows no click after a drag once a key is pressed in `root`: Firefox's Enter on a link", () => {
+    // Firefox's click from Enter on a link has `detail` 1, as a pointer's; no click ended the drag.
+    const link = document.createElement("a");
+    link.setAttribute("href", "#b");
+    link.setAttribute("data-lp-card", "b");
+    card("b").replaceWith(link);
+    card("a").getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    vi.spyOn(document, "elementFromPoint").mockImplementation(() => null);
+    pointer(card("a"), "pointerdown", 50, 30);
+    pointer(card("a"), "pointermove", 80, 30);
+    pointer(card("a"), "pointerup", 80, 30);
+    link.focus();
+    key(link, "Enter");
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+    link.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(activated).toEqual([{ kind: "card", id: "b" }]);
   });
 
   it("swallows no click after a drag whose next press a control keeps from `root`", () => {

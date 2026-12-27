@@ -129,6 +129,7 @@ describe("createDrag: a card picked up", () => {
       "click",
       "dragstart",
       "keydown",
+      "keydown",
       "keyup",
       "pointercancel",
       "pointerdown",

@@ -135,6 +135,10 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       }
       const what = movable(focus);
       if (!what || pointerBusy()) return;
+      // A card that is itself a link or a button: the browser's own click, which activates it as a
+      // pointer's does (drag.ts' `onClick`), and follows the link or submits. Not a handle: a
+      // pointer's click goes to its list (the pointer capture), so it neither follows nor submits.
+      if (what.kind === "card" && focus.matches("a[href], button")) return;
       if (activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "")) {
         event.preventDefault();
       }

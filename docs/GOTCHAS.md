@@ -137,6 +137,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   after one abandoned with Esc and released inside `root`: the engine swallows the next click after
   a drag, and a browser test checks it. A page's own capture-phase click listeners on `window` or
   `document` still see that click.
+- The click a browser makes from Enter has `detail` 0 in Chrome and WebKit, and on a `<button>` in
+  Firefox, but 1 on an `<a href>` in Firefox, as a pointer's: `detail` alone doesn't tell it from
+  the click ending a drag. A key pressed in `root` with no press under way clears that wait
+  (L15.4's review).
 - Chrome and Firefox move the focus to `body` when a drag hides the focused card, so the repeats of
   a key held down then go to `body`, outside `root`: the Esc that cancels a pointer drag gives the
   focus back (L14.7). In Playwright, `keyboard.down` of a key already down sends a repeat
