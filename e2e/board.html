@@ -51,7 +51,8 @@
   // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only;
   // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements;
   // `?cards=button`: each card is itself a button; `link`: a link; `image`: a card with an image;
-  // `radio`: a radio button, all in one group, card a's checked.
+  // `radio`: a radio button, all in one group, card a's checked. `?handles=button`: each list's
+  // handle is a button.
   const params = new URLSearchParams(location.search);
   const refused = params.get("refuse");
   const options = {
@@ -62,6 +63,12 @@
   mount(document.getElementById("root"), board, {
     // A list, dragged by its title.
     renderList(list) {
+      if (params.get("handles") === "button") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = list.id;
+        return button;
+      }
       const title = document.createElement("h2");
       title.textContent = list.id;
       return title;
