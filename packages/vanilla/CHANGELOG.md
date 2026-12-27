@@ -14,6 +14,10 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - The Placeholder is `inert` and `aria-hidden`, and a `<button>` or `<input>` one is
   `type="button"`: a button card's Placeholder is no longer focusable, announced, or a form's
   default button (Enter in a text field submitted the form with it).
+- Enter or Space held down on a card or a list's handle does one thing: the repeats no longer
+  click a card or handle that is a button or a link again (activating, submitting or following it
+  each time), nor scroll the page (Chrome). Enter on a picked-up card does nothing; it no longer
+  clicks a button or link card. The controls inside a card keep their keys.
 
 ## 1.1.4 - 2026-12-26
 ### Changed

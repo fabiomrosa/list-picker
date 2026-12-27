@@ -115,7 +115,11 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       return;
     }
     escaping = false;
-    if (event.repeat && (event.key === " " || event.key === "Enter")) return;
+    if (event.repeat && (event.key === " " || event.key === "Enter")) {
+      // Held down on a card or a handle: no click again (a button's, a link's), no page scroll.
+      if (movable(focus)) event.preventDefault();
+      return;
+    }
     if (!moveElements) {
       follow();
       stepped = false;
@@ -124,7 +128,12 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
     const held = grab;
     if (event.key === "Enter") {
       // Enter activates (DEC-42); it never picks up or drops (DEC-40, amended).
-      const what = held ? undefined : movable(focus);
+      // Picked up, nothing: not even the browser's click on a card that is a button or a link.
+      if (held) {
+        if (held.focus === focus) event.preventDefault();
+        return;
+      }
+      const what = movable(focus);
       if (!what || pointerBusy()) return;
       if (activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "")) {
         event.preventDefault();

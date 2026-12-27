@@ -12,31 +12,8 @@ each reproduced first by a spike (the table in #293): the Clone and the
 Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
 engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
 
-### L15.3 · Keys held down on a card
-- **Status:** next
-- **Goal:** Enter or Space held on a card does one thing, and Enter on a picked-up card nothing.
-- **Depends on:** L15.2.
-- **In scope:** `keyboard.ts`: a repeated Space or Enter on a card or a list's handle is
-  `preventDefault`ed, with or without `onActivate` (the controls inside a card keep their keys),
-  and so is Enter on the picked-up item. A unit test in `activate.test.ts` and browser tests in
-  `e2e/drag.e2e.ts`, seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG.
-- **Out of scope:** Enter on a link or button card that isn't picked up (L15.4).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Enter held on a button card activates it once, and in a form submits at most once; on a link
-     card, at most one click reaches `window` not `defaultPrevented` (a held Enter follows the same
-     hash, and `hashchange` fires once). The same for a button list handle (Chrome; WebKit and
-     Firefox by hand).
-  2. Enter on a picked-up button or link card activates nothing, submits nothing and follows
-     nothing.
-  3. Space held on a button card picks it up and activates nothing; on a plain card it doesn't
-     scroll the page (Chrome).
-- **Files:** about 7, 100 lines: `keyboard.ts`, `activate.test.ts`, `e2e/drag.e2e.ts`, vanilla's
-  CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** found by M15's spikes; the spike's diff in #293.
-
 ### L15.4 · Enter on a link or button card does what a click does
-- **Status:** waiting (L15.3)
+- **Status:** next
 - **Goal:** Enter on a card or handle that is itself a link or a button follows it or submits, as
   a click does.
 - **Depends on:** L15.3 (without it, a held Enter would follow or submit at each repeat).
@@ -99,6 +76,12 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
+- The browser test "moves a focused card with the keyboard … Space scrolls nothing" waits 100 ms
+  before reading the scroll; Chrome's smooth scroll can still read 0 then (L15.3's review: 0 in 1
+  of 5 runs at 50 ms), so it may pass with the bug in. 500 ms, as L15.3's held-Space test waits.
+- The site's playground: a held Enter on a list's handle opens its name's editor and closes it at
+  once, since the editor's input finishes on any Enter keydown, repeats included
+  (`site/src/scripts/playground.ts`; L15.3's review).
 - A form-associated custom element in a card whose value is a FormData: its Clone's copy adds its
   entries to a form around the board during a drag, whatever its `name` (M15's spike); only
   `disabled` would keep it out, which changes the Clone's look.

@@ -213,6 +213,28 @@ describe("createDrag: activating a card or a list", () => {
     expect(activated).toHaveLength(2);
   });
 
+  it("keeps the browser's click and scroll from Enter's and Space's repeats, and Enter from a picked-up card", () => {
+    card("a").focus();
+    key(card("a"), "Enter");
+    expect(key(card("a"), "Enter", true).defaultPrevented).toBe(true);
+    key(card("a"), " ");
+    expect(key(card("a"), " ", true).defaultPrevented).toBe(true);
+    expect(key(card("a"), "Enter").defaultPrevented).toBe(true);
+    expect(activated).toEqual([{ kind: "card", id: "a" }]);
+    // A control inside the card keeps its Enter, while the card is picked up and held down too.
+    const button = card("a").querySelector("button") as HTMLElement;
+    expect(key(button, "Enter").defaultPrevented).toBe(false);
+    expect(key(button, "Enter", true).defaultPrevented).toBe(false);
+  });
+
+  it("without `onActivate`, still keeps the repeats of Enter and Space on a card", () => {
+    drag?.destroy();
+    drag = createDrag(root, board);
+    card("a").focus();
+    expect(key(card("a"), "Enter", true).defaultPrevented).toBe(true);
+    expect(key(card("a"), " ", true).defaultPrevented).toBe(true);
+  });
+
   it("without `onActivate`, leaves Enter and clicks alone", () => {
     drag?.destroy();
     drag = createDrag(root, board);

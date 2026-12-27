@@ -141,6 +141,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   a key held down then go to `body`, outside `root`: the Esc that cancels a pointer drag gives the
   focus back (L14.7). In Playwright, `keyboard.down` of a key already down sends a repeat
   (`repeat: true`), as a held key does.
+- A repeat of Enter or Space whose keydown isn't `preventDefault`ed does the browser's action again:
+  a button is clicked at each repeat, and so is a link in WebKit and Firefox (not in Chrome), and
+  Space scrolls the page in Chrome. Chrome scrolls smoothly, after the key: a test
+  that the page didn't scroll waits before reading `scrollY` (L15.3).
 - After a redraw blurs a focused element, the focus is on `body`, exactly as after a click on a
   blank part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard
   takes the focus back from `body` only right after its own step, or once the element that held it

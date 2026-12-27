@@ -479,6 +479,84 @@ test("a card that is itself a button drags, and activates on a click, not on Spa
   expect(await activated()).toEqual(["card:b"]);
 });
 
+/** Counts the clicks that reach `window` with their default (a link followed, a form submitted). */
+async function countClicks(page: Page) {
+  await page.evaluate(() => {
+    const clicks: string[] = [];
+    (window as unknown as { clicks: string[] }).clicks = clicks;
+    addEventListener("click", (event) => {
+      if (!event.defaultPrevented) clicks.push((event.target as Element).outerHTML);
+    });
+  });
+  return () => page.evaluate(() => (window as unknown as { clicks: string[] }).clicks.splice(0));
+}
+
+const activatedOn = (page: Page) =>
+  page.evaluate(() => (window as unknown as { activated: string[] }).activated.splice(0));
+
+for (const [query, selector, what] of [
+  ["cards=button", '[data-lp-card="b"]', "card:b"],
+  ["cards=link", '[data-lp-card="b"]', "card:b"],
+  ["handles=button", '[data-lp-list="doing"] > [data-lp-list-handle]', "list:doing"],
+] as const) {
+  test(`Enter held on ${query} activates once, and its default runs at most once`, async ({
+    page,
+  }) => {
+    await page.goto(`/e2e/board.html?${query}`);
+    const clicks = await countClicks(page);
+    // The repeats whose default goes on: Chrome follows a link once, so its clicks alone don't
+    // show them there.
+    await page.evaluate(() => {
+      const repeats: string[] = [];
+      (window as unknown as { repeats: string[] }).repeats = repeats;
+      addEventListener("keydown", (event) => {
+        if (event.repeat && !event.defaultPrevented) repeats.push(event.key);
+      });
+    });
+    await page.locator(selector).focus();
+    // A key already down sends a repeat (GOTCHAS).
+    for (let i = 0; i < 3; i++) await page.keyboard.down("Enter");
+    await page.keyboard.up("Enter");
+    expect(await activatedOn(page)).toEqual([what]);
+    expect((await clicks()).length).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => (window as unknown as { repeats: string[] }).repeats)).toEqual(
+      [],
+    );
+  });
+}
+
+for (const cards of ["button", "link"]) {
+  test(`Enter on a picked-up ${cards} card activates nothing and clicks nothing`, async ({
+    page,
+  }) => {
+    await page.goto(`/e2e/board.html?cards=${cards}`);
+    const clicks = await countClicks(page);
+    await page.locator('[data-lp-card="b"]').focus();
+    await page.keyboard.press("Space");
+    await expect(page.locator('[data-lp-card="b"]')).toHaveAttribute("data-lp-grabbed", "");
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
+    expect(await activatedOn(page)).toEqual([]);
+    expect(await clicks()).toEqual([]);
+  });
+}
+
+for (const cards of ["", "button"]) {
+  test(`Space held on a ${cards || "plain"} card picks it up, scrolls nothing and activates nothing`, async ({
+    page,
+  }) => {
+    await page.goto(`/e2e/board.html?cards=${cards}`);
+    await page.locator('[data-lp-card="b"]').focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.down(" ");
+    await page.keyboard.up(" ");
+    await expect(page.locator('[data-lp-card="b"]')).toHaveAttribute("data-lp-grabbed", "");
+    // Chrome scrolls smoothly, after the key: a page that didn't scroll is seen only by waiting.
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    expect(await activatedOn(page)).toEqual([]);
+  });
+}
+
 test("a button card's Placeholder is neither reachable, nor announced, nor a form's button", async ({
   page,
 }) => {
