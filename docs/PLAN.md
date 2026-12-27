@@ -8,7 +8,7 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ## M15 · Forms and control cards
 The defects PLAN's "Later" kept from M14 and one more M15's spikes found (keys held down on a card),
-each reproduced first by a spike (the table in M15's plan pull request): the Clone and the
+each reproduced first by a spike (the table in #293): the Clone and the
 Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
 engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
 
@@ -34,7 +34,7 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
   3. A card's `<details name open>` shows open in its Clone.
 - **Files:** about 9, 120 lines: `drag.ts`, `drag.test.ts`, `e2e/drag.e2e.ts`, vanilla's
   CHANGELOG and README, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** L14.1 (#278); the spike's diff in M15's plan pull request.
+- **References:** L14.1 (#278); the spike's diff in #293.
 
 ### L15.2 · The Placeholder is no control
 - **Status:** waiting (L15.1)
@@ -59,7 +59,7 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
      tests guard it; it is not seen red.
 - **Files:** about 8, 100 lines: `drag.ts`, `drag.test.ts`, `e2e/drag.e2e.ts`, vanilla's
   CHANGELOG and README, PLAN, HISTORY, STATE.
-- **References:** L14.3's review (#280); the spike's diff in M15's plan pull request.
+- **References:** L14.3's review (#280); the spike's diff in #293.
 
 ### L15.3 · Keys held down on a card
 - **Status:** waiting (L15.2)
@@ -82,7 +82,7 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
      scroll the page (Chrome).
 - **Files:** about 7, 100 lines: `keyboard.ts`, `activate.test.ts`, `e2e/drag.e2e.ts`, vanilla's
   CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** found by M15's spikes; the spike's diff in M15's plan pull request.
+- **References:** found by M15's spikes; the spike's diff in #293.
 
 ### L15.4 · Enter on a link or button card does what a click does
 - **Status:** waiting (L15.3)
@@ -94,7 +94,7 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
   activates once. A unit test and a browser test (a link card, a submit button card in a form),
   seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; the README's Enter row, which
   already says "as a click does". This is direction (a), the plan's recommendation; the owner
-  chooses in M15's plan pull request. With (b), a click does what Enter does instead (`drag.ts`'s
+  chooses in #293. With (b), a click does what Enter does instead (`drag.ts`'s
   `onClick` prevents its default when `onActivate` ran, and the README's `onActivate` paragraph
   says so): the entry is rewritten, and patch or minor is asked again.
 - **Out of scope:** a click on such a card keeps its default (Cmd or Ctrl+click opens a tab).
@@ -107,7 +107,7 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
   3. Enter held on a link or submit button card follows or submits once (with L15.3).
 - **Files:** about 8, 90 lines: `keyboard.ts`, `activate.test.ts`, `e2e/drag.e2e.ts`, vanilla's
   README and CHANGELOG, PLAN, HISTORY, STATE.
-- **References:** L14.3's review (#280); the spike's diff in M15's plan pull request.
+- **References:** L14.3's review (#280); the spike's diff in #293.
 
 ### L15.5 · The release: vanilla 1.1.5, angular 1.0.0
 - **Status:** waiting (L15.4)

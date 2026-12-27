@@ -81,5 +81,5 @@ None.
 - **2026-12-26, L14.7, Esc held down stays with the engine:** the repeats of an Esc that cancelled
   a drag or a pick-up reach no page handler until another key, and a pointer drag's Esc gives the
   focus back to the card. Seen red in Chrome, WebKit and Firefox. M14's fixes are all on `main`.
-- **Next:** L15.1, the Clone's named controls leave the form (M15, forms and control cards: its
-  plan's pull request).
+- **Next:** L15.1, the Clone's named controls leave the form (M15, forms and control cards: #293's
+  plan).
