@@ -93,10 +93,8 @@ engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish
   leaves the key to the browser, whose click (`detail` 0) reaches `drag.ts`'s `onClick` and
   activates once. A unit test and a browser test (a link card, a submit button card in a form),
   seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; the README's Enter row, which
-  already says "as a click does". This is direction (a), the plan's recommendation; the owner
-  chooses in #293. With (b), a click does what Enter does instead (`drag.ts`'s
-  `onClick` prevents its default when `onActivate` ran, and the README's `onActivate` paragraph
-  says so): the entry is rewritten, and patch or minor is asked again.
+  already says "as a click does". The owner chose this direction in #293, over a click doing what
+  Enter does (following nothing while `onActivate` is set).
 - **Out of scope:** a click on such a card keeps its default (Cmd or Ctrl+click opens a tab).
 - **Public API:** None.
 - **Acceptance criteria:**
