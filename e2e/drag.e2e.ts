@@ -70,6 +70,64 @@ test("a checked radio button in a card is still checked after its drag", async (
   await expect(page.locator('[data-lp-card="a"] input')).toBeChecked();
 });
 
+test("a form around the board reads a dragged card's named controls once", async ({ page }) => {
+  await page.evaluate(() => {
+    const root = document.getElementById("root") as HTMLElement;
+    const form = document.createElement("form");
+    root.before(form);
+    form.append(root);
+    // A form-associated custom element: each copy sets its value as it is made.
+    customElements.define(
+      "x-field",
+      class extends HTMLElement {
+        static formAssociated = true;
+        constructor() {
+          super();
+          this.attachInternals().setFormValue("v");
+        }
+      },
+    );
+    document.querySelector('[data-lp-card="a"]')?.insertAdjacentHTML(
+      "beforeend",
+      `<input name="title" value="x"><textarea name="notes">y</textarea>
+       <select name="tag"><option value="t" selected>t</option></select>
+       <input type="checkbox" name="done" checked><input type="file" name="file">
+       <x-field name="field"></x-field>
+       <details name="more" open><summary>more</summary>z</details>`,
+    );
+  });
+  const data = () =>
+    page.evaluate(() =>
+      [...new FormData(document.querySelector("form") as HTMLFormElement).entries()].map(
+        ([key, value]) => `${key}=${typeof value === "string" ? value : "file"}`,
+      ),
+    );
+  const before = await data();
+  expect(before).toEqual(["title=x", "notes=y", "tag=t", "done=on", "file=file", "field=v"]);
+  // Pressed at its top left, on its letter: its controls fill its middle.
+  const box = await page.locator('[data-lp-card="a"]').boundingBox();
+  if (!box) throw new Error("card a is not shown");
+  await page.mouse.move(box.x + 12, box.y + 14);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 42, box.y + 44, { steps: 4 });
+  await expect(page.locator("[data-lp-clone]")).toHaveCount(1);
+  expect(await data()).toEqual(before);
+  // An open `<details>` copied into its exclusive group would close as it is inserted.
+  await expect(page.locator("[data-lp-clone] details")).toHaveAttribute("open", "");
+  await page.mouse.up();
+});
+
+test("a card that is itself a checked radio button is still checked after its drag", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html?cards=radio");
+  await pickUp(page, "a", 0, 40);
+  await expect(page.locator("[data-lp-clone]")).toHaveCount(1);
+  await expect(page.locator("[data-lp-clone]")).not.toHaveAttribute("name");
+  await page.mouse.up();
+  await expect(page.locator('[data-lp-card="a"]')).toBeChecked();
+});
+
 test("a tilted Clone stays under the pointer on a long drag", async ({ page }) => {
   const from = await page.locator('[data-lp-card="a"]').boundingBox();
   if (!from) throw new Error("card a is not shown");

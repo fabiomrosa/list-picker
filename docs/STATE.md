@@ -71,6 +71,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-27, L15.1, the Clone's named controls leave the form:** the Clone's controls (and
+  form-associated custom elements) lose their `name`, so a form around the board reads a dragged
+  card's controls once, a radio card keeps its check and an open `<details name>` shows open in
+  the Clone; an icon that draws by its `name` keeps it. Seen red in Chrome, WebKit and Firefox.
 - **2026-12-26, L14.9, after the publish:** npm has vanilla 1.1.4, react 1.0.1 and angular 0.1.1
   from the release commit, identical to the tarballs L14.8 checked; check-pack passes on them from
   npm, and each is tagged. M14's slices are all done.
@@ -78,8 +82,4 @@ None.
   M14's fixes in three patches, react's and angular's vanilla range `^1.1.4`, the changelogs
   dated; checked by the gate, the browser suite in WebKit and Firefox, the tarballs, Angular CLI
   apps and a React page on the packed packages, and the owner in real Safari and Firefox.
-- **2026-12-26, L14.7, Esc held down stays with the engine:** the repeats of an Esc that cancelled
-  a drag or a pick-up reach no page handler until another key, and a pointer drag's Esc gives the
-  focus back to the card. Seen red in Chrome, WebKit and Firefox. M14's fixes are all on `main`.
-- **Next:** L15.1, the Clone's named controls leave the form (M15, forms and control cards: #293's
-  plan).
+- **Next:** L15.2, the Placeholder is no control.

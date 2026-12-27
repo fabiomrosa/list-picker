@@ -12,32 +12,8 @@ each reproduced first by a spike (the table in #293): the Clone and the
 Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
 engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
 
-### L15.1 · The Clone's named controls leave the form
-- **Status:** next
-- **Goal:** a form around the board reads a dragged card's named controls once during a drag.
-- **Depends on:** M14.
-- **In scope:** `drag.ts`'s `start()`: the Clone itself and each of its `[name]` descendants lose
-  their `name` (L14.1's loop cleared only the descendant radio buttons), which also keeps a card
-  that is itself a radio button out of its group, and a `<details name open>` copy open. A unit
-  test in `drag.test.ts` (happy-dom builds FormData with the Clone's controls) and a browser test
-  in `e2e/drag.e2e.ts` (happy-dom models neither radio nor `<details name>` groups), seen red in
-  Chrome, WebKit and Firefox; vanilla's CHANGELOG (Unreleased, Fixed) and README (the Clone
-  loses every `name` too, so a `[name=…]` rule doesn't style it); GOTCHAS (happy-dom's groups).
-- **Out of scope:** a form-associated custom element whose value is a FormData (Later: the spec
-  appends its entries whatever its `name`); the Clone's nameless controls in `form.elements`.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. In a form around the board, `new FormData(form)` during a pointer drag equals the one before
-     it: input, textarea, select, checkbox and file (Chrome; WebKit and Firefox by hand).
-  2. A card that is itself a named radio button (unsupported, L14.3) keeps its check after a drag;
-     its Clone has no `name`.
-  3. A card's `<details name open>` shows open in its Clone.
-- **Files:** about 9, 120 lines: `drag.ts`, `drag.test.ts`, `e2e/drag.e2e.ts`, vanilla's
-  CHANGELOG and README, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** L14.1 (#278); the spike's diff in #293.
-
 ### L15.2 · The Placeholder is no control
-- **Status:** waiting (L15.1)
+- **Status:** next
 - **Goal:** a button or input card's Placeholder can't be reached, announced or submitted.
 - **Depends on:** L15.1.
 - **In scope:** `drag.ts`'s `start()`: the Placeholder is `inert` and `aria-hidden="true"`, and a

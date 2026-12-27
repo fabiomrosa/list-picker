@@ -173,6 +173,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
 - happy-dom's `EventTarget` is not `globalThis.EventTarget`: a spy on the global's
   `addEventListener` sees none of the document's listeners. Spy on the prototype that holds
   `document`'s (`drag.test.ts`'s `listenersLeft`, L14.2).
+- happy-dom builds a form's FormData with the controls in it, the Clone's copies too, but models
+  neither radio groups nor `<details name>` groups: a checked or open copy unchecks or closes
+  nothing there, so only the browser tests catch those (L14.1, L15.1).
 
 ## React
 - A behaviour moved from an imperative timer or listener into an effect runs again on every render
