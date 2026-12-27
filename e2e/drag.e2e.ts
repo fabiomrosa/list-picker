@@ -479,6 +479,43 @@ test("a card that is itself a button drags, and activates on a click, not on Spa
   expect(await activated()).toEqual(["card:b"]);
 });
 
+test("a button card's Placeholder is neither reachable, nor announced, nor a form's button", async ({
+  page,
+}) => {
+  await page.goto("/e2e/board.html?cards=button");
+  // A form around the board, with two text fields: Enter in one submits only by a submit button.
+  await page.evaluate(() => {
+    const root = document.getElementById("root") as HTMLElement;
+    const form = document.createElement("form");
+    root.before(form);
+    form.append(root);
+    form.insertAdjacentHTML("beforeend", '<input id="one"><input id="two">');
+    const submitters: string[] = [];
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitters.push(event.submitter?.outerHTML ?? "none");
+    });
+    (window as unknown as { submitters: string[] }).submitters = submitters;
+  });
+  await pickUp(page, "a");
+  const placeholder = page.locator("[data-lp-placeholder]");
+  await expect(placeholder).toHaveCount(1);
+  // Cards b, c, e, f, g and d: the hidden card a and the Placeholder are no buttons to anyone.
+  await expect(page.getByRole("button")).toHaveCount(6);
+  expect(await placeholder.evaluate((element) => element.matches(":default"))).toBe(false);
+  const focused = await placeholder.evaluate((element) => {
+    (element as HTMLElement).focus();
+    return document.activeElement === element;
+  });
+  expect(focused).toBe(false);
+  await page.locator("#one").focus();
+  await page.keyboard.press("Enter");
+  await page.mouse.up();
+  expect(
+    await page.evaluate(() => (window as unknown as { submitters: string[] }).submitters),
+  ).toEqual([]);
+});
+
 for (const cards of ["link", "image"]) {
   test(`a press on ${cards === "link" ? "a link card" : "a card's image"} drags the card, not the browser's own drag`, async ({
     page,

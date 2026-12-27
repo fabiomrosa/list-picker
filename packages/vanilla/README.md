@@ -68,7 +68,7 @@ the arrows and Space (Esc puts it back).
 | `data-lp-cards="<list id>"` | A list's container of cards. |
 | `data-lp-card="<id>"` | A card. |
 | `data-lp-clone` | The copy that follows the pointer during a drag (`position: fixed`, inside `root`; `inert` and `aria-hidden`: its copied controls are neither reachable nor announced). |
-| `data-lp-placeholder` | The empty slot where the item would drop; give it a look, e.g. a dashed outline. |
+| `data-lp-placeholder` | The empty slot where the item would drop (`inert` and `aria-hidden`, of the item's tag; a button's or an input's is `type="button"`); give it a look, e.g. a dashed outline. Inert, it takes no pointer: a `cursor` or `:hover` rule on it never applies. |
 | `data-lp-dragging` | The item being dragged (hidden while the Clone stands in for it). |
 | `data-lp-grabbed` | A card or list picked up with the keyboard. |
 | `data-lp-live` | The live region (visually hidden, in `document.body`). |

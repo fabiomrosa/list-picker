@@ -198,6 +198,25 @@ describe("createDrag: the Clone and the Placeholder", () => {
     expect(placeholder.style.alignSelf).toBe("stretch");
   });
 
+  it.each(["button", "input"])(
+    "makes the Placeholder of a card that is a <%s> an inert, hidden, plain button",
+    (tag) => {
+      const card = document.createElement(tag);
+      card.setAttribute("data-lp-card", "a");
+      ctx.card("a").replaceWith(card);
+      card.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+      pointer(card, "pointerdown", 50, 30);
+      pointer(card, "pointermove", 60, 30);
+      const placeholder = card.previousElementSibling as HTMLButtonElement;
+      expect(placeholder.hasAttribute("data-lp-placeholder")).toBe(true);
+      expect([
+        placeholder.inert,
+        placeholder.getAttribute("aria-hidden"),
+        placeholder.type,
+      ]).toEqual([true, "true", "button"]);
+    },
+  );
+
   it.each(["release", "destroy"])("removes both at the %s", (how) => {
     const before = ctx.root.innerHTML;
     pickUp();

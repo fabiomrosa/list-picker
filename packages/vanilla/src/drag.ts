@@ -450,6 +450,13 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
 
     const placeholder = document.createElement(item.tagName);
     placeholder.setAttribute("data-lp-placeholder", "");
+    // An empty place: never focused nor announced, even when its tag is a control's.
+    placeholder.inert = true;
+    placeholder.setAttribute("aria-hidden", "true");
+    // Inert still counts in a form: no submit button (its default, for Enter) nor a text field.
+    if (placeholder instanceof HTMLButtonElement || placeholder instanceof HTMLInputElement) {
+      placeholder.type = "button";
+    }
     Object.assign(placeholder.style, {
       // A card's: its height, and the width of the list it is in, like any card there (a list
       // with a scrollbar is narrower), stretched even in a flex column that doesn't stretch its

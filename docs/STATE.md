@@ -71,6 +71,9 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-27, L15.2, the Placeholder is no control:** it is `inert` and `aria-hidden`, and a
+  button's or an input's is `type="button"`, so a button card's Placeholder is not focused,
+  announced or a form's default button during a drag. Seen red in Chrome, WebKit and Firefox.
 - **2026-12-27, L15.1, the Clone's named controls leave the form:** the Clone's controls (and
   form-associated custom elements) lose their `name`, so a form around the board reads a dragged
   card's controls once, a radio card keeps its check and an open `<details name>` shows open in
@@ -78,8 +81,4 @@ None.
 - **2026-12-26, L14.9, after the publish:** npm has vanilla 1.1.4, react 1.0.1 and angular 0.1.1
   from the release commit, identical to the tarballs L14.8 checked; check-pack passes on them from
   npm, and each is tagged. M14's slices are all done.
-- **2026-12-26, L14.8, the release: vanilla 1.1.4, react 1.0.1, angular 0.1.1:** `main` holds
-  M14's fixes in three patches, react's and angular's vanilla range `^1.1.4`, the changelogs
-  dated; checked by the gate, the browser suite in WebKit and Firefox, the tarballs, Angular CLI
-  apps and a React page on the packed packages, and the owner in real Safari and Firefox.
-- **Next:** L15.2, the Placeholder is no control.
+- **Next:** L15.3, keys held down on a card.

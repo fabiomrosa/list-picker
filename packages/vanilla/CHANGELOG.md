@@ -11,6 +11,9 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
   form-associated custom elements, the Clone itself too); an icon that draws by its `name` keeps
   it. A card that is itself a radio button keeps its check (1.1.4 covered only radio buttons inside
   a card), and an open `<details name>` shows open in the Clone.
+- The Placeholder is `inert` and `aria-hidden`, and a `<button>` or `<input>` one is
+  `type="button"`: a button card's Placeholder is no longer focusable, announced, or a form's
+  default button (Enter in a text field submitted the form with it).
 
 ## 1.1.4 - 2026-12-26
 ### Changed
