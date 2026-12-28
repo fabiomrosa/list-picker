@@ -13,27 +13,8 @@ and on an input button card, a form-associated element's Clone in a form, a brow
 could pass with its bug in, and the playground's held Enter; fixed test-first, then released as
 vanilla 1.1.6 by the owner's publish (P9).
 
-### L16.3 · Space's scroll test catches its bug
-- **Status:** next
-- **Goal:** the browser test "moves a focused card with the keyboard: it keeps the focus, and Space
-  scrolls nothing" fails whenever Space's default action runs, whatever the timing.
-- **Depends on:** L16.2.
-- **In scope:** `e2e/drag.e2e.ts`: a `keydown` listener on `window`, added before the pick-up,
-  collects each Space that reaches it not `defaultPrevented` (none may, the pick-up's or the
-  drop's), and the scroll is read after 500 ms, as L15.3's held-Space test does. Seen red with the
-  drop's `preventDefault` taken out on a copy, in Chrome, WebKit and Firefox. GOTCHAS' line on
-  Space's scroll: Chrome and Firefox scroll the focused card's own scrolling list (here To do),
-  not only the page, and WebKit scrolls nothing there.
-- **Out of scope:** the engine (no defect: the test only).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. With the drop's `preventDefault` taken out, the test fails in each of the three browsers, 10
-     runs out of 10; with it in, it passes 10 out of 10.
-- **Files:** about 5, 40 lines: `e2e/drag.e2e.ts`, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** L15.3's review (#296); the spike's diff in #301.
-
 ### L16.4 · The playground under a held Enter
-- **Status:** waiting (L16.3)
+- **Status:** next
 - **Goal:** Enter held on a playground list's name opens its editor, which stays open; held on a
   card, its dialog, which stays open.
 - **Depends on:** L16.3.

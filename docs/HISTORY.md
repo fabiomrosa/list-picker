@@ -111,3 +111,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L15.6 | After the publish | 2026-12-28 | #299 |
 | L16.1 | Enter on a button handle or an input button card does what a click does | 2026-12-28 | #302 |
 | L16.2 | The Clone's form-associated copies have no form | 2026-12-28 | #303 |
+| L16.3 | Space's scroll test catches its bug | 2026-12-28 | #304 |

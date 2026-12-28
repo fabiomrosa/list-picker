@@ -148,8 +148,10 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   (`repeat: true`), as a held key does.
 - A repeat of Enter or Space whose keydown isn't `preventDefault`ed does the browser's action again:
   a button is clicked at each repeat, and so is a link in WebKit and Firefox (not in Chrome), and
-  Space scrolls the page in Chrome. Chrome scrolls smoothly, after the key: a test
-  that the page didn't scroll waits before reading `scrollY` (L15.3).
+  Space scrolls the page in Chrome. Space on a focused card scrolls its own scrolling list (e2e's
+  To do) in Chrome and Firefox, and nothing there in WebKit. Chrome scrolls smoothly, after the
+  key, so a wait may read the scroll too soon: a test checks that no Space reaches `window` not
+  `defaultPrevented`, then reads the scroll after 500 ms (L15.3, L16.3).
 - After a redraw blurs a focused element, the focus is on `body`, exactly as after a click on a
   blank part of the page: `body` alone does not tell a redraw from the user leaving. The keyboard
   takes the focus back from `body` only right after its own step, or once the element that held it
