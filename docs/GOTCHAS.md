@@ -184,7 +184,13 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `document`'s (`drag.test.ts`'s `listenersLeft`, L14.2).
 - happy-dom builds a form's FormData with the controls in it, the Clone's copies too, but models
   neither radio groups nor `<details name>` groups: a checked or open copy unchecks or closes
-  nothing there, so only the browser tests catch those (L14.1, L15.1).
+  nothing there, so only the browser tests catch those (L14.1, L15.1). Nor has it
+  `attachInternals`: a form-associated custom element sends nothing there, so only the browser
+  tests read its value in a form (L16.2).
+- A form-associated custom element whose value is a FormData (`setFormValue(entries)`) adds those
+  entries to its form whatever its `name`: removing the `name` keeps them in; `form=""`, which names
+  no form, takes it out. Its constructor may set the value, so even a new, empty element of its tag
+  (the Placeholder) adds them (L16.2).
 
 ## React
 - A behaviour moved from an imperative timer or listener into an effect runs again on every render

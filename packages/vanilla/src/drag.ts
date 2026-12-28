@@ -89,9 +89,13 @@ const CARD: Kind = { attribute: "data-lp-card", horizontal: false };
 const LIST: Kind = { attribute: "data-lp-list", horizontal: true };
 const name = (kind: Kind) => (kind === LIST ? "list" : "card");
 
-/** Whether `element`'s `name` puts it in a form or a group: a control, or a form-associated one. */
+/**
+ * Whether `element`'s `name` puts it in a form or a group: a control (a listed one too, which
+ * `form.elements` counts), or a form-associated one.
+ */
 function control(element: Element): boolean {
-  if (element.matches("input, button, select, textarea, details")) return true;
+  const controls = "input, button, select, textarea, details, output, fieldset, object";
+  if (element.matches(controls)) return true;
   const defined = customElements.get(element.localName) as { formAssociated?: boolean } | undefined;
   return defined?.formAssociated === true;
 }
@@ -427,9 +431,12 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     for (const withId of clone.querySelectorAll("[id]")) withId.removeAttribute("id");
     // Its controls nameless, out of the item's groups and forms: a checked radio button would
     // uncheck the item's, an open `<details>` would close itself, a named control would send twice.
-    // An icon that draws by its `name` keeps it.
-    for (const named of [clone, ...clone.querySelectorAll("[name]")]) {
-      if (control(named)) named.removeAttribute("name");
+    // An icon that draws by its `name` keeps it. No form owner either (`form` naming no form): a
+    // form-associated element whose value is a FormData sends it whatever its `name`.
+    for (const copy of [clone, ...clone.querySelectorAll("*")]) {
+      if (!control(copy)) continue;
+      copy.removeAttribute("name");
+      copy.setAttribute("form", "");
     }
     clone.removeAttribute(kind.attribute);
     clone.setAttribute("data-lp-clone", "");
@@ -457,6 +464,9 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (placeholder instanceof HTMLButtonElement || placeholder instanceof HTMLInputElement) {
       placeholder.type = "button";
     }
+    // A form-associated element may set its value as it is made: the Placeholder has no form
+    // owner either.
+    if (control(placeholder)) placeholder.setAttribute("form", "");
     Object.assign(placeholder.style, {
       // A card's: its height, and the width of the list it is in, like any card there (a list
       // with a scrollbar is narrower), stretched even in a flex column that doesn't stretch its

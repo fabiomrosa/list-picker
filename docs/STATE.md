@@ -71,6 +71,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-28, L16.2, the Clone's form-associated copies have no form:** the Clone's controls
+  also get `form=""`, which names no form, so a form-associated custom element whose value is a
+  FormData no longer adds its entries twice during a drag; nor does the Placeholder of a card
+  that is itself one (the owner's choice, over `disabled` or a wrapping form). Seen red in Chrome,
+  WebKit and Firefox.
 - **2026-12-28, L16.1, Enter on a button handle or an input button card does what a click
   does:** a card that is an `<input>` button (`submit`, `image`, `reset`, `button`) leaves Enter to
   the browser's click, which activates once and submits or resets; a list's handle that is a
@@ -78,9 +83,4 @@ None.
   choice). Seen red in Chrome, WebKit and Firefox.
 - **2026-12-28, L15.6, after the publish:** npm has vanilla 1.1.5 and angular 1.0.0 from the
   release commit, checked by check-pack from npm, and tagged `vanilla-v1.1.5` and `angular-v1.0.0`.
-- **2026-12-27, L15.5, the release: vanilla 1.1.5, angular 1.0.0:** `main` holds M15's fixes as
-  vanilla 1.1.5 and angular 1.0.0 (its API unchanged, now stable; vanilla `^1.1.5`), the
-  changelogs dated; checked by the gate, the browser suite in WebKit and Firefox, the tarballs,
-  Angular CLI apps and a React page on the packed packages, and the owner in real Safari and
-  Firefox.
-- **Next:** L16.2, the Clone's form-associated copies have no form.
+- **Next:** L16.3, Space's scroll test catches its bug.
