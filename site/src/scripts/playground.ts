@@ -166,6 +166,10 @@ submit(forms.remove, (value) => {
 const opened = byId<HTMLDialogElement>("opened");
 const nameField = field<HTMLInputElement>(opened.querySelector("form") as HTMLFormElement, "name");
 let openedCard: string | undefined;
+// The repeats of the Enter that opened it (held down on the card) don't submit it through "Save".
+opened.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.repeat) event.preventDefault();
+});
 opened.addEventListener("close", () => {
   const card = openedCard === undefined ? undefined : board.getCard(openedCard);
   const name = nameField.value.trim();
@@ -199,7 +203,8 @@ function editName(id: string): void {
     }
   };
   input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") finish(true, true);
+    // Not the repeats of the Enter that opened it (held down on the list's name).
+    if (event.key === "Enter" && !event.repeat) finish(true, true);
     if (event.key === "Escape") finish(false, true);
   });
   input.addEventListener("blur", () => finish(true, false));
