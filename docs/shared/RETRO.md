@@ -12,7 +12,7 @@ removes the line. Declined proposals never get one; `git log` keeps the ones don
 - **From:** the pull request that proposed it, `<repo>#<n>`.
 - **Ids** are never reused: whoever adds a line takes the next id and bumps it here.
 
-Next id: R-57
+Next id: R-58
 
 | Id | Proposal | File | Status | From |
 |---|---|---|---|---|
@@ -30,3 +30,4 @@ Next id: R-57
 | R-53 | `scripts/check-docs.py` fails on a `docs/**/*.md` that doesn't end with a newline: Biome doesn't format Markdown, and STATE lost its `\n` unseen | `scripts/check-docs.py` | upstream (keel) | list-picker#287 |
 | R-55 | `scripts/check-changelog.py` also passes a package whose `package.json` version changes and whose changelog gains `## <that version> - <date>` in the pull request: a release of a version or ranges alone (angular 1.0.0) has no Unreleased lines to move, and the `no-changelog` label skipped every package's check | `scripts/check-changelog.py` | upstream (keel) | list-picker#298 |
 | R-56 | keel's template `.gitignore` lists `.claude/worktrees/`, as list-picker's does (R-52): a `git add -A` while an agent's worktree exists stages it as an embedded repository | `template/repo/.gitignore` (keel) | upstream (keel) | list-picker#288 |
+| R-57 | `scripts/check-plan.py` fails on a node whose box goes past the viewer's 1000 × 560 canvas (x + width over 1000, y + height over 560): M14's and M15's home boxes were drawn off it, unseen, for two milestones | `scripts/check-plan.py` | upstream (keel) | list-picker#301 |

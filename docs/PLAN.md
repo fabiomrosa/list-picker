@@ -23,7 +23,7 @@ vanilla 1.1.6 by the owner's publish (P9).
   `a[href]`, leaves Enter to the browser's click, as L15.4's link and button cards do. A handle
   that matches it is `preventDefault`ed, with or without `onActivate`: its pointer click goes to
   the list (the pointer capture, in the three browsers), so Enter no longer submits or fires the
-  author's click listener on it (decision 2 in #301). Unit tests in `activate.test.ts`; browser
+  author's click listener on it (the owner's choice in #301, a patch). Unit tests in `activate.test.ts`; browser
   tests in `e2e/drag.e2e.ts` (`board.html` modes `?cards=input-<type>` and `?activate=false`),
   seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; GOTCHAS (Firefox, too, sends a
   captured pointer's click to the capturing element). The README's Enter row waits for L16.5.
@@ -54,7 +54,7 @@ vanilla 1.1.6 by the owner's publish (P9).
   whose constructor sets a FormData value), it gets `form=""` too. A unit test in `drag.test.ts`
   (the attribute: happy-dom has no `attachInternals`) and a browser test in `e2e/drag.e2e.ts`,
   seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; GOTCHAS (a FormData value is
-  appended whatever the `name`; happy-dom has no `attachInternals`). Decision 3 in #301, over
+  appended whatever the `name`; happy-dom has no `attachInternals`). The owner's choice in #301, over
   `disabled` (`:disabled` would match the copies) and a wrapping `<form>` (it breaks child
   selectors). The README's Clone row and rule 2 wait for L16.5.
 - **Out of scope:** L15.1's `name` stripping stays: a radio outside any form and `<details name>`
