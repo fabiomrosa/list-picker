@@ -461,15 +461,20 @@ test("a click on a list's title activates the list; the click after a drag cance
 });
 
 // A list pressed by its handle holds the pointer capture, so a click on a button handle goes to
-// the list: it activates and submits nothing, and so does Enter.
-for (const [query, item, follows] of [
-  ["cards=link", "[data-lp-card]", 1],
-  ["cards=button", "[data-lp-card]", 1],
-  ["handles=button", "[data-lp-list-handle]", 0],
+// the list: it activates and submits nothing, and so does Enter, with or without `onActivate`.
+// An `<input>` card of type `submit`, `image` or `reset` submits or resets; of type `button`, only
+// its click.
+for (const [query, item, follows, activates, clicks] of [
+  ["cards=link", "[data-lp-card]", 1, 1, 1],
+  ["cards=button", "[data-lp-card]", 1, 1, 1],
+  ["cards=input-submit", "[data-lp-card]", 1, 1, 1],
+  ["cards=input-image", "[data-lp-card]", 1, 1, 1],
+  ["cards=input-reset", "[data-lp-card]", 1, 1, 1],
+  ["cards=input-button", "[data-lp-card]", 0, 1, 1],
+  ["handles=button", "[data-lp-list-handle]", 0, 1, 0],
+  ["handles=button&activate=false", "[data-lp-list-handle]", 0, 0, 0],
 ] as const) {
-  test(`Enter on ${query} does what a click does: activates once, and follows or submits`, async ({
-    page,
-  }) => {
+  test(`Enter on ${query} does what its pointer click does, once`, async ({ page }) => {
     await page.goto(`/e2e/board.html?${query}`);
     // A link is followed (its hash), a submit button submits the form around the board.
     await page.evaluate(() => {
@@ -485,25 +490,43 @@ for (const [query, item, follows] of [
         event.preventDefault();
         done.push(`submit ${event.submitter?.textContent}`);
       });
+      form.addEventListener("reset", () => done.push("reset"));
+      // The clicks that reach an item itself (a handle's pointer click goes to its list).
+      const clicked: Element[] = [];
+      (window as unknown as { clicked: Element[] }).clicked = clicked;
+      addEventListener("click", (event) => {
+        const target = event.target as Element;
+        if (target.matches("[data-lp-card], [data-lp-list-handle]")) clicked.push(target);
+      });
     });
-    // What the last action did: its activations, and how many links followed or forms submitted.
+    // What the last action did: its activations, how many links followed or forms submitted or
+    // reset, and the clicks on the item.
     const did = () =>
       page.evaluate(async () => {
         await new Promise((resolve) => setTimeout(resolve, 50)); // a hashchange fires later
-        const { activated, done } = window as unknown as { activated: string[]; done: string[] };
-        return { activated: activated.splice(0).length, done: done.splice(0).length };
+        const { activated, done, clicked } = window as unknown as {
+          activated: string[];
+          done: string[];
+          clicked: Element[];
+        };
+        return {
+          activated: activated.splice(0).length,
+          done: done.splice(0).length,
+          clicked: clicked.splice(0).length,
+        };
       });
+    const expected = { activated: activates, done: follows, clicked: clicks };
     const items = page.locator(item);
     await items.nth(0).click();
-    expect(await did()).toEqual({ activated: 1, done: follows });
+    expect(await did()).toEqual(expected);
     await items.nth(1).focus();
     await page.keyboard.press("Enter");
-    expect(await did()).toEqual({ activated: 1, done: follows });
+    expect(await did()).toEqual(expected);
     // Held down: once too (L15.3).
     await items.nth(2).focus();
     for (let i = 0; i < 3; i++) await page.keyboard.down("Enter");
     await page.keyboard.up("Enter");
-    expect(await did()).toEqual({ activated: 1, done: follows });
+    expect(await did()).toEqual(expected);
   });
 }
 
@@ -603,11 +626,16 @@ for (const cards of ["button", "link"]) {
   });
 }
 
-for (const cards of ["", "button"]) {
-  test(`Space held on a ${cards || "plain"} card picks it up, scrolls nothing and activates nothing`, async ({
+for (const [cards, name] of [
+  ["", "a plain"],
+  ["button", "a button"],
+  ["input-submit", "an <input type=submit>"],
+]) {
+  test(`Space held on ${name} card picks it up, scrolls nothing, activates and clicks nothing`, async ({
     page,
   }) => {
     await page.goto(`/e2e/board.html?cards=${cards}`);
+    const clicks = await countClicks(page);
     await page.locator('[data-lp-card="b"]').focus();
     for (let i = 0; i < 4; i++) await page.keyboard.down(" ");
     await page.keyboard.up(" ");
@@ -616,6 +644,7 @@ for (const cards of ["", "button"]) {
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => scrollY)).toBe(0);
     expect(await activatedOn(page)).toEqual([]);
+    expect(await clicks()).toEqual([]);
   });
 }
 

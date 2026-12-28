@@ -5,6 +5,14 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+### Fixed
+- Enter on a card that is itself an `<input>` button (`submit`, `image`, `reset`, `button`) does
+  what a click does: it activates once and submits or resets the form, or runs the input's own
+  click (with `onActivate`, it only activated before), as 1.1.5 did for link and button cards.
+- Enter on a list's handle that is itself a button clicks nothing, as its pointer click (the
+  pointer capture sends that to the list), now without `onActivate` too: it no longer submits a
+  form or runs the handle's own click listener. This narrows 1.1.4's "without it, Enter's default
+  goes on" for such handles.
 
 ## 1.1.5 - 2026-12-28
 ### Fixed

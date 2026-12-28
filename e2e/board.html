@@ -51,13 +51,17 @@
   // `?refuse=<list>`: a rule refusing every card into that list (`canMove`), for its tests only;
   // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements;
   // `?cards=button`: each card is itself a button; `link`: a link; `image`: a card with an image;
-  // `radio`: a radio button, all in one group, card a's checked. `?handles=button`: each list's
-  // handle is a button.
+  // `radio`: a radio button, all in one group, card a's checked; `input-<type>`: an `<input>` of
+  // that type. `?handles=button`: each list's handle is a button. `?activate=false`: no
+  // `onActivate`.
   const params = new URLSearchParams(location.search);
   const refused = params.get("refuse");
   const options = {
     moveElements: params.get("moveElements") !== "false",
-    onActivate: ({ kind, id }) => activated.push(`${kind}:${id}`),
+    onActivate:
+      params.get("activate") === "false"
+        ? undefined
+        : ({ kind, id }) => activated.push(`${kind}:${id}`),
     canMove: ({ toListId }) => refused === null || toListId !== refused,
   };
   mount(document.getElementById("root"), board, {
@@ -85,6 +89,13 @@
         link.href = `#${card.id}`;
         link.textContent = card.id.toUpperCase();
         return link;
+      }
+      const input = /^input-(.+)$/.exec(params.get("cards") ?? "");
+      if (input) {
+        const control = document.createElement("input");
+        control.type = input[1];
+        control.value = control.alt = card.id.toUpperCase();
+        return control;
       }
       if (params.get("cards") === "radio") {
         const radio = document.createElement("input");

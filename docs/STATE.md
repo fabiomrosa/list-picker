@@ -71,6 +71,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-28, L16.1, Enter on a button handle or an input button card does what a click
+  does:** a card that is an `<input>` button (`submit`, `image`, `reset`, `button`) leaves Enter to
+  the browser's click, which activates once and submits or resets; a list's handle that is a
+  button clicks nothing on Enter, without `onActivate` too, as its pointer click (the owner's
+  choice). Seen red in Chrome, WebKit and Firefox.
 - **2026-12-28, L15.6, after the publish:** npm has vanilla 1.1.5 and angular 1.0.0 from the
   release commit, checked by check-pack from npm, and tagged `vanilla-v1.1.5` and `angular-v1.0.0`.
 - **2026-12-27, L15.5, the release: vanilla 1.1.5, angular 1.0.0:** `main` holds M15's fixes as
@@ -78,8 +83,4 @@ None.
   changelogs dated; checked by the gate, the browser suite in WebKit and Firefox, the tarballs,
   Angular CLI apps and a React page on the packed packages, and the owner in real Safari and
   Firefox.
-- **2026-12-27, L15.4, Enter on a link or button card does what a click does:** Enter leaves the
-  key to the browser's click, which activates once and follows the link or submits; a button
-  handle still only activates, as its click does (the pointer capture sends it to the list). Seen
-  red in Chrome, WebKit and Firefox. M15's fixes are all on `main`.
-- **Next:** L16.1, once the owner approves M16's plan (#301).
+- **Next:** L16.2, the Clone's form-associated copies have no form.
