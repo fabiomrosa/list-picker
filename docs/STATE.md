@@ -82,4 +82,5 @@ None.
   key to the browser's click, which activates once and follows the link or submits; a button
   handle still only activates, as its click does (the pointer capture sends it to the list). Seen
   red in Chrome, WebKit and Firefox. M15's fixes are all on `main`.
-- **Next:** M15's close (SESSION §7).
+- **Next:** M15 is closed (#300); its retro proposals are keel's (upstream); next, M16's plan,
+  when the owner asks.

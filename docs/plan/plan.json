@@ -72,7 +72,7 @@
      "text": "M15: the defects M14 left in PLAN's Later and one more M15's spikes found: a form around the board, a button or input card's Placeholder, Enter or Space held, Enter on a link or button card. Each reproduced first by a spike, fixed test-first in the engine, then released as vanilla 1.1.5 with angular 1.0.0 by your publish (P8).",
      "add": ["forms"], "arrows": [["engine", "forms", ""], ["forms", "npm", "1.1.5, 1.0.0"]],
      "decision": "M15's theme, the remaining defects, and angular 1.0.0: yours (2026-12-27). The plan and its choices: yours.",
-     "status": "doing", "opens": "forms"
+     "status": "done", "opens": "forms"
     }
    ]
   },

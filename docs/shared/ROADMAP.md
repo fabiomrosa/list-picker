@@ -131,7 +131,7 @@ react 1.0.1 and angular 0.1.1 by the owner's publish (P7).
 |---|---|
 | `list-picker` | L14.1 → … → L14.8 → (P7) → L14.9 |
 
-## M15 · Forms and control cards
+## M15 · Forms and control cards · done (2026-12-28)
 The defects PLAN's "Later" kept from M14 and one more M15's spikes found, each reproduced first by
 a spike: a form around the board reading a dragged card's named controls twice; a button or input
 card's Placeholder reachable, announced and a form's default button; Enter held on a card
