@@ -71,6 +71,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-28, L16.3, Space's scroll test catches its bug:** the browser test of a keyboard move
+  checks that no Space reaches `window` with its default action still to come, then reads the
+  scroll after 500 ms; with the drop's `preventDefault` taken out, it failed 10 runs out of 10 in
+  Chrome, WebKit and Firefox. The test only.
 - **2026-12-28, L16.2, the Clone's form-associated copies have no form:** the Clone's controls
   also get `form=""`, which names no form, so a form-associated custom element whose value is a
   FormData no longer adds its entries twice during a drag; nor does the Placeholder of a card
@@ -81,6 +85,4 @@ None.
   the browser's click, which activates once and submits or resets; a list's handle that is a
   button clicks nothing on Enter, without `onActivate` too, as its pointer click (the owner's
   choice). Seen red in Chrome, WebKit and Firefox.
-- **2026-12-28, L15.6, after the publish:** npm has vanilla 1.1.5 and angular 1.0.0 from the
-  release commit, checked by check-pack from npm, and tagged `vanilla-v1.1.5` and `angular-v1.0.0`.
-- **Next:** L16.3, Space's scroll test catches its bug.
+- **Next:** L16.4, the playground under a held Enter (the owner's local test before its merge).

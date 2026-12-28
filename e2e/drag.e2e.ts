@@ -378,6 +378,16 @@ test("moves a focused card with the keyboard: it keeps the focus, and Space scro
 }) => {
   const focused = () =>
     page.evaluate(() => document.activeElement?.getAttribute("data-lp-card") ?? null);
+  // The browser's scroll, which no wait sees for sure: Chrome's starts after the key (GOTCHAS).
+  // So each Space that reaches the page with its default action still to come: none may.
+  await page.evaluate(() => {
+    const spaces: string[] = [];
+    (window as unknown as { spaces: string[] }).spaces = spaces;
+    addEventListener("keydown", (event) => {
+      if (event.key === " " && !event.defaultPrevented) spaces.push(event.key);
+    });
+  });
+  const spaces = () => page.evaluate(() => (window as unknown as { spaces: string[] }).spaces);
   await page.locator('[data-lp-card="b"]').focus();
   await page.keyboard.press(" ");
   await expect(page.locator('[data-lp-card="b"]')).toHaveAttribute("data-lp-grabbed", "");
@@ -394,7 +404,8 @@ test("moves a focused card with the keyboard: it keeps the focus, and Space scro
   const before = await scrolled();
   await page.keyboard.press(" ");
   expect(await focused()).toBe("b");
-  await page.waitForTimeout(100); // a smooth scroll would have started
+  expect(await spaces()).toEqual([]);
+  await page.waitForTimeout(500); // a smooth scroll has started by then
   expect(await scrolled()).toEqual(before);
   expect(await dropped(page, "todo")).toEqual(["a", "c", "e", "b", "f", "g"]);
 });
