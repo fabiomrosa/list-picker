@@ -89,9 +89,13 @@ const CARD: Kind = { attribute: "data-lp-card", horizontal: false };
 const LIST: Kind = { attribute: "data-lp-list", horizontal: true };
 const name = (kind: Kind) => (kind === LIST ? "list" : "card");
 
-/** Whether `element`'s `name` puts it in a form or a group: a control, or a form-associated one. */
+/**
+ * Whether `element`'s `name` puts it in a form or a group: a control (a listed one too, which
+ * `form.elements` counts), or a form-associated one.
+ */
 function control(element: Element): boolean {
-  if (element.matches("input, button, select, textarea, details")) return true;
+  const controls = "input, button, select, textarea, details, output, fieldset, object";
+  if (element.matches(controls)) return true;
   const defined = customElements.get(element.localName) as { formAssociated?: boolean } | undefined;
   return defined?.formAssociated === true;
 }
@@ -460,7 +464,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (placeholder instanceof HTMLButtonElement || placeholder instanceof HTMLInputElement) {
       placeholder.type = "button";
     }
-    // A form-associated element's may set its value as it is made: no form owner.
+    // A form-associated element may set its value as it is made: the Placeholder has no form
+    // owner either.
     if (control(placeholder)) placeholder.setAttribute("form", "");
     Object.assign(placeholder.style, {
       // A card's: its height, and the width of the list it is in, like any card there (a list

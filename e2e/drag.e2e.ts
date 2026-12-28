@@ -106,7 +106,8 @@ test("a form around the board reads a dragged card's named controls once", async
        <select name="tag"><option value="t" selected>t</option></select>
        <input type="checkbox" name="done" checked><input type="file" name="file">
        <x-field name="field"></x-field><x-entries></x-entries>
-       <details name="more" open><summary>more</summary>z</details>`,
+       <details name="more" open><summary>more</summary>z</details>
+       <output name="sum">1</output><fieldset name="group"></fieldset><object name="thing"></object>`,
     );
   });
   const data = () =>
@@ -115,6 +116,10 @@ test("a form around the board reads a dragged card's named controls once", async
         ([key, value]) => `${key}=${typeof value === "string" ? value : "file"}`,
       ),
     );
+  // The listed elements, which send nothing but are counted in `form.elements` by name.
+  const listed = () =>
+    page.evaluate(() => (document.querySelector("form") as HTMLFormElement).elements.length);
+  const elements = await listed();
   const before = await data();
   expect(before).toEqual([
     "title=x",
@@ -133,6 +138,7 @@ test("a form around the board reads a dragged card's named controls once", async
   await page.mouse.move(box.x + 42, box.y + 44, { steps: 4 });
   await expect(page.locator("[data-lp-clone]")).toHaveCount(1);
   expect(await data()).toEqual(before);
+  expect(await listed()).toBe(elements);
   // Out of the form, not disabled: the copies look as the card's controls do.
   await expect(page.locator("[data-lp-clone] :disabled")).toHaveCount(0);
   // An open `<details>` copied into its exclusive group would close as it is inserted.

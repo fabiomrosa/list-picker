@@ -188,7 +188,7 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `attachInternals`: a form-associated custom element sends nothing there, so only the browser
   tests read its value in a form (L16.2).
 - A form-associated custom element whose value is a FormData (`setFormValue(entries)`) adds those
-  entries to its form whatever its `name`: removing the `name` keeps it in; `form=""`, which names
+  entries to its form whatever its `name`: removing the `name` keeps them in; `form=""`, which names
   no form, takes it out. Its constructor may set the value, so even a new, empty element of its tag
   (the Placeholder) adds them (L16.2).
 
