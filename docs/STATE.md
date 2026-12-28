@@ -20,7 +20,8 @@ plugin, Angular 22), checked on a test page kept out of the deploy. npm has the 
 `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.5, `@list-picker/react` 1.0.1 and
 `@list-picker/angular` 1.0.0 (M15's fixes), each tagged at its release commit (`core-v1.0.1`,
 `vanilla-v1.1.5`, `react-v1.0.1`, `angular-v1.0.0`); the versions before them came from the old code
-(REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
+(REWRITE.md §4). `main` holds vanilla 1.1.6 (M16's fixes), for the owner's publish (P9).
+`packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
 by pointer to any list, and a list by its handle among the lists (scrolling a list or the board near
 its edges), its Clone following the pointer and a Placeholder at the drop target, dropped on the
 Board and in the DOM (or on the Board alone, `moveElements: false`), or abandoned with Esc; a
@@ -71,6 +72,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-28, L16.5, the release: vanilla 1.1.6:** `main` holds M16's fixes as vanilla 1.1.6,
+  its changelog dated and its README's Enter and Clone rows updated; checked by the gate, the
+  browser suite in WebKit and Firefox, the tarball, Angular CLI apps and a React page on the
+  packed package, and the owner in real Safari and Firefox.
 - **2026-12-28, L16.4, the playground under a held Enter:** Enter held on a list's name opens its
   editor, which stays open, and held on a card, its dialog (its repeats submitted it through
   "Save", found by M16's spikes); neither takes a repeat. Seen red in Chrome, WebKit and Firefox;
@@ -79,9 +84,4 @@ None.
   checks that no Space reaches `window` with its default action still to come, then reads the
   scroll after 500 ms; with the drop's `preventDefault` taken out, it failed 10 runs out of 10 in
   Chrome, WebKit and Firefox. The test only.
-- **2026-12-28, L16.2, the Clone's form-associated copies have no form:** the Clone's controls
-  also get `form=""`, which names no form, so a form-associated custom element whose value is a
-  FormData no longer adds its entries twice during a drag; nor does the Placeholder of a card
-  that is itself one (the owner's choice, over `disabled` or a wrapping form). Seen red in Chrome,
-  WebKit and Firefox.
-- **Next:** L16.5, the release: vanilla 1.1.6 (the owner's check in real Safari and Firefox).
+- **Next:** the owner's publish (P9), then L16.6, after the publish.

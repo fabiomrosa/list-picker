@@ -5,6 +5,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.1.6 - 2026-12-28
 ### Fixed
 - Enter on a card that is itself an `<input>` button (`submit`, `image`, `reset`, `button`) does
   what a click does: it activates once and submits or resets the form, or runs the input's own

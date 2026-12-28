@@ -13,33 +13,8 @@ and on an input button card, a form-associated element's Clone in a form, a brow
 could pass with its bug in, and the playground's held Enter; fixed test-first, then released as
 vanilla 1.1.6 by the owner's publish (P9).
 
-### L16.5 · The release: vanilla 1.1.6
-- **Status:** next
-- **Goal:** `main` holds vanilla 1.1.6, checked and ready for the owner's publish (P9).
-- **Depends on:** L16.4.
-- **In scope:** the version and its dated changelog; vanilla's README (the Enter row: a button
-  handle's Enter clicks nothing, as its pointer click; the Clone's row and rule 2: its controls
-  have no form), held back from L16.1 and L16.2 because the site renders it from `main` (SITE.md
-  §2); the release check: the gate, the browser suite in WebKit and Firefox, the tarball, the
-  version free on npm; L13.8's Angular CLI apps (Angular 21.2 and 22.3) and a React page on the
-  packed vanilla, with a form around the board, a submit button handle without `onActivate`, an
-  `<input type=submit>` card and a card holding a form-associated element, each seen red on npm's
-  1.1.5; the publish command's dry run from a fresh clone, in zsh (CONVENTIONS §7); the owner's
-  check in real Safari and Firefox; the publish commands in the pull request.
-- **Out of scope:** react and angular, whose `^1.1.4` and `^1.1.5` take 1.1.6 (no change of their
-  own); core, whose Unreleased line is a README change only (#246).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. The gate and the browser suite in WebKit and Firefox pass; the tarball holds 1.1.6 and the
-     README's new lines.
-  2. The owner's check passes (their answer in the pull request).
-- **Files:** about 8, 120 lines: vanilla's `package.json`, CHANGELOG and README, the lockfile,
-  STATE, PLAN, HISTORY.
-- **References:** L15.5 (#298).
-- **Review:** owner (a version npm keeps forever, and the check in real Safari and Firefox).
-
 ### L16.6 · After the publish
-- **Status:** waiting (L16.5, P9)
+- **Status:** waiting (P9)
 - **Goal:** what npm has is checked, and tagged.
 - **Depends on:** L16.5; P9.
 - **In scope:** check-pack's npm mode with vanilla 1.1.6; the tag `vanilla-v1.1.6` on its

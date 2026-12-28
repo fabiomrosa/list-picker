@@ -67,7 +67,7 @@ the arrows and Space (Esc puts it back).
 | `data-lp-list-handle` | The element a list is dragged by (its header). |
 | `data-lp-cards="<list id>"` | A list's container of cards. |
 | `data-lp-card="<id>"` | A card. |
-| `data-lp-clone` | The copy that follows the pointer during a drag (`position: fixed`, inside `root`; `inert` and `aria-hidden`: its copied controls are neither reachable nor announced). |
+| `data-lp-clone` | The copy that follows the pointer during a drag (`position: fixed`, inside `root`; `inert` and `aria-hidden`: its copied controls are neither reachable nor announced; they have `form=""`, so no form counts them). |
 | `data-lp-placeholder` | The empty slot where the item would drop (`inert` and `aria-hidden`, of the item's tag; a button's or an input's is `type="button"`); give it a look, e.g. a dashed outline. Inert, it takes no pointer: a `cursor` or `:hover` rule on it never applies. |
 | `data-lp-dragging` | The item being dragged (hidden while the Clone stands in for it). |
 | `data-lp-grabbed` | A card or list picked up with the keyboard. |
@@ -114,8 +114,9 @@ The rules that are easy to miss:
 1. **What is dragged needs `touch-action: none`** (cards and list headers), or the browser takes a
    touch for a scroll and cancels the drag.
 2. **The Clone loses its `data-lp-card` or `data-lp-list`** (and every `id`, and its controls'
-   `name`). It is a copy of the item with your classes, plus `data-lp-clone`: style a card's Clone
-   by its class (`.card`), and a list's by what it holds (`[data-lp-clone]:has(> [data-lp-cards])`).
+   `name`; they get `form=""`). It is a copy of the item with your classes, plus `data-lp-clone`:
+   style a card's Clone by its class (`.card`), and a list's by what it holds
+   (`[data-lp-clone]:has(> [data-lp-cards])`).
 3. **The engine writes the Clone's position and size, and moves it with an inline `translate`:** a
    `translate` of yours is replaced. `rotate`, `scale` and `transform` are yours: they apply after
    the move, around the Clone's centre, so a tilted Clone stays under the pointer. The Clone has
@@ -139,7 +140,7 @@ The rules that are easy to miss:
 | Key | What it does |
 |---|---|
 | Space | Pick up; again to drop. |
-| Enter | Activate it (`onActivate`), as a click does: a card that is itself a link or a button is also followed or submits. |
+| Enter | Activate it (`onActivate`), as a click does: a card that is itself a link or a button (an `<input>` one too) is also followed, submits or resets; a list's handle that is a button is not clicked, as its pointer click goes to the list. |
 | ↑ ↓ | Move a card one place in its list. |
 | ← → | Move a card to the same position (or the end) in the previous or next list; move a list one place. |
 | Esc | Put it back where it was picked up. |
