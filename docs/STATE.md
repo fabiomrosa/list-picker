@@ -71,6 +71,10 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-28, L16.4, the playground under a held Enter:** Enter held on a list's name opens its
+  editor, which stays open, and held on a card, its dialog (its repeats submitted it through
+  "Save", found by M16's spikes); neither takes a repeat. Seen red in Chrome, WebKit and Firefox;
+  the owner's local test before the merge.
 - **2026-12-28, L16.3, Space's scroll test catches its bug:** the browser test of a keyboard move
   checks that no Space reaches `window` with its default action still to come, then reads the
   scroll after 500 ms; with the drop's `preventDefault` taken out, it failed 10 runs out of 10 in
@@ -80,9 +84,4 @@ None.
   FormData no longer adds its entries twice during a drag; nor does the Placeholder of a card
   that is itself one (the owner's choice, over `disabled` or a wrapping form). Seen red in Chrome,
   WebKit and Firefox.
-- **2026-12-28, L16.1, Enter on a button handle or an input button card does what a click
-  does:** a card that is an `<input>` button (`submit`, `image`, `reset`, `button`) leaves Enter to
-  the browser's click, which activates once and submits or resets; a list's handle that is a
-  button clicks nothing on Enter, without `onActivate` too, as its pointer click (the owner's
-  choice). Seen red in Chrome, WebKit and Firefox.
-- **Next:** L16.4, the playground under a held Enter (the owner's local test before its merge).
+- **Next:** L16.5, the release: vanilla 1.1.6 (the owner's check in real Safari and Firefox).

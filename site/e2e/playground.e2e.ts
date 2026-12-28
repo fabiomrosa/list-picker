@@ -198,6 +198,23 @@ test("Enter on a list's name edits it in place", async ({ page }) => {
   await expect(handle.locator("h2")).toHaveText("Shipped");
 });
 
+// A key held down repeats: the first Enter opens the editor or the dialog, and its repeats go to
+// what took the focus there (GOTCHAS: Playwright's `keyboard.down` of a key already down repeats).
+test("Enter held on a list's name opens its editor, which stays open", async ({ page }) => {
+  const handle = page.locator('#board [data-lp-list="Done"] [data-lp-list-handle]');
+  await handle.focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(page.getByRole("textbox", { name: "Name of list Done" })).toBeFocused();
+});
+
+test("Enter held on a card opens its dialog, which stays open", async ({ page }) => {
+  await card(page, "Linked list").focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
 test("the forms refuse a blank id, keep a card apart from a list of its id, and say an error each time", async ({
   page,
 }) => {

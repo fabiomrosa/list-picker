@@ -13,29 +13,8 @@ and on an input button card, a form-associated element's Clone in a form, a brow
 could pass with its bug in, and the playground's held Enter; fixed test-first, then released as
 vanilla 1.1.6 by the owner's publish (P9).
 
-### L16.4 · The playground under a held Enter
-- **Status:** next
-- **Goal:** Enter held on a playground list's name opens its editor, which stays open; held on a
-  card, its dialog, which stays open.
-- **Depends on:** L16.3.
-- **In scope:** `site/src/scripts/playground.ts`: the name's editor finishes on an Enter that is
-  not a repeat, and the card's dialog `preventDefault`s a repeated Enter (its repeats submitted
-  the `method="dialog"` form through "Save", found by M16's spikes). Two site tests in
-  `site/e2e/playground.e2e.ts`, seen red in Chrome, WebKit and Firefox (the site's config runs
-  Chrome; the others with a config kept out of the repository). The site is live from `main`:
-  the merge waits for the owner's local test, which comes just before L16.5's check.
-- **Out of scope:** the Board and Player demos: their `onActivate` moves no focus, so the engine's
-  repeat guard covers them (the spikes found no other Enter handler in `site/src`).
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Enter held on a list's name opens its editor, which stays open until Enter, Esc or a blur.
-  2. Enter held on a card opens its dialog, which stays open until "Save", "Cancel" or Esc.
-- **Files:** about 5, 60 lines: `playground.ts`, `playground.e2e.ts`, PLAN, HISTORY, STATE.
-- **References:** L15.3's review (#296); the spike's diff in #301.
-- **Review:** owner (the live site: their local test of the playground).
-
 ### L16.5 · The release: vanilla 1.1.6
-- **Status:** waiting (L16.4)
+- **Status:** next
 - **Goal:** `main` holds vanilla 1.1.6, checked and ready for the owner's publish (P9).
 - **Depends on:** L16.4.
 - **In scope:** the version and its dated changelog; vanilla's README (the Enter row: a button
