@@ -6,7 +6,7 @@ All notable changes to `@list-picker/angular` are documented here, in the
 
 ## Unreleased
 
-## 1.0.0 - 2026-12-27
+## 1.0.0 - 2026-12-28
 ### Changed
 - The API is 0.1.1's, unchanged: 1.0.0 marks it stable, so a breaking change now takes a major
   version. The site's Board and Player demos have used it as it is since 0.1.0.
