@@ -20,7 +20,8 @@ plugin, Angular 22), checked on a test page kept out of the deploy. npm has the 
 `@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.4, `@list-picker/react` 1.0.1 and
 `@list-picker/angular` 0.1.1 (M14's fixes), each tagged at its release commit (`core-v1.0.1`,
 `vanilla-v1.1.4`, `react-v1.0.1`, `angular-v0.1.1`); the versions before them came from the old code
-(REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
+(REWRITE.md §4). `main` holds vanilla 1.1.5 and angular 1.0.0 (M15's fixes), for the owner's
+publish (P8). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
 by pointer to any list, and a list by its handle among the lists (scrolling a list or the board near
 its edges), its Clone following the pointer and a Placeholder at the drop target, dropped on the
 Board and in the DOM (or on the Board alone, `moveElements: false`), or abandoned with Esc; a
@@ -71,6 +72,11 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-27, L15.5, the release: vanilla 1.1.5, angular 1.0.0:** `main` holds M15's fixes as
+  vanilla 1.1.5 and angular 1.0.0 (its API unchanged, now stable; vanilla `^1.1.5`), the
+  changelogs dated; checked by the gate, the browser suite in WebKit and Firefox, the tarballs,
+  Angular CLI apps and a React page on the packed packages, and the owner in real Safari and
+  Firefox.
 - **2026-12-27, L15.4, Enter on a link or button card does what a click does:** Enter leaves the
   key to the browser's click, which activates once and follows the link or submits; a button
   handle still only activates, as its click does (the pointer capture sends it to the list). Seen
@@ -78,7 +84,4 @@ None.
 - **2026-12-27, L15.3, keys held down on a card:** the repeats of Enter and Space on a card or a
   handle are kept from the browser (no click again on a button or link card, no page scroll), and
   so is Enter on a picked-up card. Seen red in Chrome, WebKit and Firefox.
-- **2026-12-27, L15.2, the Placeholder is no control:** it is `inert` and `aria-hidden`, and a
-  button's or an input's is `type="button"`, so a button card's Placeholder is not focused,
-  announced or a form's default button during a drag. Seen red in Chrome, WebKit and Firefox.
-- **Next:** L15.5, the release: vanilla 1.1.5, angular 1.0.0 (the owner reviews it).
+- **Next:** the owner's publish (P8), then L15.6, after the publish.

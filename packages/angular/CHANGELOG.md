@@ -6,6 +6,15 @@ All notable changes to `@list-picker/angular` are documented here, in the
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-28
+### Changed
+- The API is 0.1.1's, unchanged: 1.0.0 marks it stable, so a breaking change now takes a major
+  version. The site's Board and Player demos have used it as it is since 0.1.0.
+- `@list-picker/vanilla` is `^1.1.5`: a form around the board reads a dragged card's controls
+  once, a button card's Placeholder is no control, Enter or Space held on a card does one thing,
+  and Enter on a card that is itself a link or a button does what a click does (vanilla's
+  CHANGELOG).
+
 ## 0.1.1 - 2026-12-26
 ### Changed
 - `@list-picker/vanilla` is `^1.1.4`.

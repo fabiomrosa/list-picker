@@ -5,6 +5,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
+
+## 1.1.5 - 2026-12-28
 ### Fixed
 - A form around the board reads a dragged card's named controls once during the drag: the Clone's
   controls lose their `name` (`input`, `button`, `select`, `textarea`, `details` and
