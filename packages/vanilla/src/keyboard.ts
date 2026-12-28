@@ -38,6 +38,10 @@ interface Grab {
   readonly origin: { readonly listId: string | null; readonly beforeId: string | null };
 }
 
+/** The buttons the browser clicks on Enter (an `<input>` one too). */
+const BUTTON =
+  "button, input[type=submit], input[type=reset], input[type=image], input[type=button]";
+
 /** The id of an item of `kind`, or `null` for none. */
 const idOf = (kind: Kind, item: Element | null) => item?.getAttribute(ATTRIBUTE[kind]) ?? null;
 
@@ -136,10 +140,12 @@ export function createKeyboard<L extends { id: string }, C extends { id: string 
       const what = movable(focus);
       if (!what || pointerBusy()) return;
       // A card that is itself a link or a button: the browser's own click, which activates it as a
-      // pointer's does (drag.ts' `onClick`), and follows the link or submits. Not a handle: a
-      // pointer's click goes to its list (the pointer capture), so it neither follows nor submits.
-      if (what.kind === "card" && focus.matches("a[href], button")) return;
-      if (activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "")) {
+      // pointer's does (drag.ts' `onClick`), and follows the link, submits or resets. Not a
+      // handle: a pointer's click goes to its list (the pointer capture), so Enter clicks no
+      // button handle either, with or without `onActivate`.
+      const button = focus.matches(BUTTON);
+      if (what.kind === "card" && (button || focus.matches("a[href]"))) return;
+      if (activate(what.kind, what.item.getAttribute(ATTRIBUTE[what.kind]) ?? "") || button) {
         event.preventDefault();
       }
       return;

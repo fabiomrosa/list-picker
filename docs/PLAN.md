@@ -13,38 +13,8 @@ and on an input button card, a form-associated element's Clone in a form, a brow
 could pass with its bug in, and the playground's held Enter; fixed test-first, then released as
 vanilla 1.1.6 by the owner's publish (P9).
 
-### L16.1 · Enter on a button handle or an input button card does what a click does
-- **Status:** next
-- **Goal:** Enter on a list handle that is a button clicks nothing, as its pointer click; Enter on
-  a card that is an `<input>` button submits or resets, as its click.
-- **Depends on:** M15.
-- **In scope:** `keyboard.ts`: one selector for the buttons the browser clicks on Enter (`button`,
-  and `input` of type `submit`, `reset`, `image` and `button`). A card that matches it, or is
-  `a[href]`, leaves Enter to the browser's click, as L15.4's link and button cards do. A handle
-  that matches it is `preventDefault`ed, with or without `onActivate`: its pointer click goes to
-  the list (the pointer capture, in the three browsers), so Enter no longer submits or fires the
-  author's click listener on it (the owner's choice in #301, a patch). Unit tests in
-  `activate.test.ts`; browser tests in `e2e/drag.e2e.ts` (`board.html` modes `?cards=input-<type>`
-  and `?activate=false`), seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; GOTCHAS
-  (Firefox, too, sends a captured pointer's click to the capturing element). The README's Enter
-  row waits for L16.5.
-- **Out of scope:** a handle that is a link (Later: its pointer click in Firefox is unmeasured);
-  sending a pointer's click to the handle (working around the capture); radio and checkbox cards,
-  which do nothing on Enter natively.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. Without `onActivate`, Enter on a submit button handle in a form submits nothing, and no click
-     reaches the handle, as with its pointer click (Chrome; WebKit and Firefox by hand).
-  2. On a card that is an `<input type=submit>`, `image` or `reset` in a form, Enter activates once
-     and submits or resets once, as a click does; held down, too (L15.3's guard).
-  3. A guard, not seen red by this slice: Space on such a card picks it up and clicks nothing (red
-     with the pick-up's `preventDefault` taken out, on a copy).
-- **Files:** about 8, 130 lines: `keyboard.ts`, `activate.test.ts`, `e2e/drag.e2e.ts`,
-  `e2e/board.html`, vanilla's CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** L15.4 (#297) and its review; the spike's diff in #301.
-
 ### L16.2 · The Clone's form-associated copies have no form
-- **Status:** waiting (L16.1)
+- **Status:** next
 - **Goal:** during a drag, a form around the board reads a form-associated custom element's
   entries once, a FormData value included.
 - **Depends on:** L16.1.

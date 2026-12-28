@@ -128,8 +128,9 @@ From `list-picker-legacy` and its first try on keel, checked again by the engine
   `[data-lp-clone]:has(> [data-lp-cards])`, or key styles on what it keeps, such as
   `[data-lp-list-handle]`); during a drag the Placeholder and the hidden item are siblings of the
   items, so `:nth-child(…)` shifts (use `:nth-child(… of [data-lp-list])`).
-- With the pointer captured on press, Chrome and WebKit send the `click` to the capturing element:
-  for a list pressed by its handle, the list, so a handle that is a button or a link gets no click.
+- With the pointer captured on press, Chrome, WebKit and Firefox send the `click` to the capturing
+  element: for a list pressed by its handle, the list, so a handle that is a button gets no click,
+  nor one that is a link in Chrome and WebKit (unmeasured in Firefox, PLAN's "Later").
 - Chrome fires `focusout` on a focused element moved in the DOM (`before`, `append`) and it loses
   the focus; happy-dom loses the focus too but fires no `focusout`, so only the browser test catches
   a `focusout` handler's effect.

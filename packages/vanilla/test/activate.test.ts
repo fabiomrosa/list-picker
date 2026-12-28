@@ -96,6 +96,38 @@ describe("createDrag: activating a card or a list", () => {
     },
   );
 
+  it.each(["submit", "reset", "image", "button"])(
+    "leaves Enter on a card that is itself an <input type=%s> to the browser's click, which activates once",
+    (type) => {
+      const control = document.createElement("input");
+      control.type = type;
+      control.setAttribute("data-lp-card", "b");
+      card("b").replaceWith(control);
+      control.focus();
+      expect(key(control, "Enter").defaultPrevented).toBe(false);
+      expect(activated).toEqual([]);
+      control.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, detail: 0 }),
+      );
+      expect(activated).toEqual([{ kind: "card", id: "b" }]);
+    },
+  );
+
+  it.each(["<button>", "<input type=submit>"])(
+    "without onActivate, Enter on a handle that is itself a %s clicks nothing, as its pointer click",
+    (tag) => {
+      drag?.destroy();
+      drag = createDrag(root, board);
+      // A list pressed by its handle holds the pointer capture: the click goes to the list.
+      const control = document.createElement(tag === "<button>" ? "button" : "input");
+      if (tag !== "<button>") control.setAttribute("type", "submit");
+      control.setAttribute("data-lp-list-handle", "");
+      handle().replaceWith(control);
+      control.focus();
+      expect(key(control, "Enter").defaultPrevented).toBe(true);
+    },
+  );
+
   it("activates a handle that is itself a button on Enter, as its click: neither submits", () => {
     // A list pressed by its handle holds the pointer capture: the click goes to the list.
     const button = document.createElement("button");
