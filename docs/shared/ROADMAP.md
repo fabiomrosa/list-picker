@@ -145,6 +145,18 @@ owner's publish (P8).
 |---|---|
 | `list-picker` | L15.1 → … → L15.5 → (P8) → L15.6 |
 
+## M16 · What M15 left
+The defects M15 left in PLAN's "Later" and one more M16's spikes found, each reproduced first by a
+spike: Enter on a list handle that is a button submitting while its pointer click doesn't; Enter on
+an `<input>` button card doing less than a click; a form-associated element's Clone sending its
+FormData value to a form around the board; Space's scroll test passing with its bug in; the
+playground's editor and dialog closing under a held Enter.
+Fixed test-first, then released as vanilla 1.1.6 by the owner's publish (P9).
+
+| Repository | Slices |
+|---|---|
+| `list-picker` | L16.1 → … → L16.5 → (P9) → L16.6 |
+
 ## Prerequisites (only the owner can do these)
 - **P1** · The GitHub repository, `main` protected (`gate`, `checks`), GitHub Pages on. Done.
 - **P2** · The npm org `@list-picker` and its package names. Done (2026-11-24).
@@ -162,6 +174,7 @@ owner's publish (P8).
 - **P8** · The publish of `@list-picker/vanilla` 1.1.5 and `@list-picker/angular` 1.0.0: after
   L15.5, before L15.6.
   Done (2026-12-28).
+- **P9** · The publish of `@list-picker/vanilla` 1.1.6: after L16.5, before L16.6.
 
 ## Later milestones (split when they start)
 None yet.
@@ -171,7 +184,7 @@ L7.2 to L7.14 in order, then keel's K6 (done, 2026-12-16), then L8.1 to L8.13 in
 L9.18 in order, then L10.1 to L10.6 in order, then L11.1 to L11.5 in order, then L12.1 to L12.16
 in order, then L13.1 to L13.11 in order (P5 after L13.8), then L13.13, L13.12, L13.14 and L13.15
 (P6 after L13.14), then L14.1 to L14.9 in order (P7 after L14.8), then L15.1 to L15.6 in
-order (P8 after L15.5).
+order (P8 after L15.5), then L16.1 to L16.6 in order (P9 after L16.5).
 
 ## Open decisions (see DECISIONS.md)
 None.
