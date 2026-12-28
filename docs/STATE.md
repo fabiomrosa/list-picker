@@ -17,11 +17,10 @@ site in `site/`, keel's Astro template, the workspace's last: the package pages 
 the Board and Player demos in vanilla, React and Angular, the playground and the about page,
 deployed to GitHub Pages from `main` (`pages.yml`); it compiles Angular ahead of time (Analog's Vite
 plugin, Angular 22), checked on a test page kept out of the deploy. npm has the rewrite since M11:
-`@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.4, `@list-picker/react` 1.0.1 and
-`@list-picker/angular` 0.1.1 (M14's fixes), each tagged at its release commit (`core-v1.0.1`,
-`vanilla-v1.1.4`, `react-v1.0.1`, `angular-v0.1.1`); the versions before them came from the old code
-(REWRITE.md §4). `main` holds vanilla 1.1.5 and angular 1.0.0 (M15's fixes), for the owner's
-publish (P8). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
+`@list-picker/core` 1.0.1, `@list-picker/vanilla` 1.1.5, `@list-picker/react` 1.0.1 and
+`@list-picker/angular` 1.0.0 (M15's fixes), each tagged at its release commit (`core-v1.0.1`,
+`vanilla-v1.1.5`, `react-v1.0.1`, `angular-v1.0.0`); the versions before them came from the old code
+(REWRITE.md §4). `packages/vanilla` holds the drag engine's rewrite (M8): so far a card is dragged
 by pointer to any list, and a list by its handle among the lists (scrolling a list or the board near
 its edges), its Clone following the pointer and a Placeholder at the drop target, dropped on the
 Board and in the DOM (or on the Board alone, `moveElements: false`), or abandoned with Esc; a
@@ -32,7 +31,7 @@ Board from the user's Renderers in that markup and follows its changes by id, re
 value. `packages/react` (M10) so far gives a component the Board's Snapshot as React state
 (`useBoard`) and runs the engine on the markup it draws (`useListPicker`, `moveElements: false`): a
 drop or a keyboard step changes the Board and React draws it, checked in Chrome on a React test page
-(`e2e/react.html`, bundled by esbuild); it is 1.0.1 on npm. `packages/angular` (M13, 0.1.1 on npm)
+(`e2e/react.html`, bundled by esbuild); it is 1.0.1 on npm. `packages/angular` (M13, 1.0.0 on npm)
 so far gives Angular code the Board's Snapshot as a signal (`injectBoard`) and four directives that
 mark a template's elements for the engine (`[lpList]`, `[lpListHandle]`, `[lpCards]`, `[lpCard]`),
 and runs the engine on the markup Angular draws (`[lpBoard]`, `moveElements: false`, outside the
@@ -72,6 +71,8 @@ options?)`, `Drag`, `DragOptions` (`moveElements`, `messages`, `onActivate`, `ca
 None.
 
 ## Last session
+- **2026-12-28, L15.6, after the publish:** npm has vanilla 1.1.5 and angular 1.0.0 from the
+  release commit, checked by check-pack from npm, and tagged `vanilla-v1.1.5` and `angular-v1.0.0`.
 - **2026-12-27, L15.5, the release: vanilla 1.1.5, angular 1.0.0:** `main` holds M15's fixes as
   vanilla 1.1.5 and angular 1.0.0 (its API unchanged, now stable; vanilla `^1.1.5`), the
   changelogs dated; checked by the gate, the browser suite in WebKit and Firefox, the tarballs,
@@ -81,7 +82,4 @@ None.
   key to the browser's click, which activates once and follows the link or submits; a button
   handle still only activates, as its click does (the pointer capture sends it to the list). Seen
   red in Chrome, WebKit and Firefox. M15's fixes are all on `main`.
-- **2026-12-27, L15.3, keys held down on a card:** the repeats of Enter and Space on a card or a
-  handle are kept from the browser (no click again on a button or link card, no page scroll), and
-  so is Enter on a picked-up card. Seen red in Chrome, WebKit and Firefox.
-- **Next:** the owner's publish (P8), then L15.6, after the publish.
+- **Next:** M15's close (SESSION §7).

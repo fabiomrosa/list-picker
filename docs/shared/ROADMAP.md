@@ -161,6 +161,7 @@ owner's publish (P8).
   Done (2026-12-26).
 - **P8** · The publish of `@list-picker/vanilla` 1.1.5 and `@list-picker/angular` 1.0.0: after
   L15.5, before L15.6.
+  Done (2026-12-28).
 
 ## Later milestones (split when they start)
 None yet.

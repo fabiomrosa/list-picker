@@ -6,26 +6,6 @@ slice moves to `docs/HISTORY.md` in its own pull request.
 
 ---
 
-## M15 · Forms and control cards
-The defects PLAN's "Later" kept from M14 and one more M15's spikes found (keys held down on a card),
-each reproduced first by a spike (the table in #293): the Clone and the
-Placeholder in a form, and the keys on a card that is itself a control, fixed test-first in the
-engine, then released as vanilla 1.1.5 with angular 1.0.0 by the owner's publish (P8).
-
-### L15.6 · After the publish
-- **Status:** waiting (P8)
-- **Goal:** what npm has is checked, and tagged.
-- **Depends on:** L15.5; P8.
-- **In scope:** check-pack's npm mode with the two versions; the tags `vanilla-v1.1.5` and
-  `angular-v1.0.0` on their `gitHead`; STATE says what npm has; ROADMAP marks P8 done.
-- **Out of scope:** nothing else is released.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. `CHECK_PACK_FROM=npm node scripts/check-pack.ts` passes with the two versions.
-  2. `git ls-remote --tags origin` shows the two tags on the publish's `gitHead`.
-- **Files:** about 5, 90 lines: ROADMAP, PLAN, HISTORY, STATE (GOTCHAS if a trap shows).
-- **References:** L14.9 (#287).
-
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
 - Without `onActivate`, Enter on a list's handle that is a submit button clicks it and submits the
