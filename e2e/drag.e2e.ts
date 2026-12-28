@@ -474,9 +474,7 @@ for (const [query, item, follows, activates, clicks] of [
   ["handles=button", "[data-lp-list-handle]", 0, 1, 0],
   ["handles=button&activate=false", "[data-lp-list-handle]", 0, 0, 0],
 ] as const) {
-  test(`Enter on ${query} does what a click does: activates once, and follows or submits`, async ({
-    page,
-  }) => {
+  test(`Enter on ${query} does what its pointer click does, once`, async ({ page }) => {
     await page.goto(`/e2e/board.html?${query}`);
     // A link is followed (its hash), a submit button submits the form around the board.
     await page.evaluate(() => {

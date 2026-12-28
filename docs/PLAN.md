@@ -121,8 +121,8 @@ vanilla 1.1.6 by the owner's publish (P9).
 
 ## Later
 Ideas not planned yet, from list-picker (DEC-30); a milestone's planning picks from here.
-- A list handle that is a link: Enter follows it, while its pointer click goes to the list in Chrome
-  and WebKit (GOTCHAS), unmeasured in Firefox (M16's plan review).
+- A list handle that is a link: Enter follows it, while its pointer click goes to the list in the
+  three browsers (GOTCHAS; M16's plan review, measured in L16.1's).
 - A single move emitted without `#emitMoves`' arrays and closures: since legacy's L4.24 they cost
   about 0.05 µs per move, a third of a small board's move (`docs/decisions/0001`); `npm run bench`
   measures the fix.
