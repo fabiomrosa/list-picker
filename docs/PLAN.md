@@ -13,35 +13,8 @@ and on an input button card, a form-associated element's Clone in a form, a brow
 could pass with its bug in, and the playground's held Enter; fixed test-first, then released as
 vanilla 1.1.6 by the owner's publish (P9).
 
-### L16.2 · The Clone's form-associated copies have no form
-- **Status:** next
-- **Goal:** during a drag, a form around the board reads a form-associated custom element's
-  entries once, a FormData value included.
-- **Depends on:** L16.1.
-- **In scope:** `drag.ts`'s `start()`: each control the Clone copies (L15.1's `control()`) also
-  gets `form=""`, which names no form, so it has no form owner (a copied `form="<id>"` too), and
-  leaves `form.elements` and the form's validation. The Placeholder of a card that is itself a
-  form-associated element is a new instance of it, inside the form: seen red first (an element
-  whose constructor sets a FormData value), it gets `form=""` too. A unit test in `drag.test.ts`
-  (the attribute: happy-dom has no `attachInternals`) and a browser test in `e2e/drag.e2e.ts`,
-  seen red in Chrome, WebKit and Firefox; vanilla's CHANGELOG; GOTCHAS (a FormData value is
-  appended whatever the `name`; happy-dom has no `attachInternals`). The owner's choice in #301,
-  over `disabled` (`:disabled` would match the copies) and a wrapping `<form>` (it breaks child
-  selectors). The README's Clone row and rule 2 wait for L16.5.
-- **Out of scope:** L15.1's `name` stripping stays: a radio outside any form and `<details name>`
-  still need it.
-- **Public API:** None.
-- **Acceptance criteria:**
-  1. In a form around the board, `new FormData(form)` during a pointer drag of a card holding a
-     form-associated element whose value is a FormData equals the one before it (Chrome; WebKit
-     and Firefox by hand); so does it for a card that is itself one, if its Placeholder went red.
-  2. A guard: the Clone looks the same, no `:disabled` match, no change to its position or styles.
-- **Files:** about 8, 110 lines: `drag.ts`, `drag.test.ts`, `e2e/drag.e2e.ts`, vanilla's
-  CHANGELOG, GOTCHAS, PLAN, HISTORY, STATE.
-- **References:** L15.1 (#294); the spike's diff in #301.
-
 ### L16.3 · Space's scroll test catches its bug
-- **Status:** waiting (L16.2)
+- **Status:** next
 - **Goal:** the browser test "moves a focused card with the keyboard: it keeps the focus, and Space
   scrolls nothing" fails whenever Space's default action runs, whatever the timing.
 - **Depends on:** L16.2.

@@ -427,9 +427,12 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     for (const withId of clone.querySelectorAll("[id]")) withId.removeAttribute("id");
     // Its controls nameless, out of the item's groups and forms: a checked radio button would
     // uncheck the item's, an open `<details>` would close itself, a named control would send twice.
-    // An icon that draws by its `name` keeps it.
-    for (const named of [clone, ...clone.querySelectorAll("[name]")]) {
-      if (control(named)) named.removeAttribute("name");
+    // An icon that draws by its `name` keeps it. No form owner either (`form` naming no form): a
+    // form-associated element whose value is a FormData sends it whatever its `name`.
+    for (const copy of [clone, ...clone.querySelectorAll("*")]) {
+      if (!control(copy)) continue;
+      copy.removeAttribute("name");
+      copy.setAttribute("form", "");
     }
     clone.removeAttribute(kind.attribute);
     clone.setAttribute("data-lp-clone", "");
@@ -457,6 +460,8 @@ export function startDrag<L extends { id: string }, C extends { id: string }>(
     if (placeholder instanceof HTMLButtonElement || placeholder instanceof HTMLInputElement) {
       placeholder.type = "button";
     }
+    // A form-associated element's may set its value as it is made: no form owner.
+    if (control(placeholder)) placeholder.setAttribute("form", "");
     Object.assign(placeholder.style, {
       // A card's: its height, and the width of the list it is in, like any card there (a list
       // with a scrollbar is narrower), stretched even in a flex column that doesn't stretch its

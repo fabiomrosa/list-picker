@@ -52,9 +52,23 @@
   // `?moveElements=false`: the engine changes only the Board, and `mount` moves the elements;
   // `?cards=button`: each card is itself a button; `link`: a link; `image`: a card with an image;
   // `radio`: a radio button, all in one group, card a's checked; `input-<type>`: an `<input>` of
-  // that type. `?handles=button`: each list's handle is a button. `?activate=false`: no
-  // `onActivate`.
+  // that type; `entries`: a form-associated element whose value is a FormData, the same for each
+  // one. `?handles=button`: each list's handle is a button. `?activate=false`: no `onActivate`.
   const params = new URLSearchParams(location.search);
+  if (params.get("cards") === "entries") {
+    customElements.define(
+      "x-entries",
+      class extends HTMLElement {
+        static formAssociated = true;
+        constructor() {
+          super();
+          const entries = new FormData();
+          entries.append("entry", "w");
+          this.attachInternals().setFormValue(entries);
+        }
+      },
+    );
+  }
   const refused = params.get("refuse");
   const options = {
     moveElements: params.get("moveElements") !== "false",
@@ -96,6 +110,11 @@
         control.type = input[1];
         control.value = control.alt = card.id.toUpperCase();
         return control;
+      }
+      if (params.get("cards") === "entries") {
+        const element = document.createElement("x-entries");
+        element.textContent = card.id.toUpperCase();
+        return element;
       }
       if (params.get("cards") === "radio") {
         const radio = document.createElement("input");

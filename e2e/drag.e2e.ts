@@ -87,12 +87,25 @@ test("a form around the board reads a dragged card's named controls once", async
         }
       },
     );
+    // One whose value is a FormData: its entries go in a form whatever its `name`.
+    customElements.define(
+      "x-entries",
+      class extends HTMLElement {
+        static formAssociated = true;
+        constructor() {
+          super();
+          const entries = new FormData();
+          entries.append("entry", "w");
+          this.attachInternals().setFormValue(entries);
+        }
+      },
+    );
     document.querySelector('[data-lp-card="a"]')?.insertAdjacentHTML(
       "beforeend",
       `<input name="title" value="x"><textarea name="notes">y</textarea>
        <select name="tag"><option value="t" selected>t</option></select>
        <input type="checkbox" name="done" checked><input type="file" name="file">
-       <x-field name="field"></x-field>
+       <x-field name="field"></x-field><x-entries></x-entries>
        <details name="more" open><summary>more</summary>z</details>`,
     );
   });
@@ -103,7 +116,15 @@ test("a form around the board reads a dragged card's named controls once", async
       ),
     );
   const before = await data();
-  expect(before).toEqual(["title=x", "notes=y", "tag=t", "done=on", "file=file", "field=v"]);
+  expect(before).toEqual([
+    "title=x",
+    "notes=y",
+    "tag=t",
+    "done=on",
+    "file=file",
+    "field=v",
+    "entry=w",
+  ]);
   // Pressed at its top left, on its letter: its controls fill its middle.
   const box = await page.locator('[data-lp-card="a"]').boundingBox();
   if (!box) throw new Error("card a is not shown");
@@ -112,8 +133,34 @@ test("a form around the board reads a dragged card's named controls once", async
   await page.mouse.move(box.x + 42, box.y + 44, { steps: 4 });
   await expect(page.locator("[data-lp-clone]")).toHaveCount(1);
   expect(await data()).toEqual(before);
+  // Out of the form, not disabled: the copies look as the card's controls do.
+  await expect(page.locator("[data-lp-clone] :disabled")).toHaveCount(0);
   // An open `<details>` copied into its exclusive group would close as it is inserted.
   await expect(page.locator("[data-lp-clone] details")).toHaveAttribute("open", "");
+  await page.mouse.up();
+});
+
+test("a form around the board reads a card that is itself form-associated once", async ({
+  page,
+}) => {
+  // Its Placeholder is a new element of its tag, inside the form, which sets its value as it is
+  // made.
+  await page.goto("/e2e/board.html?cards=entries");
+  const data = await page.evaluate(() => {
+    const root = document.getElementById("root") as HTMLElement;
+    const form = document.createElement("form");
+    root.before(form);
+    form.append(root);
+    return new FormData(form).getAll("entry");
+  });
+  expect(data).toHaveLength(7); // one per card
+  await pickUp(page, "a", 30, 30);
+  await expect(page.locator("[data-lp-placeholder]")).toHaveCount(1);
+  expect(
+    await page.evaluate(() =>
+      new FormData(document.querySelector("form") as HTMLFormElement).getAll("entry"),
+    ),
+  ).toEqual(data);
   await page.mouse.up();
 });
 

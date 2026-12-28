@@ -268,6 +268,43 @@ describe("createDrag: the Clone and the Placeholder", () => {
     expect([...new FormData(form).entries()]).toEqual(before);
   });
 
+  /** A form-associated element; happy-dom has no `attachInternals`, so it sends no value here. */
+  function defineEntries() {
+    if (!customElements.get("x-entries")) {
+      customElements.define(
+        "x-entries",
+        class extends HTMLElement {
+          static formAssociated = true;
+        },
+      );
+    }
+  }
+
+  it("gives the Clone's controls no form owner: a FormData value is sent whatever the name", () => {
+    inForm();
+    defineEntries();
+    ctx.card("a").insertAdjacentHTML("beforeend", `<x-entries></x-entries><input form="f">`);
+    pickUp();
+    const copies = document.querySelectorAll("[data-lp-clone] :is(x-entries, input)");
+    expect([...copies].map((copy) => copy.getAttribute("form"))).toEqual(["", ""]);
+    expect(ctx.card("a").querySelector("input")?.getAttribute("form")).toBe("f");
+    expect(ctx.card("a").querySelector("x-entries")?.hasAttribute("form")).toBe(false);
+  });
+
+  it("gives no form owner to the Placeholder of a card that is itself form-associated", () => {
+    inForm();
+    defineEntries();
+    const entries = document.createElement("x-entries");
+    entries.setAttribute("data-lp-card", "a");
+    ctx.card("a").replaceWith(entries);
+    entries.getBoundingClientRect = () => new DOMRect(10, 20, 200, 40);
+    pointer(entries, "pointerdown", 50, 30);
+    pointer(entries, "pointermove", 60, 30);
+    const placeholder = document.querySelector("[data-lp-placeholder]") as HTMLElement;
+    expect(placeholder.localName).toBe("x-entries");
+    expect(placeholder.getAttribute("form")).toBe("");
+  });
+
   it("keeps the name of the Clone's elements that draw by it, an icon's", () => {
     ctx.card("a").insertAdjacentHTML("beforeend", `<x-icon name="heart"></x-icon>`);
     pickUp();
