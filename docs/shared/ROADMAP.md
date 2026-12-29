@@ -145,7 +145,7 @@ owner's publish (P8).
 |---|---|
 | `list-picker` | L15.1 → … → L15.5 → (P8) → L15.6 |
 
-## M16 · What M15 left
+## M16 · What M15 left · done (2026-12-29)
 The defects M15 left in PLAN's "Later" and one more M16's spikes found, each reproduced first by a
 spike: Enter on a list handle that is a button submitting while its pointer click doesn't; Enter on
 an `<input>` button card doing less than a click; a form-associated element's Clone sending its
