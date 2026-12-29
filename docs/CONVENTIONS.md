@@ -176,23 +176,26 @@ from `list-picker-legacy` and core's README until its next release.
   breaking change bumps the minor); `1.0.0` is the owner's call. A version is published once:
   npm never takes it again, even after an unpublish (GOTCHAS).
 - **Prereleases:** `<version>-next.<n>`, published with `--tag next`, so `latest` doesn't move.
-- **A release:** a pull request sets the versions and moves each `## Unreleased` under
-  `## <version> - <date>`. Its check dry-runs the publish commands it gives the owner
-  (`npm publish <path> --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh):
-  L13.8's dry run found a shell trap no other check had (GOTCHAS "Publishing"). The commands carry
-  no `#` comment, their notes after the block (GOTCHAS "Publishing"). Their build line and each
-  `npm publish` line open with `test -z "$(git status --porcelain)" &&`, so a dirty tree stops
-  them before anything builds or is published (a publish builds too, through `prepublishOnly`),
-  whoever left the edits; a stopped line prints nothing, so the notes say that a build or publish
-  line with no output found the tree dirty (L14.9). After its merge the owner publishes (the agent
-  stops before it: it is outward and irreversible), after `npm whoami` answers. From the merge
-  until the owner says it is published, the agent works in a separate worktree
-  (`git worktree add`), outside the repository or under the ignored `.claude/worktrees/`, never in
-  the tree the owner publishes from (L14.9). Then a pull request runs
-  `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once npm's 404s are over, and pushes the tags
-  `<package>-v<version>` (DEC-43), each on its version's `gitHead`
-  (`npm view <package>@<version> gitHead`, L11.5). A published version that is wrong is
-  deprecated (`npm deprecate`) and fixed by the next one, never unpublished.
+- **A release:** a pull request sets the versions and moves each `## Unreleased` under `## <version>
+  - <date>`. Its check dry-runs the publish commands it gives the owner (`npm publish <path>
+  --dry-run`) from a fresh clone of its branch, in the owner's shell (zsh): L13.8's dry run found a
+  shell trap no other check had (GOTCHAS "Publishing"). The commands carry no `#` comment, their
+  notes after the block (GOTCHAS "Publishing"). Their build line and each `npm publish` line open
+  with `test -z "$(git status --porcelain)" &&`, so a dirty tree stops them before anything builds
+  or is published (a publish builds too, through `prepublishOnly`), whoever left the edits; a
+  stopped line prints nothing, so the notes say that a build or publish line with no output found
+  the tree dirty (L14.9). They also say that `npm publish` may print "Your package is being
+  processed and may take a few minutes" (a 202): the version is staged, a success, and reaches the
+  registry minutes later; another `npm publish` of it meanwhile answers 409 "Cannot publish over
+  previously staged version", so the owner waits rather than publishing again (GOTCHAS "Publishing",
+  L16.6). After its merge the owner publishes (the agent stops before it: it is outward and
+  irreversible), after `npm whoami` answers. From the merge until the owner says it is published,
+  the agent works in a separate worktree (`git worktree add`), outside the repository or under the
+  ignored `.claude/worktrees/`, never in the tree the owner publishes from (L14.9). Then a pull
+  request runs `CHECK_PACK_FROM=npm node scripts/check-pack.ts` once npm's 404s are over, and pushes
+  the tags `<package>-v<version>` (DEC-43), each on its version's `gitHead` (`npm view
+  <package>@<version> gitHead`, L11.5). A published version that is wrong is deprecated (`npm
+  deprecate`) and fixed by the next one, never unpublished.
 - **What npm shows:** each package's `package.json` also has description, license, repository (with
   its directory), homepage and keywords; `sideEffects: false` when importing it runs nothing;
   `prepublishOnly` builds; `publishConfig.access: public` for a scoped name.
