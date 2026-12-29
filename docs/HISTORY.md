@@ -114,3 +114,4 @@ leaves `docs/PLAN.md` (SESSION §0). The pull request holds the rest. The slices
 | L16.3 | Space's scroll test catches its bug | 2026-12-28 | #304 |
 | L16.4 | The playground under a held Enter | 2026-12-28 | #305 |
 | L16.5 | The release: vanilla 1.1.6 | 2026-12-28 | #306 |
+| L16.6 | After the publish | 2026-12-29 | #307 |

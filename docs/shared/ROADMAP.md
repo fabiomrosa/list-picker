@@ -175,6 +175,7 @@ Fixed test-first, then released as vanilla 1.1.6 by the owner's publish (P9).
   L15.5, before L15.6.
   Done (2026-12-28).
 - **P9** · The publish of `@list-picker/vanilla` 1.1.6: after L16.5, before L16.6.
+  Done (2026-12-29).
 
 ## Later milestones (split when they start)
 None yet.
