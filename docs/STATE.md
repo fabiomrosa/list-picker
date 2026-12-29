@@ -83,5 +83,5 @@ None.
   editor, which stays open, and held on a card, its dialog (its repeats submitted it through
   "Save", found by M16's spikes); neither takes a repeat. Seen red in Chrome, WebKit and Firefox;
   the owner's local test before the merge.
-- **Next:** M16 is closed (#308); next, the accepted proposals of its close, then M17's plan,
-  when the owner asks.
+- **Next:** M16 is closed (#308); next, R-58's pull request (CONVENTIONS §7), then M17's plan,
+  when the owner asks, with R-59's spike.
