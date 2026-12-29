@@ -18,8 +18,8 @@ All notable changes to `@list-picker/vanilla` are documented here, in the
 - A form around the board reads a form-associated custom element's value once during a drag, a
   FormData value too: the Clone's controls also get `form=""`, which names no form, so they leave
   the form's entries, `form.elements` and its validation (1.1.5 only removed their `name`, which
-  a FormData value doesn't need); the Placeholder of a card that is itself one gets it too. Its
-  `<output>`, `<fieldset>` and `<object>` copies leave `form.elements` as well.
+  a FormData value doesn't need); the Placeholder of a card that is itself one gets it too. The
+  Clone's `<output>`, `<fieldset>` and `<object>` copies leave `form.elements` as well.
 
 ## 1.1.5 - 2026-12-28
 ### Fixed
