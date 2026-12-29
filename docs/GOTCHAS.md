@@ -282,6 +282,10 @@ From list-picker's first releases:
   new version for minutes, and `latest` still the old one: `curl` of
   `https://registry.npmjs.org/@list-picker%2f<name>` had it (fresher here, not promised), and
   `npm publish` of that version again answers "cannot publish over", the proof (L13.9).
+- `npm publish` may print "Your package is being processed and may take a few minutes to become
+  available" (a 202): the version is staged, and reached the registry 3 minutes later. A second
+  `npm publish` of it answers 409 "Cannot publish over previously staged version": the first one
+  worked, so wait and poll with `curl` (L16.6).
 - An expired npm login makes `npm publish` of a scoped package answer 404, not 401: run `npm
   whoami` before publishing, and `npm login` in your own terminal if it fails (L11.5).
 - In zsh (the owner's shell), `rm -rf packages/*/dist` with no `dist` left fails ("no matches
